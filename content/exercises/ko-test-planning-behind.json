@@ -10,6 +10,10 @@
     "whyItFails": "Testing starts late, or starts with equipment that is not ready.",
     "fix": "Finish the test plan at the CDR and start building fixtures and test equipment."
   },
+  "decoys": [
+    "ko-stale-failure-modes",
+    "ko-no-detail-column"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

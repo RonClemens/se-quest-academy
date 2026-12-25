@@ -10,6 +10,10 @@
     "whyItFails": "Real part failures and their effects are missed. Reliability and spares numbers are guesses.",
     "fix": "Update the analysis and predictions from the real parts list."
   },
+  "decoys": [
+    "ko-no-sustainment",
+    "ko-interfaces-not-final"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

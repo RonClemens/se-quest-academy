@@ -10,6 +10,10 @@
     "whyItFails": "Much of the safety evidence has to be gathered as the work is done. Going back over finished code to create it is slow and costly.",
     "fix": "Do the hazard analysis now. Set a level for every CSCI, and get it approved before you leave the SSR."
   },
+  "decoys": [
+    "ko-unchecked-reuse",
+    "ko-mismatched-interface"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

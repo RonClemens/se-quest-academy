@@ -10,6 +10,10 @@
     "whyItFails": "Nobody can show which feature meets each requirement. Changes break requirements without anyone noticing.",
     "fix": "Trace each requirement to a drawing sheet, part or code unit."
   },
+  "decoys": [
+    "ko-not-producible",
+    "ko-old-analyses"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

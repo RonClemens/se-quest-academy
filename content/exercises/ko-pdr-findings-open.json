@@ -10,6 +10,10 @@
     "whyItFails": "Known problems are carried into the build.",
     "fix": "Close each finding with a pointer to where the fix can be seen."
   },
+  "decoys": [
+    "ko-not-producible",
+    "ko-test-planning-behind"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

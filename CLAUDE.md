@@ -4,6 +4,7 @@ Quest-based SE training. Public repo: **never commit program-specific (PDKM) con
 
 - Before pushing: `npm run check` (validate content, unit tests, boundary check). For any UI change also run `NODE_PATH=/opt/node22/lib/node_modules node tests/browser-smoke.mjs` after `npm run build`. A passing unit test is not enough for UI work; the smoke test found a real bug the unit tests missed.
 - New content id: add the document, then `node tools/validate-content.mjs --update-slots`. Never reorder or reuse ids in `content/_slots.json`.
+- New boss: pick its two `decoys` by hand from the same review. Neither one's name or fix may also fit the story.
 - Done state: test `done[id] !== undefined`, never truthiness (a score of 0 is still done).
 - SETR event names and order come from the vendored PKM file under `data-schema/vendored/`. Do not hand-edit it; change it upstream in `udm-exchange`.
 - Content text is plain language, short sentences. Program-specific wording uses `{{pdkm:Key|generic fallback}}`.

@@ -10,6 +10,10 @@
     "whyItFails": "With no approved specification, there is nothing to hold the design to and nothing to control changes against. The late document may be hiding a design that is not decided.",
     "fix": "Ask what is undecided, and settle that first. Then write, review and approve the specification. Do not count the baseline as complete until it is."
   },
+  "decoys": [
+    "ko-pdr-lab-wonder",
+    "ko-pdr-heavy-surprise"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

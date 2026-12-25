@@ -10,6 +10,10 @@
     "whyItFails": "Weaker evidence than agreed was accepted silently. The customer can reject it.",
     "fix": "Submit and get approval for the method change, or run the planned test."
   },
+  "decoys": [
+    "ko-fix-not-in-design",
+    "ko-retest-until-pass"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

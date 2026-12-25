@@ -258,7 +258,7 @@ function form() {
 // ---------- tabs ----------
 const CHECKS = {
   lesson: [["facts", "The facts are right"], ["plain", "A new engineer would understand it"], ["quiz", "The quiz answers and reasons are right"], ["guides", "The guides listed are the right ones"]],
-  exercise: [["facts", "The situation is realistic"], ["answer", "The answer or ratings are right"], ["fix", "The fix is what you would do"]],
+  exercise: [["facts", "The situation is realistic"], ["answer", "The answer or ratings are right"], ["fix", "The fix is what you would do"], ["decoys", "In a boss battle, only one card fits the story"]],
   quest: [["steps", "The steps make sense in this order"], ["worth", "It is worth doing"]],
   concept: [["facts", "The meaning is right"], ["plain", "The words are plain"]],
   track: [["order", "The order works"], ["capstone", "The capstone is a fair test"]],
@@ -266,7 +266,7 @@ const CHECKS = {
 };
 const HOW = {
   lesson: "Read it as a new engineer would. Then take the quiz, once with a wrong answer.",
-  exercise: "Decide your answer before you reveal ours. If you disagree, that is what we need to know.",
+  exercise: "Decide your answer before you play. If you disagree, that is what we need to know.",
   quest: "Read the steps. You do not have to do them all.", concept: "Check the meaning and each term.",
   track: "Look at the order of the steps and the final task.", "setr-event": "Compare the lists with how you run this review."
 };

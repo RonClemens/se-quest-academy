@@ -10,6 +10,10 @@
     "whyItFails": "Each team fills the gap with its own guess. Both designs look fine alone and fail when joined.",
     "fix": "Write down the level, connector, pins, cable and limits. Get a yes from both owners before the PDR closes."
   },
+  "decoys": [
+    "ko-pdr-paper-closure",
+    "ko-pdr-old-habit"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

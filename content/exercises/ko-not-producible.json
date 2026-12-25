@@ -10,6 +10,10 @@
     "whyItFails": "Parts are scrapped or reworked, and the build slips.",
     "fix": "Have manufacturing and quality review the drawings before the CDR."
   },
+  "decoys": [
+    "ko-pdr-findings-open",
+    "ko-safety-not-traced"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

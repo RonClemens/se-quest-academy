@@ -10,6 +10,10 @@
     "whyItFails": "Maintenance problems are found in the field, where fixes cost the most.",
     "fix": "Invite sustainment. Check access, test points, tools and spares."
   },
+  "decoys": [
+    "ko-interfaces-not-final",
+    "ko-old-analyses"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

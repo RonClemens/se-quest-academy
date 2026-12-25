@@ -10,6 +10,10 @@
     "whyItFails": "Parts made by two teams do not fit or do not work together. It is found at first power-up.",
     "fix": "Compare the interface document with both sides' drawings. Sign it only when all three agree."
   },
+  "decoys": [
+    "ko-not-producible",
+    "ko-stale-failure-modes"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

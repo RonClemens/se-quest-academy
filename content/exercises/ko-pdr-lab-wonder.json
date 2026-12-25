@@ -10,6 +10,10 @@
     "whyItFails": "New technology often runs late. With no spare time and no backup, one slip moves the whole program.",
     "fix": "Test it earlier, in conditions like the real ones. Add spare time, and choose a proven sensor to fall back on. Set a date for deciding."
   },
+  "decoys": [
+    "ko-pdr-paper-closure",
+    "ko-pdr-heavy-surprise"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

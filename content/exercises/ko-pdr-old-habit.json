@@ -10,6 +10,10 @@
     "whyItFails": "The cost and schedule rest on a choice nobody examined. If it is wrong, you may learn that after paying for it.",
     "fix": "Compare the options on fit, cost, time, risk and support. Record the choice and the reason, even if the answer stays the same."
   },
+  "decoys": [
+    "ko-pdr-nobody-asked",
+    "ko-pdr-paper-closure"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

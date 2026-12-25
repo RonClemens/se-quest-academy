@@ -10,6 +10,10 @@
     "whyItFails": "The margins shown are not real. The first hot test may fail.",
     "fix": "Re-run every analysis on the detailed design. Check the revision on each one."
   },
+  "decoys": [
+    "ko-no-sustainment",
+    "ko-safety-not-traced"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

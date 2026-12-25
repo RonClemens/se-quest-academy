@@ -10,6 +10,10 @@
     "whyItFails": "There is nothing to review yet. No requirement can be pinned to a part, and other teams cannot design around a box.",
     "fix": "Finish the trade study, choose, and write down why. Hold the PDR when the design shows real choices."
   },
+  "decoys": [
+    "ko-pdr-nobody-asked",
+    "ko-pdr-heavy-surprise"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

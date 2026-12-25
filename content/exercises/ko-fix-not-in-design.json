@@ -10,6 +10,10 @@
     "whyItFails": "Production builds the unfixed design. The physical audit finds the mismatch.",
     "fix": "Put every fix into the drawings or code through change control, then retest."
   },
+  "decoys": [
+    "ko-partial-coverage",
+    "ko-slide-audit"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

@@ -10,6 +10,10 @@
     "whyItFails": "You may learn too late that you cannot fix it, ship it or show that it works.",
     "fix": "Check its history, source access, license, support and proof of use. Start at the SSR, with a named owner and a closing date."
   },
+  "decoys": [
+    "ko-design-in-disguise",
+    "ko-mismatched-interface"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

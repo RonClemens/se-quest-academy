@@ -10,6 +10,10 @@
     "whyItFails": "The evidence does not verify what is delivered.",
     "fix": "Retest the delivered build, or show by analysis that the change cannot matter."
   },
+  "decoys": [
+    "ko-closure-without-citation",
+    "ko-maintainability-predicted"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

@@ -10,6 +10,10 @@
     "whyItFails": "A reading near the limit can pass a bad pump or fail a good one.",
     "fix": "Work out the ratio for every measurement. Use a better meter or tighten the pass mark."
   },
+  "decoys": [
+    "ko-never-dry-run",
+    "ko-no-failure-reporting"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

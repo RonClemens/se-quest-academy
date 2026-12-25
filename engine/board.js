@@ -1,0 +1,60 @@
+// The game board: which spaces each review has, where to go next, and where a die roll lands. Pure functions.
+
+/** Drop "Tier 1: " or "CDR: " from a tier name: "Tier 2: prove it" becomes "Prove it". */
+const stageName = s => { const t = s.replace(/^[^:]{1,12}: /, ""); return t[0].toUpperCase() + t.slice(1); };
+
+/** Concepts with what they build on first. */
+function inOrder(concepts) {
+  const by = new Map(concepts.map(c => [c.id, c])), out = [], seen = new Set();
+  const add = c => { if (!c || seen.has(c.id)) return; seen.add(c.id); (c.buildsOn ?? []).forEach(b => add(by.get(b))); out.push(c.id); };
+  concepts.forEach(add);
+  return out;
+}
+
+/**
+ * One board per region of the map, in map order: base camp, then every review in the usual order.
+ * A review with no content yet has no stages. Returns [{ id, abbr, name, stages: [{ name, steps }], capstone }].
+ */
+export function buildBoards(catalog, events) {
+  const eventOf = i => i.setrEvent ?? (i.kind === "quest" ? i.region : events.find(e => e.abbr === i.group)?.id);
+  const reviews = [...events].sort((a, b) => a.sequence - b.sequence).map(ev => {
+    const stages = [], tracks = [];
+    for (const t of catalog.list.track) for (const tier of t.tiers) {
+      const steps = tier.steps.filter(s => eventOf(catalog.get(s)) === ev.id);
+      if (steps.length) { stages.push({ name: stageName(tier.name), steps }); tracks.push(t); }
+    }
+    // The capstone is the goal of the track's last board.
+    const t = tracks.at(-1), last = t && eventOf(catalog.get(catalog.trackSteps(t).at(-1))) === ev.id;
+    return { id: ev.id, abbr: ev.abbr, name: ev.name, stages, capstone: last ? t.id : null };
+  });
+  return [{ id: "foundations", abbr: "Base camp", name: "Start here", capstone: null,
+    stages: [{ name: "Start here", steps: catalog.starters.map(q => q.id) }, { name: "Idea cards", steps: inOrder(catalog.list.concept) }] }, ...reviews];
+}
+
+export const boardSteps = b => b.stages.flatMap(s => s.steps);
+
+export function boardProgress(b, done) {
+  const steps = boardSteps(b), n = steps.filter(s => done[s] !== undefined).length;
+  return { done: n, total: steps.length, cleared: steps.length > 0 && n === steps.length };
+}
+
+/** The first stage that still has an open space, or null when the board is cleared. */
+export const currentStage = (b, done) => b.stages.find(s => s.steps.some(x => done[x] === undefined)) ?? null;
+
+export const nextSpace = (b, done) => currentStage(b, done)?.steps.find(s => done[s] === undefined) ?? null;
+
+/** Where the piece stands: where it was left on this board, else the next open space, else the last space. */
+export const pieceAt = (b, state) => { const all = boardSteps(b); return all.includes(state.at) ? state.at : nextSpace(b, state.done) ?? all.at(-1) ?? null; };
+
+/**
+ * A roll of n moves the piece over n open spaces of the current stage, counting on from where it stands and round to
+ * the stage's start again. It never leaves the stage, so a roll cannot skip ahead of what comes first.
+ * Returns the spaces passed over; the last one is where it lands.
+ */
+export function rollPath(b, state, n) {
+  const stage = currentStage(b, state.done);
+  if (!stage) return [];
+  const from = stage.steps.indexOf(state.at), turn = [...stage.steps.slice(from + 1), ...stage.steps.slice(0, from + 1)];
+  const open = turn.filter(s => state.done[s] === undefined);
+  return Array.from({ length: n }, (_, i) => open[i % open.length]);
+}

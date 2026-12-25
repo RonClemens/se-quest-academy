@@ -10,6 +10,10 @@
     "whyItFails": "Pressure builds to pass tests that should fail.",
     "fix": "Plan time for failures, fixes and retests. Show it at the TRR."
   },
+  "decoys": [
+    "ko-never-dry-run",
+    "ko-article-not-design"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

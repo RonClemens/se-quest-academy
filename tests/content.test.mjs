@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { loadBundle } from "../tools/build.mjs";
-import { buildCatalog, newState, withDone, encodeCompact, decodeCompact, parseBlocks, parseInline, scoreRate, lmsSummary } from "../engine/index.js";
+import { buildBoards, boardSteps, buildCatalog, newState, withDone, encodeCompact, decodeCompact, parseBlocks, parseInline, scoreRate, lmsSummary } from "../engine/index.js";
 
 const bundle = loadBundle();
 const catalog = buildCatalog(bundle, bundle.config);
@@ -61,4 +61,12 @@ test("a finished course fits in SCORM 1.2 suspend_data", () => {
   const text = encodeCompact(s, bundle.slots);
   assert.ok(text.length < 4096, String(text.length));
   assert.equal(Object.keys(decodeCompact(text, bundle.slots).done).length, bundle.slots.length);
+});
+
+test("game boards: every playable item is on exactly one board, and no space is lost", () => {
+  const boards = buildBoards(catalog, bundle.pkmSetrEvents), all = boards.flatMap(boardSteps);
+  assert.equal(new Set(all).size, all.length);
+  for (const k of ["concept", "lesson", "quest", "exercise"]) for (const d of catalog.list[k]) assert.ok(all.includes(d.id), `${d.id} is on no board`);
+  assert.deepEqual(boards.filter(b => b.stages.length).map(b => b.abbr), ["Base camp", "SSR", "PDR", "CDR", "TRR", "SVR"].map(a => boards.find(b => b.abbr.startsWith(a)).abbr));
+  assert.deepEqual(boards.map(b => b.capstone).filter(Boolean), ["software-requirements", "preliminary-design", "design-to-evidence"]);
 });

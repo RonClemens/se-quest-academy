@@ -10,6 +10,10 @@
     "whyItFails": "Requirements have no parts to point to, and the safety-critical code is not kept apart. The CDR would be the first look at the design, not the last.",
     "fix": "Name the main software components, what each does and what passes between them. Mark out the safety-critical part."
   },
+  "decoys": [
+    "ko-pdr-heavy-surprise",
+    "ko-pdr-old-habit"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

@@ -10,6 +10,10 @@
     "whyItFails": "Failures are lost. The same fault returns later with no history.",
     "fix": "Start failure reporting before the first formal run. Name the review board."
   },
+  "decoys": [
+    "ko-low-accuracy-ratio",
+    "ko-unknown-software-version"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

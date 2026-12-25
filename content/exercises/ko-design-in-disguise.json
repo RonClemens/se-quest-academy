@@ -10,6 +10,10 @@
     "whyItFails": "The method is locked in before anyone has studied it. Choosing a better one later would need a formal change.",
     "fix": "State the result: how closely speed is held, and under which conditions. Leave the method to the designers."
   },
+  "decoys": [
+    "ko-unchecked-reuse",
+    "ko-security-placeholder"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

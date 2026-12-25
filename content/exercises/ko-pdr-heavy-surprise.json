@@ -10,6 +10,10 @@
     "whyItFails": "Each team thinks it has plenty of room. The total will only be known when the design is finished, and heavy parts are hard to slim down then.",
     "fix": "Share the limit out from the top. Give each team its own number, keep a margin back, and add it all up every month."
   },
+  "decoys": [
+    "ko-pdr-paper-closure",
+    "ko-pdr-black-box"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

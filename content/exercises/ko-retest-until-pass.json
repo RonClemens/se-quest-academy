@@ -10,6 +10,10 @@
     "whyItFails": "The fault is still in the product.",
     "fix": "Find the cause, fix the design, and retest. Record it in the failure summary."
   },
+  "decoys": [
+    "ko-maintainability-predicted",
+    "ko-method-changed"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

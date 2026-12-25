@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   buildCatalog, newState, withDone, encodeCompact, decodeCompact, resolveTokens, findTokens, scoreCheck, scoreRate,
-  earnedXp, levelFor, dailyChallenges, completeItem, earnedBadges, trackCode, dayNumber, currentStreak, bestStreak, streakInfo
+  buildBoards, boardSteps, boardProgress, nextSpace, pieceAt, rollPath, earnedXp, levelFor, dailyChallenges, completeItem, earnedBadges, trackCode, dayNumber, currentStreak, bestStreak, streakInfo
 } from "../engine/index.js";
 
 const read = p => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
@@ -120,4 +120,19 @@ test("regression: an exercise finished with score 0 still counts as done everywh
   assert.equal(catalog.nextStep(t, s.done), null);
   assert.equal(catalog.bestAfter("rate-a-software-requirement", s.done).length, 0);
   assert.equal(earnedXp(withDone(newState(), "rate-a-software-requirement", 0), catalog, config), 0);
+});
+
+test("progress: the playing piece and where it stands are saved, and bad values are dropped", () => {
+  const s = { ...newState(), piece: 3, at: "ssr-intro" }, back = decodeCompact(encodeCompact(s, bundle.slots), bundle.slots);
+  assert.equal(back.piece, 3); assert.equal(back.at, "ssr-intro");
+  const bad = decodeCompact('{"v":1,"d":"","p":99,"w":9999}', bundle.slots); assert.equal(bad.piece, 0); assert.equal(bad.at, null);
+});
+
+test("board: a roll moves over open spaces, stays in the stage and goes round", () => {
+  const b = { stages: [{ name: "One", steps: ["a", "b", "c", "d"] }, { name: "Two", steps: ["e"] }] };
+  assert.deepEqual(rollPath(b, { done: {}, at: null }, 2), ["a", "b"]);
+  assert.deepEqual(rollPath(b, { done: { b: 0 }, at: "a" }, 3), ["c", "d", "a"]);
+  assert.deepEqual(rollPath(b, { done: { a: 1, b: 1, c: 1, d: 1 }, at: "d" }, 6), Array(6).fill("e"));
+  assert.deepEqual(rollPath(b, { done: { a: 1, b: 1, c: 1, d: 1, e: 1 }, at: "d" }, 6), []);
+  assert.equal(nextSpace(b, { a: 0 }), "b"); assert.equal(pieceAt(b, { done: {}, at: "zzz" }), "a"); assert.equal(boardProgress(b, { a: 0 }).done, 1);
 });

@@ -10,6 +10,10 @@
     "whyItFails": "A known shortfall enters the product unrecorded. It becomes a dispute later.",
     "fix": "Open a failure record and submit a waiver for the affected serials."
   },
+  "decoys": [
+    "ko-wrong-configuration",
+    "ko-method-changed"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

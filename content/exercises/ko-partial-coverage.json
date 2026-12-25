@@ -10,6 +10,10 @@
     "whyItFails": "The untested part becomes a field surprise.",
     "fix": "Check every condition, range and mode the requirement states. Add runs or submit a waiver."
   },
+  "decoys": [
+    "ko-fix-not-in-design",
+    "ko-open-items-no-plan"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

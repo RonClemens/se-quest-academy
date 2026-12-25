@@ -10,6 +10,10 @@
     "whyItFails": "Nobody can say if it is needed. It will cost money to build and test, and the final audit will have nothing to check it against.",
     "fix": "Find the real parent, or mark it as derived and write down the reason. If there is neither, remove it."
   },
+  "decoys": [
+    "ko-security-placeholder",
+    "ko-unchecked-reuse"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

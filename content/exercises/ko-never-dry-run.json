@@ -10,6 +10,10 @@
     "whyItFails": "The formal run stops, or carries on with redlines nobody approved. The evidence is doubtful and the run may be repeated.",
     "fix": "Dry-run every procedure on the real article with the real equipment. Write in and approve the changes before the TRR."
   },
+  "decoys": [
+    "ko-low-accuracy-ratio",
+    "ko-no-failure-reporting"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

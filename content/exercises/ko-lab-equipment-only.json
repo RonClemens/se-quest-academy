@@ -10,6 +10,10 @@
     "whyItFails": "A pass in the lab may not mean a pass in service.",
     "fix": "Use the field's equipment, or show it matches. Invite sustainment."
   },
+  "decoys": [
+    "ko-coverage-gaps",
+    "ko-no-schedule-margin"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

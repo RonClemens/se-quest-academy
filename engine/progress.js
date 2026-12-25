@@ -1,5 +1,6 @@
 // Learner progress: a plain object, saved as a compact string.
-//   state = { v: 1, done: { [id]: score 0..1 }, days: [dayNumber...], track: id|null, name: string }
+//   state = { v: 1, done: { [id]: score 0..1 }, days: [dayNumber...], track: id|null, name: string,
+//             piece: 0..5 (playing piece), at: id|null (the board space the piece stands on) }
 // `days` holds days on which a daily challenge was finished (last 60).
 // The compact form indexes ids through the append-only slot registry (content/_slots.json) so a long course
 // still fits in SCORM 1.2 suspend_data (about 4 KB).
@@ -7,7 +8,7 @@
 /** An item is done when it has an entry, even with a score of 0. Never test done[id] for truthiness. */
 export const isDone = (done, id) => done[id] !== undefined;
 
-export function newState() { return { v: 1, done: {}, days: [], track: null, name: "" }; }
+export function newState() { return { v: 1, done: {}, days: [], track: null, name: "", piece: 0, at: null }; }
 
 export function withDone(state, id, score = 1) {
   const prev = state.done[id];
@@ -54,6 +55,9 @@ export function encodeCompact(state, slots) {
   if (state.days.length) o.a = state.days;
   if (t >= 0) o.t = t;
   if (state.name) o.n = state.name;
+  if (state.piece) o.p = state.piece;
+  const at = state.at ? slots.indexOf(state.at) : -1;
+  if (at >= 0) o.w = at;
   return JSON.stringify(o);
 }
 
@@ -71,5 +75,7 @@ export function decodeCompact(str, slots) {
   s.days = Array.isArray(o.a) ? o.a.filter(Number.isInteger) : [];
   s.track = Number.isInteger(o.t) && slots[o.t] ? slots[o.t] : null;
   s.name = typeof o.n === "string" ? o.n.slice(0, 40) : "";
+  s.piece = Number.isInteger(o.p) && o.p >= 0 && o.p < 6 ? o.p : 0;
+  s.at = Number.isInteger(o.w) && slots[o.w] ? slots[o.w] : null;
   return s;
 }

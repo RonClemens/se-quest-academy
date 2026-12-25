@@ -39,16 +39,17 @@ await expectText("#chip", /Level 1 Visitor/);
 
 // 1. starter quest: tick all steps, finish
 await page.click('a[href="#/item/find-your-way"]');
-await page.waitForSelector('input[type="checkbox"]');
-for (const b of await page.$$('input[type="checkbox"]')) await b.check();
-await page.click("text=Finish quest");
-assert.equal(await xp(), 20);
+await page.waitForSelector(".qsteps"); assert.equal(await page.isDisabled(".chest button"), true);
+await page.click("text=I did it"); await page.click("text=I did it"); await page.click('.qsteps a:has-text("Go")');
+await expectText(".tracker", /Quest step 3 of 3: Find your way/); await page.click("text=I've got it"); await expectText(".popcard", /Space cleared!.*\+10 XP/s);
+await page.click("text=Back to the quest"); await page.click(".chest button"); await expectText(".popcard", /Quest complete!.*\+20 XP.*opens up/s);
+assert.equal(await xp(), 30);
 
 // 2. concept: "Best after" shown for a concept whose prerequisite is not done, then learned
-await page.goto(base + "#/item/ssr-purpose");
+await page.goto(base + "#/item/change-control");
 await expectText("main", /Best after/);
 await page.click("text=I've got it");
-assert.equal(await xp(), 30);
+assert.equal(await xp(), 40);
 
 const lesson = JSON.parse(readFileSync("content/lessons/ssr-intro.json", "utf8"));
 const rate = JSON.parse(readFileSync("content/exercises/rate-a-software-requirement.json", "utf8"));
@@ -62,11 +63,11 @@ assert.ok(await page.$(".callout.good"));
 await answer(lesson, false);
 await page.click("text=Check my answers");
 await expectText("#result", /Not yet/);
-assert.equal(await xp(), 30);
+assert.equal(await xp(), 40);
 await answer(lesson, true);
 await page.click("text=Check my answers");
 await expectText("#result", /Passed/);
-assert.equal(await xp(), 50);
+assert.equal(await xp(), 60);
 
 // 4. exercise: all wrong earns no XP but still counts as done, result stays visible
 await page.goto(base + "#/item/rate-a-software-requirement");
@@ -80,16 +81,38 @@ await page.click("text=Score my ratings");
 await expectText("#result", /0 of 24/);
 await expectText("#result", /Better: .*pump speed within 1%/);
 assert.equal(await page.$$eval("#result .card", c => c.length), rate.items.length);
-// 5. knockout
-await page.goto(base + "#/item/ko-untraced-requirements");
-await page.click("text=Reveal the failure mode");
-await page.click("text=I spotted it");
+// 5. boss battle: a wrong card costs a heart and a quarter of the prize, then both rounds are won
+const boss = id => JSON.parse(readFileSync(`content/exercises/${id}.json`, "utf8"));
+const card = async t => page.locator(".choice", { hasText: t }).click();
+const fight = async id => { const b = boss(id); await page.goto(base + "#/item/" + id); await expectText("main h2", new RegExp(b.title.replace(/[?]/g, "."))); await card(b.failureMode.name); await card(b.failureMode.fix); await expectText(".arena", /Boss beaten!/); };
+{
+  const b = boss("ko-untraced-requirements"); await page.goto(base + "#/item/" + b.id); await expectText(".arena", /What is wrong here/);
+  await card(boss(b.decoys[0]).failureMode.name); await expectText(".log", /blocks it/); assert.equal(await page.$$eval(".hearts .on", x => x.length), 2);
+  await card(boss(b.decoys[1]).failureMode.name); assert.equal(await page.$$eval(".hearts .on", x => x.length), 1);
+  await card(b.failureMode.name); await expectText(".arena", /How do you fix it/); await card(b.failureMode.fix); await expectText(".popcard", /\+15 XP/);
+  await page.keyboard.press("Escape"); await expectText(".arena", /Why it fails/); await page.click("text=Fight again"); await card(b.failureMode.name); await card(b.failureMode.fix); await expectText("#toast", /\+15 XP/);
+}
 
 // 6. progress persists across reload
 const before = await xp();
 await page.reload(); await page.waitForSelector("h2");
 assert.equal(await xp(), before);
-assert.equal(before, 80); // 20 quest + 10 concept + 20 lesson + 0 all-wrong rating + 30 boss
+assert.equal(before, 90); // 20 quest + 20 two concepts + 20 lesson + 0 all-wrong rating + 30 boss
+
+// 6b. map and board: the die moves the piece to an open space of the stage and opens its card; the piece stays there
+await page.goto(base + "#/quests"); await expectText("main h2", /World map/); assert.equal(await page.$$eval(".region", x => x.length), 13); assert.equal(await page.$$eval(".region:not(.fog)", x => x.length), 6);
+await page.click('.pieces button[aria-label="Fox"]'); await page.waitForSelector('.pieces button[aria-label="Fox"][aria-pressed="true"]');
+await page.click('.region[href="#/board/setr-pdr"]'); await expectText("main h2", /PDR/); assert.equal(await page.$$eval(".board .space", x => x.length), 29);
+for (let i = 0; i < 3; i++) {
+  await page.click(".roll"); await page.waitForSelector(".popcard"); await expectText(".said", /You rolled [1-6]\. You are on: /);
+  const at = (await page.getAttribute(".popcard a.btn", "href")).split("/").pop(); assert.ok(tracks[1].tiers[0].steps.includes(at), "roll stays in the stage: " + at);
+  await page.click('.popcard button:has-text("Close")');
+  const near = await page.evaluate(id => { const c = e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, a = c(document.querySelector(".pawn")), b = c(document.querySelector(`[data-space="${id}"] .tile`)); return Math.hypot(a[0] - b[0], a[1] - b[1]); }, at);
+  assert.ok(near < 90, "piece stands on the space: " + near);
+}
+await page.click('[data-space="pdr-exit"]'); await page.click(".popcard a.btn"); await expectText("main h2", /Closing|PDR/); await page.goto(base + "#/board/setr-pdr"); await page.reload(); await page.waitForSelector(".pawn");
+assert.equal(JSON.parse(await page.evaluate(() => localStorage.getItem("seqa-progress-v1"))).p, 3);
+await go("#/board/setr-srr"); await expectText("main h2", /Not found/);
 
 // 7. track: capstone locked until steps done, then code shown
 for (const track of tracks) {
@@ -100,16 +123,22 @@ assert.equal(await page.isDisabled("text=/remaining step/"), true);
 for (const id of track.tiers.flatMap(t => t.steps)) {
   await page.goto(base + "#/item/" + id);
   const at = await page.waitForSelector("main h2"); assert.ok(at);
-  assert.doesNotMatch(await page.textContent("main"), /\[object|undefined/, id);
+  assert.doesNotMatch(await page.textContent("main"), /\[object|undefined|null/, id);
+  assert.equal(await page.$$eval("main svg path", x => x.filter(p => !p.getAttribute("d") || /undefined|NaN/.test(p.outerHTML)).length), 0, "broken picture on " + id);
   if (await page.$("main .tag.done")) continue;
-  if (id.startsWith("ko-")) { await page.click("text=Reveal the failure mode"); await page.click("text=I spotted it"); }
+  if (id.startsWith("ko-")) await fight(id);
   else if (id.startsWith("rate-")) {
     const x = JSON.parse(readFileSync(`content/exercises/${id}.json`, "utf8")), want = x.items.flatMap(it => x.criteria.map(c => it.expert[c.id]));
     for (const [i, s] of (await page.$$("select")).entries()) await s.selectOption(want[i]);
     await page.click("text=Score my ratings"); await expectText("#result", new RegExp(`${want.length} of ${want.length}`));
   }
   else if (/^(ssr|pdr|cdr|trr|svr)-/.test(id)) { await answer(JSON.parse(readFileSync(`content/lessons/${id}.json`, "utf8")), true); await page.click("text=Check my answers"); await expectText("#result", /Passed/); }
-  else { for (const b of await page.$$('input[type="checkbox"]')) await b.check(); await page.click("text=Finish quest"); }
+  else {   // a quest: its pages tick themselves; the rest are ticked by hand
+    for (const s of JSON.parse(readFileSync(`content/quests/${id}.json`, "utf8")).steps.filter(s => s.ref && /^ko-/.test(s.ref))) { await fight(s.ref); }
+    for (const s of JSON.parse(readFileSync(`content/quests/${id}.json`, "utf8")).steps.filter(s => s.ref && /^rate-|^requirements-|^interface-/.test(s.ref))) { await page.goto(base + "#/item/" + s.ref); if (await page.$("main .tag.done")) continue; if (await page.$("text=I've got it")) await page.click("text=I've got it"); else await page.click("text=Score my ratings"); }
+    await page.goto(base + "#/item/" + id); await page.waitForSelector(".qsteps"); while (await page.$('.qsteps button:has-text("I did it")')) await page.click('.qsteps button:has-text("I did it")');
+    await page.click(".chest button"); await expectText(".popcard", /Quest complete/);
+  }
 }
 await page.goto(base + "#/track/" + track.id);
 await page.click("text=Mark capstone done");
@@ -129,7 +158,7 @@ await expectText("main", /Done when/);
 assert.equal(await page.$$eval("main .card", c => c.length), 12);
 
 // 7b2. a page opened from far down a list starts at its top
-await page.goto(base + "#/quests"); await page.waitForSelector('a[href="#/item/pdr-summary"]');
+await page.goto(base + "#/quests"); await page.click("details.all summary");
 await page.click('a[href="#/item/pdr-summary"]'); await expectText("main h2", /on to the CDR/);
 await page.waitForFunction(() => scrollY === 0);
 
@@ -145,7 +174,7 @@ await page.waitForFunction(() => scrollY === 0);
 
 // 7c. phone width: no sideways scrolling of the page
 await page.setViewportSize({ width: 375, height: 800 });
-for (const h of ["#/item/ssr-documents", "#/item/rate-a-software-requirement", "#/item/pdr-documents", "#/item/pdr-interface-design", "#/quests", "#/reference"]) {
+for (const h of ["#/item/ssr-documents", "#/item/rate-a-software-requirement", "#/item/pdr-documents", "#/item/pdr-interface-design", "#/item/ko-pdr-black-box", "#/item/fit-together", "#/board/setr-pdr", "#/quests", "#/reference"]) {
   await page.goto(base + h); await page.waitForSelector("h2");
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "page scrolls sideways at " + h);
   assert.ok(await page.evaluate(() => { const n = document.getElementById("nav"), a = n.querySelector("[aria-current]").getBoundingClientRect(); return n.offsetHeight < 70 && a.left >= 0 && a.right <= innerWidth; }), "menu is one row with the open page in view at " + h);

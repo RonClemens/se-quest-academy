@@ -10,6 +10,10 @@
     "whyItFails": "It cannot be designed to or tested. Security added at the end often means redoing the design.",
     "fix": "Write what must be protected: who may send commands, how changes are caught, and what must stay private. Trace each one to the security plan."
   },
+  "decoys": [
+    "ko-unapproved-plan",
+    "ko-mismatched-interface"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

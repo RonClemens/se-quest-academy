@@ -10,6 +10,10 @@
     "whyItFails": "Nobody can audit the closure. The audit team must rebuild the trail, or the customer refuses it.",
     "fix": "Cite the report, revision, section and run for every closure."
   },
+  "decoys": [
+    "ko-maintainability-predicted",
+    "ko-method-changed"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

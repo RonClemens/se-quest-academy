@@ -10,6 +10,10 @@
     "whyItFails": "A single bad sensor could defeat both barriers. Found now, it is a small design change. Found after the CDR, it means redesign and delay.",
     "fix": "Do a first failure analysis now, starting with the failures that could hurt someone. Give the trip its own sensor and its own power."
   },
+  "decoys": [
+    "ko-pdr-old-habit",
+    "ko-pdr-missing-baseline"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

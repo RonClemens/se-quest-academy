@@ -10,6 +10,10 @@
     "whyItFails": "Someone could be hurt. A safety stop halts the campaign.",
     "fix": "Analyse the hazards of the tests themselves. Put controls and stop steps where the hazard is."
   },
+  "decoys": [
+    "ko-coverage-gaps",
+    "ko-unknown-software-version"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

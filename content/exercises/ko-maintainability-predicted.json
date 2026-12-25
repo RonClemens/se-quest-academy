@@ -10,6 +10,10 @@
     "whyItFails": "Access and tool problems show up in service.",
     "fix": "Demonstrate the maintenance tasks on real hardware with field technicians and tools."
   },
+  "decoys": [
+    "ko-hidden-waiver",
+    "ko-fix-not-in-design"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

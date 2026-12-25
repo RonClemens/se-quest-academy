@@ -10,6 +10,10 @@
     "whyItFails": "The shop cannot make the parts without asking. Every answer becomes an undocumented change.",
     "fix": "Finish every view, size, tolerance and part number before the review. Move the CDR if they are not ready."
   },
+  "decoys": [
+    "ko-old-analyses",
+    "ko-no-sustainment"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

@@ -10,6 +10,10 @@
     "whyItFails": "A hazard control that is not built or tested does not protect anyone.",
     "fix": "Trace every hazard control to a drawing or code unit, and to a planned check."
   },
+  "decoys": [
+    "ko-not-producible",
+    "ko-pdr-findings-open"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

@@ -10,6 +10,10 @@
     "whyItFails": "Requirements go untested. Test time is spent on things nobody needs.",
     "fix": "Trace every test requirement to a step, and every step to a requirement."
   },
+  "decoys": [
+    "ko-low-accuracy-ratio",
+    "ko-article-not-design"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

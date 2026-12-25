@@ -10,6 +10,10 @@
     "whyItFails": "Two testers can reach two answers. The result cannot be defended.",
     "fix": "Give every step a value and a tolerance from a controlled document."
   },
+  "decoys": [
+    "ko-no-schedule-margin",
+    "ko-unknown-software-version"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

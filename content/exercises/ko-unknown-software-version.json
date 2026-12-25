@@ -10,6 +10,10 @@
     "whyItFails": "Passing results cannot be tied to the version delivered.",
     "fix": "Install from controlled media, record the version in the version description, and lock it for testing."
   },
+  "decoys": [
+    "ko-no-schedule-margin",
+    "ko-test-hazards"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

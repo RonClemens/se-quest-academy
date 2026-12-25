@@ -10,6 +10,10 @@
     "whyItFails": "Weak closures go unnoticed. The audit record certifies something nobody checked.",
     "fix": "Sample by risk and open the records behind each sampled row."
   },
+  "decoys": [
+    "ko-retest-until-pass",
+    "ko-method-changed"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

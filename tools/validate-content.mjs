@@ -70,6 +70,10 @@ for (const { f, d } of docs) {
   }
   if (d.kind === "lesson") for (const c of d.concepts) if (!concepts.has(c)) { bad++; console.error(`UNKNOWN concept ${c} in lesson ${d.id}`); }
   if (d.kind === "quest") for (const o of d.opensUp ?? []) if (!ids.has(o)) { bad++; console.error(`UNKNOWN opensUp ${o} in quest ${d.id}`); }
+  if (d.mode === "knockout") {   // the wrong answers of the battle are other bosses of the same review
+    if (!d.decoys) { bad++; console.error(`boss ${d.id} has no decoys`); }
+    for (const o of d.decoys ?? []) { const e = docs.find(x => x.d.id === o)?.d; if (!e || e.mode !== "knockout" || e.setrEvent !== d.setrEvent || o === d.id) { bad++; console.error(`BAD decoy ${o} in boss ${d.id}`); } }
+  }
   // classification guard: nothing under content/ or reference/ may be overlay-only
   if (d.meta?.classification === "overlay-only" && !f.startsWith("mock-data")) { bad++; console.error(`overlay-only document outside mock-data: ${f}`); }
 }

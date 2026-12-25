@@ -57,6 +57,15 @@ Documents (see `schema/content.schema.json`):
 
 Lesson `body` uses a small Markdown subset (`engine/markdown.js`), turned into page elements with `textContent`, so content cannot add HTML. Practice tasks name a Workbench tab from `data-schema/workbench-tabs.json`, and the validator rejects any other.
 
+**The game board** (`engine/board.js` for the rules, `app/game-ui.js` for the screens, `app/art.js` for the pictures), modelled on the ipb_viz world map, quest tracker and starter quests:
+
+- The map has base camp and every PKM review in order. A review with no content yet is in the clouds.
+- A review's board is built from the tracks: each tier is a stage, each step a space. Nothing about boards is written by hand, so new content appears on its own. A test checks that every item is on exactly one board.
+- The die moves the piece over open spaces of the current stage only, so a roll never skips ahead. Any space can also be tapped.
+- A boss battle has two rounds: what is wrong, then how to fix it. The wrong cards are the names and fixes of two other bosses of the same review (`decoys`). They are chosen by hand, because neither may also fit the story. Each wrong card takes a quarter off the prize, down to half.
+- A quest step that points to a page ticks itself when that page is done. The rest are ticked by hand.
+- The piece and where it stands are saved with progress (`p` and `w` in the compact form).
+
 Rules carried over from `ipb_viz`: nothing is locked (the UI says "Best after"), `buildsOn` has no cycles, and a test fails when the catalog names something that does not exist.
 
 Saved progress uses an append-only slot registry (`content/_slots.json`) so a long course fits in a SCORM 1.2 `suspend_data` string (about 4 KB). Ids are only ever appended. The validator fails if a content id has no slot (`--update-slots` appends it).

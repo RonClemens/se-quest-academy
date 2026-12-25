@@ -10,6 +10,10 @@
     "whyItFails": "The links were filled in after the fact. The software would be built to an old project's needs, and the mismatch would show up when the parts are joined.",
     "fix": "Go back to this system's functions. Derive each requirement again, and check the values as well as the links."
   },
+  "decoys": [
+    "ko-no-way-to-check",
+    "ko-security-placeholder"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

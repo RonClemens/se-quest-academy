@@ -10,6 +10,10 @@
     "whyItFails": "The test verifies something other than what will be built.",
     "fix": "Walk the article against the drawings. Record and approve every difference, or restore it."
   },
+  "decoys": [
+    "ko-no-pass-fail",
+    "ko-no-schedule-margin"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

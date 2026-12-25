@@ -10,6 +10,10 @@
     "whyItFails": "The test team cannot plan or build its equipment. Gaps will surface just before testing, when there is no time left.",
     "fix": "Choose test, demonstration, inspection or analysis for each one. If you cannot choose, the requirement is probably not clear enough."
   },
+  "decoys": [
+    "ko-untraced-requirements",
+    "ko-unapproved-plan"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

@@ -3,6 +3,7 @@ import {
   buildCatalog, decodeCompact, encodeCompact, resolveTokens, scoreCheck, scoreRate, earnedXp, levelFor, dailyChallenges,
   parseBlocks, parseInline, completeItem, lmsSummary, allBadges, earnedBadges, streakInfo, trackCode, isoToday, createScormStorage, createBrowserStorage, createMemoryStorage
 } from "./engine/index.js";
+import { createGame } from "./game-ui.js";
 
 const bundle = window.SEQA_CONTENT;
 const config = bundle.config;
@@ -61,15 +62,16 @@ function save() {
 }
 
 function finish(id, score = 1, keepView = false) {
-  const r = completeItem(state, catalog, config, id, { score, today: today() });
+  const was = state.done, r = completeItem(state, catalog, config, id, { score, today: today() });
   state = r.state; save();
   const bits = [];
   if (r.xpGained > 0) bits.push(`+${r.xpGained} XP`);
   if (r.levelUp) bits.push(`Level ${r.level.level}: ${r.level.title}`);
   for (const b of r.newBadges) bits.push(`Badge: ${allBadges(catalog, config).find(x => x.id === b)?.title}`);
   if (r.challengeDone) bits.push("Daily challenge done");
-  if (bits.length) toast(bits.join(" · "));
   if (keepView) { renderChip(); } else render();   // keepView: leave the result text on screen
+  if (was[id] === undefined && catalog.get(id).kind !== "track") game.winCard(id, r, r.newBadges.map(b => allBadges(catalog, config).find(x => x.id === b)?.title), was);
+  else toast(bits.length ? bits.join(" · ") : "Done again");
 }
 
 // ---------- header and nav ----------
@@ -79,14 +81,20 @@ function renderChip() {
   bar.firstChild.style.width = (lv.span ? Math.round((lv.into / lv.span) * 100) : 100) + "%";
   chip.replaceChildren(el("span", {}, `Level ${lv.level} ${lv.title}`), bar, el("span", {}, `${xp} XP`));
 }
-const NAV = [["today", "Today"], ["quests", "Quests"], ["tracks", "Tracks"], ["reference", "Reference"], ["badges", "Badges"], ["settings", "Settings"]];
+const NAV = [["today", "Today"], ["quests", "Map"], ["tracks", "Tracks"], ["reference", "Reference"], ["badges", "Badges"], ["settings", "Settings"]];
 function renderNav(route) {
-  const section = route[0] === "item" ? "quests" : route[0] === "track" ? "tracks" : route[0];
+  const section = route[0] === "item" || route[0] === "board" ? "quests" : route[0] === "track" ? "tracks" : route[0];
   document.getElementById("nav").replaceChildren(...NAV.map(([k, label]) => el("a", { href: "#/" + k, "aria-current": k === section ? "page" : null }, label)));
   // On a phone the menu is one row that slides: keep the open page in view.
   const nav = document.getElementById("nav"), on = nav.querySelector("[aria-current]");
   if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2;
 }
+
+// ---------- the game ----------
+const game = createGame({
+  el, T, catalog, state: () => state, update: patch => { state = { ...state, ...patch }; save(); }, finish, render,
+  itemLink: id => itemLink(id), doneTag: id => doneTag(id), bestAfterNote: id => bestAfterNote(id)
+}, bundle.pkmSetrEvents);
 
 // ---------- views ----------
 const doneTag = id => state.done[id] !== undefined ? el("span", { class: "tag done" }, "Done") : null;
@@ -97,6 +105,8 @@ function viewToday() {
   const tr = state.track ? catalog.get(state.track) : null, next = tr ? catalog.nextStep(tr, state.done) : null;
   return el("div", {},
     el("h2", {}, "Today"),
+    el("div", { class: "card turn" }, game.myPiece(), el("div", {}, el("h3", {}, "Your turn"), el("p", {}, `Your piece is ready. Next stop: ${game.nextBoard().abbr}.`),
+      el("div", { class: "row" }, link(game.hrefOf(game.nextBoard()), "Play", "btn big"), link("#/quests", "See the world map")))),
     el("div", { class: "card" }, el("h3", {}, "Daily challenges"),
       el("p", { class: "muted" }, `Streak: ${s.current} day(s). Best: ${s.best}. Same three all day, new ones tomorrow.`),
       el("ul", { class: "plain" }, ch.map(c => el("li", {}, `${c.label}: `, itemLink(c.id), " ", doneTag(c.id))))),
@@ -115,12 +125,12 @@ function viewQuests() {
   const byCourse = (title, items, eventOf) => [...bundle.pkmSetrEvents].sort((a, b) => a.sequence - b.sequence)
     .map(ev => [ev, items.filter(i => eventOf(i) === ev.id)]).filter(([, l]) => l.length).map(([ev, l]) => group(`${ev.abbr}: ${title}`, l));
   const eventOfLesson = l => bundle.pkmSetrEvents.find(e => e.abbr === l.group)?.id;
-  return el("div", {}, el("h2", {}, "Quests"),
+  return el("div", {}, game.viewMap(), el("details", { class: "all" }, el("summary", {}, "Everything as a list"),
     group("Starter quests", catalog.starters),
     byCourse("quests", catalog.list.quest.filter(q => !q.starter), q => q.region),
     byCourse("lessons", catalog.list.lesson, eventOfLesson),
     byCourse("exercises and bosses", catalog.list.exercise, x => x.setrEvent),
-    group("Concepts", catalog.list.concept));
+    group("Concepts", catalog.list.concept)));
 }
 
 function viewTracks() {
@@ -213,14 +223,6 @@ function itemConcept(c) {
     state.done[c.id] === undefined ? el("button", { onclick: () => finish(c.id) }, "I've got it") : null);
 }
 
-function itemQuest(q) {
-  const boxes = q.steps.map((s, i) => el("input", { type: "checkbox", id: "qs" + i, onchange: () => { btn.disabled = !boxes.every(b => b.checked); } }));
-  const btn = el("button", { disabled: true, onclick: () => finish(q.id) }, "Finish quest");
-  return el("div", {}, el("h2", {}, T(q.title)), doneTag(q.id), el("p", {}, T(q.why)),
-    el("ul", { class: "plain" }, q.steps.map((s, i) => el("li", {}, el("label", { for: "qs" + i }, boxes[i], " ", el("span", { class: "tag" }, s.type), " ", T(s.text), s.ref && catalog.get(s.ref) ? [" ", itemLink(s.ref)] : "")))),
-    state.done[q.id] === undefined ? btn : null);
-}
-
 function itemLesson(l) {
   const form = el("form", { onsubmit: e => { e.preventDefault(); } });
   const qs = l.check?.questions ?? [];
@@ -244,15 +246,7 @@ function itemLesson(l) {
 }
 
 function itemExercise(x) {
-  if (x.mode === "knockout") {
-    const reveal = el("div", { id: "reveal", hidden: true },
-      el("h3", {}, T(x.failureMode.name)), el("p", {}, el("strong", {}, "Why it fails: "), T(x.failureMode.whyItFails)), el("p", {}, el("strong", {}, "Fix: "), T(x.failureMode.fix)),
-      state.done[x.id] === undefined ? el("div", { class: "row" },
-        el("button", { onclick: () => finish(x.id, 1) }, "I spotted it"), el("button", { class: "secondary", onclick: () => finish(x.id, 0.5) }, "I missed it")) : null);
-    return el("div", {}, el("h2", {}, T(x.title)), doneTag(x.id), el("p", {}, T(x.scenario)),
-      el("p", { class: "muted" }, "What is wrong with this review package? Decide first, then reveal."),
-      el("button", { class: "secondary", onclick: e => { reveal.hidden = false; e.target.disabled = true; } }, "Reveal the failure mode"), reveal);
-  }
+  if (x.mode === "knockout") return game.viewBoss(x);
   const rows = x.items.map(it => ({ it, selects: x.criteria.map(c => el("select", { "aria-label": `${c.label} for: ${it.text}`, "data-c": c.id }, ["", ...(c.options ?? ["Pass", "Fail"])].map(o => el("option", { value: o }, o || "Choose")))) }));
   const result = el("div", { id: "result", "aria-live": "polite" });
   const btn = el("button", { onclick: () => {
@@ -276,7 +270,7 @@ function viewItem(id) {
   if (!it) return notFound();
   switch (it.kind) {
     case "concept": return itemConcept(it);
-    case "quest": return itemQuest(it);
+    case "quest": return game.viewQuest(it);
     case "lesson": return itemLesson(it);
     case "exercise": return itemExercise(it);
     case "track": return viewTrack(id);
@@ -289,9 +283,10 @@ function render() {
   const route = (location.hash.replace(/^#\//, "") || "today").split("/");
   renderChip(); renderNav(route);
   const views = { today: viewToday, quests: viewQuests, tracks: viewTracks, reference: viewReference, badges: viewBadges, settings: viewSettings };
-  const v = route[0] === "item" ? viewItem(route[1]) : route[0] === "track" ? viewTrack(route[1]) : (views[route[0]] ?? notFound)();
+  const v = route[0] === "item" ? [catalog.get(route[1]) ? game.tracker(route[1]) : null, viewItem(route[1])] : route[0] === "board" ? game.viewBoard(route[1]) ?? notFound() : route[0] === "track" ? viewTrack(route[1]) : (views[route[0]] ?? notFound)();
   const main = document.getElementById("view");
-  main.replaceChildren(v);
+  game.closePop(false);
+  main.replaceChildren(...[v].flat().filter(Boolean));
 }
 let lastHash = null;
 window.addEventListener("hashchange", () => { if (location.hash !== lastHash) { lastHash = location.hash; render(); document.getElementById("view").focus({ preventScroll: true }); scrollTo(0, 0); } });

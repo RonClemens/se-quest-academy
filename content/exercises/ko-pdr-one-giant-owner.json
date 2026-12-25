@@ -10,6 +10,10 @@
     "whyItFails": "The column is full but tells you nothing. At the CDR nobody will be able to check a part against its own requirements.",
     "fix": "Point each requirement at the part that does the job. Where parts share one, write down each share."
   },
+  "decoys": [
+    "ko-pdr-paper-closure",
+    "ko-pdr-nobody-asked"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

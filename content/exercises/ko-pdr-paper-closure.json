@@ -10,6 +10,10 @@
     "whyItFails": "The design now rests on problems that were never fixed. They will come back with more work stacked on top.",
     "fix": "Reopen them. Make each fix, and have the person who raised the finding check it before it is marked closed."
   },
+  "decoys": [
+    "ko-pdr-old-habit",
+    "ko-pdr-lab-wonder"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",

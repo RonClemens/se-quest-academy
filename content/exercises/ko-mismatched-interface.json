@@ -10,6 +10,10 @@
     "whyItFails": "Both teams will build to their own document. The clash appears when the parts are joined, which is one of the costliest times to find it.",
     "fix": "Compare sender, receiver and hardware for every interface. Fix the mismatch now, and record who agreed."
   },
+  "decoys": [
+    "ko-one-big-package",
+    "ko-no-way-to-check"
+  ],
   "xp": 30,
   "meta": {
     "classification": "public",
