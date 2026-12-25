@@ -85,9 +85,8 @@ export function unitsOf(f) {
   return u.filter(Boolean);
 }
 
-/** A short fingerprint of a document's text, to tell when it changed after it was reviewed. */
-export function fingerprint(doc) {
-  let h = 5381;
-  for (const f of listFields(doc)) for (const c of f.path + "\u0001" + f.text + "\u0002") h = ((h * 33) ^ c.codePointAt(0)) >>> 0;
-  return h.toString(36);
-}
+/** A short, stable fingerprint of a string. */
+export function hash(s) { let h = 5381; for (const c of s) h = ((h * 33) ^ c.codePointAt(0)) >>> 0; return h.toString(36); }
+
+/** A fingerprint of a document's text, to tell when it changed after it was reviewed. */
+export const fingerprint = doc => hash(listFields(doc).map(f => f.path + "\u0001" + f.text + "\u0002").join(""));

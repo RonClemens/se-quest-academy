@@ -3,6 +3,7 @@
 //   node tools/apply-review.mjs edits.json            show what would happen
 //   node tools/apply-review.mjs edits.json --write    change the files
 // Reads the panel's "Copy all" text, a JSON array, or one JSON document per line ({ id, data }).
+// Result "app" is feedback on how the app works: fix it in app/, engine/ or review/.
 // Only edits with status "open" are used. Never overwrites text that changed after the reviewer saw it, and never edits generated lessons.
 import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -14,14 +15,14 @@ const root = join(fileURLToPath(import.meta.url), "..", "..");
 export function readEdits(text) {
   let v; try { v = JSON.parse(text); } catch { v = text.split("\n").filter(l => l.trim().startsWith("{")).map(l => JSON.parse(l)); }
   const list = Array.isArray(v) ? v : v.edits ?? v.documents ?? v.docs ?? [v];
-  return list.map(d => d.data ? { id: d.id, ...d.data } : d).filter(e => e.item);
+  return list.map(d => d.data ? { id: d.id, ...d.data } : d).filter(e => e.item || e.feature);
 }
 /** Applies edits to documents held in a Map(id -> doc). Returns one result per open edit. */
 export function applyAll(docs, edits) {
   return edits.filter(e => e.status === "open").sort((a, b) => String(a.at).localeCompare(String(b.at))).map(e => {
     const doc = docs.get(e.item);
-    const result = !doc ? "missing" : !e.path || e.proposed === e.original ? "comment" : isGenerated(doc) ? "generated" : applyEdit(doc, e);
-    return { id: e.id, item: e.item, label: e.label, note: e.note || null, question: e.question || null, result };
+    const result = e.feature ? "app" : !doc ? "missing" : !e.path || e.proposed === e.original ? "comment" : isGenerated(doc) ? "generated" : applyEdit(doc, e);
+    return { id: e.id, item: e.item ?? `feature ${e.feature}${e.step ? "/" + e.step : ""}`, label: e.label, note: e.note || null, question: e.question || null, result };
   });
 }
 function main() {

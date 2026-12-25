@@ -187,7 +187,10 @@ function viewSettings() {
     el("div", { class: "card" }, el("h3", {}, "Storage"), el("p", {}, `Progress is saved in: ${storage.kind}.`)),
     el("div", { class: "card" }, el("h3", {}, "Name (optional)"), el("p", { class: "muted" }, "Used only in your track code."), name),
     el("div", { class: "card" }, el("h3", {}, "Program overlay"), el("p", { class: "muted" }, "Load your program's private overlay file to replace generic wording. It is never stored or sent anywhere."), file, out),
-    el("div", { class: "card" }, el("h3", {}, "Start over"), el("button", { class: "secondary", onclick: () => { if (confirm("Erase all progress on this device?")) { state = decodeCompact(null, bundle.slots); save(); render(); } } }, "Erase my progress")),
+    el("div", { class: "card" }, el("h3", {}, "Start over"), el("button", { class: "secondary", onclick: e => {   // asks on the button: some hosts block confirm()
+      if (!e.currentTarget.dataset.sure) { e.currentTarget.dataset.sure = "1"; e.currentTarget.textContent = "Really erase? Press again"; return; }
+      state = decodeCompact(null, bundle.slots); save(); render();
+    } }, "Erase my progress")),
     el("p", { class: "muted" }, `Content ${bundle.versions.contentSchemaVersion}, PKM ${bundle.versions.pkmEntityModelVersion}, app ${bundle.versions.appVersion}.`));
 }
 

@@ -12,6 +12,15 @@ body.rv-docked { padding-right:var(--rv-w); }
 .rv.float .rv-head { cursor:move; touch-action:none; }
 .rv-head strong { flex:1; }
 .rv-head button { background:transparent; border-color:rgba(255,255,255,.45); padding:.25rem .6rem; min-height:2.2rem; }
+.rv-side { display:flex; margin:.6rem .75rem .3rem; border:1px solid var(--accent); border-radius:.5rem; overflow:hidden; }
+.rv-side button { flex:1; border:0; border-radius:0; background:#fff; color:var(--accent); font-weight:600; min-height:2.6rem; } .rv-side button[aria-pressed="true"] { background:var(--accent); color:#fff; }
+.rv-shot { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:.4rem; cursor:zoom-in; }
+.rv-shotbtn { display:block; width:100%; padding:0; border:0; background:none; }
+.rv-big { position:fixed; inset:0; z-index:60; background:rgba(15,22,32,.86); display:grid; place-items:center; padding:1rem; border:0; border-radius:0; cursor:zoom-out; } .rv-big img { max-width:100%; max-height:100%; background:#fff; }
+.rv-steps { list-style:none; padding:0; margin:0; } .rv-steps > li { border-top:1px solid var(--line); padding:.6rem 0; } .rv-steps .see { color:var(--muted); margin:.15rem 0 .4rem; }
+.rv-steps button, .rv-list button { min-height:2.4rem; } .rv-steps .ok[aria-pressed="true"] { background:var(--good); border-color:var(--good); color:#fff; } .rv-steps .bad[aria-pressed="true"] { background:var(--bad); border-color:var(--bad); color:#fff; }
+.rv-list button { display:flex; justify-content:space-between; align-items:center; gap:.5rem; width:100%; text-align:left; background:#fff; color:var(--ink); border:0; border-top:1px solid var(--line); border-radius:0; padding:.6rem .1rem; }
+.rv-show { outline:4px solid var(--warn); outline-offset:3px; }
 .rv-tabs { display:flex; border-bottom:1px solid var(--line); }
 .rv-tabs button { flex:1; background:#fff; color:var(--ink); border:0; border-bottom:3px solid transparent; border-radius:0; min-height:2.6rem; }
 .rv-tabs button[aria-selected="true"] { border-bottom-color:var(--accent); font-weight:600; color:var(--accent); }

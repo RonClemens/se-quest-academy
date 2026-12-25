@@ -1,9 +1,9 @@
-// Guide / Test panel for reviewing the content in the running app. Only in the review build (tools/build.mjs --review).
+// Guide / Test panel: learn a feature or test it, and review the course text, in the running app. Only in the review build (tools/build.mjs --review).
 // Saves suggested edits and test results to the page's private store when it has one, else to this browser.
 // Text is set with textContent only.
-import { listFields, applyEdit, unitsOf, keyOf, fingerprint, isGenerated, splitBlocks } from "./fields.js";
+import { listFields, applyEdit, unitsOf, keyOf, fingerprint, hash, isGenerated, splitBlocks } from "./fields.js";
 
-const B = window.SEQA_CONTENT, FOCUS = window.SEQA_REVIEW.focus, BUILD = window.SEQA_REVIEW.build;
+const B = window.SEQA_CONTENT, FOCUS = window.SEQA_REVIEW.focus, FEATURES = window.SEQA_REVIEW.features, BUILD = window.SEQA_REVIEW.build;
 const docs = new Map(["concepts", "lessons", "quests", "exercises", "tracks", "setrReference"].flatMap(k => B[k]).map(d => [d.id, d]));
 const base = new Map([...docs].map(([id, d]) => [id, JSON.stringify(d)]));
 const baseDoc = id => JSON.parse(base.get(id));
@@ -24,17 +24,18 @@ const plain = s => s.replace(/\*\*/g, "");
 const short = (s, n = 90) => { const t = plain(s).replace(/\s+/g, " "); return t.length > n ? t.slice(0, n - 1) + "…" : t; };
 
 // ---------- store ----------
-const data = { edits: {}, reviews: {} };
+const data = { edits: {}, reviews: {}, features: {} };
+const COLS = Object.keys(data);
 let store = null, status = { text: "Connecting to the review store…", bad: false };
 const setStatus = (text, bad = false) => { status = { text, bad }; drawStatus(); };
 function localStore() {
-  Object.assign(data, memo.get("seqa-review", { edits: {}, reviews: {} }));
+  Object.assign(data, memo.get("seqa-review", {}));
   store = {
     local: true,
     async put(c, id, v) { data[c][id] = v; memo.set("seqa-review", data); changed(c); },
     async del(c, id) { delete data[c][id]; memo.set("seqa-review", data); changed(c); }
   };
-  setStatus("Saved in this browser only. Use Copy all in the Edits tab to send them.", true);
+  setStatus("Saved in this browser only. Use Copy all under Feedback to send them.", true);
   changed("edits");
 }
 async function connect() {
@@ -43,11 +44,11 @@ async function connect() {
   let db = null;
   try { db = await window.claude.use("db"); } catch { /* treated as absent */ }
   if (!db) { clearTimeout(slow); return localStore(); }
-  const ready = { edits: false, reviews: false };
-  for (const c of ["edits", "reviews"]) db.collection(c).onSnapshot(s => {
+  const ready = {};
+  for (const c of COLS) db.collection(c).onSnapshot(s => {
     data[c] = Object.fromEntries(s.docs.map(d => [d.id, d.data()]));
     if (!s.metadata.fromCache) ready[c] = true;
-    if (ready.edits && ready.reviews && !store) {
+    if (COLS.every(k => ready[k]) && !store) {
       clearTimeout(slow);
       store = { put: (col, id, v) => db.doc(`${col}/${id}`).set(v), del: (col, id) => db.doc(`${col}/${id}`).delete() };
       setStatus("Changes save as you go.");
@@ -66,8 +67,8 @@ async function write(kind, c, id, v) {
 const editsOf = id => Object.entries(data.edits).map(([k, v]) => ({ key: k, ...v })).filter(e => !id || e.item === id).sort((a, b) => String(a.at).localeCompare(String(b.at)));
 
 // ---------- show open edits in the app ----------
-let ui = { mode: "dock", tab: "guide", w: 368, x: null, y: 60, preview: true, ...memo.get("seqa-review-ui", {}) };
-const keepUi = () => memo.set("seqa-review-ui", ui);
+let ui = { mode: "dock", side: "guide", tab: "features", last: "features", feature: null, w: 368, x: null, y: 60, preview: true, ...memo.get("seqa-review-panel", {}) };
+const keepUi = () => memo.set("seqa-review-panel", ui);
 let shown = "";
 function preview() {
   const open = ui.preview ? editsOf().filter(e => e.status === "open") : [];
@@ -80,6 +81,70 @@ function preview() {
 }
 function changed(c) { if (c === "edits") preview(); if (!draft && !typing()) draw(); }
 const typing = () => panel.contains(document.activeElement) && document.activeElement.tagName === "TEXTAREA";
+
+// ---------- app features: learn one, or test it ----------
+const featureOf = id => FEATURES.find(f => f.id === id);
+const nameOf = e => e.feature ? featureOf(e.feature)?.title ?? e.feature : docs.get(e.item)?.title ?? e.item;
+const printOf = f => hash(f.steps.map(s => [s.id, s.do, s.see].join("\u0001")).join("\u0002"));
+const resultOf = f => {
+  const r = data.features[f.id]; if (!r) return null;
+  const v = f.steps.map(s => r.steps?.[s.id]);
+  return r.print !== printOf(f) ? "again" : v.includes("bad") ? "bad" : v.every(x => x === "ok") ? "ok" : v.some(Boolean) ? "part" : null;
+};
+const RESULT = { ok: ["Works", " done"], bad: ["Problem", " next"], part: ["Started", ""], again: ["Test again", " next"] };
+const resultTag = f => { const r = RESULT[resultOf(f)]; return r ? el("span", { class: "tag" + r[1] }, r[0]) : null; };
+function showMe(f, s) {
+  const go = () => {
+    document.querySelectorAll(".rv-show").forEach(x => x.classList.remove("rv-show"));
+    const t = document.querySelector(s.at);
+    if (!t || !t.getClientRects().length) return setStatus("That appears after the step before it.", false);
+    t.classList.add("rv-show"); setStatus("Outlined in the app.");
+    if (!panel.contains(t)) t.scrollIntoView({ block: "center" });
+    clearTimeout(showMe.timer); showMe.timer = setTimeout(() => t.classList.remove("rv-show"), 4000);
+  };
+  if (document.querySelector(s.at) && (location.hash || "#/today") === f.open) return go();
+  if (/^#(nav|chip)\b/.test(s.at)) return go();
+  location.hash = f.open; setTimeout(go, 120);
+}
+function picture(f) {
+  const img = el("img", { class: "rv-shot", src: `review/shots/${f.id}.jpg`, alt: `Screenshot: ${f.title}`, loading: "lazy" });
+  const b = el("button", { class: "rv-shotbtn", "aria-label": "Show the screenshot larger", onclick: () => { const big = el("button", { class: "rv-big", "aria-label": "Close the screenshot", onclick: () => { big.remove(); b.focus(); } }, el("img", { src: img.src, alt: img.alt })); document.body.append(big); big.focus(); } }, img);
+  img.addEventListener("error", () => b.remove());
+  return b;
+}
+const openFeature = id => { ui.feature = id; ui.tab = ui.last = "features"; keepUi(); draw(); };
+function tabFeatures() {
+  const test = ui.side === "test", f = featureOf(ui.feature);
+  if (!f) return [
+    el("p", {}, test ? "Pick a feature and try each step. Say if it works." : "Pick a feature to learn what it does and how to use it."),
+    test ? el("p", { class: "muted" }, `${FEATURES.filter(x => ["ok", "bad"].includes(resultOf(x))).length} of ${FEATURES.length} tested.`) : null,
+    el("div", { class: "rv-list" }, FEATURES.map(x => el("button", { onclick: () => openFeature(x.id) }, x.title, test ? resultTag(x) : null)))];
+  const i = FEATURES.indexOf(f), next = FEATURES[i + 1], r = data.features[f.id] ?? {}, fresh = r.print === printOf(f);
+  const mine = s => editsOf().filter(e => e.feature === f.id && e.step === s.id).at(-1);
+  const put = (s, v) => write("put", "features", f.id, { steps: { ...(fresh ? r.steps : {}), [s.id]: v }, print: printOf(f), build: BUILD, at: new Date().toISOString() });
+  const step = (s, n) => {
+    const v = fresh ? r.steps?.[s.id] : null, e = mine(s);
+    return el("li", {}, el("div", {}, el("strong", {}, `${n + 1}. `), s.do), el("div", { class: "see" }, "You should see: ", s.see),
+      e?.reply ? el("div", { class: "notice" }, el("strong", {}, "Claude: "), e.reply, e.status === "applied" && v === "bad" ? " Please test this step again." : "") : null,
+      el("div", { class: "row" },
+        test ? [el("button", { class: "ok secondary", "aria-pressed": String(v === "ok"), onclick: () => put(s, v === "ok" ? null : "ok") }, "Works"),
+          el("button", { class: "bad secondary", "aria-pressed": String(v === "bad"), onclick: async () => { if (await put(s, "bad")) openAppNote(f, s); } }, "Problem")] : null,
+        s.at ? el("button", { class: "secondary", onclick: () => showMe(f, s) }, "Show me") : null));
+  };
+  return [
+    el("button", { class: "secondary", onclick: () => openFeature(null) }, "All features"),
+    el("h3", {}, f.title, " ", test ? resultTag(f) : null), el("p", {}, f.what), picture(f),
+    test && data.features[f.id] && !fresh ? el("p", { class: "notice" }, "The steps changed after you tested this. Please test it again.") : null,
+    el("h3", {}, test ? "Try each step" : "How to use it"), el("ol", { class: "rv-steps" }, f.steps.map(step)),
+    el("div", { class: "row" }, test ? null : el("button", { onclick: () => { ui.side = "test"; keepUi(); draw(); } }, "Test this feature"),
+      el("button", { class: "secondary", onclick: () => openAppNote(f, null) }, "Suggest an improvement")),
+    next ? el("p", {}, el("button", { class: "secondary", onclick: () => openFeature(next.id) }, `Next: ${next.title}`)) : null];
+}
+function openAppNote(f, s) {
+  const old = s && editsOf().find(e => e.feature === f.id && e.step === s.id && e.status !== "applied");
+  draft = old ? { ...old } : { key: null, item: null, feature: f.id, step: s?.id ?? null, path: null, block: null, label: s ? `Problem at step ${f.steps.indexOf(s) + 1}` : "Improvement", question: s ? `${s.do} You should see: ${s.see}` : null, original: null, proposed: null, note: "" };
+  ui.tab = "edits"; showPanel(); draw(); panel.querySelector("#rv-note")?.focus();
+}
 
 // ---------- what is on screen ----------
 const route = () => (location.hash.replace(/^#\//, "") || "today").split("/");
@@ -155,21 +220,22 @@ async function saveDraft() {
   if ((!d.path || same) && !d.note.trim()) { setStatus("Change the text or write a comment first.", true); return; }
   if (d.path && d.block === null && !d.proposed.trim()) { setStatus("This text cannot be empty. Write a comment if it should go.", true); return; }
   const { key, ...v } = d;
-  const ok = await write("put", "edits", key ?? (d.key = newId()), { ...v, kind: docs.get(d.item)?.kind ?? null, status: "open", reply: v.reply ?? null, build: BUILD, at: new Date().toISOString() });
+  const ok = await write("put", "edits", key ?? (d.key = newId()), { ...v, kind: d.feature ? "app" : docs.get(d.item)?.kind ?? null, page: location.hash, screen: `${innerWidth}x${innerHeight}`, status: "open", reply: v.reply ?? null, build: BUILD, at: new Date().toISOString() });
   if (!ok) return;
+  setStatus("Saved. Say \"pick up my edits\" to Claude when you are ready."); if (d.feature) ui.tab = "features"; else ui.tab = "edits";
   draft = null; $view.querySelectorAll(".rv-picked").forEach(x => x.classList.remove("rv-picked")); preview(); draw();
 }
 function form() {
   const d = draft, set = k => e => { d[k] = e.target.value; };
-  return [el("h3", {}, `${docs.get(d.item)?.title ?? d.item}: ${d.label}`),
+  return [el("h3", {}, `${nameOf(d)}: ${d.label}`),
     d.question ? el("p", {}, d.question) : null,
     d.path ? [el("details", {}, el("summary", {}, "Text now"), el("div", { class: "rv-was" }, d.original)),
       el("label", { class: "block", for: "rv-proposed" }, "Your version"),
       el("textarea", { id: "rv-proposed", rows: Math.min(14, 3 + Math.ceil(d.proposed.length / 45)), oninput: set("proposed") }),
       d.block !== null ? el("p", { class: "muted" }, "Keep marks such as ##, -, |, > good: and **bold**. They set the layout. Empty the box to remove this part.") : null] : null,
-    el("label", { class: "block", for: "rv-note" }, d.path ? "Why, or a comment (optional)" : d.question ? "Your answer" : "Comment"),
+    el("label", { class: "block", for: "rv-note" }, d.path ? "Why, or a comment (optional)" : d.feature ? (d.step ? "What happened instead?" : "What should change?") : d.question ? "Your answer" : "Comment"),
     el("textarea", { id: "rv-note", rows: d.path ? 2 : 5, oninput: set("note") }),
-    el("div", { class: "row" }, el("button", { onclick: saveDraft }, "Save"), el("button", { class: "secondary", onclick: () => { draft = null; draw(); } }, "Cancel"))];
+    el("div", { class: "row" }, el("button", { onclick: saveDraft }, "Save"), el("button", { class: "secondary", onclick: () => { if (d.feature) ui.tab = "features"; draft = null; draw(); } }, "Cancel"))];
 }
 
 // ---------- tabs ----------
@@ -196,7 +262,7 @@ function tabGuide(id) {
       isGenerated(docs.get(id)) ? el("p", { class: "notice" }, "The table here comes from the shared Workbench data. Comment on it, and the fix is made at the source.") : null,
       el("div", { class: "row" }, el("button", { onclick: () => pickMode() }, "Pick text to change"), el("button", { class: "secondary", onclick: () => openComment(id) }, "Comment")),
       qs.length ? [el("h3", {}, "Question for you"), qs.map(({ q, done }) => el("div", { class: "rv-edit" }, el("p", {}, q), el("button", { class: "secondary", onclick: () => openComment(id, q) }, done ? "Change my answer" : "Answer")))] : null]
-      : [el("h3", {}, "How to review"), el("ol", {}, el("li", {}, "Open any lesson, boss, quest or concept."), el("li", {}, "Press Pick text to change, then tap the text. Write your version and save. The page shows it at once."), el("li", {}, "In the Test tab, say if the item is right."), el("li", {}, "Ask Claude to pick up your changes when you are ready.")),
+      : [el("h3", {}, "How to review"), el("ol", {}, el("li", {}, "Open any lesson, boss, quest or concept."), el("li", {}, "Press Pick text to change, then tap the text. Write your version and save. The page shows it at once."), el("li", {}, "Switch to Test to say if the item is right."), el("li", {}, "Ask Claude to pick up your changes when you are ready.")),
         route()[0] === "reference" ? el("p", {}, "On this page, tap any text in a review's card to choose that review.") : null, route()[0] === "reference" ? el("button", { onclick: () => pickMode() }, "Pick text to change") : null],
     el("p", { class: "notice" }, "Do not type program details, names or CUI. The course is public."),
     el("h3", {}, "Progress"), el("p", {}, `${n} of ${order.length} items tested.`),
@@ -225,7 +291,7 @@ function tabEdits(id) {
   if (draft) return form();
   const list = editsOf().reverse(), here = list.filter(e => e.item === id), rest = list.filter(e => e.item !== id);
   const row = e => el("div", { class: "rv-edit" },
-    el("div", { class: "row" }, el("a", { href: docs.has(e.item) ? hrefOf(e.item) : null }, docs.get(e.item)?.title ?? e.item), el("span", { class: "tag" + (e.status === "applied" ? " done" : e.status === "question" ? " next" : "") }, STATE[e.status] ?? e.status)),
+    el("div", { class: "row" }, e.feature ? el("a", { href: "#", onclick: ev => { ev.preventDefault(); openFeature(e.feature); } }, nameOf(e)) : el("a", { href: docs.has(e.item) ? hrefOf(e.item) : null }, nameOf(e)), el("span", { class: "tag" + (e.status === "applied" ? " done" : e.status === "question" ? " next" : "") }, STATE[e.status] ?? e.status)),
     el("div", { class: "muted" }, e.label), e.question ? el("div", { class: "muted" }, e.question) : null,
     e.path && e.proposed !== e.original ? el("div", { class: "new" }, e.proposed.trim() ? short(e.proposed, 260) : "Remove this part") : null, e.note ? el("p", {}, e.note) : null,
     e.reply ? el("div", { class: "reply" }, el("strong", {}, "Claude: "), e.reply) : null,
@@ -233,22 +299,22 @@ function tabEdits(id) {
   return [
     el("div", { class: "row" }, id ? el("button", { onclick: () => pickMode() }, "Pick text to change") : null, el("button", { class: "secondary", onclick: copyAll }, "Copy all")),
     el("label", { class: "tick" }, el("input", { type: "checkbox", checked: ui.preview, onchange: e => { ui.preview = e.target.checked; keepUi(); preview(); } }), "Show my changes in the page"),
-    list.length ? null : el("p", { class: "muted" }, "No changes yet."),
+    list.length ? null : el("p", { class: "muted" }, "No feedback yet."),
     here.length ? [el("h3", {}, "On this item"), here.map(row)] : null, rest.length ? [el("h3", {}, here.length || id ? "Everywhere else" : "All changes"), rest.map(row)] : null];
 }
 async function copyAll() {
-  const text = JSON.stringify({ format: "seqa-review", build: BUILD, edits: editsOf().map(({ key, ...e }) => ({ id: key, ...e })), reviews: data.reviews }, null, 1);
+  const text = JSON.stringify({ format: "seqa-review", build: BUILD, edits: editsOf().map(({ key, ...e }) => ({ id: key, ...e })), reviews: data.reviews, features: data.features }, null, 1);
   try { await navigator.clipboard.writeText(text); setStatus("Copied. Paste it to Claude."); }
   catch { const t = el("textarea", { rows: 8, readonly: true }); t.value = text; bodyEl.prepend(el("p", {}, "Select all of this and copy it:"), t); t.select(); }
 }
 function pickMode() { if (matchMedia("(max-width: 640px)").matches) hidePanel(); setPicking(true); setStatus("Tap the text you want to change. Press Escape to stop."); openBtn.textContent = "Stop picking"; if (!panel.hidden) draw(); }
 
 // ---------- panel ----------
-const bodyEl = el("div", { class: "rv-body", role: "tabpanel", tabindex: 0 }), tabsEl = el("div", { class: "rv-tabs", role: "tablist" }), statusEl = el("div", { class: "rv-status", role: "status" });
+const bodyEl = el("div", { class: "rv-body", role: "tabpanel", tabindex: 0 }), sideEl = el("div", { class: "rv-side", role: "group", "aria-label": "Guide or Test" }), tabsEl = el("div", { class: "rv-tabs", role: "tablist" }), statusEl = el("div", { class: "rv-status", role: "status" });
 const modeBtn = el("button", { class: "rv-mode", onclick: () => { ui.mode = ui.mode === "dock" ? "float" : "dock"; keepUi(); place(); } });
 const sizer = el("div", { class: "rv-size", title: "Drag to resize" });
 const head = el("div", { class: "rv-head" }, el("strong", {}, "Guide / Test"), modeBtn, el("button", { onclick: () => hidePanel(), "aria-label": "Hide the panel" }, "Hide"));
-const panel = el("aside", { class: "rv", "aria-label": "Guide and test panel" }, sizer, head, tabsEl, bodyEl, statusEl);
+const panel = el("aside", { class: "rv", "aria-label": "Guide and test panel" }, sizer, head, sideEl, tabsEl, bodyEl, statusEl);
 const openBtn = el("button", { class: "rv-open", hidden: true, onclick: () => { setPicking(false); showPanel(); draw(); } }, "Guide / Test");
 document.body.append(panel, openBtn);
 const clamp = (v, a, b) => Math.min(Math.max(v, a), Math.max(a, b));
@@ -280,9 +346,10 @@ function drawStatus() { statusEl.textContent = status.text; statusEl.classList.t
 let lastTab = "";
 function draw() {
   const id = currentItem(), open = editsOf().filter(e => e.status === "open").length;
-  tabsEl.replaceChildren(...[["guide", "Guide"], ["test", "Test"], ["edits", open ? `Edits (${open})` : "Edits"]].map(([k, label]) => el("button", { role: "tab", "aria-selected": String(ui.tab === k), onclick: () => { ui.tab = k; keepUi(); draw(); } }, label)));
-  const y = bodyEl.scrollTop, where = `${ui.tab}/${id}/${draft ? draft.key ?? "new" : ""}`;
-  bodyEl.replaceChildren(...[{ guide: tabGuide, test: tabTest, edits: tabEdits }[ui.tab](id)].flat(Infinity).filter(x => x != null && x !== false));
+  sideEl.replaceChildren(...[["guide", "Guide"], ["test", "Test"]].map(([k, label]) => el("button", { "aria-pressed": String(ui.side === k), onclick: () => { ui.side = k; if (ui.tab === "edits" && !draft) ui.tab = ui.last; keepUi(); draw(); } }, label)));
+  tabsEl.replaceChildren(...[["features", "Features"], ["content", "Content"], ["edits", open ? `Feedback (${open})` : "Feedback"]].map(([k, label]) => el("button", { role: "tab", "aria-selected": String(ui.tab === k), onclick: () => { ui.tab = k; if (k !== "edits") ui.last = k; keepUi(); draw(); } }, label)));
+  const y = bodyEl.scrollTop, where = `${ui.side}/${ui.tab}/${ui.tab === "features" ? ui.feature : id}/${draft ? draft.key ?? "new" : ""}`;
+  bodyEl.replaceChildren(...[ui.tab === "edits" ? tabEdits(id) : ui.tab === "features" ? tabFeatures() : ui.side === "test" ? tabTest(id) : tabGuide(id)].flat(Infinity).filter(x => x != null && x !== false));
   if (ui.tab === "edits" && draft) { if (draft.path) bodyEl.querySelector("#rv-proposed").value = draft.proposed; bodyEl.querySelector("#rv-note").value = draft.note ?? ""; }
   bodyEl.scrollTop = where === lastTab ? y : 0; lastTab = where;
   drawStatus();
@@ -291,7 +358,7 @@ addEventListener("hashchange", () => { if (route()[0] !== "reference") refItem =
 
 // An update of this page reloads it: keep the place and any unsaved text.
 const hot = window.claude?.hot;
-hot?.snapshot?.(() => ({ hash: location.hash, draft, tab: ui.tab }));
-const start = d => { if (d?.hash) location.hash = d.hash; if (d?.draft && docs.has(d.draft.item)) { draft = d.draft; ui.tab = "edits"; } draw(); };
+hot?.snapshot?.(() => ({ hash: location.hash, draft }));
+const start = d => { if (d?.hash) location.hash = d.hash; if (d?.draft && (d.draft.feature || docs.has(d.draft.item))) { draft = d.draft; ui.tab = "edits"; } draw(); };
 showPanel(); draw(); connect();
 if (hot?.ready) hot.ready(start); else if (hot?.data) start(hot.data);

@@ -41,7 +41,7 @@ export function loadBundle() {
 function addReviewPanel(dist) {
   let build = "unknown"; try { build = execFileSync("git", ["rev-parse", "--short", "HEAD"], { cwd: root, encoding: "utf8" }).trim(); } catch { /* not a clone */ }
   cpSync(join(root, "review"), join(dist, "review"), { recursive: true, filter: s => !s.endsWith(".json") });
-  writeFileSync(join(dist, "review", "data.js"), "window.SEQA_REVIEW = " + JSON.stringify({ build, focus: read("review/focus.json") }) + ";\n");
+  writeFileSync(join(dist, "review", "data.js"), "window.SEQA_REVIEW = " + JSON.stringify({ build, focus: read("review/focus.json"), features: read("review/features.json") }) + ";\n");
   const page = join(dist, "index.html");
   const html = readFileSync(page, "utf8")
     .replace(/ *<meta http-equiv="Content-Security-Policy"[^>]*>\n/, "")

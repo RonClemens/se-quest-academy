@@ -133,6 +133,16 @@ await page.goto(base + "#/quests"); await page.waitForSelector('a[href="#/item/p
 await page.click('a[href="#/item/pdr-summary"]'); await expectText("main h2", /on to the CDR/);
 await page.waitForFunction(() => scrollY === 0);
 
+// 7b3. erase: asks once on the button (no confirm box), then clears
+{
+  const p2 = await ctx.newPage(); await p2.goto(base + "#/settings");
+  const chip = async () => p2.textContent("#chip"), had = await chip();
+  assert.doesNotMatch(had, / 0 XP|Visitor0 XP/);
+  await p2.click("text=Erase my progress"); assert.equal(await chip(), had);
+  await p2.click("text=Really erase?"); assert.match(await chip(), /Visitor0 XP/);
+  await p2.close();
+}
+
 // 7c. phone width: no sideways scrolling of the page
 await page.setViewportSize({ width: 375, height: 800 });
 for (const h of ["#/item/ssr-documents", "#/item/rate-a-software-requirement", "#/item/pdr-documents", "#/item/pdr-interface-design", "#/quests", "#/reference"]) {
