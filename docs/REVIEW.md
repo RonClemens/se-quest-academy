@@ -28,7 +28,7 @@ Keep these names. Saved reviews must still load after the page is updated.
 1. Read `edits` and `reviews` from the artifact's database and save the edits to a file outside the repo.
 2. `node tools/apply-review.mjs edits.json` shows what each open edit would do. Read every one. `conflict` means the text changed since the reviewer saw it. `generated` means the fix belongs in `tools/role-lessons.mjs` or the Workbench data. `comment` needs a person or Claude to act on it.
 3. `--write` changes the files. Then handle the comments and answers by hand, and carry a change to other lessons that say the same thing.
-4. `npm run check`, build, smoke test, commit, push.
+4. `npm run check`, build, smoke test, commit, push. The owner approved pushing each round of their review edits to `main` once the tests pass (2026-12-25). Other work still needs their say-so.
 5. Publish the review copy again. After that, set each edit to `applied`, `question` or `declined`, with a short `reply`.
 
 A "Looks right" result is the reviewer's note. It does not fill in `meta.reviewed`; only a person can ask for that.
