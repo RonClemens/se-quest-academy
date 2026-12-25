@@ -3,7 +3,7 @@
   "id": "software-requirements",
   "title": "Software requirements to SSR",
   "audience": "Engineers who write or review software requirements.",
-  "role": "software-lead",
+  "role": "role-sw",
   "tiers": [
     { "name": "Base", "steps": ["find-your-way", "requirements-traceability"] },
     { "name": "Tier 1", "steps": ["ssr-purpose", "ssr-intro", "rate-a-software-requirement"] }

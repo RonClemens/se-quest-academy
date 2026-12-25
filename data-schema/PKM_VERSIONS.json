@@ -1,8 +1,8 @@
 {
   "architectureGuidanceVersion": "1.8.0",
   "architectureGuidanceDate": "2026-08-08",
-  "pkmEntityModelVersion": "TODO-confirm-against-udm-exchange",
-  "pkmEntityModelDate": "TODO",
+  "pkmEntityModelVersion": "0.24.0",
+  "pkmEntityModelDate": "2026-09-15",
   "contentSchemaVersion": "0.1.0",
   "appVersion": "0.0.1"
 }

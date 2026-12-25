@@ -5,7 +5,7 @@
   "summary": "The SSR checks that the software requirements are complete, testable and traced to the system requirements before software design goes deeper.",
   "area": "data-process-risk",
   "setrEvents": ["ssr"],
-  "pkm": [{ "entity": "Specification" }, { "entity": "Milestone" }],
+  "pkm": [{ "entity": "Deliverable", "appType": "Specification" }, { "entity": "Milestone" }],
   "buildsOn": ["requirements-traceability"],
   "meta": { "classification": "public", "contentVersion": "0.1.0", "origin": "SYNTHETIC EXAMPLE" }
 }

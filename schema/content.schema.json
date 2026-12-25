@@ -29,12 +29,13 @@
     },
     "pkmEntity": {
       "enum": [
-        "Program", "Project", "Baseline", "Milestone", "LogicalSubsystem", "ConfigurationItem",
-        "Requirement", "VerificationEvent", "ChecklistItem", "Gap", "RiskItem", "InterfaceRecord",
-        "Specification", "SafetyDeliverable", "ProgramPlanningDeliverable", "Role", "FunctionalArea",
-        "RequirementTypeRaci", "Recommendation", "CotsRecord", "Comment"
+        "Program", "Project", "Baseline", "Milestone", "ChecklistItem", "LogicalSubsystem", "CI",
+        "Requirement", "LifecycleState", "DerivationStep", "Interface", "Deliverable", "Gap", "ActionItem",
+        "VerificationEvent", "ReconciliationEvent", "Role", "RequirementTypeRaci", "RiskItem", "Comment",
+        "Hazard", "CertificationAuthority", "FailureEvent", "AuthorizationEvent", "TraceableUnit",
+        "Qualification", "FunctionalArea", "CDRLItem"
       ],
-      "description": "Entity names as implemented by SE Workbench client/src/types/index.ts. Reconcile against the upstream PKM entity model before 0.2.0."
+      "description": "The 28 entities in the PKM Entity Model v0.24.0 section 2 (udm-exchange pkm/PKM_ENTITY_MODEL.md), by canonical name. App-only types (Workbench Specification, CotsRecord, Recommendation) are not PKM entities: use pkmRef.appType."
     },
     "pkmRef": {
       "type": "object",
@@ -43,6 +44,7 @@
       "properties": {
         "entity": { "$ref": "#/$defs/pkmEntity" },
         "field": { "type": "string", "description": "Optional field of that entity the concept is about." },
+        "appType": { "type": "string", "description": "Optional app-specific type that implements or extends the entity, e.g. a Workbench SafetyDeliverable for Deliverable. Never a substitute for entity." },
         "note": { "type": "string" }
       },
       "description": "Reference BY NAME ONLY to a PKM entity type. A training document never embeds PKM or PDKM instance data."
@@ -254,7 +256,7 @@
         "id": { "$ref": "#/$defs/id" },
         "title": { "$ref": "#/$defs/text" },
         "audience": { "$ref": "#/$defs/text" },
-        "role": { "$ref": "#/$defs/id", "description": "PKM Role id this track maps to (generic default role, not a named person)." },
+        "role": { "$ref": "#/$defs/id", "description": "PKM Role id from pkm/data/roles.json (e.g. role-sw), a position and never a named person." },
         "tiers": {
           "type": "array", "minItems": 1,
           "items": {
