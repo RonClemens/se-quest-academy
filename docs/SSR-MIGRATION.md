@@ -22,7 +22,7 @@ Status: **not yet reviewed by a subject-matter expert.** An AI session wrote it.
 
 ## Decided by the owner (2026-12-25)
 
-1. The software development plan must be **approved to exit** the SSR. At entry it may still be out for approval. This departs from `SETR_Trng`, which made it an entry hard stop.
+1. The software development plan and the configuration management plan must both be **approved to exit** the SSR. At entry they may still be out for approval. This departs from `SETR_Trng`, which required both at entry.
 2. The SRS is **final at the PDR**.
 3. DO-178C and MIL-STD-882E are taught as separate methods.
 4. Lessons show the **alternative guidance documents**. The contract's Performance Work Statement decides which applies. See the `guidance` field on lessons.
@@ -40,7 +40,6 @@ Checked against public index sites, not the official DoD ASSIST database. The co
 ## Still to check
 
 1. **Software test plan timing.** The source has an outline at the SSR. The Workbench has the first draft at the PDR. The course says outline at the SSR, draft at the PDR.
-2. **Configuration management plan.** The course still asks for this one to be approved at SSR entry.
-3. **The alternatives list.** The guides and the "when it often applies" notes were written from general knowledge, not checked against each document.
-4. **Left out because it was not checked:** the source's DO-178C objective count and effort multiplier, and its mapping of software to TRL 6 and 7.
-5. **Documents left out.** The source's TRA, SEMS and IMS entries are not in the document lesson.
+2. **The alternatives list.** The guides and the "when it often applies" notes were written from general knowledge, not checked against each document.
+3. **Left out because it was not checked:** the source's DO-178C objective count and effort multiplier, and its mapping of software to TRL 6 and 7.
+4. **Documents left out.** The source's TRA, SEMS and IMS entries are not in the document lesson.
