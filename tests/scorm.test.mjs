@@ -11,10 +11,12 @@ function mock12() {
   };
   return { api, data, log };
 }
+// Like a real LMS: unless cmi.exit is "suspend", the next launch starts with empty data.
 function mock2004() {
   const data = {}, log = [];
   const api = {
-    Initialize: () => "true", Terminate: () => { log.push("terminate"); return "true"; },
+    Initialize: () => "true",
+    Terminate: () => { log.push("terminate"); if (data["cmi.exit"] !== "suspend") for (const k of Object.keys(data)) delete data[k]; delete data["cmi.exit"]; return "true"; },
     GetValue: k => data[k] ?? "", SetValue: (k, v) => { data[k] = v; return "true"; }, Commit: () => "true"
   };
   return { api, data, log };
@@ -60,6 +62,18 @@ test("SCORM 2004: completion status and progress measure", () => {
   assert.equal(m.data["cmi.completion_status"], "completed");
   assert.equal(m.data["cmi.progress_measure"], "1.00");
   assert.equal(m.data["cmi.score.raw"], "90");
+});
+
+test("regression: progress survives leaving and coming back (SCORM 2004 needs cmi.exit = suspend)", () => {
+  const m = mock2004();
+  for (const text of ["first", "second"]) {
+    const st = createScormStorage({ API_1484_11: m.api });
+    if (text === "second") assert.equal(st.load(), "first");
+    st.save(text); st.close();
+  }
+  assert.equal(createScormStorage({ API_1484_11: m.api }).load(), "second");
+  const m12 = mock12(); createScormStorage({ API: m12.api });
+  assert.equal(m12.data["cmi.core.exit"], "suspend");
 });
 
 test("no LMS: returns null so the app falls back to browser storage", () => {

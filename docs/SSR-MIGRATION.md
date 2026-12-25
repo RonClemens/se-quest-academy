@@ -20,17 +20,27 @@ Status: **not yet reviewed by a subject-matter expert.** An AI session wrote it.
 - Program-specific detail was left out: system and software names, requirement ids, values, supplier and document status. The example is a made-up **Pump Test Stand**. Boundary rule B8 blocks weapon-style names in content.
 - The citations come from the source repos. Nobody opened the TRM, DRIP or DIDs to check them during this work.
 
-## Please check these
+## Decided by the owner (2026-12-25)
 
-The source repos disagree with each other, or the course departs from the source.
+1. The software development plan must be **approved to exit** the SSR. At entry it may still be out for approval. This departs from `SETR_Trng`, which made it an entry hard stop.
+2. The SRS is **final at the PDR**.
+3. DO-178C and MIL-STD-882E are taught as separate methods.
+4. Lessons show the **alternative guidance documents**. The contract's Performance Work Statement decides which applies. See the `guidance` field on lessons.
 
-1. **Software test plan DID.** The source says DI-IPSC-81440. The Workbench data model has 81438 for the plan and 81440 for the test report. The course uses 81438.
-2. **Software test plan timing.** The source has an outline at the SSR. The Workbench has the first draft at the PDR. The course says outline at the SSR, draft at the PDR.
-3. **Development plan DID.** The source says DI-MCCR-80030. The Workbench data model does not confirm it, so the course says "Set by contract".
-4. **Configuration management plan DID.** The source says DI-MCCR-80025. The Workbench has DI-CMAN-80858B. The course uses DI-CMAN-80858 with no revision letter.
-5. **Is the development plan approved or drafted at SSR entry?** `SETR_Trng` says approved, and a hard stop. `SoYouWantSETRs` says drafted. The course teaches approved, and says that guides differ.
-6. **When is the SRS final?** `SoYouWantSETRs` baselines it at SSR exit. The Workbench has it final at the PDR, marked as the owner's decision. The course follows the Workbench.
-7. **DO-178C and MIL-STD-882E.** The source blends them: it has 882E feeding a DAL. The course keeps them apart and says to use the one the contract names. It also drops the source's objective count and effort multiplier, which were not checked.
-8. **Hard stops.** The course treats three entry items as hard stops: SFR closed, development plan, configuration management plan.
-9. **Technology readiness.** The source's mapping of software to TRL 6 and 7 was left out, because it was not checked.
-10. **Documents left out.** The source's TRA, SEMS and IMS entries are not in the document lesson.
+## DID numbers, checked on the web (2026-12-25)
+
+Checked against public index sites, not the official DoD ASSIST database. The course leaves off revision letters. Check ASSIST before using one in a contract.
+
+| Document | `SETR_Trng` said | Found | Latest revision found |
+|---|---|---|---|
+| Software test plan | DI-IPSC-81440 (this is the test **report**) | DI-IPSC-81438 | A (1999) |
+| Software development plan | DI-MCCR-80030 | DI-IPSC-81427 | B (2017) |
+| Configuration management plan | DI-MCCR-80025 | DI-SESS-80858, which replaced DI-CMAN-80858B | D (2020, from one retailer listing) |
+
+## Still to check
+
+1. **Software test plan timing.** The source has an outline at the SSR. The Workbench has the first draft at the PDR. The course says outline at the SSR, draft at the PDR.
+2. **Configuration management plan.** The course still asks for this one to be approved at SSR entry.
+3. **The alternatives list.** The guides and the "when it often applies" notes were written from general knowledge, not checked against each document.
+4. **Left out because it was not checked:** the source's DO-178C objective count and effort multiplier, and its mapping of software to TRL 6 and 7.
+5. **Documents left out.** The source's TRA, SEMS and IMS entries are not in the document lesson.

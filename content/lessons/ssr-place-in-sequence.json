@@ -9,6 +9,23 @@
     "setr-sequence"
   ],
   "body": "Reviews come in an order for a reason. Each one uses what the last one settled.\n\n| Review | Main question | Main product | Look at design? |\n| SFR | Does every function have an owner? | Functional requirements | No |\n| SSR | Are the software requirements traced and testable? | Software requirements (SRS) | No |\n| PDR | Does the early design meet the requirements? | Early design | Yes |\n\n## Hold it soon after the SFR\n\nThe software team should start turning functions into requirements as soon as the SFR results are ready. If months go by, the team fills the gap with its own guesses. Those guesses become requirements that trace to nothing.\n\n> warn: A long gap between the SFR and the SSR often leads to the most common SSR failure: requirements written alone, with no link to the system's functions.\n\n## What it opens up\n\nAt the PDR, the design is judged against the software requirements. If those are weak, the PDR turns into a slide show with nothing to measure against.\n\n## Does every program hold one?\n\nNo. The SSR is common on programs with a lot of software. Some guides fold it into getting ready for the PDR. Your program's systems engineering plan says which reviews you hold.",
+  "guidance": {
+    "topic": "How to run technical reviews",
+    "options": [
+      {
+        "name": "NAVSEA Technical Review Manual (TRM)",
+        "useWhen": "Navy ship and combat system work"
+      },
+      {
+        "name": "IEEE 15288.2, Technical Reviews and Audits on Defense Programs",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It tailors the guide the contract names"
+      }
+    ]
+  },
   "steps": [
     {
       "type": "read",

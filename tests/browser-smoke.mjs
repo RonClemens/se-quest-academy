@@ -110,6 +110,10 @@ await expectText("main", /Track code: TRK-/);
 await page.goto(base + "#/badges");
 await expectText("main", /Software requirements to SSR track\s*Earned/);
 
+// 7a. alternative guides are shown
+await page.goto(base + "#/item/ssr-safety-levels");
+await expectText("main .guidance", /Your contract decides.*MIL-STD-882E.*DO-178C/s);
+
 // 7b. reference page: every PKM event listed, SSR filled in
 await page.goto(base + "#/reference");
 await expectText("main", /Done when/);

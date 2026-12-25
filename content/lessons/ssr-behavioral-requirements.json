@@ -9,6 +9,23 @@
     "behavioral-requirements"
   ],
   "body": "Ask four questions about every software requirement.\n\n1. **Derived:** where did it come from?\n2. **Behavioral:** does it say what, and not how?\n3. **Verifiable:** could a test clearly pass or fail it?\n4. **Safe and secure:** does it cover what could go wrong, and who could misuse it?\n\n## Say what, not how\n\nNaming a method takes a choice away from the designer. If the method turns out badly, you now need a formal change to fix it.\n\n> bad: The Drive Control Software shall use a PID loop to control pump speed.\n\n> good: The Drive Control Software shall hold pump speed within 1% of the commanded speed during every test step.\n\n## Make it checkable\n\nA checkable requirement has a number, a condition and a way to check it. Be wary of words like safe, adequate, fast, easy and as needed.\n\n> bad: The Drive Control Software shall be safe.\n\n> good: The Drive Control Software shall stop the motor within 100 ms of measuring a speed above the pump's rated limit.\n\n## Real limits are allowed\n\nSometimes a method really is required, such as by law or by an interface you cannot change. Then it is a constraint. Write down where it comes from.",
+  "guidance": {
+    "topic": "How to write software requirements",
+    "options": [
+      {
+        "name": "DI-IPSC-81433, SRS",
+        "useWhen": "A contract that lists the SRS as a deliverable"
+      },
+      {
+        "name": "ISO/IEC/IEEE 29148, Requirements Engineering",
+        "useWhen": "A contract that calls for the industry standard. It replaced IEEE 830"
+      },
+      {
+        "name": "MIL-STD-498",
+        "useWhen": "Older contracts. It is cancelled, but its document formats live on"
+      }
+    ]
+  },
   "steps": [
     {
       "type": "read",

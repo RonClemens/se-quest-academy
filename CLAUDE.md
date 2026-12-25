@@ -7,5 +7,6 @@ Quest-based SE training. Public repo: **never commit program-specific (PDKM) con
 - Done state: test `done[id] !== undefined`, never truthiness (a score of 0 is still done).
 - SETR event names and order come from the vendored PKM file under `data-schema/vendored/`. Do not hand-edit it; change it upstream in `udm-exchange`.
 - Content text is plain language, short sentences. Program-specific wording uses `{{pdkm:Key|generic fallback}}`.
+- Lessons that lean on a guidance document list the alternatives in `guidance` (owner's rule: the contract's work statement decides which guide applies). Never teach one guide as the only one.
 - The page must keep `connect-src 'none'` and load nothing from another host.
 - Push feature branches. Do not push to `main` without the owner's say-so.

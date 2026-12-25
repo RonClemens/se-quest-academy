@@ -8,7 +8,24 @@
   "concepts": [
     "entry-criteria"
   ],
-  "body": "Holding a review too early wastes everyone's time. The findings pile up, and they all have to be closed before the PDR.\n\n## The ten things to check\n\n1. The SFR is done and its findings are closed.\n2. Software functions have been picked out of the functional flow diagrams.\n3. The software requirements (SRS) are drafted for every CSCI.\n4. The software interface requirements are drafted.\n5. The software development plan is approved.\n6. The software configuration management plan is approved.\n7. A rough software architecture idea exists. It is not reviewed yet.\n8. Checks on bought and reused software have started.\n9. The traceability matrix links functions to software requirements.\n10. Safety and security requirements are identified.\n\n## Some are hard stops\n\nThis course treats items 1, 5 and 6 as hard stops. Without them there is no agreed starting point, no agreed process, and no version control.\n\nOthers can have a few open actions, if each has an owner and a date.\n\n> warn: Item 10 is often treated as optional. If your software can hurt someone or break something, treat it as a hard stop too.\n\n> note: Guides differ here. Some ask only for a **drafted** development plan at this point. Check your own program's criteria, and agree them before the review, not during it.\n\n## Ask for evidence\n\n\"Yes, done\" is not evidence. Ask to see the closed findings, the signature page, and the matrix.",
+  "body": "Holding a review too early wastes everyone's time. The findings pile up, and they all have to be closed before the PDR.\n\n## The ten things to check\n\n1. The SFR is done and its findings are closed.\n2. Software functions have been picked out of the functional flow diagrams.\n3. The software requirements (SRS) are drafted for every CSCI.\n4. The software interface requirements are drafted.\n5. The software development plan is written and out for approval.\n6. The software configuration management plan is approved.\n7. A rough software architecture idea exists. It is not reviewed yet.\n8. Checks on bought and reused software have started.\n9. The traceability matrix links functions to software requirements.\n10. Safety and security requirements are identified.\n\n## Some are hard stops\n\nThis course treats items 1 and 6 as hard stops. Without them there is no agreed starting point and no version control.\n\nThe development plan is different. It can still be out for approval when the review starts, but it must be **approved before the SSR can close**.\n\nOthers can have a few open actions, if each has an owner and a date.\n\n> warn: Item 10 is often treated as optional. If your software can hurt someone or break something, treat it as a hard stop too.\n\n> note: Guides differ on what must be ready, and when. Your contract's work statement (PWS) says which guide applies. Agree the criteria before the review, not during it.\n\n## Ask for evidence\n\n\"Yes, done\" is not evidence. Ask to see the closed findings, the signature page, and the matrix.",
+  "guidance": {
+    "topic": "How to run technical reviews",
+    "options": [
+      {
+        "name": "NAVSEA Technical Review Manual (TRM)",
+        "useWhen": "Navy ship and combat system work"
+      },
+      {
+        "name": "IEEE 15288.2, Technical Reviews and Audits on Defense Programs",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It tailors the guide the contract names"
+      }
+    ]
+  },
   "steps": [
     {
       "type": "read",
@@ -25,16 +42,16 @@
     "questions": [
       {
         "id": "q1",
-        "prompt": "The development plan is still a draft on review day, and your program lists it as a hard stop. What do you do?",
+        "prompt": "The development plan is out for approval on review day. Everything else is ready. What do you do?",
         "choices": [
-          "Hold the review and fix it later",
-          "Approve the plan in the meeting",
-          "Postpone the review"
+          "Cancel the SSR",
+          "Close the SSR without the plan",
+          "Start, but do not close the SSR until the plan is approved"
         ],
         "answer": [
           2
         ],
-        "why": "A hard stop means the review does not start. Fixing it first costs less than redoing the review."
+        "why": "In this course the plan must be approved to finish the SSR, not to start it. Your program may set a stricter rule."
       },
       {
         "id": "q2",

@@ -39,6 +39,10 @@ const para = text => parseBlocks(text).map(b => {
     default: return el("p", {}, inline(b.text));
   }
 });
+const guidance = d => d.guidance ? el("div", { class: "card guidance" }, el("h3", {}, "Your contract decides"),
+  el("p", {}, `${T(d.guidance.topic)}: more than one guide exists. Use the one your contract's work statement (PWS) names.`),
+  el("div", { class: "scroll" }, el("table", {}, el("thead", {}, el("tr", {}, ["Guide", "When it often applies"].map(h => el("th", { scope: "col" }, h)))),
+    el("tbody", {}, d.guidance.options.map(o => el("tr", {}, el("td", {}, T(o.name)), el("td", {}, T(o.useWhen)))))))) : null;
 const sources = d => d.meta.sources?.length ? el("div", { class: "muted sources" }, el("h3", {}, "Go to the source"), el("ul", {}, d.meta.sources.map(s => el("li", {}, s.citation)))) : null;
 const link = (href, text, cls) => el("a", { href, class: cls }, text);
 
@@ -227,7 +231,7 @@ function itemLesson(l) {
   } }, "Check my answers");
   return el("div", {}, el("h2", {}, T(l.title)), doneTag(l.id), l.minutes ? el("p", { class: "muted" }, `${l.minutes} min`) : null, bestAfterNote(l.id),
     el("ol", {}, l.steps.map(s => el("li", {}, el("span", { class: "tag" }, s.type), " ", T(s.text), s.ref && s.ref !== l.id && catalog.get(s.ref) ? [" ", itemLink(s.ref)] : null))),
-    l.body ? para(l.body) : null,
+    l.body ? para(l.body) : null, guidance(l),
     qs.length ? [el("h3", {}, "Knowledge check"), form, submit, result] : el("button", { onclick: () => finish(l.id) }, "Mark done"), sources(l));
 }
 

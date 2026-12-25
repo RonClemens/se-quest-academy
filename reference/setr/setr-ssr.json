@@ -13,11 +13,12 @@
   "entryCriteria": [
     "The functional review is done and its findings are closed",
     "Draft software and interface requirements exist",
-    "The development and configuration management plans are in place, at the maturity your program calls for",
+    "The software development plan is out for approval, and the configuration management plan is approved",
     "The matrix links functions to software requirements",
     "Checks on bought and reused software have started"
   ],
   "exitCriteria": [
+    "The software development plan is approved",
     "Every software item has complete, traced requirements",
     "Interfaces are agreed by everyone who uses them",
     "Safety levels and security requirements are in place",

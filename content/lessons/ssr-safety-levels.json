@@ -9,6 +9,23 @@
     "software-safety-level"
   ],
   "body": "Some software needs far more care than the rest. The worst harm it could cause sets the level.\n\n## One common scale\n\nDO-178C comes from aircraft software. Some other programs use it by contract. It has five design assurance levels (DAL).\n\n| Level | If the software fails, the effect could be |\n| A | Catastrophic |\n| B | Hazardous |\n| C | Major |\n| D | Minor |\n| E | No safety effect |\n\nA higher level asks for more evidence. For example, testing at level C must cover every code statement. Level B must also cover every decision.\n\n> note: MIL-STD-882E takes another route. It looks at how much control the software has and how bad the harm could be, and sets a level of rigor from both. Use the method your contract names. Do not mix the two.\n\n## Pump Test Stand example\n\n| CSCI | Worst effect | Example level |\n| Drive Control | A pump could burst | B |\n| Test Control | A test is lost | C |\n| Fault Detection | A bad pump could pass | C |\n| Data Recording | A test is repeated | D |\n\nThese come from a pretend hazard analysis. Yours will differ.\n\n## Who sets the level\n\nThe hazard analysis does. Systems and safety engineers own that decision.\n\n> bad: \"Level B costs too much, so we will call it level C.\"\n\nSet levels by the SSR. Adding the evidence after the code is written is one of the slowest ways to recover.",
+  "guidance": {
+    "topic": "How to set the care software needs",
+    "options": [
+      {
+        "name": "MIL-STD-882E, System Safety",
+        "useWhen": "A defense contract that calls for a system safety program"
+      },
+      {
+        "name": "RTCA DO-178C",
+        "useWhen": "Airborne software, or a contract that calls for it"
+      },
+      {
+        "name": "Joint Software Systems Safety Engineering Handbook",
+        "useWhen": "Help with applying software safety on defense programs"
+      }
+    ]
+  },
   "steps": [
     {
       "type": "read",

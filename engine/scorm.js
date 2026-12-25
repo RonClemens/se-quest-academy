@@ -1,5 +1,5 @@
 // SCORM 1.2 and 2004 (4th ed.) storage backend. Progress is kept in cmi.suspend_data.
-// UNTESTED against a real LMS: exercised only against a mock API (tests/scorm.test.mjs). Check on the target Moodle.
+// Tried in a local Moodle 4.5 (both versions). Not tried on the target Moodle. See docs/ARCHITECTURE.md section 6.
 const LIMITS = { "1.2": 4096, "2004": 64000 };
 
 export function findApi(win, maxHops = 10) {
@@ -31,6 +31,9 @@ export function createScormStorage(win) {
   };
   const ok = r => r === true || r === "true";
   if (!ok(call.init())) return null;
+  // Ask the LMS to resume this attempt next time. Without it, Moodle hands back an empty suspend_data for SCORM 2004.
+  // Set now, not at close, so it also holds when the tab is closed abruptly.
+  call.set(is2004 ? "cmi.exit" : "cmi.core.exit", "suspend");
   let closed = false;
   return {
     kind: "scorm-" + version,

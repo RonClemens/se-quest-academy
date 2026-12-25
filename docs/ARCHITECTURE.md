@@ -62,11 +62,13 @@ A concept can carry an `arena` task: Workbench page, a starter pack (`baseline-a
 - Same approach as `ipb_viz`: build the static app and package it as HTML5, SCORM 1.2, SCORM 2004 and H5P.
 - Progress goes through one storage adapter with two backends: browser storage and SCORM `suspend_data`. SCORM 1.2 allows roughly 4 KB, so state must be compact (a bitset over catalog order).
 - Report to the LMS with a short completion code and a track check, not the whole quest state.
-- Not yet verified: Moodle version, accepted SCORM/H5P versions, AppStream restrictions on content.
+- Tried on 2026-12-25 in a local Moodle 4.5.17 with PostgreSQL. For both SCORM versions a student could launch the course, leave, come back with progress intact, finish the track, and be marked completed. The first try showed SCORM 2004 losing all progress on return; `cmi.exit = suspend` fixed it, and a test guards it.
+- Moodle records no score and no time spent, because the course does not send them yet.
+- Not yet verified on the target system: Moodle version, accepted SCORM/H5P versions, AppStream restrictions on content.
 
 ## 7. Phases
 
-1. Foundation. Done so far: skeleton, schema, boundary check, CI, minimal engine (XP, levels, starter quests, tracks, badges, daily challenges, streaks, rate-items and knockout exercises), browser and SCORM storage, SCORM 1.2 and 2004 packager, headless-browser smoke test. The SSR course is migrated (`docs/SSR-MIGRATION.md`). Still to do: subject-matter review of it, and test the package in Moodle.
+1. Foundation. Done so far: skeleton, schema, boundary check, CI, minimal engine (XP, levels, starter quests, tracks, badges, daily challenges, streaks, rate-items and knockout exercises), browser and SCORM storage, SCORM 1.2 and 2004 packager, headless-browser smoke test. The SSR course is migrated (`docs/SSR-MIGRATION.md`). Still to do: subject-matter review of it, and a trial on the target Moodle.
 2. Content migration: other SETR courses, SoYouWantSETRs reference data, durable IPPD concepts, first track and capstone.
 3. Arena integration with the Workbench.
 4. LMS testing, remaining tracks, daily challenges, level card, optional ipb_viz side quest.

@@ -9,6 +9,27 @@
     "software-configuration-items"
   ],
   "body": "A **computer software configuration item (CSCI)** is a piece of software you control on its own. It has its own requirements, its own design record and its own tests.\n\n## Three reasons to split\n\n- **Different jobs.** Software that does one clear job is a good candidate.\n- **Different risk.** Keep software that can cause harm apart from software that cannot.\n- **Different timing.** Software you deliver, test or update on its own should stand on its own.\n\n## Why risk matters most\n\nIf risky and harmless code share one item, you usually have to build all of it to the strictest standard. That costs time and money for no benefit.\n\nOn the Pump Test Stand, only the Drive Control Software can overspeed a pump. Kept apart, only that part needs the strictest care.\n\n> bad: \"The test stand software is one package.\" Now the report writer must be built as carefully as the motor control.\n\n> good: Four CSCIs, with motor control on its own.\n\n## Who decides\n\nSystems engineers propose the split, using the functions and the hazard analysis. The software team checks that it can be built. The customer's configuration management authority agrees to it.\n\n## How deep to go\n\nStop at the CSCI. Smaller pieces inside it are design, and they come later.",
+  "guidance": {
+    "topic": "How to plan and control the software work",
+    "options": [
+      {
+        "name": "ISO/IEC/IEEE 12207, Software Life Cycle Processes",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "DI-IPSC-81427, SDP",
+        "useWhen": "A contract that lists the plan as a deliverable"
+      },
+      {
+        "name": "SAE EIA-649-1, Configuration Management Requirements for Defense Contracts",
+        "useWhen": "A contract that sets configuration management rules"
+      },
+      {
+        "name": "MIL-HDBK-61, Configuration Management Guidance",
+        "useWhen": "Background help. A handbook guides, it does not require"
+      }
+    ]
+  },
   "steps": [
     {
       "type": "read",

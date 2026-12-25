@@ -32,7 +32,7 @@ node tools/package-scorm.mjs --version 1.2      # or 2004; writes packages/*.zip
 node tools/install-hooks.sh                     # pre-push: check
 ```
 
-The page works from any static file server. Open `dist/index.html` through a server, not `file://`, because the module scripts need one. The SCORM packages are verified here only for ZIP integrity and well-formed XML. They have **not** been tried in Moodle.
+The page works from any static file server. Open `dist/index.html` through a server, not `file://`, because the module scripts need one. Both SCORM packages were tried in a local Moodle 4.5 (launch, resume, completion). They have **not** been tried on the target Moodle.
 
 ## Check the content
 

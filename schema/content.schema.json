@@ -438,6 +438,40 @@
         },
         "group": {
           "$ref": "#/$defs/text"
+        },
+        "guidance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "topic",
+            "options"
+          ],
+          "description": "Alternative guidance documents. The contract's work statement decides which applies.",
+          "properties": {
+            "topic": {
+              "$ref": "#/$defs/text"
+            },
+            "options": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "useWhen"
+                ],
+                "properties": {
+                  "name": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "useWhen": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },

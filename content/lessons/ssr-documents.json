@@ -8,7 +8,28 @@
   "concepts": [
     "review-document-set"
   ],
-  "body": "You do not need every document finished. You need each one finished **enough**.\n\n| Document | DID | At the SSR |\n| Software requirements (SRS) | DI-IPSC-81433 | Draft for review. Final at the PDR |\n| Interface requirements (IRS) | DI-IPSC-81434 | Up to date and consistent with the SRS |\n| Software development plan | Set by contract | Approved |\n| Configuration management plan | DI-CMAN-80858 | Approved, and lists every CSCI |\n| Software test plan | DI-IPSC-81438 | Outline. Draft at the PDR |\n| Traceability matrix | No standard DID | Functions linked to software requirements |\n\n> note: Your contract decides which documents you owe, which version of each DID applies, and when. Treat this table as a starting point.\n\n## Draft does not mean half done\n\nA draft SRS should hold every requirement you know about today. A few values can be marked TBD if the analysis is not finished. Each TBD needs an owner and a date before the PDR.\n\n> bad: \"TBD\" against the overspeed limit, with no owner and no date.\n\n> good: \"TBD, owner: drive lead, due two weeks before the PDR.\"\n\n## Why the plan comes first\n\nThe development plan says how the requirements were written and checked. Without an agreed plan, you cannot judge whether the process that made them was sound.",
+  "body": "You do not need every document finished. You need each one finished **enough**.\n\n| Document | DID | At the SSR |\n| Software requirements (SRS) | DI-IPSC-81433 | Draft for review. Final at the PDR |\n| Interface requirements (IRS) | DI-IPSC-81434 | Up to date and consistent with the SRS |\n| Software development plan | DI-IPSC-81427 | Out for approval at the start. Approved before the SSR closes |\n| Configuration management plan | DI-SESS-80858 (was DI-CMAN-80858) | Approved, and lists every CSCI |\n| Software test plan | DI-IPSC-81438 | Outline. Draft at the PDR |\n| Traceability matrix | No standard DID | Functions linked to software requirements |\n\n> note: Your contract decides which documents you owe, which version of each DID applies, and when. The numbers here leave off the revision letter. Look up the current one.\n\n## Draft does not mean half done\n\nA draft SRS should hold every requirement you know about today. A few values can be marked TBD if the analysis is not finished. Each TBD needs an owner and a date before the PDR.\n\n> bad: \"TBD\" against the overspeed limit, with no owner and no date.\n\n> good: \"TBD, owner: drive lead, due two weeks before the PDR.\"\n\n## Why the plan must be approved\n\nThe development plan says how the requirements were written and checked. Without an approved plan, nobody has agreed that the process was sound. That is why the SSR cannot close without it.",
+  "guidance": {
+    "topic": "How to plan and control the software work",
+    "options": [
+      {
+        "name": "ISO/IEC/IEEE 12207, Software Life Cycle Processes",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "DI-IPSC-81427, SDP",
+        "useWhen": "A contract that lists the plan as a deliverable"
+      },
+      {
+        "name": "SAE EIA-649-1, Configuration Management Requirements for Defense Contracts",
+        "useWhen": "A contract that sets configuration management rules"
+      },
+      {
+        "name": "MIL-HDBK-61, Configuration Management Guidance",
+        "useWhen": "Background help. A handbook guides, it does not require"
+      }
+    ]
+  },
   "steps": [
     {
       "type": "read",
@@ -83,7 +104,11 @@
         "quote": false
       },
       {
-        "citation": "DI-CMAN-80858, Contractor's Configuration Management Plan",
+        "citation": "DI-IPSC-81427, Software Development Plan (SDP)",
+        "quote": false
+      },
+      {
+        "citation": "DI-SESS-80858, Configuration Management Plan (formerly DI-CMAN-80858)",
         "quote": false
       },
       {

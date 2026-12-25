@@ -4,11 +4,11 @@
   "title": "Boss: The unsigned plan",
   "mode": "knockout",
   "setrEvent": "setr-ssr",
-  "scenario": "Your program lists an approved software development plan as a hard stop. On review day the plan is still a draft. The team asks to go ahead and sign it next week.",
+  "scenario": "The SSR meeting went well and every finding is closed. The team asks you to sign the review off today. The software development plan is still waiting for approval. They say the signature is only a formality.",
   "failureMode": {
     "name": "Software development plan not approved",
-    "whyItFails": "There is no agreed process behind the requirements you are about to review. Any change to the plan could undo the work.",
-    "fix": "Postpone. Review and approve the plan first, and make sure it covers the software with the highest safety level."
+    "whyItFails": "Nobody has agreed to the process behind these requirements. If the plan changes during approval, some of the work may need to be done again.",
+    "fix": "Keep the SSR open until the plan is approved. Before it is signed, make sure it covers the software with the highest safety level."
   },
   "xp": 30,
   "meta": {
