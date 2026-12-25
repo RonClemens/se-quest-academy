@@ -6,7 +6,7 @@ Read: `MK--710-SSR-SysEng-Story` `client/src/types/index.ts`, `data-schema/`, `m
 
 - The **PKM entity model itself is not in the Workbench repo.** It lives upstream in `RonClemens/udm-exchange`. The Workbench holds its implementation (`types/index.ts`) and cites PKM versions in comments.
 - The Workbench's "PDKM" is **synthetic**. Fields that a real PDKM would replace are marked `// @domain-placeholder`, listed in `data-schema/DOMAIN_PLACEHOLDER_FIELDS.md`, and shown on its PDKM Promises tab. Real program data lives only in CUI repos.
-- Entities (22 in `seed.json`): Program, Project, Baseline, Milestone, LogicalSubsystem, ConfigurationItem, Requirement, VerificationEvent, ChecklistItem, Gap, RiskItem, InterfaceRecord, Specification, SafetyDeliverable, ProgramPlanningDeliverable, Role, FunctionalArea, RequirementTypeRaci, Recommendation, CotsRecord, plus delta matrix and A/B compatibility rows.
+- Entities (22 collections in `seed.json`): Program, Project, Baseline, Milestone, LogicalSubsystem, ConfigurationItem, Requirement, VerificationEvent, ChecklistItem, Gap, RiskItem, InterfaceRecord, Specification, SafetyDeliverable, ProgramPlanningDeliverable, Role, FunctionalArea, RequirementTypeRaci, Recommendation, CotsRecord, plus delta matrix and A/B compatibility rows.
 - `methodology/guidance/` has 14 modules (SETR, DID, safety, INCOSE, DBx/MBx, TDP, AAF phases, etc.) and prompts. `seed.json` and two `mock-data/starter-packs/` are usable as demo data.
 
 ## Issues to resolve
