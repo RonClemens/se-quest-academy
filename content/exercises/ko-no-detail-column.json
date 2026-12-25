@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-no-detail-column",
+  "title": "Boss: The whole-part detail",
+  "mode": "knockout",
+  "setrEvent": "setr-cdr",
+  "scenario": "The detail column of the traceability matrix says \"Motor Drive Cabinet\" for 60 requirements.",
+  "failureMode": {
+    "name": "Requirements stop at the part",
+    "whyItFails": "Nobody can show which feature meets each requirement. Changes break requirements without anyone noticing.",
+    "fix": "Trace each requirement to a drawing sheet, part or code unit."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/CDR failure mode KO-3, new fictional scenario"
+  }
+}

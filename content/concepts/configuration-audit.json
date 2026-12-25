@@ -1,0 +1,45 @@
+{
+  "kind": "concept",
+  "id": "configuration-audit",
+  "title": "Audit what it does, then what it is",
+  "summary": "The Functional Configuration Audit checks each item's verified performance against its specification by opening the evidence. The Physical Configuration Audit later checks a built item against its drawings, and sets the product baseline.",
+  "area": "cm-plm",
+  "setrEvents": [
+    "setr-svr",
+    "setr-pca"
+  ],
+  "pkm": [
+    {
+      "entity": "CI"
+    },
+    {
+      "entity": "Baseline"
+    }
+  ],
+  "buildsOn": [
+    "verification-evidence",
+    "build-to-package"
+  ],
+  "arena": {
+    "app": "se-workbench",
+    "route": "cis",
+    "starterPack": "fully-populated-example",
+    "instruction": "Open the CI Inventory. Pick one item. List the requirements you would always sample in its audit, and why."
+  },
+  "glossary": [
+    {
+      "term": "FCA",
+      "plain": "Functional Configuration Audit: does the item do what its specification says?"
+    },
+    {
+      "term": "PCA",
+      "plain": "Physical Configuration Audit: is the built item what its drawings say?"
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, from the SETR_Trng CDR, TRR and SVR/FCA modules"
+  }
+}

@@ -56,6 +56,7 @@
       "name": "Tier 4: finish the review",
       "steps": [
         "ssr-exit",
+        "ssr-every-role",
         "ssr-summary"
       ]
     }

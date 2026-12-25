@@ -1,0 +1,73 @@
+{
+  "kind": "lesson",
+  "id": "cdr-every-role",
+  "title": "Every role at the CDR",
+  "group": "CDR",
+  "order": 12,
+  "minutes": 6,
+  "concepts": [
+    "lifecycle-roles"
+  ],
+  "body": "A review is not one team's event. This table shows what each of the nine roles in the lifecycle series makes at this review, and what it needs from the others. It is worked out from the same model the SE Workbench and the other training apps use, so they all show the same thing.\n\n> note: The question this review answers: Is the detailed design ready to build?\n\n## Who makes what\n\n| Role | PKM role | Makes | Needs from others |\n| Program manager and chief engineer | Program Manager, Chief Engineer | Integrated Master Plan / Integrated Master Schedule (update); Risk/Issue/Opportunity Management Plan (update) | Systems Engineering Management Plan (update) |\n| Systems engineer | Lead Systems Engineer | Systems Engineering Management Plan (update); System/Subsystem Specification (update); Interface Requirements Specification (update); Interface Control Document (final); System/Subsystem Design Description (update); Interface Design Description (update) | Systems Engineering Plan |\n| Software engineer | Software Lead | Interface Requirements Specification (update); Interface Control Document (final); Software Requirements Specification (update); Interface Design Description (update); Software Design Description (final); Database Design Description (final); Software Product Specification (draft); Software/Hardware Requirements Specification (SHRS) (update) | System/Subsystem Specification (update); System/Subsystem Design Description (update) |\n| Mechanical and drawings | IPT Lead | Interface Requirements Specification (update); Interface Control Document (final); Interface Design Description (update); Engineering Drawings / Technical Data Package (final); Software/Hardware Requirements Specification (SHRS) (update); Prime/Critical Item Product Specification (MIL-STD-961E Type C) (draft) | System/Subsystem Specification (update); System/Subsystem Design Description (update) |\n| Electrical and harness | IPT Lead | Interface Requirements Specification (update); Interface Control Document (final); Interface Design Description (update); Engineering Drawings / Technical Data Package (final); Software/Hardware Requirements Specification (SHRS) (update); Prime/Critical Item Product Specification (MIL-STD-961E Type C) (draft) | System/Subsystem Specification (update); System/Subsystem Design Description (update) |\n| Test and evaluation | None yet | Software Test Plan (final); Software Test Description (draft) | System/Subsystem Specification (update); Software Requirements Specification (update); Software Design Description (final) |\n| Safety and reliability | Safety Lead | Safety Assessment Report (final); System Safety Hazard Analysis Report (covers PHA/SSHA/SHA/O&SHA phases) (final); Failure Modes, Effects & Criticality Analysis (final); Reliability & Maintainability Predictions (final) | System/Subsystem Design Description (update); Software/Hardware Requirements Specification (SHRS) (update); System/Subsystem Specification (update) |\n| Sustainment and technical publications | None yet | Provisioning Technical Documentation (draft) | Failure Modes, Effects & Criticality Analysis (final); Engineering Drawings / Technical Data Package (final) |\n| Quality and configuration management | CM Lead | Integrated Master Plan / Integrated Master Schedule (update); Risk/Issue/Opportunity Management Plan (update) | Systems Engineering Management Plan (update) |\n\nThe words in brackets say how far along each document is: draft, final or update. A document with no word after it is needed later, or has no set stages.\n\n## How to use it\n\n1. Before the review, each lead reads their \"Needs\" column and checks every item is ready.\n2. A mismatch between what one role makes and what another needs is a finding.\n3. Swap roles for an exercise: let someone from another team rate your work.\n\n> note: \"None yet\" in the PKM role column means the shared role list has no default role for that job. Your program may name one.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson and find your own role."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "cdr-every-role"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "At the CDR, which role finalizes the drawings and parts lists?",
+        "choices": [
+          "Test and evaluation",
+          "Mechanical and drawings, with electrical and harness",
+          "Sustainment"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The drawings are the build-to package. The designers who own them finalize them."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why does sustainment take part in the CDR?",
+        "choices": [
+          "To write the test procedures",
+          "To check the design can be supported: spares, tools, manuals",
+          "They don't"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The design is about to be frozen. Support problems are cheaper to fix now."
+      },
+      {
+        "id": "q3",
+        "prompt": "What should a role do with its \"Needs\" column?",
+        "choices": [
+          "Ignore it until production",
+          "Confirm each item is at the state it needs, and raise a finding if not",
+          "Write the documents itself"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A mismatch between what one role makes and what another needs is a finding."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "Generated by tools/role-lessons.mjs from the lifecycle series lifecycle-series/1 v0.1.0 (SE Workbench @09ddf25); do not edit"
+  }
+}

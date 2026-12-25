@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-fix-not-in-design",
+  "title": "Boss: The fix on the bench",
+  "mode": "knockout",
+  "setrEvent": "setr-svr",
+  "scenario": "A qualification failure was fixed with a hand-added wire on the test unit. The drawing was never changed.",
+  "failureMode": {
+    "name": "Fixes not in the drawings or code",
+    "whyItFails": "Production builds the unfixed design. The physical audit finds the mismatch.",
+    "fix": "Put every fix into the drawings or code through change control, then retest."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SVR failure mode KO-7, new fictional scenario"
+  }
+}

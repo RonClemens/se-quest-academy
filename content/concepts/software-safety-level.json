@@ -5,7 +5,8 @@
   "summary": "The worst thing software can cause decides how carefully it must be built. The hazard analysis sets the level, not the budget.",
   "area": "system-safety",
   "setrEvents": [
-    "setr-ssr"
+    "setr-ssr",
+    "setr-cdr"
   ],
   "pkm": [
     {

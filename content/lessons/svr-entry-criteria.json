@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "svr-entry-criteria",
+  "title": "Are we ready to hold the SVR?",
+  "group": "SVR",
+  "order": 3,
+  "minutes": 6,
+  "concepts": [
+    "entry-criteria"
+  ],
+  "body": "## The ten things to check\n\n1. Every formal test has been run, and its report issued and approved.\n2. Every requirement has an evidence citation, or a plan for one.\n3. Analyses, demonstrations and inspections are as complete as the tests.\n4. Every failure is analysed and closed, or carried with an owner and a plan.\n5. For every piece of evidence, the article and software version are known.\n6. Every non-conformance the program wants to accept is submitted as a waiver.\n7. TRR findings are closed.\n8. The safety assessment shows each hazard control verified.\n9. Maintainability has been shown on real hardware.\n10. An audit team, independent of the designers, is named, and the evidence is indexed.\n\n> warn: A test that is \"complete, report pending\" is not evidence yet.\n\n> note: Index the evidence before the audit. If every closure takes half an hour to find, the audit will check three rows.",
+  "guidance": {
+    "topic": "How to run technical reviews",
+    "options": [
+      {
+        "name": "NAVSEA Technical Review Manual (TRM)",
+        "useWhen": "Navy ship and combat system work"
+      },
+      {
+        "name": "IEEE 15288.2, Technical Reviews and Audits on Defense Programs",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It tailors the guide the contract names"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "svr-entry-criteria"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A test is finished, but its report is not issued. Is it evidence?",
+        "choices": [
+          "Not yet",
+          "Yes",
+          "Only for hardware"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The approved report is the evidence."
+      },
+      {
+        "id": "q2",
+        "prompt": "Who should run the FCA?",
+        "choices": [
+          "The designers of each item",
+          "A team independent of the designers",
+          "The customer only"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Independence keeps the audit honest."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why index the evidence before the audit?",
+        "choices": [
+          "It looks tidy",
+          "It is required by law",
+          "So any closure can be opened in minutes"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "A real audit samples and opens records."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SVR lesson 3",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, entrance and exit criteria",
+        "quote": false
+      }
+    ]
+  }
+}

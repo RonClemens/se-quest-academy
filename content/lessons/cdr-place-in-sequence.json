@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "cdr-place-in-sequence",
+  "title": "Where the CDR sits",
+  "group": "CDR",
+  "order": 2,
+  "minutes": 5,
+  "concepts": [
+    "setr-sequence"
+  ],
+  "body": "The CDR is the fifth of the usual technical reviews. It comes after the PDR and before the Test Readiness Review (TRR).\n\n| Review | Question | What it hands on |\n| PDR | Can this design approach meet the requirements? | The allocated baseline |\n| CDR | Is the detailed design ready to build? | The build-to package |\n| TRR | Are we ready to start formal testing? | Approved procedures and equipment |\n| SVR and FCA | Does it meet every requirement? | Evidence for every requirement |\n\n## The traceability matrix grows\n\nEach review adds a column to the traceability matrix. At the CDR, the new column is the **detail**: the drawing, part, wire or code unit that meets each requirement.\n\n## What happens between the PDR and the CDR\n\nDetailed design, analyses re-run on the real parts, interfaces finished, long-lead parts ordered, and PDR findings closed.\n\n> note: Your program's plan decides which reviews apply. Some programs hold a CDR per part, then a system CDR.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "cdr-place-in-sequence"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which review comes right after the CDR?",
+        "choices": [
+          "The TRR",
+          "The PDR",
+          "The SRR"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "After the design is built, the team gets ready to test it."
+      },
+      {
+        "id": "q2",
+        "prompt": "What column does the CDR add to the traceability matrix?",
+        "choices": [
+          "The test evidence",
+          "The design detail: drawing, part or code unit",
+          "The parent requirement"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Evidence comes at the SVR. Parents were added at the start."
+      },
+      {
+        "id": "q3",
+        "prompt": "A program holds a CDR for each part before the system CDR. Is that wrong?",
+        "choices": [
+          "Yes, there is only one CDR",
+          "Only for software",
+          "No, the program's plan can do that"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Plans often split large reviews by part."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/CDR lesson 2",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, entrance and exit criteria",
+        "quote": false
+      }
+    ]
+  }
+}

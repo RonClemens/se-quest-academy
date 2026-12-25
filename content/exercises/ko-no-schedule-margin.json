@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-no-schedule-margin",
+  "title": "Boss: The back-to-back plan",
+  "mode": "knockout",
+  "setrEvent": "setr-trr",
+  "scenario": "Every test is booked back to back with no time for a retest. One failure delays the whole campaign.",
+  "failureMode": {
+    "name": "No schedule margin",
+    "whyItFails": "Pressure builds to pass tests that should fail.",
+    "fix": "Plan time for failures, fixes and retests. Show it at the TRR."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/TRR failure mode KO-10, new fictional scenario"
+  }
+}

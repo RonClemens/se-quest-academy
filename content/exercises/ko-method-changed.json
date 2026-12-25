@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-method-changed",
+  "title": "Boss: The swapped method",
+  "mode": "knockout",
+  "setrEvent": "setr-svr",
+  "scenario": "The frame shock requirement was planned for test. It was closed by analysis because the shock table was booked. No change was approved.",
+  "failureMode": {
+    "name": "Method changed without approval",
+    "whyItFails": "Weaker evidence than agreed was accepted silently. The customer can reject it.",
+    "fix": "Submit and get approval for the method change, or run the planned test."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SVR failure mode KO-5, new fictional scenario"
+  }
+}

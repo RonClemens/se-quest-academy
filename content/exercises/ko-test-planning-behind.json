@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-test-planning-behind",
+  "title": "Boss: The missing test fixtures",
+  "mode": "knockout",
+  "setrEvent": "setr-cdr",
+  "scenario": "The software test plan is still a draft. Nobody has designed the fixture that holds the pump for qualification.",
+  "failureMode": {
+    "name": "Test planning behind the design",
+    "whyItFails": "Testing starts late, or starts with equipment that is not ready.",
+    "fix": "Finish the test plan at the CDR and start building fixtures and test equipment."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/CDR failure mode KO-7, new fictional scenario"
+  }
+}

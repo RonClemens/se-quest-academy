@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "cdr-intro",
+  "title": "What the CDR is for",
+  "group": "CDR",
+  "order": 1,
+  "minutes": 6,
+  "concepts": [
+    "build-to-package"
+  ],
+  "body": "The Critical Design Review (CDR) asks one question: **is the detailed design ready to build?**\n\nAt the Preliminary Design Review (PDR), the team showed a design approach that could meet the requirements. Since then they have worked out every detail. The CDR checks that detail before money is spent on making parts.\n\n## From \"design-to\" to \"build-to\"\n\nAt the PDR, the design said *what* each part must do. At the CDR, the drawings and code designs say *exactly how* to make it. A shop or a programmer should be able to work from them without asking the designer.\n\n> bad: The bracket shall be strong enough to hold the motor.\n\n> good: Drawing PFX-104 rev B: bracket, 6061-T6 aluminium, thickness 12 mm, holes per view A, inspect per note 4.\n\nThe first is still a requirement. The second is a build-to instruction.\n\n## The example in this course\n\nWe keep using the made-up **Pump Test Stand** from the SSR course. At the CDR, its hardware joins the software:\n\n| Part | Kind | What it does |\n| Motor Drive Cabinet (MDC) | Hardware | Powers and controls the motor |\n| Pump Fixture (PFX) | Hardware | Holds the pump and couples it to the motor |\n| Sensor Unit (SNU) | Hardware | Measures speed, pressure, flow and vibration |\n| Overspeed Trip (OST) | Hardware | Cuts motor power if the speed goes too high |\n| Test stand harness | Hardware | The cables between all of the above |\n| Drive Control, Test Control, Data Recording, Fault Detection | Software | The four software items from the SSR course |\n\n> note: The Overspeed Trip is the part to watch. If it fails, a pump could burst.",
+  "guidance": {
+    "topic": "How to run technical reviews",
+    "options": [
+      {
+        "name": "NAVSEA Technical Review Manual (TRM)",
+        "useWhen": "Navy ship and combat system work"
+      },
+      {
+        "name": "IEEE 15288.2, Technical Reviews and Audits on Defense Programs",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It tailors the guide the contract names"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "cdr-intro"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What is the main question at the CDR?",
+        "choices": [
+          "Is the detailed design ready to build?",
+          "Are the requirements complete?",
+          "Did the tests pass?"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Requirements were settled earlier. Testing comes later. The CDR is about the build-to design."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which of these is a build-to statement?",
+        "choices": [
+          "The bracket shall be strong enough",
+          "Bracket, 6061-T6 aluminium, 12 mm thick, holes per view A",
+          "Use a strong bracket"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It names material, size and features. A shop can make it without asking."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why spend time on a review before building?",
+        "choices": [
+          "Reviews are required by law",
+          "To approve the budget",
+          "Fixing a mistake on paper is much cheaper than in metal"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Once parts are made, every change costs scrap, rework and time."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/CDR lesson 1, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, entrance and exit criteria",
+        "quote": false
+      }
+    ]
+  }
+}

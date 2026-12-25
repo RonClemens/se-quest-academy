@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "cdr-documents",
+  "title": "The CDR document set",
+  "group": "CDR",
+  "order": 7,
+  "minutes": 7,
+  "concepts": [
+    "review-document-set"
+  ],
+  "body": "Many documents reach their final form at the CDR. The stages below come from the SE Workbench document model, which the other training apps share.\n\n| Document | At the CDR |\n| Engineering drawings and parts lists | Final (build-to) |\n| Software design description | Final |\n| Interface control documents | Final |\n| Database design description | Final |\n| Software test plan | Final |\n| Software test descriptions (procedures) | Draft |\n| Failure modes analysis and reliability predictions | Final |\n| Safety assessment | Final |\n| Product specifications, hardware and software | Draft |\n| Support and maintenance data | Draft |\n\n## Final, draft, update\n\n- **Final:** ready to be put under change control.\n- **Draft:** far enough along to review, with known gaps.\n- **Update:** an earlier final, brought in line with the design.\n\n> note: The exact document numbers depend on the contract. The Workbench's CDRL Path tab shows them with their sources.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "cdr-documents"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which document is final at the CDR?",
+        "choices": [
+          "The software design description",
+          "The test report",
+          "The software version description"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The test report comes after testing. The version description starts at the TRR."
+      },
+      {
+        "id": "q2",
+        "prompt": "The test procedures are a draft at the CDR. When must they be final?",
+        "choices": [
+          "At the PDR",
+          "Before formal testing, at the TRR",
+          "Never"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Procedures are finished once the design is settled, before testing starts."
+      },
+      {
+        "id": "q3",
+        "prompt": "What does \"final\" mean here?",
+        "choices": [
+          "Cannot ever change",
+          "Signed by the customer only",
+          "Ready to go under change control"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "A final document can still change, but only through change control."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/CDR lesson 8",
+    "sources": [
+      {
+        "citation": "SE Workbench CDRL path model (docs/cdrl-path)",
+        "quote": false
+      }
+    ]
+  }
+}

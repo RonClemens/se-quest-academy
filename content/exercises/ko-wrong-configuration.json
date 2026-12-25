@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-wrong-configuration",
+  "title": "Boss: The old build",
+  "mode": "knockout",
+  "setrEvent": "setr-svr",
+  "scenario": "The stop-time test passed on Drive Control build 2.1.0. The delivered build is 2.1.3, which changed the timing. No retest exists.",
+  "failureMode": {
+    "name": "Evidence from the wrong configuration",
+    "whyItFails": "The evidence does not verify what is delivered.",
+    "fix": "Retest the delivered build, or show by analysis that the change cannot matter."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SVR failure mode KO-3, new fictional scenario"
+  }
+}

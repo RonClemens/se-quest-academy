@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-never-dry-run",
+  "title": "Boss: The unrun procedure",
+  "mode": "knockout",
+  "setrEvent": "setr-trr",
+  "scenario": "The trip procedure is approved but has never been run on the real stand. On the first formal run, step 4 names a switch that does not exist.",
+  "failureMode": {
+    "name": "Procedures never dry-run",
+    "whyItFails": "The formal run stops, or carries on with redlines nobody approved. The evidence is doubtful and the run may be repeated.",
+    "fix": "Dry-run every procedure on the real article with the real equipment. Write in and approve the changes before the TRR."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/TRR failure mode KO-1, new fictional scenario"
+  }
+}

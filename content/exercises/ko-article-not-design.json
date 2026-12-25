@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-article-not-design",
+  "title": "Boss: The hidden rework",
+  "mode": "knockout",
+  "setrEvent": "setr-trr",
+  "scenario": "The Sensor Unit on the bench has two parts swapped by hand during debugging. Nobody recorded it.",
+  "failureMode": {
+    "name": "The article is not the design",
+    "whyItFails": "The test verifies something other than what will be built.",
+    "fix": "Walk the article against the drawings. Record and approve every difference, or restore it."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/TRR failure mode KO-2, new fictional scenario"
+  }
+}

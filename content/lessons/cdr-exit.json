@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "cdr-exit",
+  "title": "Finishing the CDR",
+  "group": "CDR",
+  "order": 10,
+  "minutes": 6,
+  "concepts": [
+    "findings-and-exit"
+  ],
+  "body": "The CDR is finished when the board agrees the design can be released to build.\n\n## Exit criteria\n\n1. Drawings and code designs are ready to release.\n2. Every interface is final.\n3. Every requirement traces to a design detail and a check.\n4. Analyses use the detailed design and show positive margins.\n5. Risks and open items have owners and dates.\n\n## Finding severity at the CDR\n\n| Severity | Meaning | Must close |\n| Critical | The design cannot be built, would not fit, or is unsafe | Before release to build |\n| Major | Rework or a missed requirement is likely | Before the TRR |\n| Minor | Clarity or records | During the build |",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "cdr-exit"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "An interface still has an open item at the end of the CDR. What severity is it most likely?",
+        "choices": [
+          "Critical, if parts made to it might not fit",
+          "Minor",
+          "None"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Parts made to an open interface may not fit together."
+      },
+      {
+        "id": "q2",
+        "prompt": "When must a major CDR finding close?",
+        "choices": [
+          "Never",
+          "Before the TRR",
+          "At the ISR"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Testing on a design with known major problems wastes the tests."
+      },
+      {
+        "id": "q3",
+        "prompt": "What does the CDR decide?",
+        "choices": [
+          "Whether to start production",
+          "Whether the tests passed",
+          "Whether to release the design to build"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Production comes after testing and audits."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/CDR lesson 13",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, entrance and exit criteria",
+        "quote": false
+      }
+    ]
+  }
+}

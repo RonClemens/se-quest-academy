@@ -1,0 +1,73 @@
+{
+  "kind": "lesson",
+  "id": "trr-five-legs",
+  "title": "Five things ready together",
+  "group": "TRR",
+  "order": 4,
+  "minutes": 6,
+  "concepts": [
+    "test-readiness"
+  ],
+  "body": "Testing is ready only when five things are ready **together**. If one is missing, the test cannot produce valid evidence.\n\n| Leg | Ready means | Who owns it |\n| Procedures | Final, traced, dry-run, changes written in | Test |\n| Test article | Built to drawings, differences approved, serials and software version known | Design teams and quality |\n| Test equipment | Calibrated, accurate enough, like the field's | Test and sustainment |\n| Facility and safety | Hazards controlled, stop authority clear, power and space available | Safety and test director |\n| People and data | Testers trained, witnesses booked, failure reporting and records running | Test, quality, program |\n\n> note: Look at the owner column. Almost every role owns part of readiness. The \"every role\" lesson shows what each one makes and needs.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "trr-five-legs"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Procedures and equipment are ready, but the article has undocumented rework. Is testing ready?",
+        "choices": [
+          "No, one leg is missing",
+          "Yes",
+          "Only if the customer agrees"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Evidence from an unknown article may not verify the design."
+      },
+      {
+        "id": "q2",
+        "prompt": "Who owns the test equipment leg?",
+        "choices": [
+          "Only the customer",
+          "Test, with sustainment",
+          "Nobody"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Sustainment cares that it matches what the field will use."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which is part of the \"people and data\" leg?",
+        "choices": [
+          "Drawings released",
+          "Requirements written",
+          "Witnesses booked"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "People and records make a run count."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/TRR lesson 4"
+  }
+}

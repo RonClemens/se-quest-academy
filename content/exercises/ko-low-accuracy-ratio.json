@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-low-accuracy-ratio",
+  "title": "Boss: The coarse meter",
+  "mode": "knockout",
+  "setrEvent": "setr-trr",
+  "scenario": "The speed meter's uncertainty is half the tolerance it checks. Nobody worked out the ratio.",
+  "failureMode": {
+    "name": "Measurement not accurate enough",
+    "whyItFails": "A reading near the limit can pass a bad pump or fail a good one.",
+    "fix": "Work out the ratio for every measurement. Use a better meter or tighten the pass mark."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/TRR failure mode KO-5, new fictional scenario"
+  }
+}

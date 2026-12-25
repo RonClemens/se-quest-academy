@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-retest-until-pass",
+  "title": "Boss: Retest until pass",
+  "mode": "knockout",
+  "setrEvent": "setr-svr",
+  "scenario": "Sensor dropouts in runs 2 and 4; run 5 passed. The failure record says \"could not reproduce\".",
+  "failureMode": {
+    "name": "Failures passed by retest only",
+    "whyItFails": "The fault is still in the product.",
+    "fix": "Find the cause, fix the design, and retest. Record it in the failure summary."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SVR failure mode KO-4, new fictional scenario"
+  }
+}

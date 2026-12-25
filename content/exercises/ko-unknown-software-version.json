@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-unknown-software-version",
+  "title": "Boss: The mystery build",
+  "mode": "knockout",
+  "setrEvent": "setr-trr",
+  "scenario": "The Drive Control software on the stand was built from a developer's laptop. Nobody can say which version it is.",
+  "failureMode": {
+    "name": "Software version not identified",
+    "whyItFails": "Passing results cannot be tied to the version delivered.",
+    "fix": "Install from controlled media, record the version in the version description, and lock it for testing."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/TRR failure mode KO-3, new fictional scenario"
+  }
+}

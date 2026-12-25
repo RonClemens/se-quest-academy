@@ -1,0 +1,73 @@
+{
+  "kind": "lesson",
+  "id": "trr-test-article",
+  "title": "Test what you will ship",
+  "group": "TRR",
+  "order": 6,
+  "minutes": 6,
+  "concepts": [
+    "test-readiness"
+  ],
+  "body": "The test checks the article on the bench. For the result to count against the design, the article must **be** the design, or every difference must be known and approved.\n\n## Three checks\n\n- **Hardware:** walk the article against the drawings and parts list. Every rework, extra wire or swapped part is recorded, with its effect on the tests.\n- **Software:** the build on the test stand is the one in the software version description. It is installed from controlled media and locked for testing.\n- **Serial numbers:** recorded for every article and unit, so results and failures belong to a real item.\n\n> note: The software version description is first drafted at the TRR. This is the first time a specific build is tied to evidence.\n\n> warn: A passing test on a build that later changes does not verify the build you ship.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "trr-test-article"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The Sensor Unit has a wire added by hand that is not on the drawing. What is needed?",
+        "choices": [
+          "A recorded, approved difference, with its effect on the tests",
+          "Nothing",
+          "A new requirement"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Unknown differences make the evidence doubtful."
+      },
+      {
+        "id": "q2",
+        "prompt": "When is the software version description first drafted?",
+        "choices": [
+          "At the SRR",
+          "At the TRR",
+          "After delivery"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The first formal test ties a build to evidence."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why record serial numbers?",
+        "choices": [
+          "For shipping",
+          "They are not needed",
+          "So results and failures belong to a real item"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Later questions about a result need the exact item."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/TRR lesson 6"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "kind": "lesson",
+  "id": "svr-verification-chain",
+  "title": "The verification chain",
+  "group": "SVR",
+  "order": 4,
+  "minutes": 6,
+  "concepts": [
+    "verification-evidence"
+  ],
+  "body": "A closure can be trusted only if every link holds, from the requirement to the closure.\n\n| Link | Holds when | Where it breaks |\n| Requirement to method | The planned method is used, or a change is approved | Analysis used because the test was hard |\n| Method to event | The event exercises the whole requirement | One condition of several tested |\n| Event to evidence | It ran on the configuration that will be built | Ran on an old build or a reworked unit |\n| Evidence to closure | The record is cited, and failures are settled | No citation; retest until pass; out-of-limit called a pass |\n\n> note: Earlier reviews built the first links. The SVR and FCA add the evidence, and check all of them.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "svr-verification-chain"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The test was hard, so the team closed the requirement by analysis without approval. Which link broke?",
+        "choices": [
+          "Requirement to method",
+          "Evidence to closure",
+          "None"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A method change must be approved."
+      },
+      {
+        "id": "q2",
+        "prompt": "The test ran at one temperature; the requirement covers a range. Which link broke?",
+        "choices": [
+          "Requirement to method",
+          "Method to event",
+          "None"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The event did not exercise the whole requirement."
+      },
+      {
+        "id": "q3",
+        "prompt": "The passing run used an older software build. Which link broke?",
+        "choices": [
+          "Requirement to method",
+          "Method to event",
+          "Event to evidence"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The evidence does not come from what will be built."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SVR lesson 4"
+  }
+}

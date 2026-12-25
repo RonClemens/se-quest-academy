@@ -1,0 +1,44 @@
+{
+  "kind": "concept",
+  "id": "build-to-package",
+  "title": "Design in enough detail to build",
+  "summary": "At the CDR, drawings, parts lists and code designs must let someone else make, inspect and test each part without asking the designer. That set becomes the first draft of the product baseline.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-cdr",
+    "setr-pca"
+  ],
+  "pkm": [
+    {
+      "entity": "Baseline"
+    },
+    {
+      "entity": "CDRLItem"
+    }
+  ],
+  "buildsOn": [
+    "requirements-traceability"
+  ],
+  "arena": {
+    "app": "se-workbench",
+    "route": "cdrlPath",
+    "starterPack": "fully-populated-example",
+    "instruction": "Open the CDRL Path. Find the documents that become final at the CDR. Pick one and say who needs it next."
+  },
+  "glossary": [
+    {
+      "term": "Build-to",
+      "plain": "Detailed enough for a shop or programmer to work from."
+    },
+    {
+      "term": "Product baseline",
+      "plain": "The released design a built item is checked against at the Physical Configuration Audit."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, from the SETR_Trng CDR, TRR and SVR/FCA modules"
+  }
+}

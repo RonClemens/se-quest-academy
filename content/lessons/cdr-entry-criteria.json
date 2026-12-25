@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "cdr-entry-criteria",
+  "title": "Are we ready to hold the CDR?",
+  "group": "CDR",
+  "order": 3,
+  "minutes": 7,
+  "concepts": [
+    "entry-criteria"
+  ],
+  "body": "A CDR held too early turns into a design meeting. Check these first.\n\n## The ten things to check\n\n1. The PDR is done, and its findings are closed with evidence.\n2. Detailed design is complete for every hardware part and software item.\n3. Interfaces are final and both sides have signed.\n4. Every requirement traces to a design detail.\n5. Analyses (heat, stress, electrical, timing) use the detailed design.\n6. Failure modes analysis, reliability predictions and hazard analysis are updated.\n7. Test plans are ready for qualification.\n8. Manufacturing and suppliers have looked at the drawings.\n9. Weight, power and margins come from the real parts list.\n10. The schedule and risks are updated through testing.\n\n## Some are hard stops\n\nThis course treats items 1, 2 and 3 as hard stops. Without them, the board would be reviewing a design that is still moving.\n\n> warn: \"Closed, to be fixed in detailed design\" is not a closed PDR finding. Ask to see the fix in the drawings.\n\n> note: Guides differ on what must be ready. Your contract's work statement says which guide applies. Agree the criteria before the review.",
+  "guidance": {
+    "topic": "How to run technical reviews",
+    "options": [
+      {
+        "name": "NAVSEA Technical Review Manual (TRM)",
+        "useWhen": "Navy ship and combat system work"
+      },
+      {
+        "name": "IEEE 15288.2, Technical Reviews and Audits on Defense Programs",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It tailors the guide the contract names"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "cdr-entry-criteria"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A PDR finding says \"closed, to be handled in detailed design\". The drawings don't show a fix. What is it?",
+        "choices": [
+          "Still open",
+          "Closed",
+          "Not your problem"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A finding closes when the fix can be seen, not when it is promised."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which is a hard stop in this course?",
+        "choices": [
+          "A colour scheme for the cabinet",
+          "Interfaces final and signed by both sides",
+          "The production schedule"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Without final interfaces, parts made by two teams may not fit."
+      },
+      {
+        "id": "q3",
+        "prompt": "Where should weight and power numbers come from at the CDR?",
+        "choices": [
+          "The PDR estimates",
+          "The requirements",
+          "The real parts list"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "By the CDR the parts are chosen. Use their real values."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/CDR lesson 3",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, entrance and exit criteria",
+        "quote": false
+      }
+    ]
+  }
+}

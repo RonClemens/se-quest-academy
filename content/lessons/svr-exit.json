@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "svr-exit",
+  "title": "Finishing the SVR",
+  "group": "SVR",
+  "order": 10,
+  "minutes": 5,
+  "concepts": [
+    "findings-and-exit"
+  ],
+  "body": "## Exit criteria\n\n1. Every requirement is closed with a cited record, or by an approved waiver.\n2. The audit record is signed for every item, with problems settled.\n3. Evidence came from the configuration that will be built, or differences were assessed.\n4. Every qualification failure is closed, with its fix in the design.\n5. Every changed verification method is approved.\n6. Hazard controls are verified.\n7. Maintainability is shown against its requirements.\n8. Open items have owners, plans and dates.\n\n## Finding severity at the SVR\n\n| Severity | Meaning | Must close |\n| Critical | A requirement not met and no waiver, or a safety control not verified | Before the SVR finishes |\n| Major | A closure cannot be audited, or covers only part of the requirement | Before the PRR |\n| Minor | Citation format or records | Before production |",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "svr-exit"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A safety control has no verification evidence. What severity?",
+        "choices": [
+          "Critical",
+          "Minor",
+          "Major"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Safety controls must be verified before the SVR finishes."
+      },
+      {
+        "id": "q2",
+        "prompt": "A closure covers only part of its requirement. What severity?",
+        "choices": [
+          "Minor",
+          "Major",
+          "None"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It must close before production readiness."
+      },
+      {
+        "id": "q3",
+        "prompt": "What does the SVR decide?",
+        "choices": [
+          "Whether to start testing",
+          "Whether to write requirements",
+          "Whether the system is ready to be built for production"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Testing is done; production is next."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SVR lesson 13",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, entrance and exit criteria",
+        "quote": false
+      }
+    ]
+  }
+}

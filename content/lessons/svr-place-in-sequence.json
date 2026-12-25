@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "svr-place-in-sequence",
+  "title": "Where the SVR and FCA sit",
+  "group": "SVR",
+  "order": 2,
+  "minutes": 5,
+  "concepts": [
+    "setr-sequence"
+  ],
+  "body": "The SVR and FCA come after formal testing and before the Production Readiness Review (PRR).\n\n| Review | Column added to the matrix | What it holds |\n| SRR and SFR | Requirement, parent, method | What it must do and how it will be checked |\n| PDR | Design element | Which part of the design meets it |\n| CDR | Detail | Where in the drawings and code |\n| TRR | Test procedure | Which step checks it |\n| SVR and FCA | Evidence | The record that closes it |\n| PRR and PCA | As built | The production item that carries it |\n\n## Between the TRR and the SVR\n\nFormal tests run and are watched. Failures go through the review board. Fixes are made and retested. Analyses, demonstrations and inspections are finished. Reports are written and approved.\n\n> note: The shared review list in PKM keeps the SVR, the PRR and the PCA as separate events. Some programs hold the FCA on its own. Your plan decides.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "svr-place-in-sequence"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What column does the SVR add to the matrix?",
+        "choices": [
+          "Evidence",
+          "Detail",
+          "Test procedure"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The record that closes each requirement."
+      },
+      {
+        "id": "q2",
+        "prompt": "What does the SVR convene on?",
+        "choices": [
+          "Raw data",
+          "Approved reports, not raw test runs",
+          "Promises"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Reports are the evidence that can be checked."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which review comes after the SVR?",
+        "choices": [
+          "The CDR",
+          "The TRR",
+          "The PRR, with the physical audit"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Production readiness and the physical audit."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SVR lesson 2",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, entrance and exit criteria",
+        "quote": false
+      }
+    ]
+  }
+}

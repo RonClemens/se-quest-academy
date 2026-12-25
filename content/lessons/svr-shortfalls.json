@@ -1,0 +1,73 @@
+{
+  "kind": "lesson",
+  "id": "svr-shortfalls",
+  "title": "Failures, waivers and deviations",
+  "group": "SVR",
+  "order": 7,
+  "minutes": 7,
+  "concepts": [
+    "verification-evidence"
+  ],
+  "body": "## A failure is closed when\n\n- its root cause is found;\n- the fix is in the design (drawings, code, procedures), not only on the test article;\n- a retest shows the fix works and broke nothing else.\n\n> warn: A failure followed by a pass, with no cause found, is not closed. The fault is still in the product.\n\n## Deviation or waiver\n\n| | Deviation | Waiver |\n| When | Before the item is built | After it is built and does not meet a requirement |\n| Says | Build this differently from the documents | Accept this item as it is |\n| At the SVR | Listed, so the evidence's configuration is known | Submitted for every result outside a requirement |\n\n> bad: Speed accuracy measured 1.2% against 1%. Marked PASS, \"close enough\".\n\n> good: Speed accuracy measured 1.2% on serial 002. Failure record opened, cause found, fix planned for production. Waiver submitted for serial 002 only.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "svr-shortfalls"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A result is slightly outside the requirement. What should happen?",
+        "choices": [
+          "Record it, find the cause, and submit a waiver",
+          "Mark it pass",
+          "Delete it"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Never a quiet pass."
+      },
+      {
+        "id": "q2",
+        "prompt": "A failure was fixed on the test unit only. Is it closed?",
+        "choices": [
+          "Yes",
+          "No, the fix must reach the drawings or code",
+          "Only for software"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Otherwise production builds the old design."
+      },
+      {
+        "id": "q3",
+        "prompt": "When is a deviation used?",
+        "choices": [
+          "After it fails",
+          "Never",
+          "Before the item is built"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "A waiver is used after."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SVR lesson 7"
+  }
+}

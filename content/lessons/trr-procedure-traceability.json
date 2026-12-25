@@ -1,0 +1,73 @@
+{
+  "kind": "lesson",
+  "id": "trr-procedure-traceability",
+  "title": "Trace every requirement to a step",
+  "group": "TRR",
+  "order": 8,
+  "minutes": 6,
+  "concepts": [
+    "requirements-traceability"
+  ],
+  "body": "At the TRR, the traceability matrix gains the **test procedure** column: the step that will check each requirement whose method is test.\n\n| Requirement | Detail | Test procedure | Status |\n| Stop the motor above the speed limit | Overspeed Trip sheet 2 | Trip procedure, step 6 | Ready |\n| Hold speed within 1% | Drive Control speed loop | Speed procedure, step 3 | Ready |\n| Record every reading with a time | Data Recording, record unit | Recording procedure, step 4 | Ready |\n| Fold back power on a short | Power board sheet 2 | TBD | Not ready |\n\n## Read it both ways\n\n- **Down:** every test requirement has a step that really exercises it.\n- **Up:** a step that checks no requirement is either a missing requirement or wasted time.\n- **Other methods:** demonstrations, inspections and analyses are planned too.\n\n> warn: A TBD in the test procedure column at the TRR is a finding. If that requirement is due in this test phase, it is a critical one.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "trr-procedure-traceability"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A requirement due for testing has TBD in the test procedure column. What is it?",
+        "choices": [
+          "A finding, critical if due in this phase",
+          "Fine",
+          "A note for later"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Testing would start knowing a requirement cannot be checked."
+      },
+      {
+        "id": "q2",
+        "prompt": "A step checks no requirement. What could it mean?",
+        "choices": [
+          "Nothing",
+          "A missing requirement, or wasted test time",
+          "The step is the best one"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Read the matrix upward too."
+      },
+      {
+        "id": "q3",
+        "prompt": "Requirements checked by inspection: do they matter at the TRR?",
+        "choices": [
+          "No",
+          "Only for software",
+          "Yes, their events must be planned too"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Every method needs a planned event."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/TRR lesson 9"
+  }
+}

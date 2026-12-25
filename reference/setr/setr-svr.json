@@ -1,0 +1,46 @@
+{
+  "kind": "setr-event",
+  "id": "setr-svr",
+  "purpose": "Confirm the built system meets every requirement, with evidence, and audit each configuration item's verified performance against its specification (the Functional Configuration Audit).",
+  "keyQuestions": [
+    "Does every requirement have a closure that cites a record someone can open?",
+    "Does the evidence cover the whole requirement, on the configuration that will be built?",
+    "Were failures closed through the failure process, and fixes put into the design?",
+    "Were changed verification methods and non-conformances approved?",
+    "Was maintainability shown on real hardware?"
+  ],
+  "entryCriteria": [
+    "Test reports for every verification event are issued",
+    "Analyses, demonstrations and inspections are complete",
+    "Failures are analysed and closed, or carried with a plan",
+    "Waivers and deviations are submitted",
+    "Evidence is indexed so any requirement can be opened quickly"
+  ],
+  "exitCriteria": [
+    "Every requirement is closed with evidence, or by an approved waiver",
+    "The audit record is signed for every configuration item",
+    "Hazard controls are verified",
+    "Open items have owners, plans and dates",
+    "The system is ready to be built for production"
+  ],
+  "artifacts": [
+    "Software test report (final)",
+    "Failure summary and analysis report (final)",
+    "Functional Configuration Audit record",
+    "Traceability matrix with the evidence column",
+    "Waivers and deviations",
+    "Maintainability demonstration records"
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "Original wording. Topics compared with SETR_Trng/SVR; no TRM text copied",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, entrance and exit criteria",
+        "quote": false
+      }
+    ]
+  }
+}

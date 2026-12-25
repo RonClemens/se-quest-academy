@@ -1,0 +1,47 @@
+{
+  "kind": "setr-event",
+  "id": "setr-trr",
+  "purpose": "Confirm that procedures, test articles, test equipment, the facility and the people are all ready, so formal test runs produce evidence that counts.",
+  "keyQuestions": [
+    "Has every procedure been dry-run on the real article?",
+    "Is the article on the bench the design we mean to verify, with its software version known?",
+    "Is every instrument calibrated, accurate enough, and like the one the field will use?",
+    "Are test hazards controlled, and does everyone know who can stop a test?",
+    "Is failure reporting running before the first formal run?"
+  ],
+  "entryCriteria": [
+    "CDR findings that affect testing are closed",
+    "Test procedures are final, traced and dry-run",
+    "Test articles are built to released drawings, with differences approved",
+    "Test equipment is calibrated through the test window",
+    "Test safety is planned and failure reporting is running"
+  ],
+  "exitCriteria": [
+    "Every requirement due for test has a procedure step that checks it",
+    "Articles and equipment are identified and under control",
+    "Test hazards are controlled",
+    "All critical findings are closed",
+    "The board agrees formal testing can start"
+  ],
+  "artifacts": [
+    "Software test descriptions (final)",
+    "Software version description (draft)",
+    "Failure summary and analysis report (draft)",
+    "Dry-run records",
+    "Calibration records",
+    "Article difference list",
+    "Test safety plan"
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "Original wording. Topics compared with SETR_Trng/TRR; no TRM text copied",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, entrance and exit criteria",
+        "quote": false
+      }
+    ]
+  }
+}

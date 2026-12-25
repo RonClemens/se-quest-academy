@@ -1,0 +1,140 @@
+{
+  "kind": "exercise",
+  "id": "rate-a-procedure-step",
+  "title": "Rate this procedure step",
+  "mode": "rate-items",
+  "setrEvent": "setr-trr",
+  "scenario": "These are steps from the Pump Test Stand's qualification procedures. Rate each one on four questions.",
+  "criteria": [
+    {
+      "id": "traced",
+      "label": "Traced to a requirement",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "executable",
+      "label": "Anyone trained could run it",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "measurable",
+      "label": "Clear pass or fail, measured well",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "safe",
+      "label": "Controlled and safe",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "trip-step",
+      "text": "Trip procedure step 6. Stand serial 002, software per version description 1.4. Command 110% speed. Measure time to motor power off with timer TM-2 (in date). PASS: 20 ms or less. Checks the overspeed requirement. STOP if power is still on at 115%.",
+      "expert": {
+        "traced": "Yes",
+        "executable": "Yes",
+        "measurable": "Yes",
+        "safe": "Yes"
+      },
+      "rationale": "A strong step. Use it as your model.",
+      "why": {
+        "traced": "It names its requirement.",
+        "executable": "Article, version, action and tool are all given.",
+        "measurable": "A value, a tolerance and a calibrated timer.",
+        "safe": "It has a stop condition at the hazard."
+      }
+    },
+    {
+      "id": "fault-step",
+      "text": "Fault procedure step 3. Inject a sensor fault and check that the motor stops promptly.",
+      "expert": {
+        "traced": "Partial",
+        "executable": "No",
+        "measurable": "No",
+        "safe": "No"
+      },
+      "rationale": "Not ready to run.",
+      "why": {
+        "traced": "A requirement is implied but not named.",
+        "executable": "Which fault, how injected, at what speed?",
+        "measurable": "\"Promptly\" is not a value.",
+        "safe": "Injecting faults at speed is a hazard; there is no control or stop."
+      }
+    },
+    {
+      "id": "record-step",
+      "text": "Recording procedure step 4. Run the standard test. Check the record has every reading with a time, in the customer's format, rev C. Checks the recording requirement.",
+      "expert": {
+        "traced": "Yes",
+        "executable": "Yes",
+        "measurable": "Partial",
+        "safe": "Yes"
+      },
+      "rationale": "Close. The pass mark could be sharper.",
+      "why": {
+        "traced": "Requirement named.",
+        "executable": "Clear enough to repeat.",
+        "measurable": "\"Every reading\" needs a count or a check method.",
+        "safe": "No hazard in this step."
+      }
+    },
+    {
+      "id": "speed-step",
+      "text": "Speed procedure step 3. Hold 50% speed for 10 minutes. Measure speed with meter SM-1. PASS within 1%. Checks speed accuracy. (SM-1 uncertainty: 0.5%.)",
+      "expert": {
+        "traced": "Yes",
+        "executable": "Yes",
+        "measurable": "No",
+        "safe": "Yes"
+      },
+      "rationale": "The meter is not good enough.",
+      "why": {
+        "traced": "Requirement named.",
+        "executable": "Clear and repeatable.",
+        "measurable": "A ratio of 2 to 1 is too low. Change the meter or tighten the pass mark.",
+        "safe": "No special hazard."
+      }
+    },
+    {
+      "id": "adapter-step",
+      "text": "Calibration demo step 1. A technician calibrates the Sensor Unit in place using the field adapter, without removing other units. Time it. PASS: 30 minutes or less. Checks the calibration requirement.",
+      "expert": {
+        "traced": "Yes",
+        "executable": "Yes",
+        "measurable": "Yes",
+        "safe": "Yes"
+      },
+      "rationale": "Good. This step is the service check at the TRR.",
+      "why": {
+        "traced": "Requirement named.",
+        "executable": "A technician can follow it.",
+        "measurable": "A timed pass mark.",
+        "safe": "No hazard, and it uses the field's adapter."
+      }
+    }
+  ],
+  "xp": 60,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/TRR quiz (six steps, four criteria), rewritten with five fictional steps"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-hidden-waiver",
+  "title": "Boss: Close enough",
+  "mode": "knockout",
+  "setrEvent": "setr-svr",
+  "scenario": "Speed accuracy measured 1.2% against a 1% requirement. The row says PASS, \"acceptable\".",
+  "failureMode": {
+    "name": "Waiver hidden as a pass",
+    "whyItFails": "A known shortfall enters the product unrecorded. It becomes a dispute later.",
+    "fix": "Open a failure record and submit a waiver for the affected serials."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SVR failure mode KO-6, new fictional scenario"
+  }
+}

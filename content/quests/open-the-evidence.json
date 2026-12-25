@@ -1,0 +1,39 @@
+{
+  "kind": "quest",
+  "id": "open-the-evidence",
+  "title": "Open the evidence",
+  "starter": false,
+  "region": "setr-svr",
+  "why": "Learn to tell a closure you can trust from one that only looks closed.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn the verification chain.",
+      "ref": "svr-verification-chain"
+    },
+    {
+      "type": "exercise",
+      "text": "Rate five closures.",
+      "ref": "rate-a-verification-closure"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the old build.",
+      "ref": "ko-wrong-configuration"
+    },
+    {
+      "type": "reflect",
+      "text": "Pick one closed requirement on your own program. Could you open its evidence in a minute?"
+    }
+  ],
+  "opensUp": [
+    "svr-fca"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "kind": "lesson",
+  "id": "svr-intro",
+  "title": "What the SVR and FCA are for",
+  "group": "SVR",
+  "order": 1,
+  "minutes": 6,
+  "concepts": [
+    "verification-evidence",
+    "configuration-audit"
+  ],
+  "body": "The System Verification Review (SVR) asks: **does the built system meet every requirement, with evidence?**\n\nIt is usually held with the **Functional Configuration Audit (FCA)**, which asks the same of each part, one at a time.\n\n| | FCA | SVR |\n| Scope | One configuration item at a time | The whole system |\n| Asks | Does this item's verified performance meet its specification? | Does the system meet every requirement? Is it ready for production? |\n| Looks at | The evidence behind each requirement, opened and checked | Audit results, system evidence, open items, risks |\n| Produces | A signed audit record per item | A decision to move toward production |\n\n## Function first, then build\n\nThe FCA checks what an item **does**. The Physical Configuration Audit, at the next review, checks what it **is** against its drawings.\n\n> warn: \"98% verified\" tells the board nothing about whether each closure can be trusted. This course is about that.",
+  "guidance": {
+    "topic": "How to run technical reviews",
+    "options": [
+      {
+        "name": "NAVSEA Technical Review Manual (TRM)",
+        "useWhen": "Navy ship and combat system work"
+      },
+      {
+        "name": "IEEE 15288.2, Technical Reviews and Audits on Defense Programs",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It tailors the guide the contract names"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "svr-intro"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does the FCA check?",
+        "choices": [
+          "An item's verified performance against its specification",
+          "The drawings against the built item",
+          "The budget"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The physical audit checks the drawings later."
+      },
+      {
+        "id": "q2",
+        "prompt": "What is the scope of the SVR?",
+        "choices": [
+          "One part",
+          "The whole system",
+          "Only software"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The FCA goes part by part; the SVR looks at the whole."
+      },
+      {
+        "id": "q3",
+        "prompt": "A slide says 98% of requirements are verified. Is that enough?",
+        "choices": [
+          "Yes",
+          "Only if it is 100%",
+          "No, each closure must be checked"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "A percentage hides closures that do not hold up."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SVR lesson 1, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, entrance and exit criteria",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "kind": "lesson",
+  "id": "svr-summary",
+  "title": "SVR and FCA in five points",
+  "group": "SVR",
+  "order": 11,
+  "minutes": 4,
+  "concepts": [
+    "verification-evidence"
+  ],
+  "body": "1. **Every requirement closed with evidence:** a record someone can open, or an approved waiver.\n2. **Walk the chain:** requirement, method, event, evidence, closure.\n3. **The FCA opens records,** sampled by risk, by a team independent of the designers.\n4. **Shortfalls go through the process:** failure records, approved method changes, waivers. Never a quiet pass.\n5. **Maintainability is shown,** not only predicted.\n\n## Next\n\nProduction processes are proven, specifications and the software version become final, and production items are built. The Physical Configuration Audit then checks a built item against its drawings, and the product baseline is set.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "svr-summary"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does the physical audit check?",
+        "choices": [
+          "A built item against its drawings",
+          "Test evidence",
+          "Requirements"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Function was checked at the FCA."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which is NOT an SVR point?",
+        "choices": [
+          "Close every requirement with evidence",
+          "Dry-run every procedure",
+          "Show maintainability"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Dry runs belong to the TRR."
+      },
+      {
+        "id": "q3",
+        "prompt": "A result outside a requirement should become...",
+        "choices": [
+          "A quiet pass",
+          "Nothing",
+          "A failure record and a waiver request"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Shortfalls go through the process."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SVR lesson 14"
+  }
+}
