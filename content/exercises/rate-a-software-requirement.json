@@ -3,7 +3,7 @@
   "id": "rate-a-software-requirement",
   "title": "Rate this software requirement",
   "mode": "rate-items",
-  "setrEvent": "ssr",
+  "setrEvent": "setr-ssr",
   "criteria": [
     { "id": "testable", "label": "Can it be tested?" },
     { "id": "no-design", "label": "Is it free of design choices?" }

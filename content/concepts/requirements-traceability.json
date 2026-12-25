@@ -4,7 +4,7 @@
   "title": "Trace every requirement up and down",
   "summary": "Each requirement points up to the one it came from and down to what satisfies it and how it will be checked. A gap in that chain is a finding at a review.",
   "area": "data-process-risk",
-  "setrEvents": ["srr", "sfr", "ssr", "pdr"],
+  "setrEvents": ["setr-srr", "setr-sfr", "setr-ssr", "setr-pdr"],
   "pkm": [
     { "entity": "Requirement", "field": "parentRequirementId" },
     { "entity": "VerificationEvent" }

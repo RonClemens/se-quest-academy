@@ -1,0 +1,165 @@
+{
+  "vendor": {
+    "source": "https://raw.githubusercontent.com/RonClemens/udm-exchange/main/pkm/data/setr-events.json",
+    "sourceRepo": "RonClemens/udm-exchange",
+    "vendoredVersion": "0.25.0",
+    "imported": "2026-12-25",
+    "pendingMerge": "claude/amazing-wright-055fbd in udm-exchange; the source URL does not resolve until that branch is merged to main",
+    "note": "Vendored per Architecture Guidance section 8. Do not hand-edit. Route any gap back upstream to udm-exchange."
+  },
+  "meta": {
+    "entity": "Milestone.event (milestoneType: SETR)",
+    "pkmEntityModelVersion": "0.25.0",
+    "description": "Canonical starting taxonomy of SETR event vocabulary for PKM Entity Model section 2's Milestone entity when milestoneType is SETR. Apps vendor a pinned copy of this file (Architecture Guidance section 8) rather than hand-maintaining their own list. isDefault:true entries are the standard starting set; a program tailors by adding, dropping or reordering events locally without editing this file. Structure and names only: no entry holds criteria, artifacts or guidance text, which are methodology content, not PKM.",
+    "evidenceNote": "Assembled from four repositories that each hold their own list, and they disagree. isDefault:true marks exactly the eight events SE Workbench actually implements as Milestone.event (MK--710-SSR-SysEng-Story client/src/types/index.ts MILESTONE_EVENTS): real implementation evidence. The other four events are documented elsewhere but not implemented in any app: ASR (SETR_Trng landing page; Workbench CDRL Path data model), SIR (SoYouWantSETRs only), PCA (SoYouWantSETRs, SETR_Trng, CDRL Path data model), ISR (CDRL Path data model only). Their isDefault:false is a structural opinion, not a finding that they are optional in doctrine; PCA in particular appears in three of four sources and is an open question (PKM Entity Model section 5 item 17). `sequence` is a typical order, not a requirement. PRR and PCA share a value because the sources disagree on their order (section 5 item 17). aafPhase comes from one app (CDRL Path data model) and is not a NAVSEA TRM statement. No SETR-to-Baseline establishment mapping is included: the sources disagree (section 5 item 17) and Baseline.establishedAtMilestoneId is instance data.",
+    "sources": [
+      {
+        "repo": "RonClemens/MK--710-SSR-SysEng-Story",
+        "path": "client/src/types/index.ts",
+        "gives": "8 implemented Milestone.event values"
+      },
+      {
+        "repo": "RonClemens/MK--710-SSR-SysEng-Story",
+        "path": "docs/cdrl-path/cdrl-did-data-model.json",
+        "gives": "lifecycle_lanes.setr_events: ASR, SRR, SFR, SSR, PDR, CDR, TRR, SVR_FCA, PRR, PCA, ISR with AAF phase"
+      },
+      {
+        "repo": "RonClemens/SoYouWantSETRs",
+        "path": "app.js",
+        "gives": "10 events incl. SIR and PCA; PCA ordered before PRR"
+      },
+      {
+        "repo": "RonClemens/SETR_Trng",
+        "path": "index.html",
+        "gives": "landing page lists ASR, SRR, SFR, SSR, PDR, CDR, TRR, SVR/FCA, PCA, PRR"
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": "setr-asr",
+      "abbr": "ASR",
+      "name": "Alternative Systems Review",
+      "aliases": [],
+      "sequence": 1,
+      "isDefault": false,
+      "aafPhase": "msa",
+      "notes": null
+    },
+    {
+      "id": "setr-srr",
+      "abbr": "SRR",
+      "name": "System Requirements Review",
+      "aliases": [],
+      "sequence": 2,
+      "isDefault": true,
+      "aafPhase": "tmrr",
+      "notes": null
+    },
+    {
+      "id": "setr-sfr",
+      "abbr": "SFR",
+      "name": "System Functional Review",
+      "aliases": [],
+      "sequence": 3,
+      "isDefault": true,
+      "aafPhase": "tmrr",
+      "notes": null
+    },
+    {
+      "id": "setr-ssr",
+      "abbr": "SSR",
+      "name": "Software Specification Review",
+      "aliases": [],
+      "sequence": 4,
+      "isDefault": true,
+      "aafPhase": "tmrr",
+      "notes": "Name confirmed by this program's Lead Systems Engineer (Workbench setrGuidance.ts). CDRL Path data model describes it as a NAVAIR software-intensive supplement not named in NAVSEA's generic SETR handbook, so whether a given program invokes it depends on its SEP."
+    },
+    {
+      "id": "setr-pdr",
+      "abbr": "PDR",
+      "name": "Preliminary Design Review",
+      "aliases": [],
+      "sequence": 5,
+      "isDefault": true,
+      "aafPhase": "emd",
+      "notes": null
+    },
+    {
+      "id": "setr-cdr",
+      "abbr": "CDR",
+      "name": "Critical Design Review",
+      "aliases": [],
+      "sequence": 6,
+      "isDefault": true,
+      "aafPhase": "emd",
+      "notes": null
+    },
+    {
+      "id": "setr-sir",
+      "abbr": "SIR",
+      "name": "System Integration Review",
+      "aliases": [],
+      "sequence": 7,
+      "isDefault": false,
+      "aafPhase": null,
+      "notes": "Appears in one source (SoYouWantSETRs), between CDR and TRR."
+    },
+    {
+      "id": "setr-trr",
+      "abbr": "TRR",
+      "name": "Test Readiness Review",
+      "aliases": [],
+      "sequence": 8,
+      "isDefault": true,
+      "aafPhase": "emd",
+      "notes": null
+    },
+    {
+      "id": "setr-svr",
+      "abbr": "SVR",
+      "name": "System Verification Review",
+      "aliases": [
+        "SVR/FCA",
+        "SVR_FCA",
+        "FCA",
+        "Functional Configuration Audit"
+      ],
+      "sequence": 9,
+      "isDefault": true,
+      "aafPhase": "emd",
+      "notes": "Sources name the same event differently: Workbench Milestone.event 'SVR'; CDRL Path 'SVR_FCA'; SoYouWantSETRs primary name 'Functional Configuration Audit' with SVR as alternate. Treated here as one event with aliases. Confirm that merge is right (section 5 item 17)."
+    },
+    {
+      "id": "setr-prr",
+      "abbr": "PRR",
+      "name": "Production Readiness Review",
+      "aliases": [],
+      "sequence": 10,
+      "isDefault": true,
+      "aafPhase": "pd",
+      "notes": "Sources disagree on PRR versus PCA order."
+    },
+    {
+      "id": "setr-pca",
+      "abbr": "PCA",
+      "name": "Physical Configuration Audit",
+      "aliases": [],
+      "sequence": 10,
+      "isDefault": false,
+      "aafPhase": "pd",
+      "notes": "Sources disagree on PRR versus PCA order. Not implemented as Milestone.event in Workbench."
+    },
+    {
+      "id": "setr-isr",
+      "abbr": "ISR",
+      "name": "In-Service Review",
+      "aliases": [],
+      "sequence": 11,
+      "isDefault": false,
+      "aafPhase": "os",
+      "notes": "Appears in one source (CDRL Path data model); outside its ring layout."
+    }
+  ]
+}

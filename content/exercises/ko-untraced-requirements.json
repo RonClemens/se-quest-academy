@@ -3,7 +3,7 @@
   "id": "ko-untraced-requirements",
   "title": "Boss: the orphan requirements",
   "mode": "knockout",
-  "setrEvent": "ssr",
+  "setrEvent": "setr-ssr",
   "scenario": "A review package lists software requirements, but several have no parent in the system specification and no verification method.",
   "failureMode": {
     "name": "Untraced requirements",

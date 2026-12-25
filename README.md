@@ -17,7 +17,22 @@ A quest-based systems engineering training program. DRAFT: this is the phase 1 s
 | Synthetic demo data | `mock-data/` | Yes |
 | Program-specific facts (PDKM overlay) | `overlay/` (git-ignored) | **No, never committed** |
 
+Layout: `engine/` (pure logic, no DOM), `app/` (the page), `tools/` (build, validate, boundary check, SCORM packager), `tests/`.
+
 See `docs/ARCHITECTURE.md`, and `docs/PKM-PDKM-FINDINGS.md` for what the Workbench read turned up.
+
+## Build, test, package
+
+```
+npm install
+npm run check                                   # validate content, unit tests, boundary check
+npm run build                                   # writes dist/ (static files)
+NODE_PATH=/opt/node22/lib/node_modules node tests/browser-smoke.mjs   # headless Chromium, needs dist/
+node tools/package-scorm.mjs --version 1.2      # or 2004; writes packages/*.zip
+node tools/install-hooks.sh                     # pre-push: check
+```
+
+The page works from any static file server. Open `dist/index.html` through a server, not `file://`, because the module scripts need one. The SCORM packages are verified here only for ZIP integrity and well-formed XML. They have **not** been tried in Moodle.
 
 ## Check the content
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Validates every content document against schema/content.schema.json and checks cross-references.
 // Usage: node tools/validate-content.mjs
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { join, extname } from "node:path";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
@@ -25,7 +25,7 @@ function* walk(dir) {
   for (const n of readdirSync(dir)) {
     const p = join(dir, n);
     if (statSync(p).isDirectory()) yield* walk(p);
-    else if (extname(p) === ".json") yield p;
+    else if (extname(p) === ".json" && !n.startsWith("_")) yield p;
   }
 }
 
@@ -73,5 +73,27 @@ for (const { f, d } of docs) {
   // classification guard: nothing under content/ or reference/ may be overlay-only
   if (d.meta?.classification === "overlay-only" && !f.startsWith("mock-data")) { bad++; console.error(`overlay-only document outside mock-data: ${f}`); }
 }
+// Vendored PKM SETR event ids
+const pkmEvents = new Set(JSON.parse(readFileSync("data-schema/vendored/pkm/setr-events.json", "utf8")).events.map(e => e.id));
+for (const { d } of docs) {
+  if (d.kind === "setr-event" && !pkmEvents.has(d.id)) { bad++; console.error(`setr-event ${d.id} is not in the vendored PKM setr-events.json`); }
+  for (const e of d.setrEvents ?? []) if (!pkmEvents.has(e)) { bad++; console.error(`unknown PKM SETR event ${e} in ${d.id}`); }
+  if (d.kind === "exercise" && d.setrEvent && !pkmEvents.has(d.setrEvent)) { bad++; console.error(`unknown PKM SETR event ${d.setrEvent} in exercise ${d.id}`); }
+}
+
+// Append-only slot registry (content/_slots.json): a stable index per content id, used to keep saved
+// progress small enough for SCORM 1.2 suspend_data. Ids are only ever appended, never reordered or reused.
+const slotsPath = "content/_slots.json";
+const slots = existsSync(slotsPath) ? JSON.parse(readFileSync(slotsPath, "utf8")) : [];
+if (new Set(slots).size !== slots.length) { bad++; console.error("duplicate id in content/_slots.json"); }
+const trackable = docs.filter(x => ["concept", "lesson", "quest", "exercise", "track"].includes(x.d.kind)).map(x => x.d.id);
+const missing = trackable.filter(id => !slots.includes(id));
+if (missing.length) {
+  if (process.argv.includes("--update-slots")) {
+    writeFileSync(slotsPath, JSON.stringify([...slots, ...missing], null, 2) + "\n");
+    console.log(`appended ${missing.length} slot(s): ${missing.join(", ")}`);
+  } else { bad++; console.error(`ids missing from ${slotsPath} (run: node tools/validate-content.mjs --update-slots): ${missing.join(", ")}`); }
+}
+
 console.log(bad ? `${bad} problem(s)` : `OK: ${docs.length} documents valid`);
 process.exit(bad ? 1 : 0);

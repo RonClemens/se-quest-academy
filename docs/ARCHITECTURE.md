@@ -26,7 +26,12 @@ Content references PKM entities by **name only** (`pkm: [{ entity: "Milestone" }
 - Public text may contain tokens such as `{{pdkm:Role.LSE.name|the Lead Systems Engineer}}`. With no overlay, the fallback shows. With an overlay, the program's value shows. Public text is always readable on its own.
 - An overlay is one JSON document (`kind: overlay`) plus optional overlay-only content. It is loaded at deploy time and is never committed (`.gitignore` blocks `/overlay/`, `/private/`, `*.overlay.json`).
 - Verbatim text from government documents (NAVSEA TRM, DIDs) needs a distribution check by a person before it is marked public (`meta.reviewed`). An AI session does not attest this.
-- To do in phase 1: a boundary check like `ipb_viz` `tools/boundary-check.mjs`, run in CI and as a git hook, and a strict Content-Security-Policy with no outside hosts.
+- `tools/boundary-check.mjs` enforces this (rules B1 to B7: private paths, binary files, classification, unreviewed verbatim text, outside URLs, the page CSP, tokens without fallback). It never prints the text it matched. It runs in CI and as a pre-push hook (`tools/install-hooks.sh`).
+- `app/index.html` sets `connect-src 'none'` and allows no outside host, so the page cannot send data anywhere. A loaded overlay is held in memory for that tab and is never written to storage.
+
+## 3a. SETR list
+
+The SETR event vocabulary (names, abbreviations, aliases, typical order, default or not) is owned by PKM: `pkm/data/setr-events.json` in `udm-exchange` (PKM v0.25.0). This repo vendors a pinned copy under `data-schema/vendored/pkm/` and the validator checks that every `setrEvents` id in content exists there. The teaching text for each event lives here, under `reference/setr/`, keyed by the PKM id.
 
 ## 4. Content model
 
@@ -44,6 +49,8 @@ Documents (see `schema/content.schema.json`):
 
 Rules carried over from `ipb_viz`: nothing is locked (the UI says "Best after"), `buildsOn` has no cycles, and a test fails when the catalog names something that does not exist.
 
+Saved progress uses an append-only slot registry (`content/_slots.json`) so a long course fits in a SCORM 1.2 `suspend_data` string (about 4 KB). Ids are only ever appended. The validator fails if a content id has no slot (`--update-slots` appends it).
+
 ## 5. Arena link to the Workbench
 
 A concept can carry an `arena` task: Workbench page, a starter pack (`baseline-a-quickstart`, `fully-populated-example`), plain instructions, and optional declarative `verify` checks. A learner could export their Workbench data and upload it for the checks to run in the browser. This is a design idea only. I have not confirmed the Workbench export format is stable enough to check against.
@@ -57,7 +64,7 @@ A concept can carry an `arena` task: Workbench page, a starter pack (`baseline-a
 
 ## 7. Phases
 
-1. Foundation: this skeleton, schema, boundary check, minimal engine, first SCORM package, one SETR_Trng course (SSR) migrated end to end.
+1. Foundation. Done so far: skeleton, schema, boundary check, CI, minimal engine (XP, levels, starter quests, tracks, badges, daily challenges, streaks, rate-items and knockout exercises), browser and SCORM storage, SCORM 1.2 and 2004 packager, headless-browser smoke test. Still to do: migrate one SETR_Trng course (SSR) end to end, and test the package in Moodle.
 2. Content migration: other SETR courses, SoYouWantSETRs reference data, durable IPPD concepts, first track and capstone.
 3. Arena integration with the Workbench.
 4. LMS testing, remaining tracks, daily challenges, level card, optional ipb_viz side quest.

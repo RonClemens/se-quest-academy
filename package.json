@@ -5,7 +5,11 @@
   "type": "module",
   "description": "Quest-based systems engineering training: public engine and PKM-based curriculum; program-specific PDKM overlays stay private.",
   "scripts": {
-    "validate": "node tools/validate-content.mjs"
+    "validate": "node tools/validate-content.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node tools/build.mjs",
+    "boundary": "node tools/boundary-check.mjs",
+    "check": "npm run validate && npm run test && npm run boundary"
   },
   "devDependencies": {
     "ajv": "^8.17.1",
