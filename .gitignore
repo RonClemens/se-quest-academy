@@ -1,0 +1,8 @@
+node_modules/
+dist/
+packages/
+# Private, program-specific (PDKM) overlays are never committed. See docs/ARCHITECTURE.md section 3.
+/overlay/
+/private/
+*.overlay.json
+!mock-data/overlay/*.overlay.json

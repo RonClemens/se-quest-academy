@@ -1,0 +1,15 @@
+{
+  "kind": "exercise",
+  "id": "ko-untraced-requirements",
+  "title": "Boss: the orphan requirements",
+  "mode": "knockout",
+  "setrEvent": "ssr",
+  "scenario": "A review package lists software requirements, but several have no parent in the system specification and no verification method.",
+  "failureMode": {
+    "name": "Untraced requirements",
+    "whyItFails": "Nobody can show why the requirement exists or how it will be proven, so the review cannot close it.",
+    "fix": "Trace each one to a parent, or remove it. Give each a verification method."
+  },
+  "xp": 50,
+  "meta": { "classification": "public", "contentVersion": "0.1.0", "origin": "SYNTHETIC EXAMPLE (pattern from SETR_Trng KO-n failure modes)" }
+}

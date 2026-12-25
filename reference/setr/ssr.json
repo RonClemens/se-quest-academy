@@ -1,0 +1,16 @@
+{
+  "kind": "setr-event",
+  "id": "ssr",
+  "abbr": "SSR",
+  "name": "Software Specification Review",
+  "order": 4,
+  "phase": "B",
+  "purpose": "Confirm the software requirements are complete, testable and traced before deeper software design.",
+  "keyQuestions": ["Does every software requirement trace to a system requirement?"],
+  "baselines": { "fb": "active", "ab": "establishing", "pb": "pending" },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "origin": "SYNTHETIC EXAMPLE. Real data comes from SoYouWantSETRs app.js EVENTS after a verbatim-text distribution check."
+  }
+}

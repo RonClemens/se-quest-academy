@@ -1,0 +1,16 @@
+{
+  "kind": "quest",
+  "id": "find-your-way",
+  "title": "Find your way",
+  "starter": true,
+  "region": "foundations",
+  "why": "Learn where things live first. Everything else on the map builds on it.",
+  "steps": [
+    { "type": "read", "text": "Open the world map and find the review gates in order." },
+    { "type": "reflect", "text": "Pick the gate you work closest to." },
+    { "type": "arena", "text": "Open the Workbench and find its milestone list.", "ref": "ssr-purpose" }
+  ],
+  "opensUp": ["requirements-traceability", "ssr-purpose"],
+  "xp": 20,
+  "meta": { "classification": "public", "contentVersion": "0.1.0", "origin": "SYNTHETIC EXAMPLE" }
+}

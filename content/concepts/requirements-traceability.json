@@ -1,0 +1,26 @@
+{
+  "kind": "concept",
+  "id": "requirements-traceability",
+  "title": "Trace every requirement up and down",
+  "summary": "Each requirement points up to the one it came from and down to what satisfies it and how it will be checked. A gap in that chain is a finding at a review.",
+  "area": "data-process-risk",
+  "setrEvents": ["srr", "sfr", "ssr", "pdr"],
+  "pkm": [
+    { "entity": "Requirement", "field": "parentRequirementId" },
+    { "entity": "VerificationEvent" }
+  ],
+  "buildsOn": [],
+  "arena": {
+    "app": "se-workbench",
+    "route": "requirements",
+    "starterPack": "baseline-a-quickstart",
+    "instruction": "Open Requirements. Pick one requirement and follow its parent, the items that satisfy it, and its verification event.",
+    "verify": [
+      { "entity": "Requirement", "assert": "no-orphan-references" }
+    ]
+  },
+  "glossary": [
+    { "term": "RTM", "plain": "Requirements traceability matrix: the table that shows the chain from each requirement to its source, its design, and its test." }
+  ],
+  "meta": { "classification": "public", "contentVersion": "0.1.0", "origin": "SYNTHETIC EXAMPLE" }
+}

@@ -1,0 +1,77 @@
+#!/usr/bin/env node
+// Validates every content document against schema/content.schema.json and checks cross-references.
+// Usage: node tools/validate-content.mjs
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join, extname } from "node:path";
+import Ajv2020 from "ajv/dist/2020.js";
+import addFormats from "ajv-formats";
+
+const schema = JSON.parse(readFileSync("schema/content.schema.json", "utf8"));
+const ajv = new Ajv2020({ allErrors: true, strict: false });
+addFormats(ajv);
+ajv.addSchema(schema);
+const DEF = { concept: "concept", lesson: "lesson", quest: "quest", exercise: "exercise", track: "track", "setr-event": "setrEvent", overlay: "overlay" };
+// Validate against the one definition the document's `kind` names, so errors are readable.
+function validate(d) {
+  const def = DEF[d?.kind];
+  if (!def) { validate.errors = [{ instancePath: "/kind", message: "unknown or missing kind" }]; return false; }
+  const fn = ajv.getSchema(`${schema.$id}#/$defs/${def}`);
+  const ok = fn(d);
+  validate.errors = fn.errors;
+  return ok;
+}
+
+function* walk(dir) {
+  for (const n of readdirSync(dir)) {
+    const p = join(dir, n);
+    if (statSync(p).isDirectory()) yield* walk(p);
+    else if (extname(p) === ".json") yield p;
+  }
+}
+
+const docs = [];
+let bad = 0;
+for (const root of ["content", "reference", "mock-data"]) {
+  for (const f of walk(root)) {
+    const d = JSON.parse(readFileSync(f, "utf8"));
+    if (!validate(d)) {
+      bad++;
+      console.error(`FAIL ${f}`);
+      for (const e of validate.errors) console.error(`  ${e.instancePath || "/"} ${e.message}`);
+    } else docs.push({ f, d });
+  }
+}
+
+// Cross-reference checks
+const ids = new Map();
+for (const { f, d } of docs) {
+  if (d.kind === "overlay") continue;
+  const key = d.id;
+  if (ids.has(key)) { bad++; console.error(`DUPLICATE id ${key}: ${f} and ${ids.get(key)}`); }
+  ids.set(key, f);
+}
+const concepts = new Map(docs.filter(x => x.d.kind === "concept").map(x => [x.d.id, x.d]));
+for (const [id, c] of concepts) {
+  for (const b of c.buildsOn ?? []) if (!concepts.has(b)) { bad++; console.error(`UNKNOWN buildsOn ${b} in concept ${id}`); }
+}
+// buildsOn cycle check
+const state = new Map();
+function visit(id, path) {
+  if (state.get(id) === 2) return;
+  if (state.get(id) === 1) { bad++; console.error(`CYCLE in buildsOn: ${[...path, id].join(" -> ")}`); return; }
+  state.set(id, 1);
+  for (const b of concepts.get(id)?.buildsOn ?? []) if (concepts.has(b)) visit(b, [...path, id]);
+  state.set(id, 2);
+}
+for (const id of concepts.keys()) visit(id, []);
+for (const { f, d } of docs) {
+  if (d.kind === "track") {
+    for (const t of d.tiers) for (const s of t.steps) if (!ids.has(s)) { bad++; console.error(`UNKNOWN step ${s} in track ${d.id}`); }
+  }
+  if (d.kind === "lesson") for (const c of d.concepts) if (!concepts.has(c)) { bad++; console.error(`UNKNOWN concept ${c} in lesson ${d.id}`); }
+  if (d.kind === "quest") for (const o of d.opensUp ?? []) if (!ids.has(o)) { bad++; console.error(`UNKNOWN opensUp ${o} in quest ${d.id}`); }
+  // classification guard: nothing under content/ or reference/ may be overlay-only
+  if (d.meta?.classification === "overlay-only" && !f.startsWith("mock-data")) { bad++; console.error(`overlay-only document outside mock-data: ${f}`); }
+}
+console.log(bad ? `${bad} problem(s)` : `OK: ${docs.length} documents valid`);
+process.exit(bad ? 1 : 0);

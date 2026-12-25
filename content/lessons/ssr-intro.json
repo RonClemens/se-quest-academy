@@ -1,0 +1,30 @@
+{
+  "kind": "lesson",
+  "id": "ssr-intro",
+  "title": "SSR in five minutes",
+  "minutes": 5,
+  "concepts": ["ssr-purpose"],
+  "body": "The SSR sits between the system-level review and the preliminary design review. Its job is to make sure software requirements are good enough to design against.",
+  "steps": [
+    { "type": "read", "text": "Read what the SSR is for and what it must not decide." },
+    { "type": "arena", "text": "Find the SSR gate on the Workbench milestone list.", "ref": "ssr-purpose" },
+    { "type": "check", "text": "Answer the knowledge check.", "ref": "ssr-intro" }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "ssr-q1",
+        "prompt": "Which question is the SSR mainly asking?",
+        "choices": [
+          "Are the software requirements complete, testable and traced?",
+          "Is the hardware ready to build?",
+          "Has the product passed its final audit?"
+        ],
+        "answer": [0],
+        "why": "The SSR is about software requirements, before deeper software design. Hardware readiness and final audits come at other reviews."
+      }
+    ]
+  },
+  "meta": { "classification": "public", "contentVersion": "0.1.0", "origin": "SYNTHETIC EXAMPLE" }
+}

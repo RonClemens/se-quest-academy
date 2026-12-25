@@ -1,0 +1,7 @@
+{
+  "kind": "overlay",
+  "programLabel": "Demo program (synthetic)",
+  "tokens": { "Role.LSE.name": "the Lead Systems Engineer" },
+  "extraContent": [],
+  "meta": { "classification": "overlay-only", "contentVersion": "0.1.0", "origin": "SYNTHETIC EXAMPLE" }
+}

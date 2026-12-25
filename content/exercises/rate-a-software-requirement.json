@@ -1,0 +1,21 @@
+{
+  "kind": "exercise",
+  "id": "rate-a-software-requirement",
+  "title": "Rate this software requirement",
+  "mode": "rate-items",
+  "setrEvent": "ssr",
+  "criteria": [
+    { "id": "testable", "label": "Can it be tested?" },
+    { "id": "no-design", "label": "Is it free of design choices?" }
+  ],
+  "items": [
+    {
+      "id": "item-1",
+      "text": "The software shall respond quickly.",
+      "expert": { "testable": "Fail", "no-design": "Pass" },
+      "rationale": "'Quickly' has no number, so no test can pass or fail it."
+    }
+  ],
+  "xp": 30,
+  "meta": { "classification": "public", "contentVersion": "0.1.0", "origin": "SYNTHETIC EXAMPLE (pattern from SETR_Trng quiz.jsx)" }
+}

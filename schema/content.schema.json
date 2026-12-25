@@ -1,0 +1,342 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seqa:schema:content:0.1.0",
+  "title": "SE Quest Academy content document (DRAFT 0.1.0)",
+  "description": "Every file under content/, reference/ and mock-data/ is one document with a `kind`. Public documents hold PKM-safe, program-agnostic teaching content. Program-specific facts (PDKM) never appear here: they arrive through an overlay (kind: overlay) and are referenced from text as {{pdkm:...}} tokens that always have a generic fallback.",
+  "oneOf": [
+    { "$ref": "#/$defs/concept" },
+    { "$ref": "#/$defs/lesson" },
+    { "$ref": "#/$defs/quest" },
+    { "$ref": "#/$defs/exercise" },
+    { "$ref": "#/$defs/track" },
+    { "$ref": "#/$defs/setrEvent" },
+    { "$ref": "#/$defs/overlay" }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Stable, human-meaningful, never reused (Architecture Guidance section 9 convention 1)."
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Plain language (8th-grade target, as in ipb_viz docs/plain-language.md). May contain {{pdkm:Entity.field|generic fallback}} tokens."
+    },
+    "classification": {
+      "enum": ["public", "overlay-only"],
+      "description": "public = may be committed. overlay-only = only ever exists in a private overlay file."
+    },
+    "pkmEntity": {
+      "enum": [
+        "Program", "Project", "Baseline", "Milestone", "LogicalSubsystem", "ConfigurationItem",
+        "Requirement", "VerificationEvent", "ChecklistItem", "Gap", "RiskItem", "InterfaceRecord",
+        "Specification", "SafetyDeliverable", "ProgramPlanningDeliverable", "Role", "FunctionalArea",
+        "RequirementTypeRaci", "Recommendation", "CotsRecord", "Comment"
+      ],
+      "description": "Entity names as implemented by SE Workbench client/src/types/index.ts. Reconcile against the upstream PKM entity model before 0.2.0."
+    },
+    "pkmRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entity"],
+      "properties": {
+        "entity": { "$ref": "#/$defs/pkmEntity" },
+        "field": { "type": "string", "description": "Optional field of that entity the concept is about." },
+        "note": { "type": "string" }
+      },
+      "description": "Reference BY NAME ONLY to a PKM entity type. A training document never embeds PKM or PDKM instance data."
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["citation"],
+      "properties": {
+        "citation": { "type": "string", "description": "Public document and section, e.g. 'NAVSEA Technical Review Manual v3.0, App. B, SSR'." },
+        "quote": { "type": "boolean", "default": false, "description": "true when the text is verbatim. Verbatim government text needs a distribution check before it is committed." }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["classification", "contentVersion"],
+      "properties": {
+        "classification": { "$ref": "#/$defs/classification" },
+        "contentVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "pkmEntityModelVersion": { "type": "string" },
+        "origin": {
+          "type": "string",
+          "description": "Where this was migrated from, e.g. 'SETR_Trng/SSR/lessons.jsx lesson 6'. Provenance only; never a runtime dependency."
+        },
+        "reviewed": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "by": { "type": "string" },
+            "date": { "type": "string", "format": "date" }
+          },
+          "description": "A person's review, needed before content is marked public (mirrors the boundary-check attestation rule in ipb_viz)."
+        },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } }
+      }
+    },
+
+    "concept": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "title", "summary", "meta"],
+      "properties": {
+        "kind": { "const": "concept" },
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "$ref": "#/$defs/text" },
+        "summary": { "$ref": "#/$defs/text" },
+        "area": { "$ref": "#/$defs/id", "description": "FunctionalArea id from the vendored PKM taxonomy (e.g. system-safety, cm-plm)." },
+        "setrEvents": { "type": "array", "items": { "$ref": "#/$defs/id" }, "description": "Which SETR events this concept matters at." },
+        "pkm": { "type": "array", "items": { "$ref": "#/$defs/pkmRef" } },
+        "buildsOn": { "type": "array", "items": { "$ref": "#/$defs/id" }, "description": "Concept ids that should come first. Never a lock; the UI only says 'Best after'. Graph must be acyclic (checked)." },
+        "arena": { "$ref": "#/$defs/arenaTask", "description": "Where to practise it for real." },
+        "glossary": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["term", "plain"],
+            "properties": { "term": { "type": "string" }, "plain": { "$ref": "#/$defs/text" } }
+          }
+        },
+        "meta": { "$ref": "#/$defs/meta" }
+      }
+    },
+
+    "arenaTask": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["app", "route", "instruction"],
+      "properties": {
+        "app": { "enum": ["se-workbench", "ipb-viz"], "description": "Arena app. ipb-viz is optional (side quest)." },
+        "route": { "type": "string", "description": "Workbench page or tab, e.g. 'n-squared'." },
+        "starterPack": { "type": "string", "description": "Workbench starter pack id, e.g. 'baseline-a-quickstart'." },
+        "instruction": { "$ref": "#/$defs/text" },
+        "verify": {
+          "type": "array",
+          "description": "Optional checks run against a Workbench JSON export the learner uploads. Declarative only; no code in content.",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["entity", "assert"],
+            "properties": {
+              "entity": { "$ref": "#/$defs/pkmEntity" },
+              "assert": { "enum": ["count-at-least", "all-have-field", "no-orphan-references"] },
+              "field": { "type": "string" },
+              "value": { "type": "integer" }
+            }
+          }
+        }
+      }
+    },
+
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "prompt", "choices", "answer", "why"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "prompt": { "$ref": "#/$defs/text" },
+        "choices": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "$ref": "#/$defs/text" } },
+        "answer": { "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 0 } },
+        "why": { "$ref": "#/$defs/text", "description": "Reason shown for the right answer (ipb_viz pattern)." }
+      }
+    },
+
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "text"],
+      "properties": {
+        "type": { "enum": ["read", "reflect", "arena", "exercise", "check"] },
+        "text": { "$ref": "#/$defs/text" },
+        "ref": { "$ref": "#/$defs/id", "description": "For arena/exercise/check steps: the concept, exercise or lesson to open." }
+      }
+    },
+
+    "lesson": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "title", "concepts", "steps", "meta"],
+      "properties": {
+        "kind": { "const": "lesson" },
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "$ref": "#/$defs/text" },
+        "minutes": { "type": "integer", "minimum": 1, "maximum": 45 },
+        "concepts": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" } },
+        "body": { "type": "string", "description": "Markdown subset. No HTML, no script, no remote URLs (CSP)." },
+        "steps": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/step" } },
+        "check": {
+          "type": "object", "additionalProperties": false, "required": ["passMark", "questions"],
+          "properties": {
+            "passMark": { "type": "number", "minimum": 0.5, "maximum": 1, "default": 0.8 },
+            "questions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/question" } }
+          }
+        },
+        "meta": { "$ref": "#/$defs/meta" }
+      }
+    },
+
+    "exercise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "title", "mode", "meta"],
+      "properties": {
+        "kind": { "const": "exercise" },
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "$ref": "#/$defs/text" },
+        "mode": {
+          "enum": ["rate-items", "knockout"],
+          "description": "rate-items: learner rates each item against criteria and is scored against an expert key (from SETR_Trng 'Rate This Requirement'). knockout: a named failure mode that fails a review; the learner spots it in a scenario (SETR_Trng KO-1..KO-10). Shown in the UI as a 'boss'."
+        },
+        "setrEvent": { "$ref": "#/$defs/id" },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "label"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" }, "label": { "$ref": "#/$defs/text" },
+              "options": { "type": "array", "items": { "type": "string" }, "default": ["Pass", "Fail"] }
+            }
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "text", "expert"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "text": { "$ref": "#/$defs/text" },
+              "expert": { "type": "object", "additionalProperties": { "type": "string" }, "description": "criterion id -> expected option" },
+              "rationale": { "$ref": "#/$defs/text" }
+            }
+          }
+        },
+        "scenario": { "$ref": "#/$defs/text", "description": "knockout mode: the situation shown to the learner." },
+        "failureMode": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "name": { "$ref": "#/$defs/text" },
+            "whyItFails": { "$ref": "#/$defs/text" },
+            "fix": { "$ref": "#/$defs/text" }
+          }
+        },
+        "xp": { "type": "integer", "minimum": 0 },
+        "meta": { "$ref": "#/$defs/meta" }
+      }
+    },
+
+    "quest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "title", "why", "steps", "meta"],
+      "properties": {
+        "kind": { "const": "quest" },
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "$ref": "#/$defs/text" },
+        "starter": { "type": "boolean", "default": false, "description": "Starter quests are 3 short steps, one per region (ipb_viz pattern)." },
+        "region": { "$ref": "#/$defs/id", "description": "World-map region. Default: a SETR event id, or 'program' / 'foundations'." },
+        "why": { "$ref": "#/$defs/text", "description": "One sentence on why it matters and what it opens up." },
+        "steps": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "$ref": "#/$defs/step" } },
+        "opensUp": { "type": "array", "items": { "$ref": "#/$defs/id" }, "description": "Quest or concept ids." },
+        "xp": { "type": "integer", "minimum": 0 },
+        "meta": { "$ref": "#/$defs/meta" }
+      }
+    },
+
+    "track": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "title", "audience", "tiers", "capstone", "meta"],
+      "properties": {
+        "kind": { "const": "track" },
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "$ref": "#/$defs/text" },
+        "audience": { "$ref": "#/$defs/text" },
+        "role": { "$ref": "#/$defs/id", "description": "PKM Role id this track maps to (generic default role, not a named person)." },
+        "tiers": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["name", "steps"],
+            "properties": {
+              "name": { "type": "string" },
+              "steps": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" }, "description": "Concept, quest, lesson or exercise ids." }
+            }
+          }
+        },
+        "capstone": {
+          "type": "object", "additionalProperties": false, "required": ["title", "brief"],
+          "properties": {
+            "title": { "$ref": "#/$defs/text" },
+            "brief": { "$ref": "#/$defs/text" },
+            "arena": { "$ref": "#/$defs/arenaTask" }
+          }
+        },
+        "report": {
+          "type": "object", "additionalProperties": false,
+          "description": "LMS reporting. A short completion code plus a track check reports to SCORM; full quest state is not sent (SCORM 1.2 suspend_data is about 4 KB).",
+          "properties": {
+            "codeEnabled": { "type": "boolean", "default": true },
+            "checkQuestions": { "type": "array", "items": { "$ref": "#/$defs/question" } },
+            "passMark": { "type": "number", "default": 0.8 }
+          }
+        },
+        "meta": { "$ref": "#/$defs/meta" }
+      }
+    },
+
+    "setrEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "abbr", "name", "order", "purpose", "meta"],
+      "description": "Reference data for one technical review or audit. Seeded from SoYouWantSETRs EVENTS and reconciled with the Workbench SETR_GUIDANCE. The event list differs across the source repos (see docs/PKM-PDKM-FINDINGS.md); this schema does not decide it.",
+      "properties": {
+        "kind": { "const": "setr-event" },
+        "id": { "$ref": "#/$defs/id" },
+        "abbr": { "type": "string" },
+        "name": { "type": "string" },
+        "altName": { "type": "string" },
+        "order": { "type": "integer" },
+        "phase": { "type": "string" },
+        "purpose": { "$ref": "#/$defs/text" },
+        "keyQuestions": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+        "entryCriteria": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+        "exitCriteria": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+        "baselines": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "fb": { "enum": ["establishing", "matures", "initiated", "auditing", "active", "pending"] },
+            "ab": { "enum": ["establishing", "matures", "initiated", "auditing", "active", "pending"] },
+            "pb": { "enum": ["establishing", "matures", "initiated", "auditing", "active", "pending"] }
+          }
+        },
+        "artifacts": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+        "trm": { "type": "array", "items": { "$ref": "#/$defs/text" }, "description": "Verbatim criteria text; only with meta.sources[].quote = true and a reviewed distribution check." },
+        "drip": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+        "seProducts": {
+          "type": "object", "additionalProperties": { "enum": ["P", "F", "U", "O", "N/A"] },
+          "description": "TRM Appendix C product id -> maturity. The 51-product x 12-column matrix is stored once as reference/setr/appc-matrix.json, not per event."
+        },
+        "meta": { "$ref": "#/$defs/meta" }
+      }
+    },
+
+    "overlay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "programLabel", "tokens", "meta"],
+      "description": "PRIVATE, loaded at deploy time, never committed. Fills {{pdkm:...}} tokens and adds program-only lessons. Public text always works without it.",
+      "properties": {
+        "kind": { "const": "overlay" },
+        "programLabel": { "type": "string" },
+        "tokens": {
+          "type": "object", "additionalProperties": { "type": "string" },
+          "description": "token key (e.g. 'Role.LSE.name') -> replacement text."
+        },
+        "extraContent": { "type": "array", "items": { "type": "string" }, "description": "Paths of overlay-only content documents (classification: overlay-only)." },
+        "meta": { "$ref": "#/$defs/meta" }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "kind": "track",
+  "id": "software-requirements",
+  "title": "Software requirements to SSR",
+  "audience": "Engineers who write or review software requirements.",
+  "role": "software-lead",
+  "tiers": [
+    { "name": "Base", "steps": ["find-your-way", "requirements-traceability"] },
+    { "name": "Tier 1", "steps": ["ssr-purpose", "ssr-intro", "rate-a-software-requirement"] }
+  ],
+  "capstone": {
+    "title": "Walk a requirement through an SSR",
+    "brief": "Pick a requirement in the demo data and show its parent, its verification, and whether it would pass an SSR.",
+    "arena": {
+      "app": "se-workbench",
+      "route": "requirements",
+      "starterPack": "fully-populated-example",
+      "instruction": "Open Requirements and trace one software requirement end to end."
+    }
+  },
+  "report": { "codeEnabled": true, "passMark": 0.8 },
+  "meta": { "classification": "public", "contentVersion": "0.1.0", "origin": "SYNTHETIC EXAMPLE" }
+}

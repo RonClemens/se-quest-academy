@@ -1,0 +1,14 @@
+{
+  "name": "se-quest-academy",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Quest-based systems engineering training: public engine and PKM-based curriculum; program-specific PDKM overlays stay private.",
+  "scripts": {
+    "validate": "node tools/validate-content.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}
