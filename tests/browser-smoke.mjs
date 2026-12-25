@@ -52,7 +52,7 @@ assert.equal(await xp(), 30);
 
 const lesson = JSON.parse(readFileSync("content/lessons/ssr-intro.json", "utf8"));
 const rate = JSON.parse(readFileSync("content/exercises/rate-a-software-requirement.json", "utf8"));
-const track = JSON.parse(readFileSync("content/tracks/software-requirements.json", "utf8"));
+const tracks = ["software-requirements", "preliminary-design"].map(id => JSON.parse(readFileSync(`content/tracks/${id}.json`, "utf8")));
 const answer = async (l, right) => { for (const [i, q] of l.check.questions.entries()) await page.check(`input[name="q${i}"][value="${right ? q.answer[0] : (q.answer[0] + 1) % q.choices.length}"]`); };
 
 // 3. lesson: wrong answer does not pass, right answer does and result text stays visible
@@ -92,7 +92,9 @@ assert.equal(await xp(), before);
 assert.equal(before, 80); // 20 quest + 10 concept + 20 lesson + 0 all-wrong rating + 30 boss
 
 // 7. track: capstone locked until steps done, then code shown
-await page.goto(base + "#/track/software-requirements");
+for (const track of tracks) {
+await page.goto(base + "#/track/" + track.id);
+await expectText("main h2", new RegExp(track.title));
 await page.waitForSelector("text=/remaining step/");
 assert.equal(await page.isDisabled("text=/remaining step/"), true);
 for (const id of track.tiers.flatMap(t => t.steps)) {
@@ -101,14 +103,21 @@ for (const id of track.tiers.flatMap(t => t.steps)) {
   assert.doesNotMatch(await page.textContent("main"), /\[object|undefined/, id);
   if (await page.$("main .tag.done")) continue;
   if (id.startsWith("ko-")) { await page.click("text=Reveal the failure mode"); await page.click("text=I spotted it"); }
-  else if (id.startsWith("ssr-")) { await answer(JSON.parse(readFileSync(`content/lessons/${id}.json`, "utf8")), true); await page.click("text=Check my answers"); await expectText("#result", /Passed/); }
+  else if (id.startsWith("rate-")) {
+    const x = JSON.parse(readFileSync(`content/exercises/${id}.json`, "utf8")), want = x.items.flatMap(it => x.criteria.map(c => it.expert[c.id]));
+    for (const [i, s] of (await page.$$("select")).entries()) await s.selectOption(want[i]);
+    await page.click("text=Score my ratings"); await expectText("#result", new RegExp(`${want.length} of ${want.length}`));
+  }
+  else if (/^(ssr|pdr)-/.test(id)) { await answer(JSON.parse(readFileSync(`content/lessons/${id}.json`, "utf8")), true); await page.click("text=Check my answers"); await expectText("#result", /Passed/); }
   else { for (const b of await page.$$('input[type="checkbox"]')) await b.check(); await page.click("text=Finish quest"); }
 }
-await page.goto(base + "#/track/software-requirements");
+await page.goto(base + "#/track/" + track.id);
 await page.click("text=Mark capstone done");
 await expectText("main", /Track code: TRK-/);
+}
 await page.goto(base + "#/badges");
 await expectText("main", /Software requirements to SSR track\s*Earned/);
+await expectText("main", /Preliminary design to PDR track\s*Earned/);
 
 // 7a. alternative guides are shown
 await page.goto(base + "#/item/ssr-safety-levels");
@@ -121,7 +130,7 @@ assert.equal(await page.$$eval("main .card", c => c.length), 12);
 
 // 7c. phone width: no sideways scrolling of the page
 await page.setViewportSize({ width: 375, height: 800 });
-for (const h of ["#/item/ssr-documents", "#/item/rate-a-software-requirement", "#/reference"]) {
+for (const h of ["#/item/ssr-documents", "#/item/rate-a-software-requirement", "#/item/pdr-documents", "#/item/pdr-interface-design", "#/quests", "#/reference"]) {
   await page.goto(base + h); await page.waitForSelector("h2");
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "page scrolls sideways at " + h);
 }

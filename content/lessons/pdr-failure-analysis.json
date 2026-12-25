@@ -1,0 +1,108 @@
+{
+  "kind": "lesson",
+  "id": "pdr-failure-analysis",
+  "title": "How could it fail?",
+  "group": "PDR",
+  "order": 10,
+  "minutes": 8,
+  "concepts": [
+    "failure-analysis"
+  ],
+  "body": "A failure modes and effects analysis (FMEA) asks four simple questions about each part.\n\n1. How can it fail?\n2. What happens then?\n3. How bad is it?\n4. What does the design do about it?\n\n## Pump Test Stand example\n\n| Part | How it fails | What happens | What the design does |\n| Speed sensor | Reads too low | Software speeds the pump up. It could burst | A second sensor feeds a separate cutout |\n| Measurement card | Stops sending | The test is lost. Nobody is hurt | Software flags the gap and ends the test |\n| Fault Detection Software | Misses a fault | A bad pump could pass | Each listed fault is tested. A second check confirms |\n\n## Look at the first row\n\nOne bad sensor could burst a pump. That is a **single point of failure**. More careful software does not help, because the software believes the sensor.\n\nThe answer is a second, separate barrier. That changes the hardware, so you want to know **before** the design is fixed.\n\n> note: A failure analysis done after the design is finished only records problems. Done early, it prevents them.\n\n## Two barriers must be truly separate\n\n> bad: The software limit and the \"backup\" cutout read the same sensor.\n\n> good: The cutout has its own sensor and its own power.\n\n## How often will it break?\n\nTeams also estimate how long parts will run before failing. At the PDR these numbers are rough. Use them to compare options and to spot the weak item. Do not treat them as promises.\n\n> warn: A failure analysis does not replace a hazard analysis. People can get hurt when nothing has failed, such as when someone reaches in at the wrong time.",
+  "guidance": {
+    "topic": "How to study failures",
+    "options": [
+      {
+        "name": "MIL-STD-1629A",
+        "useWhen": "Contracts that still name it. It is cancelled, but many teams use its method"
+      },
+      {
+        "name": "SAE ARP5580",
+        "useWhen": "A contract that calls for an industry failure analysis practice"
+      },
+      {
+        "name": "IEC 60812",
+        "useWhen": "A contract that calls for the international standard"
+      },
+      {
+        "name": "MIL-STD-882E, System Safety",
+        "useWhen": "The hazard side. It works alongside a failure analysis, not in place of it"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "pdr-failure-analysis"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "When does a failure analysis help the most?",
+        "choices": [
+          "While the design can still change easily",
+          "After the drawings are done",
+          "After the first accident"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Its value is in shaping the design."
+      },
+      {
+        "id": "q2",
+        "prompt": "The software limit and the backup cutout use the same speed sensor. What is wrong?",
+        "choices": [
+          "Nothing. There are two barriers",
+          "It costs too much",
+          "One bad sensor defeats both"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Barriers that share a part can fail together."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why is a hazard analysis needed as well?",
+        "choices": [
+          "It is the same thing with a new name",
+          "Harm can happen even when nothing has failed",
+          "It is quicker"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Failure analysis starts from broken parts. Hazard analysis starts from harm."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR lesson 10, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DI-SESS-81495, Failure Modes, Effects, and Criticality Analysis Report",
+        "quote": false
+      },
+      {
+        "citation": "DI-SESS-81497, Reliability and Maintainability Predictions Report",
+        "quote": false
+      },
+      {
+        "citation": "MIL-STD-882E, System Safety",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "kind": "exercise",
+  "id": "rate-a-design-statement",
+  "title": "Rate this design statement",
+  "mode": "rate-items",
+  "setrEvent": "setr-pdr",
+  "scenario": "These statements come from the Pump Test Stand design documents at the PDR. If a statement names a document and section, assume the details are there and agreed. Rate each one on four questions.",
+  "criteria": [
+    {
+      "id": "allocated",
+      "label": "Requirements have a home",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "decided",
+      "label": "The design is decided",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "interfaces",
+      "label": "Interfaces are defined",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "baseline",
+      "label": "Ready to baseline",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "drive-unit",
+      "text": "The Drive Unit uses a bought motor and drive, plus a separate overspeed cutout with its own sensor. The motor meets the speed requirement, and the cutout meets the overspeed requirement. The connection to the Power Unit is defined in the interface document, section 3.",
+      "expert": {
+        "allocated": "Yes",
+        "decided": "Yes",
+        "interfaces": "Yes",
+        "baseline": "Yes"
+      },
+      "rationale": "A strong statement. The separate cutout also shows that failures were thought about.",
+      "why": {
+        "allocated": "Each requirement is tied to a named part.",
+        "decided": "The main choices are made.",
+        "interfaces": "The connection is defined in an agreed document.",
+        "baseline": "It is clear, decided and complete enough to control."
+      }
+    },
+    {
+      "id": "power-later",
+      "text": "The Power Unit will use a linear or a switching supply. The type will be chosen at the CDR.",
+      "expert": {
+        "allocated": "Partial",
+        "decided": "No",
+        "interfaces": "No",
+        "baseline": "No"
+      },
+      "rationale": "A choice put off here blocks every team that uses power.",
+      "why": {
+        "allocated": "The unit owns the need for power, but no part can be named yet.",
+        "decided": "Two options are not a decision.",
+        "interfaces": "Noise, heat and connections all depend on the choice.",
+        "baseline": "You cannot control a design that has not been picked."
+      },
+      "rewrite": "The Power Unit uses a linear supply for the sensors and a switching supply for the motor, as chosen in the trade study. Weight share: 48 kg. Its outputs are defined in the interface document, section 3."
+    },
+    {
+      "id": "measurement",
+      "text": "The Measurement Unit uses two bought cards that sample each channel 100 times a second. Card 1 meets the speed reading requirement. Card 2 meets the pressure and flow requirements. Weight share: 32 kg. The sensor and software connections are defined in the interface document, sections 4 and 5.",
+      "expert": {
+        "allocated": "Yes",
+        "decided": "Yes",
+        "interfaces": "Yes",
+        "baseline": "Yes"
+      },
+      "rationale": "It has the choice, the numbers and the connections.",
+      "why": {
+        "allocated": "Each requirement points to one card.",
+        "decided": "The cards are chosen and the rate is set.",
+        "interfaces": "Both connections are defined.",
+        "baseline": "It is ready to approve and control."
+      }
+    },
+    {
+      "id": "drive-software",
+      "text": "The Drive Control Software will be one block. Its parts will be worked out during coding. It will send status to the Data Recording Software. The format and rate are TBD.",
+      "expert": {
+        "allocated": "No",
+        "decided": "No",
+        "interfaces": "No",
+        "baseline": "No"
+      },
+      "rationale": "This is the software that can overspeed a pump, so it matters most.",
+      "why": {
+        "allocated": "There are no parts to give requirements to.",
+        "decided": "No design has been made yet.",
+        "interfaces": "Format and rate are both missing.",
+        "baseline": "There is nothing here to approve."
+      },
+      "rewrite": "The Drive Control Software has three components: speed control, safety monitor and status reporting. The safety monitor is kept apart from the rest. Status goes to the Data Recording Software 100 times a second, in the format defined in the interface document, section 6."
+    },
+    {
+      "id": "frame",
+      "text": "The Frame is welded steel with a fixed guard around the pump. The guard meets the operator protection requirement. Weight share: 160 kg. The mounting points for each unit are defined in the interface document, section 2.",
+      "expert": {
+        "allocated": "Yes",
+        "decided": "Yes",
+        "interfaces": "Yes",
+        "baseline": "Yes"
+      },
+      "rationale": "Simple items need the same care. Everyone bolts to this one.",
+      "why": {
+        "allocated": "The guard is tied to the protection requirement.",
+        "decided": "Material and layout are chosen.",
+        "interfaces": "Each unit's mounting points are defined.",
+        "baseline": "It can be approved and controlled."
+      }
+    },
+    {
+      "id": "facility-link",
+      "text": "The Test Control Software sends results to the building network over Ethernet, which meets the results reporting requirement. The message list is waiting on talks with the network team.",
+      "expert": {
+        "allocated": "Yes",
+        "decided": "Partial",
+        "interfaces": "No",
+        "baseline": "No"
+      },
+      "rationale": "Naming a standard is a start, but it does not define an interface.",
+      "why": {
+        "allocated": "The requirement has a clear owner.",
+        "decided": "Ethernet is chosen. How it will be used is not.",
+        "interfaces": "No agreed message list means the interface is open.",
+        "baseline": "Approving it now would lock in a gap."
+      },
+      "rewrite": "The Test Control Software sends results to the building network over Ethernet, which meets the results reporting requirement. The messages, timing and error handling are defined in the interface document, section 7, agreed with the network team."
+    }
+  ],
+  "xp": 60,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR quiz (six design statements, four criteria), rewritten with fictional statements",
+    "sources": [
+      {
+        "citation": "DI-IPSC-81432, System/Subsystem Design Description (SSDD)",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81436, Interface Design Description (IDD)",
+        "quote": false
+      }
+    ]
+  }
+}

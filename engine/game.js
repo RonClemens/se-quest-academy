@@ -90,3 +90,14 @@ export function trackCode(track, name = "") {
   const h = hashString(`${track.id}|${name}|${track.meta.contentVersion}`).toString(36).toUpperCase().padStart(7, "0");
   return `TRK-${h.slice(0, 4)}-${h.slice(4)}`;
 }
+
+/**
+ * What to tell the LMS. With trackId (a package made for one course) only that track counts.
+ * Without it, every track in the bundle must be finished.
+ */
+export function lmsSummary(state, catalog, trackId = null) {
+  const tracks = trackId ? [catalog.get(trackId)].filter(Boolean) : catalog.list.track;
+  const p = tracks.map(t => catalog.trackProgress(t, state.done));
+  const total = p.reduce((a, x) => a + x.total, 0), done = p.reduce((a, x) => a + x.done, 0);
+  return { completed: p.length > 0 && p.every(x => x.capstoneDone), progress: total ? done / total : 0, scorePct: null };
+}

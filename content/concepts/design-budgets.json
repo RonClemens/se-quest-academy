@@ -1,0 +1,37 @@
+{
+  "kind": "concept",
+  "id": "design-budgets",
+  "title": "Share out weight, power and space",
+  "summary": "A limit on the whole system means nothing to one team until it is split up. Give each item a share, and keep some back.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-pdr"
+  ],
+  "pkm": [
+    {
+      "entity": "Requirement"
+    },
+    {
+      "entity": "CI"
+    }
+  ],
+  "buildsOn": [
+    "design-allocation"
+  ],
+  "glossary": [
+    {
+      "term": "Budget",
+      "plain": "A system limit split into a share for each item."
+    },
+    {
+      "term": "Margin",
+      "plain": "The part you keep back for growth and surprises."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR appendix A.2"
+  }
+}

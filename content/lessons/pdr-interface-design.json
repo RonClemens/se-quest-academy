@@ -1,0 +1,88 @@
+{
+  "kind": "lesson",
+  "id": "pdr-interface-design",
+  "title": "Interfaces you can build to",
+  "group": "PDR",
+  "order": 6,
+  "minutes": 7,
+  "concepts": [
+    "interface-design"
+  ],
+  "body": "Earlier reviews named the interfaces. Now they need real details.\n\n## Two documents, two jobs\n\n| | Interface control document (ICD) | Interface design description (IDD) |\n| Says | What must cross, agreed by both sides | How it is built |\n| Example | Speed reading, 100 times a second | Connector, pins, voltage, message layout |\n\nPrograms use these names in different ways. Some put it all in one document. What matters is that both sides have the same facts.\n\n## Enough to work alone\n\nAsk one question: **could two teams who never meet build both sides, and have them fit?**\n\n> bad: \"Analog speed signal from sensor to Measurement Unit.\"\n\n> good: \"0 to 10 volts for 0 to rated speed. Four-pin connector, type and pins in the interface document, section 4. Shielded cable. The input survives 24 volts.\"\n\n## Get agreement, not just a document\n\nEach interface needs a yes from both owners. Many programs use an interface working group to settle arguments.\n\n> warn: \"Waiting on the other team\" means the interface is open. Write it as a finding with an owner and a date.\n\n## Final when?\n\nIn this course the interface design description is final at the PDR. The control document can still take in small details until the CDR. The main facts should not move.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "arena",
+      "text": "Practise on the N² chart.",
+      "ref": "interface-design"
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "pdr-interface-design"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "How do you know an interface is detailed enough for the PDR?",
+        "choices": [
+          "It has a name and an arrow",
+          "Both teams could build their side alone, and the two would fit",
+          "It is on a slide"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "That is the point of settling it before teams split up."
+      },
+      {
+        "id": "q2",
+        "prompt": "The message list depends on talks that have not finished. What is the state of this interface?",
+        "choices": [
+          "Closed",
+          "Minor",
+          "Open. It needs a finding, an owner and a date"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Until both sides agree, neither can safely design."
+      },
+      {
+        "id": "q3",
+        "prompt": "Who must agree to an interface?",
+        "choices": [
+          "The owners of both sides",
+          "The team that writes faster",
+          "Only the test team"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "One-sided agreement is how mismatches happen."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR lesson 6, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DI-SESS-81248, Interface Control Document (ICD)",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81436, Interface Design Description (IDD)",
+        "quote": false
+      }
+    ]
+  }
+}

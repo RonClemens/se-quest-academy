@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { loadBundle } from "../tools/build.mjs";
-import { buildCatalog, newState, withDone, encodeCompact, decodeCompact, parseBlocks, parseInline, scoreRate } from "../engine/index.js";
+import { buildCatalog, newState, withDone, encodeCompact, decodeCompact, parseBlocks, parseInline, scoreRate, lmsSummary } from "../engine/index.js";
 
 const bundle = loadBundle();
 const catalog = buildCatalog(bundle, bundle.config);
@@ -27,7 +27,24 @@ test("right answers are not always in the same place", () => {
   for (const x of n) assert.ok(x / total > 0.2 && x / total < 0.5, n.join("/"));
 });
 
-test("every SSR lesson and boss is in the track", () => {
+test("lessons come in review order: SSR before PDR", () => {
+  const groups = bundle.lessons.map(l => l.group);
+  assert.deepEqual([...new Set(groups)], ["SSR", "PDR"]);
+  assert.equal(groups.lastIndexOf("SSR") + 1, groups.indexOf("PDR"));
+});
+
+test("LMS completion: a one-course package completes on its own track only", () => {
+  let s = newState();
+  const ssr = catalog.get("software-requirements");
+  for (const id of [...catalog.trackSteps(ssr), ssr.id]) s = withDone(s, id, 1);
+  assert.equal(lmsSummary(s, catalog, "software-requirements").completed, true);
+  assert.equal(lmsSummary(s, catalog, "software-requirements").progress, 1);
+  assert.equal(lmsSummary(s, catalog, "preliminary-design").completed, false);
+  assert.equal(lmsSummary(s, catalog).completed, false);
+  assert.ok(lmsSummary(s, catalog).progress < 1);
+});
+
+test("every lesson and boss is in a track", () => {
   const inTrack = new Set(bundle.tracks.flatMap(t => t.tiers.flatMap(x => x.steps)));
   for (const d of [...bundle.lessons, ...bundle.exercises]) assert.ok(inTrack.has(d.id), d.id);
 });

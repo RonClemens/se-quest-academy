@@ -1,0 +1,41 @@
+{
+  "kind": "concept",
+  "id": "interface-design",
+  "title": "Design the interface, not just the idea of it",
+  "summary": "At the PDR, both sides of an interface agree on the real details, so each team can design alone and still fit together.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-pdr"
+  ],
+  "pkm": [
+    {
+      "entity": "Interface"
+    }
+  ],
+  "buildsOn": [
+    "software-interfaces",
+    "design-maturity"
+  ],
+  "arena": {
+    "app": "se-workbench",
+    "route": "n2",
+    "starterPack": "fully-populated-example",
+    "instruction": "Open the N² chart. Pick one interface and list the details both teams need before they can design alone."
+  },
+  "glossary": [
+    {
+      "term": "ICD",
+      "plain": "Interface Control Document: what must cross the interface, agreed by both sides."
+    },
+    {
+      "term": "IDD",
+      "plain": "Interface Design Description: how the interface is built."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR lesson 6"
+  }
+}

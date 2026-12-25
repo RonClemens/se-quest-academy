@@ -1,0 +1,37 @@
+{
+  "kind": "concept",
+  "id": "technology-readiness",
+  "title": "Is the technology ready?",
+  "summary": "New technology that has only worked on a lab bench is a risk. Know how proven it is, and have a plan if it is late.",
+  "area": "data-process-risk",
+  "setrEvents": [
+    "setr-pdr"
+  ],
+  "pkm": [
+    {
+      "entity": "RiskItem"
+    }
+  ],
+  "buildsOn": [
+    "reused-software-risk",
+    "pdr-purpose"
+  ],
+  "arena": {
+    "app": "se-workbench",
+    "route": "riskItems",
+    "starterPack": "fully-populated-example",
+    "instruction": "Open Risks & Issues. Pick one risk and check that it has an owner and a plan."
+  },
+  "glossary": [
+    {
+      "term": "Critical technology",
+      "plain": "Something new or used in a new way, that the system cannot work without."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR failure mode KO-7"
+  }
+}

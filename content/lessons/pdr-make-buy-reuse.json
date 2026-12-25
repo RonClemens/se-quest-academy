@@ -1,0 +1,101 @@
+{
+  "kind": "lesson",
+  "id": "pdr-make-buy-reuse",
+  "title": "Make, buy or reuse?",
+  "group": "PDR",
+  "order": 7,
+  "minutes": 7,
+  "concepts": [
+    "make-buy-reuse",
+    "technology-readiness"
+  ],
+  "body": "For each main part, decide if you will build it, buy it or reuse it. Then write down why.\n\n## Compare on the same five things\n\n1. **Fit:** does it meet the need? What must change?\n2. **Cost:** over its whole life, not just the price.\n3. **Time:** when will it be ready, and how sure are you?\n4. **Risk:** the supplier, the parts supply, the changes needed.\n5. **Support:** who keeps it working, and for how long?\n\n## Pump Test Stand example\n\n| Part | Choice | Main reason |\n| Motor and drive | Buy | Standard product that meets the need |\n| Overspeed cutout | Make | Must work on its own, apart from all software |\n| Measurement cards | Buy | Good match, long support |\n| Fault Detection Software | Reuse | Same method, but the fault list is new |\n\n> warn: Reused does not mean already proven. If the fault list changed, test every fault again.\n\n## Old habits are not a reason\n\n> bad: \"We built this last time, so we will build it again.\"\n\nSomebody may sell it now. You only find out if you look.\n\n## Is the technology ready?\n\nTechnology readiness levels (TRL) run from 1 to 9. Level 4 has worked on a lab bench. Level 6 has worked as a prototype in conditions like the real ones.\n\nMany programs want level 6 by the PDR, or a strong plan to get there. For anything lower, ask:\n\n- what will be tested, and when?\n- how much time is spare?\n- what is the backup if it fails?",
+  "guidance": {
+    "topic": "How to judge technology readiness",
+    "options": [
+      {
+        "name": "DoD technology readiness assessment guidance",
+        "useWhen": "Defense acquisition programs"
+      },
+      {
+        "name": "GAO Technology Readiness Assessment Guide",
+        "useWhen": "Best practice help for any program"
+      },
+      {
+        "name": "Your program's own TRL definitions",
+        "useWhen": "When the contract sets them, such as for software"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "pdr-make-buy-reuse"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A team will build a part because they built it last time. What is missing?",
+        "choices": [
+          "A look at what can be bought or reused today",
+          "A bigger team",
+          "Nothing"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The choice may still be right, but nobody has checked."
+      },
+      {
+        "id": "q2",
+        "prompt": "Reused software gets a new fault list. What about the old test results?",
+        "choices": [
+          "They still prove it works",
+          "They do not matter to anyone",
+          "They do not cover the new list. Test again"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The part that changed is the part that needs proof."
+      },
+      {
+        "id": "q3",
+        "prompt": "A key sensor has only worked on a lab bench. What do you ask for at the PDR?",
+        "choices": [
+          "A nicer photo of it",
+          "A plan with tests, dates, spare time and a backup",
+          "A promise that it will be fine"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Unproven technology needs a way forward and a way out."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR lesson 7 and failure mode KO-7, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "GAO Technology Readiness Assessment Guide",
+        "quote": false
+      },
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, PDR",
+        "quote": false
+      }
+    ]
+  }
+}

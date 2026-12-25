@@ -1,0 +1,71 @@
+{
+  "kind": "lesson",
+  "id": "pdr-summary",
+  "title": "Wrap-up, and on to the CDR",
+  "group": "PDR",
+  "order": 14,
+  "minutes": 4,
+  "concepts": [
+    "pdr-purpose",
+    "findings-and-exit"
+  ],
+  "body": "## Five things to keep\n\n1. **Commit.** One chosen approach, with the reasons written down.\n2. **Fix what each item must do.** That is the allocated baseline.\n3. **Settle interfaces before teams split up.**\n4. **Ask how it fails while you can still change it.**\n5. **Do not carry gaps forward.** They cost more at the next review.\n\n## What happens next\n\nBetween the PDR and the CDR, the detail gets filled in: drawings, code design, prototypes, and test plans. The CDR then asks: **is this design complete enough to build?**\n\n## How the last three reviews compare\n\n| | SFR | SSR | PDR |\n| Asks | Who does what? | What must the software do? | How will we build it? |\n| Main product | Functions for each part | Software requirements | A chosen design, and a specification for each item |\n| Common failure | A function with no owner | Design hiding in requirements | A design that is still undecided |",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "pdr-summary"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does the CDR ask?",
+        "choices": [
+          "Is the design complete enough to build?",
+          "What should the system do?",
+          "Which functions go in software?"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The PDR picks the approach. The CDR checks the finished detail."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which habit makes the CDR easier?",
+        "choices": [
+          "Leaving hard choices for later",
+          "Hiding open items in the notes",
+          "Settling interfaces and choices at the PDR"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Open items do not solve themselves during detailed design."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR lesson 14, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, PDR",
+        "quote": false
+      },
+      {
+        "citation": "DAU Adaptive Acquisition Framework, Major Capability Acquisition, Preliminary Design Review",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "kind": "lesson",
+  "id": "pdr-allocated-baseline",
+  "title": "The allocated baseline",
+  "group": "PDR",
+  "order": 4,
+  "minutes": 7,
+  "concepts": [
+    "allocated-baseline"
+  ],
+  "body": "A **baseline** is an agreed version that only changes through a formal process. Each review stage builds on one.\n\n| Baseline | What it fixes | Often set around |\n| Functional | What the whole system must do | SFR |\n| Allocated | What each item must do, and how items connect | PDR |\n| Product | How each item is built | CDR and later |\n\nPrograms differ on when each one is set. Check your plan.\n\n## What is in the allocated baseline\n\nFor **each** configuration item:\n\n- its own requirements\n- its interfaces with other items\n- how each requirement will be checked\n\nDesign descriptions support it. They show that the design can meet those requirements.\n\n> note: Think of it as a promise from each item: \"This is what I will do, and this is how I connect.\"\n\n## Pump Test Stand example\n\n| Item | Requirements document |\n| Drive Unit | Drive Unit specification |\n| Power Unit | Power Unit specification |\n| Drive Control Software | Its software requirements (SRS) |\n| Test Control Software | Its software requirements (SRS) |\n\nThe software requirements were drafts at the SSR. **They become final at the PDR.**\n\n## Missing papers often mean a missing design\n\n> warn: If a team cannot produce the document for an item, ask if the writing is late or if the design has not been decided. They need different fixes.\n\n## Closing the PDR is not the last step\n\nThe baseline is set when the right authority approves the documents and puts them under control. That can be some time after the meeting.",
+  "guidance": {
+    "topic": "How to control baselines and changes",
+    "options": [
+      {
+        "name": "SAE EIA-649-1, Configuration Management Requirements for Defense Contracts",
+        "useWhen": "A contract that sets configuration management rules"
+      },
+      {
+        "name": "MIL-HDBK-61, Configuration Management Guidance",
+        "useWhen": "Background help. A handbook guides, it does not require"
+      },
+      {
+        "name": "Your approved configuration management plan",
+        "useWhen": "Always. It says who approves what on your program"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "arena",
+      "text": "Look at specifications in the Workbench.",
+      "ref": "allocated-baseline"
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "pdr-allocated-baseline"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does the allocated baseline fix?",
+        "choices": [
+          "What the whole system must do",
+          "What each item must do, and how items connect",
+          "How each part is manufactured"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The system view is the functional baseline. How it is built is the product baseline."
+      },
+      {
+        "id": "q2",
+        "prompt": "When do the software requirements become final in this course?",
+        "choices": [
+          "At the PDR",
+          "At the SSR",
+          "At the CDR"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "They are reviewed as drafts at the SSR and become final at the PDR."
+      },
+      {
+        "id": "q3",
+        "prompt": "A team has no specification for its item. What should you find out first?",
+        "choices": [
+          "Who typed the last one",
+          "If the font is right",
+          "If the design itself has been decided"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "A missing document can hide a missing decision."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR lesson 4, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DAU Adaptive Acquisition Framework, Major Capability Acquisition, Preliminary Design Review",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-82259, Software/Hardware Requirements Specification (SHRS)",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81432, System/Subsystem Design Description (SSDD)",
+        "quote": false
+      }
+    ]
+  }
+}

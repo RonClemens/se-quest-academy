@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-pdr-lab-wonder",
+  "title": "Boss: The lab wonder",
+  "mode": "knockout",
+  "setrEvent": "setr-pdr",
+  "scenario": "The Measurement Unit depends on a new kind of flow sensor. It has worked once, on a lab bench, with clean water. The plan proves it in real conditions one week before the CDR. There is no backup.",
+  "failureMode": {
+    "name": "A key technology that is not ready",
+    "whyItFails": "New technology often runs late. With no spare time and no backup, one slip moves the whole program.",
+    "fix": "Test it earlier, in conditions like the real ones. Add spare time, and choose a proven sensor to fall back on. Set a date for deciding."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR failure mode KO-7, new fictional scenario"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-pdr-black-box",
+  "title": "Boss: The black box",
+  "mode": "knockout",
+  "setrEvent": "setr-pdr",
+  "scenario": "The Drive Control Software requirements are in good shape. The software design draft has headings, and under Architecture it says TBD. The lead says the parts will appear once coding starts.",
+  "failureMode": {
+    "name": "Software with no internal design",
+    "whyItFails": "Requirements have no parts to point to, and the safety-critical code is not kept apart. The CDR would be the first look at the design, not the last.",
+    "fix": "Name the main software components, what each does and what passes between them. Mark out the safety-critical part."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR failure mode KO-8, new fictional scenario"
+  }
+}

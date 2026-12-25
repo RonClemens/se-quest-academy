@@ -1,0 +1,62 @@
+{
+  "kind": "setr-event",
+  "id": "setr-pdr",
+  "purpose": "Confirm that one design approach has been chosen, that it can meet every requirement, and that it is a sound base for detailed design.",
+  "keyQuestions": [
+    "Has one approach been chosen, with the reasons written down?",
+    "Does every requirement have a home in the design?",
+    "Could two teams build both sides of each interface alone, and have them fit?",
+    "Do we know how the design could fail, and does the design respond to it?",
+    "Are weight, power and space shared out, with margin?",
+    "Is any key technology still unproven, and what is the backup?"
+  ],
+  "entryCriteria": [
+    "The functional and software reviews are done, and their findings are closed or have an accepted plan",
+    "An early design is written for every hardware and software item",
+    "The main trade studies and make, buy or reuse choices are done",
+    "Interface documents match the design",
+    "A first failure and hazard analysis exists"
+  ],
+  "exitCriteria": [
+    "The chosen design can meet every requirement",
+    "The specification for each item is approved, and the software requirements are final",
+    "Interfaces are defined and agreed by both sides",
+    "Weight, power and space have margin",
+    "Risks have an owner and a plan",
+    "Critical findings are resolved, and the rest have an owner and a date"
+  ],
+  "artifacts": [
+    "Specification for each hardware item",
+    "Software Requirements Specification (SRS), final",
+    "System/Subsystem Design Description (SSDD)",
+    "Interface Design Description (IDD) and Interface Control Document (ICD)",
+    "Software Design Description (SDD), draft",
+    "Failure analysis (FMECA) and hazard analysis, first version",
+    "Weight, power and space budgets",
+    "Traceability matrix (RTM) with design elements"
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "Original wording. Topics compared with SoYouWantSETRs PDR and SETR_Trng/PDR; no TRM or DRIP text copied",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, PDR",
+        "quote": false
+      },
+      {
+        "citation": "DAU Adaptive Acquisition Framework, Major Capability Acquisition, Preliminary Design Review",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81432, System/Subsystem Design Description (SSDD)",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81436, Interface Design Description (IDD)",
+        "quote": false
+      }
+    ]
+  }
+}

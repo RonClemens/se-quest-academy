@@ -1,0 +1,80 @@
+{
+  "kind": "lesson",
+  "id": "pdr-traceability",
+  "title": "The traceability matrix at the PDR",
+  "group": "PDR",
+  "order": 9,
+  "minutes": 5,
+  "concepts": [
+    "requirements-traceability",
+    "design-allocation"
+  ],
+  "body": "At the PDR the matrix gains a new column: **design element**.\n\n| Requirement | Design element | How checked | Status |\n| Hold speed within 1% | Speed control component, in Drive Control Software | Test | Allocated |\n| Stop on overspeed | Overspeed cutout, in the Drive Unit | Test | Allocated |\n| Sample pressure 100 times a second | Measurement card 2 | Test | Allocated |\n| Reject unsigned commands | Command checker, in Test Control Software | Test | Allocated |\n| Weigh under 400 kg | Each item, by its weight share | Analysis, then weighing | Allocated |\n\nThe last row belongs to no single part. That is fine, because it says how it is shared.\n\n## Read it three ways\n\n- **Down:** does every requirement have a design element?\n- **Up:** does every design element serve a requirement? If not, why is it there?\n- **Across:** is there a way to check each one?\n\n## Do not trust the color\n\n> warn: A matrix can be 100% green and still be wrong. Pick five rows. Ask the owner of each design element how it meets the requirement.\n\nAn owner who has never seen the row is a finding.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "pdr-traceability"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does the matrix gain at the PDR?",
+        "choices": [
+          "Test results",
+          "Drawing numbers for every part",
+          "The design element that meets each requirement"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Drawings come with detailed design. Results come after testing."
+      },
+      {
+        "id": "q2",
+        "prompt": "A design element serves no requirement. What do you ask?",
+        "choices": [
+          "Why is it there?",
+          "Who drew it?",
+          "Can we add two more?"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It may be waste, or it may point to a missing requirement."
+      },
+      {
+        "id": "q3",
+        "prompt": "The matrix is fully green. What is a good next step?",
+        "choices": [
+          "Close the review",
+          "Pick some rows and ask the owners to explain them",
+          "Print it"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Filled in is not the same as true."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR lesson 9, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, PDR",
+        "quote": false
+      }
+    ]
+  }
+}

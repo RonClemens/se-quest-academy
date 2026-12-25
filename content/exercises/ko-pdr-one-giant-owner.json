@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-pdr-one-giant-owner",
+  "title": "Boss: The one giant owner",
+  "mode": "knockout",
+  "setrEvent": "setr-pdr",
+  "scenario": "The matrix is fully green. All 60 Drive Unit requirements have the same entry in the design column: \"Drive Unit\". You ask which part provides the overspeed stop. Three people give three answers.",
+  "failureMode": {
+    "name": "Requirements not allocated deep enough",
+    "whyItFails": "The column is full but tells you nothing. At the CDR nobody will be able to check a part against its own requirements.",
+    "fix": "Point each requirement at the part that does the job. Where parts share one, write down each share."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR failure mode KO-2, new fictional scenario"
+  }
+}

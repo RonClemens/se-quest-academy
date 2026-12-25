@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-pdr-nobody-asked",
+  "title": "Boss: The question nobody asked",
+  "mode": "knockout",
+  "setrEvent": "setr-pdr",
+  "scenario": "The design looks finished. You ask for the failure analysis. It is planned for after the CDR, \"when the design is stable\". You then notice that one speed sensor feeds both the controller and the safety cutout.",
+  "failureMode": {
+    "name": "Failure analysis not started",
+    "whyItFails": "A single bad sensor could defeat both barriers. Found now, it is a small design change. Found after the CDR, it means redesign and delay.",
+    "fix": "Do a first failure analysis now, starting with the failures that could hurt someone. Give the cutout its own sensor and its own power."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR failure mode KO-6, new fictional scenario"
+  }
+}

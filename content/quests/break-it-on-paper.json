@@ -1,0 +1,39 @@
+{
+  "kind": "quest",
+  "id": "break-it-on-paper",
+  "title": "Break it on paper",
+  "starter": false,
+  "region": "setr-pdr",
+  "why": "It is cheaper to break a design on paper than on the test floor.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn the four failure questions.",
+      "ref": "pdr-failure-analysis"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the question nobody asked.",
+      "ref": "ko-pdr-nobody-asked"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the lab wonder.",
+      "ref": "ko-pdr-lab-wonder"
+    },
+    {
+      "type": "reflect",
+      "text": "Pick one part of a system you know. How could it fail, and what would happen next?"
+    }
+  ],
+  "opensUp": [
+    "pdr-exit"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New"
+  }
+}

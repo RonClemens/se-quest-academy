@@ -1,7 +1,7 @@
 // SE Quest Academy: minimal UI over the engine. DOM is built with textContent only (no innerHTML).
 import {
   buildCatalog, decodeCompact, encodeCompact, resolveTokens, scoreCheck, scoreRate, earnedXp, levelFor, dailyChallenges,
-  parseBlocks, parseInline, completeItem, allBadges, earnedBadges, streakInfo, trackCode, isoToday, createScormStorage, createBrowserStorage, createMemoryStorage
+  parseBlocks, parseInline, completeItem, lmsSummary, allBadges, earnedBadges, streakInfo, trackCode, isoToday, createScormStorage, createBrowserStorage, createMemoryStorage
 } from "./engine/index.js";
 
 const bundle = window.SEQA_CONTENT;
@@ -11,6 +11,7 @@ let overlay = window.SEQA_OVERLAY || {};   // program-specific text; held in mem
 
 const storage = createScormStorage(window) ?? (() => { try { return createBrowserStorage(window.localStorage); } catch { return createMemoryStorage(); } })();
 let state = decodeCompact(storage.load(), bundle.slots);
+if (!state.track && bundle.lmsTrack) state = { ...state, track: bundle.lmsTrack };   // a package made for one course starts on it
 window.addEventListener("pagehide", () => storage.close?.());
 
 const T = s => resolveTokens(s, overlay);
@@ -55,10 +56,7 @@ function toast(msg) {
 function save() {
   storage.save(encodeCompact(state, bundle.slots));
   if (storage.report) {
-    const tracks = catalog.list.track;
-    const steps = tracks.flatMap(t => catalog.trackSteps(t));
-    const n = steps.filter(s => state.done[s] !== undefined).length;
-    storage.report({ completed: tracks.length > 0 && tracks.every(t => state.done[t.id] !== undefined), progress: steps.length ? n / steps.length : 0, scorePct: null });
+    storage.report(lmsSummary(state, catalog, bundle.lmsTrack));
   }
 }
 
@@ -110,11 +108,15 @@ function viewToday() {
 function viewQuests() {
   const group = (title, items) => el("div", { class: "card" }, el("h3", {}, title),
     items.length ? el("ul", { class: "plain" }, items.map(i => el("li", {}, itemLink(i.id), " ", doneTag(i.id)))) : el("p", { class: "muted" }, "None yet."));
+  // One card per course, in PKM review order
+  const byCourse = (title, items, eventOf) => [...bundle.pkmSetrEvents].sort((a, b) => a.sequence - b.sequence)
+    .map(ev => [ev, items.filter(i => eventOf(i) === ev.id)]).filter(([, l]) => l.length).map(([ev, l]) => group(`${ev.abbr}: ${title}`, l));
+  const eventOfLesson = l => bundle.pkmSetrEvents.find(e => e.abbr === l.group)?.id;
   return el("div", {}, el("h2", {}, "Quests"),
     group("Starter quests", catalog.starters),
-    group("Quests", catalog.list.quest.filter(q => !q.starter)),
-    group("Lessons", catalog.list.lesson),
-    group("Exercises and bosses", catalog.list.exercise),
+    byCourse("quests", catalog.list.quest.filter(q => !q.starter), q => q.region),
+    byCourse("lessons", catalog.list.lesson, eventOfLesson),
+    byCourse("exercises and bosses", catalog.list.exercise, x => x.setrEvent),
     group("Concepts", catalog.list.concept));
 }
 

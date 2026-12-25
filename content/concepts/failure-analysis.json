@@ -1,0 +1,48 @@
+{
+  "kind": "concept",
+  "id": "failure-analysis",
+  "title": "Ask how it fails before you commit",
+  "summary": "A failure analysis lists how each part can fail, what happens next, and what the design does about it. Done early, it shapes the design.",
+  "area": "system-safety",
+  "setrEvents": [
+    "setr-pdr"
+  ],
+  "pkm": [
+    {
+      "entity": "Hazard"
+    },
+    {
+      "entity": "RiskItem"
+    }
+  ],
+  "buildsOn": [
+    "software-safety-level",
+    "design-maturity"
+  ],
+  "arena": {
+    "app": "se-workbench",
+    "route": "safetyDeliverables",
+    "starterPack": "fully-populated-example",
+    "instruction": "Open Safety Deliverables. Find the failure analysis and see which review it is due at."
+  },
+  "glossary": [
+    {
+      "term": "FMEA",
+      "plain": "Failure modes and effects analysis. With a ranking of how critical each failure is, it is called a FMECA."
+    },
+    {
+      "term": "Single point of failure",
+      "plain": "One part whose failure alone causes the harm."
+    },
+    {
+      "term": "MTBF",
+      "plain": "Mean time between failures: average running time before something breaks."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR lesson 10"
+  }
+}

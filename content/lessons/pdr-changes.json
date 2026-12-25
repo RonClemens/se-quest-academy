@@ -1,0 +1,104 @@
+{
+  "kind": "lesson",
+  "id": "pdr-changes",
+  "title": "Changing things after the PDR",
+  "group": "PDR",
+  "order": 12,
+  "minutes": 6,
+  "concepts": [
+    "change-control"
+  ],
+  "body": "Once the allocated baseline is approved, you cannot just edit it. You ask, with an engineering change proposal (ECP).\n\n## Two classes\n\n| | Class I (major) | Class II (minor) |\n| Affects | Approved requirements, safety, interfaces, cost or delivery | None of those |\n| Example | A new connector between two items | Fixing a typo in a title |\n| Approval | The customer, **before** you make the change | A lighter path, set by the contract |\n\nIf it does not meet any Class I test, it is Class II. Your contract gives the exact tests.\n\n## Sort by effect, not by size\n\n> bad: \"It is only a connector. Call it Class II.\"\n\n> good: \"It is only a connector, but the other team builds the matching half. It is Class I.\"\n\nA tiny change to a shared interface is still a big change. So is any change to a safety barrier.\n\n## The usual path\n\n1. Describe the change and why it is needed.\n2. Work out what it touches: safety, cost, time, other items.\n3. Send it for approval.\n4. Wait for the answer.\n5. Make the change, and update every document it affects.\n\n> warn: Calling a major change minor, to save time, breaks the baseline without telling anyone. It tends to be found when the parts do not fit.\n\nThis is why it pays to settle things **before** the PDR. The same change costs far less then.",
+  "guidance": {
+    "topic": "How to control baselines and changes",
+    "options": [
+      {
+        "name": "SAE EIA-649-1, Configuration Management Requirements for Defense Contracts",
+        "useWhen": "A contract that sets configuration management rules"
+      },
+      {
+        "name": "MIL-HDBK-61, Configuration Management Guidance",
+        "useWhen": "Background help. A handbook guides, it does not require"
+      },
+      {
+        "name": "Your approved configuration management plan",
+        "useWhen": "Always. It says who approves what on your program"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "pdr-changes"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A team swaps the connector between two items. Which class is it?",
+        "choices": [
+          "Class II. It is small",
+          "Class I. It changes a shared interface",
+          "No class. Just do it"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Sort by what it affects. The other side must change too."
+      },
+      {
+        "id": "q2",
+        "prompt": "When can you make a Class I change?",
+        "choices": [
+          "As soon as you send the proposal",
+          "Once your own team agrees",
+          "After the customer approves it"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Approval comes first. The proposal alone is only a request."
+      },
+      {
+        "id": "q3",
+        "prompt": "Fixing a misspelled title in a specification is most likely:",
+        "choices": [
+          "Class II",
+          "Class I",
+          "A new requirement"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It has no effect on requirements, safety, interfaces, cost or delivery."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR appendix A.1, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "MIL-HDBK-61, Configuration Management Guidance",
+        "quote": false
+      },
+      {
+        "citation": "SAE EIA-649-1, Configuration Management Requirements for Defense Contracts",
+        "quote": false
+      },
+      {
+        "citation": "DD Form 1692 instructions, Engineering Change Proposal",
+        "quote": false
+      }
+    ]
+  }
+}

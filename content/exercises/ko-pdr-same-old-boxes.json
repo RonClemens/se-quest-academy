@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-pdr-same-old-boxes",
+  "title": "Boss: The same old boxes",
+  "mode": "knockout",
+  "setrEvent": "setr-pdr",
+  "scenario": "The Drive Unit slide shows three boxes: controller, motor, pump. You saw the same slide at the SFR. You ask which motor type was chosen. The team says they are keeping their options open.",
+  "failureMode": {
+    "name": "A design that has not been decided",
+    "whyItFails": "There is nothing to review yet. No requirement can be pinned to a part, and other teams cannot design around a box.",
+    "fix": "Finish the trade study, choose, and write down why. Hold the PDR when the design shows real choices."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR failure mode KO-1, new fictional scenario"
+  }
+}

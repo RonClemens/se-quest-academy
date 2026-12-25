@@ -1,0 +1,37 @@
+{
+  "kind": "concept",
+  "id": "pdr-purpose",
+  "title": "What the Preliminary Design Review is for",
+  "summary": "The PDR checks that one design approach has been chosen, that it can meet every requirement, and that it is a safe base for detailed design.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-pdr"
+  ],
+  "pkm": [
+    {
+      "entity": "Milestone"
+    },
+    {
+      "entity": "Deliverable"
+    }
+  ],
+  "buildsOn": [
+    "setr-sequence"
+  ],
+  "glossary": [
+    {
+      "term": "PDR",
+      "plain": "Preliminary Design Review."
+    },
+    {
+      "term": "CDR",
+      "plain": "Critical Design Review: the later review of the finished, detailed design."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR lessons 1 and 2"
+  }
+}

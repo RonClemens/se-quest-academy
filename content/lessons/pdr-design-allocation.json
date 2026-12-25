@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "pdr-design-allocation",
+  "title": "A home for every requirement",
+  "group": "PDR",
+  "order": 5,
+  "minutes": 6,
+  "concepts": [
+    "design-allocation"
+  ],
+  "body": "At the PDR, every requirement points to the part of the design that will meet it.\n\n## Go deep enough\n\n> bad: All 60 Drive Unit requirements point to \"Drive Unit\".\n\n> good: Holding speed points to the motor and the speed sensor. The speed limit points to the overspeed cutout.\n\nThe first is true and useless. Nobody can check a part against a list that size.\n\n## Sharing is fine, if you say how\n\nOne requirement can need several parts. Give each part its share.\n\n| Part | Share of the 2% speed error |\n| Drive Control Software | 1.0% |\n| Motor and drive | 0.6% |\n| Speed sensor | 0.3% |\n| Kept back | 0.1% |\n\nIf nobody writes the shares, each part may use the full 2%.\n\n## When there is no home\n\nIf a requirement fits nowhere, the design has a gap. Raise a finding. Do not park it on the nearest part.\n\n> note: Pointing a requirement at a part is a claim: \"This part will meet it.\" Be ready to show why you think so.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "pdr-design-allocation"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Every requirement for an item points to the item as a whole. What is wrong?",
+        "choices": [
+          "Nothing. They all have a home",
+          "It is too shallow to check any one part",
+          "There are too many requirements"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Go down to the part that does the job."
+      },
+      {
+        "id": "q2",
+        "prompt": "Two parts share one limit, and no shares are written. What may happen?",
+        "choices": [
+          "Each part uses the whole limit, and the total is too big",
+          "The limit gets tighter",
+          "The parts will sort it out"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A shared limit needs written shares."
+      },
+      {
+        "id": "q3",
+        "prompt": "A requirement does not fit any part of the design. What do you do?",
+        "choices": [
+          "Delete it",
+          "Give it to the closest part",
+          "Raise a finding. The design has a gap"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "No home means something is missing from the design."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR lesson 5, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DI-IPSC-81432, System/Subsystem Design Description (SSDD)",
+        "quote": false
+      },
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, PDR",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-pdr-missing-baseline",
+  "title": "Boss: The missing specification",
+  "mode": "knockout",
+  "setrEvent": "setr-pdr",
+  "scenario": "Three of the four hardware items have a specification. For the Measurement Unit, the supplier sends a six-page \"concept paper\". They say the real document is only running late.",
+  "failureMode": {
+    "name": "Allocated baseline documents missing",
+    "whyItFails": "With no approved specification, there is nothing to hold the design to and nothing to control changes against. The late document may be hiding a design that is not decided.",
+    "fix": "Ask what is undecided, and settle that first. Then write, review and approve the specification. Do not count the baseline as complete until it is."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR failure mode KO-4, new fictional scenario"
+  }
+}

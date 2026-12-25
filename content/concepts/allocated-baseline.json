@@ -1,0 +1,52 @@
+{
+  "kind": "concept",
+  "id": "allocated-baseline",
+  "title": "The allocated baseline",
+  "summary": "At the PDR, each configuration item gets its own approved set of requirements and interfaces. After that, changes go through a formal process.",
+  "area": "cm-plm",
+  "setrEvents": [
+    "setr-pdr"
+  ],
+  "pkm": [
+    {
+      "entity": "Baseline"
+    },
+    {
+      "entity": "CI"
+    },
+    {
+      "entity": "Deliverable",
+      "appType": "Specification"
+    }
+  ],
+  "buildsOn": [
+    "pdr-purpose",
+    "software-configuration-items"
+  ],
+  "arena": {
+    "app": "se-workbench",
+    "route": "specifications",
+    "starterPack": "fully-populated-example",
+    "instruction": "Open Specifications. Pick one and find which item it belongs to and how finished it is."
+  },
+  "glossary": [
+    {
+      "term": "Allocated baseline",
+      "plain": "The approved requirements and interfaces for each configuration item, and how each will be checked."
+    },
+    {
+      "term": "CI",
+      "plain": "Configuration item: a piece of hardware or software you control on its own."
+    },
+    {
+      "term": "Functional baseline",
+      "plain": "The approved requirements for the whole system."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR lesson 4"
+  }
+}

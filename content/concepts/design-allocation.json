@@ -1,0 +1,40 @@
+{
+  "kind": "concept",
+  "id": "design-allocation",
+  "title": "Give each requirement a home in the design",
+  "summary": "Every requirement points to the part of the design that will meet it. Go below the whole item, down to the part that does the job.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-pdr"
+  ],
+  "pkm": [
+    {
+      "entity": "Requirement"
+    },
+    {
+      "entity": "CI"
+    }
+  ],
+  "buildsOn": [
+    "requirement-allocation",
+    "design-maturity"
+  ],
+  "arena": {
+    "app": "se-workbench",
+    "route": "cis",
+    "starterPack": "fully-populated-example",
+    "instruction": "Open the CI list. Pick one item and name the parts inside it that would each carry requirements."
+  },
+  "glossary": [
+    {
+      "term": "Design element",
+      "plain": "A part of the design that does a job, such as a board, a circuit or a software component."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR lessons 5 and 9"
+  }
+}

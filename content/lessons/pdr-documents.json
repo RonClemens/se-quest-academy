@@ -1,0 +1,125 @@
+{
+  "kind": "lesson",
+  "id": "pdr-documents",
+  "title": "The PDR document set",
+  "group": "PDR",
+  "order": 8,
+  "minutes": 6,
+  "concepts": [
+    "review-document-set",
+    "allocated-baseline"
+  ],
+  "body": "Some documents become final at the PDR. Others are first drafts.\n\n| Document | DID | At the PDR |\n| Software requirements (SRS) | DI-IPSC-81433 | Final |\n| Hardware item specification | DI-IPSC-82259 | Final |\n| System and subsystem design (SSDD) | DI-IPSC-81432 | Final |\n| Interface design (IDD) | DI-IPSC-81436 | Final |\n| Interface control document (ICD) | DI-SESS-81248 | Agreed. Final at the CDR |\n| Software design (SDD) | DI-IPSC-81435 | Draft. Final at the CDR |\n| Failure analysis (FMECA) | DI-SESS-81495 | Draft. Final at the CDR |\n| Reliability predictions | DI-SESS-81497 | Draft. Final at the CDR |\n| Software test plan | DI-IPSC-81438 | Draft. Final at the CDR |\n\n> note: Your contract decides which documents you owe, which version of each DID applies, and when. The numbers here leave off the revision letter. Look up the current one.\n\n## Read the design document first\n\nThe system and subsystem design description shows the chosen design. Look for:\n\n- one approach, not a list of options\n- named parts, each with a job\n- the reason for each big choice\n\n## A software design draft still has a shape\n\n> bad: \"Section 3, Architecture: TBD.\"\n\n> good: Four named software components, what each does, and what passes between them.\n\nIf the safety-critical code is not marked out by now, it is hard to keep apart later.",
+  "guidance": {
+    "topic": "How to describe a design",
+    "options": [
+      {
+        "name": "The DIDs in the contract data list",
+        "useWhen": "A contract that lists design documents as deliverables"
+      },
+      {
+        "name": "ISO/IEC/IEEE 42010, Architecture Description",
+        "useWhen": "A contract that calls for the industry standard on describing architecture"
+      },
+      {
+        "name": "A digital model",
+        "useWhen": "A contract that asks for model-based engineering in place of some documents"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "pdr-documents"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which document is final at the PDR in this course?",
+        "choices": [
+          "Software design description",
+          "System and subsystem design description",
+          "Failure analysis"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The other two are drafts at the PDR and final at the CDR."
+      },
+      {
+        "id": "q2",
+        "prompt": "The software design draft says \"Architecture: TBD\". Is that a fair draft?",
+        "choices": [
+          "No. A draft should already name the main components",
+          "Yes. It is only a draft",
+          "Yes, if the code has started"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A draft can lack detail. It cannot lack a shape."
+      },
+      {
+        "id": "q3",
+        "prompt": "Where do you look for the exact document list and dates?",
+        "choices": [
+          "This table",
+          "The last program's list",
+          "Your contract"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Tables like this are a guide. The contract is what counts."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR lesson 8, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DI-IPSC-81433, Software Requirements Specification (SRS)",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-82259, Software/Hardware Requirements Specification (SHRS)",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81432, System/Subsystem Design Description (SSDD)",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81436, Interface Design Description (IDD)",
+        "quote": false
+      },
+      {
+        "citation": "DI-SESS-81248, Interface Control Document (ICD)",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81435, Software Design Description (SDD)",
+        "quote": false
+      },
+      {
+        "citation": "DI-SESS-81495, Failure Modes, Effects, and Criticality Analysis Report",
+        "quote": false
+      },
+      {
+        "citation": "DI-SESS-81497, Reliability and Maintainability Predictions Report",
+        "quote": false
+      }
+    ]
+  }
+}

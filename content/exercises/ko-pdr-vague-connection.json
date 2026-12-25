@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-pdr-vague-connection",
+  "title": "Boss: The vague connection",
+  "mode": "knockout",
+  "setrEvent": "setr-pdr",
+  "scenario": "The interface document says: \"Analog signal, sensor to Measurement Unit.\" The sensor team is planning for 5 volts. The Measurement Unit team is planning for 10. Both are sure they are right.",
+  "failureMode": {
+    "name": "Interfaces not defined well enough to design to",
+    "whyItFails": "Each team fills the gap with its own guess. Both designs look fine alone and fail when joined.",
+    "fix": "Write down the level, connector, pins, cable and limits. Get a yes from both owners before the PDR closes."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR failure mode KO-3, new fictional scenario"
+  }
+}

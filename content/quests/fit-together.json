@@ -1,0 +1,40 @@
+{
+  "kind": "quest",
+  "id": "fit-together",
+  "title": "Make it fit together",
+  "starter": false,
+  "region": "setr-pdr",
+  "why": "Teams split up after the PDR. What they agree now decides if the parts fit later.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn what a finished interface looks like.",
+      "ref": "pdr-interface-design"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the vague connection.",
+      "ref": "ko-pdr-vague-connection"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the heavy surprise.",
+      "ref": "ko-pdr-heavy-surprise"
+    },
+    {
+      "type": "arena",
+      "text": "Check an interface on the N² chart in the Workbench.",
+      "ref": "interface-design"
+    }
+  ],
+  "opensUp": [
+    "pdr-changes"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New"
+  }
+}

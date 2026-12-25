@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-pdr-paper-closure",
+  "title": "Boss: The paper closure",
+  "mode": "knockout",
+  "setrEvent": "setr-pdr",
+  "scenario": "The list says all nine interface findings from the SSR are closed. You open one. The note reads: \"Closed. Document update pending.\" The document has not changed.",
+  "failureMode": {
+    "name": "Earlier findings not really closed",
+    "whyItFails": "The design now rests on problems that were never fixed. They will come back with more work stacked on top.",
+    "fix": "Reopen them. Make each fix, and have the person who raised the finding check it before it is marked closed."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR failure mode KO-10, new fictional scenario"
+  }
+}

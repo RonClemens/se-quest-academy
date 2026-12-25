@@ -1,6 +1,6 @@
 # SE Quest Academy
 
-A quest-based systems engineering training program. DRAFT: the engine and one full course, the Software Specification Review (SSR), are in place. **The course has not been reviewed by a subject-matter expert yet.** See `docs/SSR-MIGRATION.md`.
+A quest-based systems engineering training program. DRAFT: the engine and two full courses are in place: the Software Specification Review (SSR) and the Preliminary Design Review (PDR). **Neither course has been reviewed by a subject-matter expert yet.** See `docs/SSR-MIGRATION.md` and `docs/PDR-MIGRATION.md`.
 
 ## What this is
 
@@ -29,10 +29,13 @@ npm run check                                   # validate content, unit tests, 
 npm run build                                   # writes dist/ (static files)
 NODE_PATH=/opt/node22/lib/node_modules node tests/browser-smoke.mjs   # headless Chromium, needs dist/
 node tools/package-scorm.mjs --version 1.2      # or 2004; writes packages/*.zip
+node tools/package-scorm.mjs --version 1.2 --track preliminary-design   # one package per course
 node tools/install-hooks.sh                     # pre-push: check
 ```
 
 The page works from any static file server. Open `dist/index.html` through a server, not `file://`, because the module scripts need one. Both SCORM packages were tried in a local Moodle 4.5 (launch, resume, completion). They have **not** been tried on the target Moodle.
+
+Use `--track` to give each course its own LMS activity. The LMS then receives the status "completed" when that track is done. Without `--track`, one package holds everything and completes only when **every** track is done. Each package keeps its own progress.
 
 ## Check the content
 

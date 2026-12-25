@@ -1,0 +1,37 @@
+{
+  "kind": "concept",
+  "id": "change-control",
+  "title": "Changing an approved design",
+  "summary": "Once a baseline is approved, changes need a proposal. Big changes need the customer's approval. Small ones follow a lighter path.",
+  "area": "cm-plm",
+  "setrEvents": [
+    "setr-pdr"
+  ],
+  "pkm": [
+    {
+      "entity": "Baseline"
+    },
+    {
+      "entity": "ReconciliationEvent"
+    }
+  ],
+  "buildsOn": [
+    "allocated-baseline"
+  ],
+  "glossary": [
+    {
+      "term": "ECP",
+      "plain": "Engineering change proposal: the formal request to change an approved baseline."
+    },
+    {
+      "term": "Class I and Class II",
+      "plain": "Major and minor changes. Class I needs the customer's approval first."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR appendix A.1"
+  }
+}

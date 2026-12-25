@@ -1,0 +1,33 @@
+{
+  "kind": "concept",
+  "id": "design-maturity",
+  "title": "Decided, not still deciding",
+  "summary": "A design is ready for the PDR when the main choices are made and written down. A list of options is not a design.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-pdr"
+  ],
+  "pkm": [
+    {
+      "entity": "DerivationStep"
+    },
+    {
+      "entity": "Deliverable"
+    }
+  ],
+  "buildsOn": [
+    "pdr-purpose"
+  ],
+  "glossary": [
+    {
+      "term": "Trade study",
+      "plain": "A fair comparison of options against the same measures."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR lessons 1, 11 and 12"
+  }
+}

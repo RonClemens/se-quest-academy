@@ -1,0 +1,40 @@
+{
+  "kind": "concept",
+  "id": "make-buy-reuse",
+  "title": "Make, buy or reuse",
+  "summary": "For each main part, choose to build it, buy it or reuse it. Write down why.",
+  "area": "sustainability",
+  "setrEvents": [
+    "setr-pdr"
+  ],
+  "pkm": [
+    {
+      "entity": "CI",
+      "appType": "CotsRecord"
+    },
+    {
+      "entity": "RiskItem"
+    }
+  ],
+  "buildsOn": [
+    "reused-software-risk"
+  ],
+  "arena": {
+    "app": "se-workbench",
+    "route": "cots",
+    "starterPack": "fully-populated-example",
+    "instruction": "Open COTS Records. Pick one bought item and look for its risks and its support plan."
+  },
+  "glossary": [
+    {
+      "term": "Supportability",
+      "plain": "How easily you can keep something working for its whole life."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR lesson 7"
+  }
+}

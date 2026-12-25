@@ -1,0 +1,39 @@
+{
+  "kind": "quest",
+  "id": "commit-or-wait",
+  "title": "Commit or wait?",
+  "starter": false,
+  "region": "setr-pdr",
+  "why": "The hardest call at a PDR is saying the design is not ready. Practise making it.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn what the PDR is for.",
+      "ref": "pdr-intro"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the same old boxes.",
+      "ref": "ko-pdr-same-old-boxes"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the paper closure.",
+      "ref": "ko-pdr-paper-closure"
+    },
+    {
+      "type": "reflect",
+      "text": "Think of a choice your team keeps putting off. Who is waiting on it?"
+    }
+  ],
+  "opensUp": [
+    "pdr-allocated-baseline"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "kind": "lesson",
+  "id": "pdr-exit",
+  "title": "Finishing the PDR",
+  "group": "PDR",
+  "order": 13,
+  "minutes": 6,
+  "concepts": [
+    "findings-and-exit",
+    "allocated-baseline"
+  ],
+  "body": "## Done when\n\n1. The chosen design can meet every requirement, with reasons shown.\n2. Every requirement has a design element.\n3. The specification for each item is approved, and the software requirements are final.\n4. Every interface is defined and agreed by both sides.\n5. The first failure and hazard analyses are done, and the design responds to them.\n6. Weight, power and space are shared out, with margin.\n7. Unproven technology has a plan, with dates and a backup.\n8. The schedule to the CDR is realistic.\n9. Critical findings are resolved, and the rest have an owner and a date.\n\n## Sort the findings\n\n| Severity | Example | Effect on closing |\n| Critical | No supply type chosen for the Power Unit | Fix it before the PDR closes |\n| Major | No weight share given to the Frame team | An accepted plan is needed to close |\n| Minor | Wrong document number in a header | Fix it in the next revision |\n\n> note: Some guides let a critical finding stay open with an approved plan. Agree the rule before the review.\n\n## Who closes it\n\nThe customer's review authority decides. A supplier cannot close its own PDR.\n\n## A pass with conditions\n\n> warn: \"Approved, apart from the power, the interfaces and the weight\" is not an approval. Count what is left. If it is the hard part, the review is not finished.",
+  "guidance": {
+    "topic": "How to run technical reviews",
+    "options": [
+      {
+        "name": "NAVSEA Technical Review Manual (TRM)",
+        "useWhen": "Navy ship and combat system work"
+      },
+      {
+        "name": "IEEE 15288.2, Technical Reviews and Audits on Defense Programs",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It tailors the guide the contract names"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "pdr-exit"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Who decides that the PDR is closed?",
+        "choices": [
+          "The supplier",
+          "The customer's review authority",
+          "Whoever wrote the minutes"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The team being reviewed cannot sign off its own review."
+      },
+      {
+        "id": "q2",
+        "prompt": "One main item still has no chosen design. How do you rate that finding?",
+        "choices": [
+          "Critical",
+          "Minor",
+          "Not a finding"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Other teams depend on that choice, and requirements cannot be shown to be met."
+      },
+      {
+        "id": "q3",
+        "prompt": "The board is told: \"Pass, except for the interfaces, the power and the weight.\" What do you say?",
+        "choices": [
+          "Congratulations",
+          "Close it and fix them at the CDR",
+          "Those are the hard parts. The review is not finished"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "A list of conditions can hide a failed review."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR lesson 13, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, PDR",
+        "quote": false
+      },
+      {
+        "citation": "DAU Adaptive Acquisition Framework, Major Capability Acquisition, Preliminary Design Review",
+        "quote": false
+      }
+    ]
+  }
+}

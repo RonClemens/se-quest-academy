@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "pdr-intro",
+  "title": "What the PDR is for",
+  "group": "PDR",
+  "order": 1,
+  "minutes": 6,
+  "concepts": [
+    "pdr-purpose"
+  ],
+  "body": "Until now, the reviews asked **what** the system must do. The Preliminary Design Review (PDR) is the first to ask **how** it will do it.\n\nIt asks one main question: **have we chosen a design that can meet every requirement?**\n\n## Chosen means chosen\n\nAt the PDR the team commits to one approach. \"We are still comparing two options\" means the design is not ready for review.\n\n> bad: The Power Unit will use one of two supply types. We will pick one at the CDR.\n\n> good: The Power Unit uses a linear supply for the sensors and a switching supply for the motor. The trade study is attached.\n\n## Preliminary does not mean vague\n\nThe PDR does not need every drawing or line of code. It does need:\n\n- the main parts, and what each one does\n- a home in the design for every requirement\n- the interfaces between the parts\n- proof that the approach can work\n\nFull detail comes at the Critical Design Review (CDR).\n\n## The example\n\nWe carry on with the made-up **Pump Test Stand**. Its software parts are the same as in the SSR course. It now has four hardware items too.\n\n| Hardware item | What it does |\n| Drive Unit | Spins the pump |\n| Measurement Unit | Reads speed, pressure and flow |\n| Power Unit | Feeds the other units |\n| Frame | Holds it all, and shields the operator |\n\n> note: The PDR approves the **approach**. It does not approve the finished design.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "pdr-intro"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does the PDR ask that earlier reviews did not?",
+        "choices": [
+          "What must the system do?",
+          "How will the design meet the requirements?",
+          "Did the tests pass?"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Earlier reviews settle what. The PDR is the first look at how."
+      },
+      {
+        "id": "q2",
+        "prompt": "A team brings two supply types and will choose later. What is the problem?",
+        "choices": [
+          "The design is not committed, so it is not ready for the PDR",
+          "Nothing. Choices can wait for the CDR",
+          "Two options is too few"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Other teams design around that choice. Leaving it open blocks them."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which of these can wait for the CDR?",
+        "choices": [
+          "Which unit meets each requirement",
+          "The main parts of the design",
+          "The finished drawings for every part"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The PDR needs the approach. The CDR needs the detail."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR lesson 1, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, PDR",
+        "quote": false
+      },
+      {
+        "citation": "DAU Adaptive Acquisition Framework, Major Capability Acquisition, Preliminary Design Review",
+        "quote": false
+      }
+    ]
+  }
+}

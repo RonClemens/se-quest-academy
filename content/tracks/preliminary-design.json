@@ -1,0 +1,87 @@
+{
+  "kind": "track",
+  "id": "preliminary-design",
+  "title": "Preliminary design to PDR",
+  "audience": "Engineers who create, review or manage a design. Best after the software requirements track.",
+  "role": "role-lse",
+  "tiers": [
+    {
+      "name": "Base: know the review",
+      "steps": [
+        "pdr-intro",
+        "pdr-place-in-sequence",
+        "pdr-entry-criteria",
+        "commit-or-wait"
+      ]
+    },
+    {
+      "name": "Tier 1: set the base",
+      "steps": [
+        "pdr-allocated-baseline",
+        "pdr-design-allocation",
+        "pdr-interface-design",
+        "rate-a-design-statement",
+        "fit-together"
+      ]
+    },
+    {
+      "name": "Tier 2: test the design",
+      "steps": [
+        "pdr-make-buy-reuse",
+        "pdr-failure-analysis",
+        "pdr-budgets",
+        "break-it-on-paper"
+      ]
+    },
+    {
+      "name": "Tier 3: prove it and control it",
+      "steps": [
+        "pdr-documents",
+        "pdr-traceability",
+        "pdr-changes"
+      ]
+    },
+    {
+      "name": "Tier 4: face the bosses",
+      "steps": [
+        "ko-pdr-same-old-boxes",
+        "ko-pdr-one-giant-owner",
+        "ko-pdr-vague-connection",
+        "ko-pdr-missing-baseline",
+        "ko-pdr-old-habit",
+        "ko-pdr-nobody-asked",
+        "ko-pdr-lab-wonder",
+        "ko-pdr-black-box",
+        "ko-pdr-heavy-surprise",
+        "ko-pdr-paper-closure"
+      ]
+    },
+    {
+      "name": "Tier 5: finish the review",
+      "steps": [
+        "pdr-exit",
+        "pdr-summary"
+      ]
+    }
+  ],
+  "capstone": {
+    "title": "Run a PDR from start to finish",
+    "brief": "Use the demo data in the Workbench and act as the review lead.\n\n1. Decide if the design is ready to review. Name your evidence.\n2. Pick two configuration items. For each one, say what it must do and how it connects.\n3. Take one interface and list what two teams would need to build it apart.\n4. Pick one part. Say how it could fail, and what the design should do about it.\n5. Write three findings, each with a severity, an owner and a date.\n6. Say if the review can close, and why.\n\nTalk your answers through with a mentor or a teammate.",
+    "arena": {
+      "app": "se-workbench",
+      "route": "cis",
+      "starterPack": "fully-populated-example",
+      "instruction": "Load the example data, then start at the CI Inventory."
+    }
+  },
+  "report": {
+    "codeEnabled": true,
+    "passMark": 0.8
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, built from the SETR_Trng/PDR lesson order"
+  }
+}

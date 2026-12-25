@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "pdr-budgets",
+  "title": "Weight, power and space budgets",
+  "group": "PDR",
+  "order": 11,
+  "minutes": 6,
+  "concepts": [
+    "design-budgets"
+  ],
+  "body": "The Pump Test Stand must weigh no more than 400 kg. Who is responsible for that?\n\nIf the answer is \"everyone\", it is no one. Each team needs its own number.\n\n## Share it out from the top\n\n| Item | Share | Weight |\n| Frame | 40% | 160 kg |\n| Drive Unit | 30% | 120 kg |\n| Power Unit | 12% | 48 kg |\n| Measurement Unit | 8% | 32 kg |\n| Kept back | 10% | 40 kg |\n| Total | 100% | 400 kg |\n\nThe part kept back is the **margin**. The systems engineer owns it. A team cannot take from it without asking.\n\n> bad: Each team sends in a guess, and someone adds them up at the CDR. The total is 430 kg.\n\n## Early numbers grow\n\nEarly weights nearly always go up. A small margin at the PDR is a warning, even when the total still fits.\n\n> note: How much margin is enough? Your program's plan or contract should say. The 10% here is only an example.\n\n## Do the same for power and space\n\n- **Power:** use the peak, not just the average. Everything may start at once.\n- **Space:** leave room for cables, air and hands.\n\n## Keep watching\n\nAdd it up again every month. If the margin keeps shrinking, act early, while the design is still easy to change.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "pdr-budgets"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Who owns the margin?",
+        "choices": [
+          "Whichever team is heaviest",
+          "The systems engineer",
+          "The supplier"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "One owner stops it from vanishing a little at a time."
+      },
+      {
+        "id": "q2",
+        "prompt": "The total fits today, but only 2% is kept back at the PDR. What does that mean?",
+        "choices": [
+          "It is a warning. Early numbers tend to grow",
+          "It is perfect",
+          "Weight no longer matters"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A thin margin early on often turns into an overrun."
+      },
+      {
+        "id": "q3",
+        "prompt": "You are sharing out power. Which number matters most?",
+        "choices": [
+          "The average use",
+          "The number of plugs",
+          "The highest use, when things run together"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The supply has to cope with the worst moment."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR appendix A.2, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, PDR",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-pdr-heavy-surprise",
+  "title": "Boss: The heavy surprise",
+  "mode": "knockout",
+  "setrEvent": "setr-pdr",
+  "scenario": "The stand must weigh under 400 kg. You ask each team for its weight limit. All four give you the system limit: 400 kg.",
+  "failureMode": {
+    "name": "No weight, power or space budget",
+    "whyItFails": "Each team thinks it has plenty of room. The total will only be known when the design is finished, and heavy parts are hard to slim down then.",
+    "fix": "Share the limit out from the top. Give each team its own number, keep a margin back, and add it all up every month."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/PDR failure mode KO-9, new fictional scenario"
+  }
+}
