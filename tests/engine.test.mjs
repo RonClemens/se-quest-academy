@@ -1,12 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { loadBundle } from "../tools/build.mjs";
+import { readFileSync } from "node:fs";
 import {
   buildCatalog, newState, withDone, encodeCompact, decodeCompact, resolveTokens, findTokens, scoreCheck, scoreRate,
   earnedXp, levelFor, dailyChallenges, completeItem, earnedBadges, trackCode, dayNumber, currentStreak, bestStreak, streakInfo
 } from "../engine/index.js";
 
-const bundle = loadBundle();
+const read = p => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
+// A small frozen bundle, so engine tests do not change when course content does.
+const bundle = { ...read("./fixtures/bundle.json"), config: read("../engine/config.json") };
 const config = bundle.config;
 const catalog = buildCatalog(bundle, config);
 

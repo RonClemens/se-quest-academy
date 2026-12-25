@@ -4,13 +4,31 @@
   "title": "Find your way",
   "starter": true,
   "region": "foundations",
-  "why": "Learn where things live first. Everything else on the map builds on it.",
+  "why": "See how the reviews fit together. The rest of the academy builds on it.",
   "steps": [
-    { "type": "read", "text": "Open the world map and find the review gates in order." },
-    { "type": "reflect", "text": "Pick the gate you work closest to." },
-    { "type": "arena", "text": "Open the Workbench and find its milestone list.", "ref": "ssr-purpose" }
+    {
+      "type": "read",
+      "text": "Open the Reference page and read down the list of reviews."
+    },
+    {
+      "type": "reflect",
+      "text": "Pick the review closest to your own work."
+    },
+    {
+      "type": "read",
+      "text": "Learn what the SSR is for.",
+      "ref": "ssr-purpose"
+    }
   ],
-  "opensUp": ["requirements-traceability", "ssr-purpose"],
+  "opensUp": [
+    "requirements-traceability",
+    "ssr-intro"
+  ],
   "xp": 20,
-  "meta": { "classification": "public", "contentVersion": "0.1.0", "origin": "SYNTHETIC EXAMPLE" }
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New"
+  }
 }

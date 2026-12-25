@@ -1,0 +1,295 @@
+{
+ "concepts": [
+  {
+   "kind": "concept",
+   "id": "requirements-traceability",
+   "title": "Trace every requirement up and down",
+   "summary": "Each requirement points up to the one it came from and down to what satisfies it and how it will be checked. A gap in that chain is a finding at a review.",
+   "area": "data-process-risk",
+   "setrEvents": [
+    "setr-srr",
+    "setr-sfr",
+    "setr-ssr",
+    "setr-pdr"
+   ],
+   "pkm": [
+    {
+     "entity": "Requirement",
+     "field": "parentRequirementId"
+    },
+    {
+     "entity": "VerificationEvent"
+    }
+   ],
+   "buildsOn": [],
+   "arena": {
+    "app": "se-workbench",
+    "route": "requirements",
+    "starterPack": "baseline-a-quickstart",
+    "instruction": "Open Requirements. Pick one requirement and follow its parent, the items that satisfy it, and its verification event.",
+    "verify": [
+     {
+      "entity": "Requirement",
+      "assert": "no-orphan-references"
+     }
+    ]
+   },
+   "glossary": [
+    {
+     "term": "RTM",
+     "plain": "Requirements traceability matrix: the table that shows the chain from each requirement to its source, its design, and its test."
+    }
+   ],
+   "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "origin": "SYNTHETIC EXAMPLE"
+   }
+  },
+  {
+   "kind": "concept",
+   "id": "ssr-purpose",
+   "title": "What the Software Specification Review is for",
+   "summary": "The SSR checks that the software requirements are complete, testable and traced to the system requirements before software design goes deeper.",
+   "area": "data-process-risk",
+   "setrEvents": [
+    "setr-ssr"
+   ],
+   "pkm": [
+    {
+     "entity": "Deliverable",
+     "appType": "Specification"
+    },
+    {
+     "entity": "Milestone"
+    }
+   ],
+   "buildsOn": [
+    "requirements-traceability"
+   ],
+   "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "origin": "SYNTHETIC EXAMPLE"
+   }
+  }
+ ],
+ "lessons": [
+  {
+   "kind": "lesson",
+   "id": "ssr-intro",
+   "title": "SSR in five minutes",
+   "minutes": 5,
+   "concepts": [
+    "ssr-purpose"
+   ],
+   "body": "The SSR sits between the system-level review and the preliminary design review. Its job is to make sure software requirements are good enough to design against.",
+   "steps": [
+    {
+     "type": "read",
+     "text": "Read what the SSR is for and what it must not decide."
+    },
+    {
+     "type": "arena",
+     "text": "Find the SSR gate on the Workbench milestone list.",
+     "ref": "ssr-purpose"
+    },
+    {
+     "type": "check",
+     "text": "Answer the knowledge check.",
+     "ref": "ssr-intro"
+    }
+   ],
+   "check": {
+    "passMark": 0.8,
+    "questions": [
+     {
+      "id": "ssr-q1",
+      "prompt": "Which question is the SSR mainly asking?",
+      "choices": [
+       "Are the software requirements complete, testable and traced?",
+       "Is the hardware ready to build?",
+       "Has the product passed its final audit?"
+      ],
+      "answer": [
+       0
+      ],
+      "why": "The SSR is about software requirements, before deeper software design. Hardware readiness and final audits come at other reviews."
+     }
+    ]
+   },
+   "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "origin": "SYNTHETIC EXAMPLE"
+   }
+  }
+ ],
+ "quests": [
+  {
+   "kind": "quest",
+   "id": "find-your-way",
+   "title": "Find your way",
+   "starter": true,
+   "region": "foundations",
+   "why": "Learn where things live first. Everything else on the map builds on it.",
+   "steps": [
+    {
+     "type": "read",
+     "text": "Open the world map and find the review gates in order."
+    },
+    {
+     "type": "reflect",
+     "text": "Pick the gate you work closest to."
+    },
+    {
+     "type": "arena",
+     "text": "Open the Workbench and find its milestone list.",
+     "ref": "ssr-purpose"
+    }
+   ],
+   "opensUp": [
+    "requirements-traceability",
+    "ssr-purpose"
+   ],
+   "xp": 20,
+   "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "origin": "SYNTHETIC EXAMPLE"
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "exercise",
+   "id": "ko-untraced-requirements",
+   "title": "Boss: the orphan requirements",
+   "mode": "knockout",
+   "setrEvent": "setr-ssr",
+   "scenario": "A review package lists software requirements, but several have no parent in the system specification and no verification method.",
+   "failureMode": {
+    "name": "Untraced requirements",
+    "whyItFails": "Nobody can show why the requirement exists or how it will be proven, so the review cannot close it.",
+    "fix": "Trace each one to a parent, or remove it. Give each a verification method."
+   },
+   "xp": 50,
+   "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "origin": "SYNTHETIC EXAMPLE (pattern from SETR_Trng KO-n failure modes)"
+   }
+  },
+  {
+   "kind": "exercise",
+   "id": "rate-a-software-requirement",
+   "title": "Rate this software requirement",
+   "mode": "rate-items",
+   "setrEvent": "setr-ssr",
+   "criteria": [
+    {
+     "id": "testable",
+     "label": "Can it be tested?"
+    },
+    {
+     "id": "no-design",
+     "label": "Is it free of design choices?"
+    }
+   ],
+   "items": [
+    {
+     "id": "item-1",
+     "text": "The software shall respond quickly.",
+     "expert": {
+      "testable": "Fail",
+      "no-design": "Pass"
+     },
+     "rationale": "'Quickly' has no number, so no test can pass or fail it."
+    }
+   ],
+   "xp": 30,
+   "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "origin": "SYNTHETIC EXAMPLE (pattern from SETR_Trng quiz.jsx)"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "kind": "track",
+   "id": "software-requirements",
+   "title": "Software requirements to SSR",
+   "audience": "Engineers who write or review software requirements.",
+   "role": "role-sw",
+   "tiers": [
+    {
+     "name": "Base",
+     "steps": [
+      "find-your-way",
+      "requirements-traceability"
+     ]
+    },
+    {
+     "name": "Tier 1",
+     "steps": [
+      "ssr-purpose",
+      "ssr-intro",
+      "rate-a-software-requirement"
+     ]
+    }
+   ],
+   "capstone": {
+    "title": "Walk a requirement through an SSR",
+    "brief": "Pick a requirement in the demo data and show its parent, its verification, and whether it would pass an SSR.",
+    "arena": {
+     "app": "se-workbench",
+     "route": "requirements",
+     "starterPack": "fully-populated-example",
+     "instruction": "Open Requirements and trace one software requirement end to end."
+    }
+   },
+   "report": {
+    "codeEnabled": true,
+    "passMark": 0.8
+   },
+   "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "origin": "SYNTHETIC EXAMPLE"
+   }
+  }
+ ],
+ "setrReference": [
+  {
+   "kind": "setr-event",
+   "id": "setr-ssr",
+   "purpose": "Confirm the software requirements are complete, testable and traced before deeper software design.",
+   "keyQuestions": [
+    "Does every software requirement trace to a system requirement?"
+   ],
+   "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "origin": "SYNTHETIC EXAMPLE. Real data comes from SoYouWantSETRs app.js EVENTS after a verbatim-text distribution check."
+   }
+  }
+ ],
+ "slots": [
+  "requirements-traceability",
+  "ssr-purpose",
+  "ko-untraced-requirements",
+  "rate-a-software-requirement",
+  "ssr-intro",
+  "find-your-way",
+  "software-requirements"
+ ],
+ "versions": {
+  "architectureGuidanceVersion": "1.8.0",
+  "architectureGuidanceDate": "2026-08-08",
+  "pkmEntityModelVersion": "0.24.0",
+  "pkmEntityModelDate": "2026-09-15",
+  "contentSchemaVersion": "0.1.0",
+  "appVersion": "0.0.1"
+ }
+}

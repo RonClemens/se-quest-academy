@@ -81,6 +81,18 @@ for (const { d } of docs) {
   if (d.kind === "exercise" && d.setrEvent && !pkmEvents.has(d.setrEvent)) { bad++; console.error(`unknown PKM SETR event ${d.setrEvent} in exercise ${d.id}`); }
 }
 
+// Things the JSON Schema cannot say
+const tabs = JSON.parse(readFileSync("data-schema/workbench-tabs.json", "utf8")).tabs;
+const problem = (d, m) => { bad++; console.error(`${d.id}: ${m}`); };
+for (const { d } of docs) {
+  for (const a of [d.arena, d.capstone?.arena]) if (a?.app === "se-workbench" && !(a.route in tabs)) problem(d, `unknown Workbench tab ${a.route}`);
+  for (const s of Array.isArray(d.steps) ? d.steps : []) if (s.ref && !ids.has(s.ref)) problem(d, `step points to unknown id ${s.ref}`);
+  for (const q of d.check?.questions ?? []) if (q.answer.some(a => a >= q.choices.length)) problem(d, `question ${q.id} has an answer that is not a choice`);
+  for (const it of d.items ?? []) for (const c of d.criteria ?? []) {
+    if (!(c.options ?? ["Pass", "Fail"]).includes(it.expert[c.id])) problem(d, `item ${it.id} has no valid expert rating for ${c.id}`);
+  }
+}
+
 // Append-only slot registry (content/_slots.json): a stable index per content id, used to keep saved
 // progress small enough for SCORM 1.2 suspend_data. Ids are only ever appended, never reordered or reused.
 const slotsPath = "content/_slots.json";

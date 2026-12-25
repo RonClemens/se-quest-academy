@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-mismatched-interface",
+  "title": "Boss: The mismatched pair",
+  "mode": "knockout",
+  "setrEvent": "setr-ssr",
+  "scenario": "The software interface document says Drive Control sends 200 commands a second. The hardware document, agreed two months ago, says the motor drive accepts 100. Nobody has read the two side by side.",
+  "failureMode": {
+    "name": "Interface requirements that do not match the hardware",
+    "whyItFails": "Both teams will build to their own document. The clash appears when the parts are joined, which is one of the costliest times to find it.",
+    "fix": "Compare sender, receiver and hardware for every interface. Fix the mismatch now, and record who agreed."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR failure mode KO-4, new fictional scenario"
+  }
+}

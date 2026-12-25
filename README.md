@@ -1,10 +1,10 @@
 # SE Quest Academy
 
-A quest-based systems engineering training program. DRAFT: this is the phase 1 skeleton, schema and one synthetic example per content type. It contains no real curriculum yet.
+A quest-based systems engineering training program. DRAFT: the engine and one full course, the Software Specification Review (SSR), are in place. **The course has not been reviewed by a subject-matter expert yet.** See `docs/SSR-MIGRATION.md`.
 
 ## What this is
 
-- **Engine** (to build): a small static web app with levels, XP, starter quests, role tracks, badges, daily challenges, and progress that survives in a browser or in an LMS. The design follows the `ipb_viz` Quest mode and Training center.
+- **Engine**: a small static web app with levels, XP, starter quests, role tracks, badges, daily challenges, and progress that survives in a browser or in an LMS. The design follows the `ipb_viz` Quest mode and Training center.
 - **Curriculum**: SETR and program-process lessons, exercises and tracks, migrated from `SETR_Trng`, `SoYouWantSETRs` and the durable parts of `IPPDTraining`.
 - **Arena**: the SE Workbench (`MK--710-SSR-SysEng-Story`) is where learners practise on demo data. This repo links to it and does not copy it.
 

@@ -1,0 +1,39 @@
+{
+  "kind": "quest",
+  "id": "ready-or-not",
+  "title": "Ready or not?",
+  "starter": false,
+  "region": "setr-ssr",
+  "why": "Most bad reviews were lost before they started. Learn to spot one that is not ready.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn the entry criteria.",
+      "ref": "ssr-entry-criteria"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the unsigned plan.",
+      "ref": "ko-unapproved-plan"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the one big package.",
+      "ref": "ko-one-big-package"
+    },
+    {
+      "type": "reflect",
+      "text": "Name one item your own team would struggle to show evidence for."
+    }
+  ],
+  "opensUp": [
+    "ssr-documents"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New"
+  }
+}

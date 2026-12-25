@@ -2,22 +2,82 @@
   "kind": "track",
   "id": "software-requirements",
   "title": "Software requirements to SSR",
-  "audience": "Engineers who write or review software requirements.",
+  "audience": "Engineers who write, review or manage software requirements.",
   "role": "role-sw",
   "tiers": [
-    { "name": "Base", "steps": ["find-your-way", "requirements-traceability"] },
-    { "name": "Tier 1", "steps": ["ssr-purpose", "ssr-intro", "rate-a-software-requirement"] }
+    {
+      "name": "Base: know the review",
+      "steps": [
+        "find-your-way",
+        "ssr-intro",
+        "ssr-place-in-sequence",
+        "ssr-entry-criteria",
+        "ready-or-not"
+      ]
+    },
+    {
+      "name": "Tier 1: write it well",
+      "steps": [
+        "ssr-software-items",
+        "ssr-allocation",
+        "ssr-behavioral-requirements",
+        "rate-a-software-requirement",
+        "ssr-interfaces",
+        "fix-the-requirements"
+      ]
+    },
+    {
+      "name": "Tier 2: prove it",
+      "steps": [
+        "ssr-documents",
+        "ssr-traceability",
+        "ssr-reused-software",
+        "ssr-safety-levels",
+        "ssr-security-requirements",
+        "hunt-the-gaps"
+      ]
+    },
+    {
+      "name": "Tier 3: face the bosses",
+      "steps": [
+        "ko-requirements-in-isolation",
+        "ko-one-big-package",
+        "ko-design-in-disguise",
+        "ko-mismatched-interface",
+        "ko-untraced-requirements",
+        "ko-no-safety-level",
+        "ko-security-placeholder",
+        "ko-unchecked-reuse",
+        "ko-unapproved-plan",
+        "ko-no-way-to-check"
+      ]
+    },
+    {
+      "name": "Tier 4: finish the review",
+      "steps": [
+        "ssr-exit",
+        "ssr-summary"
+      ]
+    }
   ],
   "capstone": {
-    "title": "Walk a requirement through an SSR",
-    "brief": "Pick a requirement in the demo data and show its parent, its verification, and whether it would pass an SSR.",
+    "title": "Run an SSR from start to finish",
+    "brief": "Use the demo data in the Workbench and act as the review lead.\n\n1. Decide if the review is ready to start. Name your evidence.\n2. Trace three requirements up and down.\n3. Check one interface from both sides.\n4. Write three findings, each with a severity, an owner and a date.\n5. Say if the review can close, and why.\n\nTalk your answers through with a mentor or a teammate.",
     "arena": {
       "app": "se-workbench",
       "route": "requirements",
       "starterPack": "fully-populated-example",
-      "instruction": "Open Requirements and trace one software requirement end to end."
+      "instruction": "Load the example data, then start at Requirements."
     }
   },
-  "report": { "codeEnabled": true, "passMark": 0.8 },
-  "meta": { "classification": "public", "contentVersion": "0.1.0", "origin": "SYNTHETIC EXAMPLE" }
+  "report": {
+    "codeEnabled": true,
+    "passMark": 0.8
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, built from the SETR_Trng/SSR lesson order"
+  }
 }

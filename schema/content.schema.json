@@ -256,7 +256,7 @@
         },
         "route": {
           "type": "string",
-          "description": "Workbench page or tab, e.g. 'n-squared'."
+          "description": "For se-workbench: a key in data-schema/workbench-tabs.json, e.g. 'n2'."
         },
         "starterPack": {
           "type": "string",
@@ -397,7 +397,7 @@
         },
         "body": {
           "type": "string",
-          "description": "Markdown subset. No HTML, no script, no remote URLs (CSP)."
+          "description": "Markdown subset, see engine/markdown.js. No HTML, no script, no remote URLs (CSP)."
         },
         "steps": {
           "type": "array",
@@ -431,6 +431,13 @@
         },
         "meta": {
           "$ref": "#/$defs/meta"
+        },
+        "order": {
+          "type": "integer",
+          "description": "Order within its group."
+        },
+        "group": {
+          "$ref": "#/$defs/text"
         }
       }
     },
@@ -519,6 +526,17 @@
               },
               "rationale": {
                 "$ref": "#/$defs/text"
+              },
+              "why": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/$defs/text"
+                },
+                "description": "criterion id -> reason for the expert rating"
+              },
+              "rewrite": {
+                "$ref": "#/$defs/text",
+                "description": "A better version of the item, shown after scoring."
               }
             }
           }

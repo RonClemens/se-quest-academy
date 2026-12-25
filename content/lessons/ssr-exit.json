@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "ssr-exit",
+  "title": "Finishing the SSR",
+  "group": "SSR",
+  "order": 13,
+  "minutes": 6,
+  "concepts": [
+    "findings-and-exit"
+  ],
+  "body": "A review is finished when its exit criteria are met. The end of the meeting is not the end of the review.\n\n## Done when\n\n1. Every CSCI has its requirements written.\n2. Every software function traces to a requirement, or has a reason.\n3. Every interface is named and agreed by both sides.\n4. Safety levels are approved.\n5. Safety and security requirements are in place.\n6. Checks on bought software have a plan to close.\n7. No critical finding is open without an owner and a date.\n\n## Sort the findings\n\nA finding is often called a RID (review item discrepancy).\n\n| Severity | Example | Close it |\n| Critical | \"Shall be safe\" on the motor control | Before the PDR |\n| Major | A requirement that names a method | Before the SRS is final |\n| Minor | A wrong cross-reference | While getting ready for the PDR |\n\nSeverity depends on the harm, not on how hard the fix is.\n\n> good: \"PTS-DCS-003 cannot be tested. Rewrite with a speed limit and a stop time. Owner: drive lead. Due before the PDR.\"\n\n> bad: \"Safety section needs work.\"\n\n> note: Programs name and sort findings in their own ways. Agree on the rules before the review.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "ssr-exit"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A safety requirement cannot be tested. How do you rate that finding?",
+        "choices": [
+          "Minor. It is only wording",
+          "Critical",
+          "Not a finding"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Nobody could ever prove the software is safe. An easy fix does not make it minor."
+      },
+      {
+        "id": "q2",
+        "prompt": "What does every finding need?",
+        "choices": [
+          "An owner, a clear fix and a date",
+          "A long description",
+          "A vote"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Without them, findings stay open for months."
+      },
+      {
+        "id": "q3",
+        "prompt": "When is the SSR finished?",
+        "choices": [
+          "When the meeting ends",
+          "When the slides are sent out",
+          "When the exit criteria are met"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The meeting is only one part of the review."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR lesson 13, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SSR / PDR entrance and exit criteria",
+        "quote": false
+      }
+    ]
+  }
+}

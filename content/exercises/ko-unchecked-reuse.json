@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-unchecked-reuse",
+  "title": "Boss: The mystery library",
+  "mode": "knockout",
+  "setrEvent": "setr-ssr",
+  "scenario": "The Data Recording Software uses a bought library to process signals. The license has not been read. The supplier only ships the finished program, and no one has asked about known faults.",
+  "failureMode": {
+    "name": "Bought software used without being checked",
+    "whyItFails": "You may learn too late that you cannot fix it, ship it or show that it works.",
+    "fix": "Check its history, source access, license, support and proof of use. Start at the SSR, with a named owner and a closing date."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR failure mode KO-8, new fictional scenario"
+  }
+}

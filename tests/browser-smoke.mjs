@@ -50,24 +50,36 @@ await expectText("main", /Best after/);
 await page.click("text=I've got it");
 assert.equal(await xp(), 30);
 
+const lesson = JSON.parse(readFileSync("content/lessons/ssr-intro.json", "utf8"));
+const rate = JSON.parse(readFileSync("content/exercises/rate-a-software-requirement.json", "utf8"));
+const track = JSON.parse(readFileSync("content/tracks/software-requirements.json", "utf8"));
+const answer = async (l, right) => { for (const [i, q] of l.check.questions.entries()) await page.check(`input[name="q${i}"][value="${right ? q.answer[0] : (q.answer[0] + 1) % q.choices.length}"]`); };
+
 // 3. lesson: wrong answer does not pass, right answer does and result text stays visible
 await page.goto(base + "#/item/ssr-intro");
-await page.check('input[name="q0"][value="1"]');
+assert.equal(await page.$$eval("main table tbody tr", r => r.length), 4);
+assert.ok(await page.$(".callout.good"));
+await answer(lesson, false);
 await page.click("text=Check my answers");
 await expectText("#result", /Not yet/);
 assert.equal(await xp(), 30);
-await page.check('input[name="q0"][value="0"]');
+await answer(lesson, true);
 await page.click("text=Check my answers");
 await expectText("#result", /Passed/);
 assert.equal(await xp(), 50);
 
-// 4. exercise: all wrong earns half its XP, result stays visible
+// 4. exercise: all wrong earns no XP but still counts as done, result stays visible
 await page.goto(base + "#/item/rate-a-software-requirement");
 await page.waitForSelector("select");
 const sels = await page.$$("select");
-await sels[0].selectOption("Pass"); await sels[1].selectOption("Fail");
+await expectText("main", /A pump that spins too fast can burst/);
+const keys = rate.items.flatMap(it => rate.criteria.map(c => [it.expert[c.id], c.options]));
+assert.equal(sels.length, keys.length);
+for (const [i, s] of sels.entries()) await s.selectOption(keys[i][1].find(o => o !== keys[i][0]));
 await page.click("text=Score my ratings");
-await expectText("#result", /0 of 2/);
+await expectText("#result", /0 of 24/);
+await expectText("#result", /Better: .*pump speed within 1%/);
+assert.equal(await page.$$eval("#result .card", c => c.length), rate.items.length);
 // 5. knockout
 await page.goto(base + "#/item/ko-untraced-requirements");
 await page.click("text=Reveal the failure mode");
@@ -77,20 +89,41 @@ await page.click("text=I spotted it");
 const before = await xp();
 await page.reload(); await page.waitForSelector("h2");
 assert.equal(await xp(), before);
-assert.ok(before >= 100, "xp " + before);
+assert.equal(before, 80); // 20 quest + 10 concept + 20 lesson + 0 all-wrong rating + 30 boss
 
 // 7. track: capstone locked until steps done, then code shown
 await page.goto(base + "#/track/software-requirements");
 await page.waitForSelector("text=/remaining step/");
 assert.equal(await page.isDisabled("text=/remaining step/"), true);
-await page.goto(base + "#/item/requirements-traceability"); await page.click("text=I've got it");
+for (const id of track.tiers.flatMap(t => t.steps)) {
+  await page.goto(base + "#/item/" + id);
+  const at = await page.waitForSelector("main h2"); assert.ok(at);
+  assert.doesNotMatch(await page.textContent("main"), /\[object|undefined/, id);
+  if (await page.$("main .tag.done")) continue;
+  if (id.startsWith("ko-")) { await page.click("text=Reveal the failure mode"); await page.click("text=I spotted it"); }
+  else if (id.startsWith("ssr-")) { await answer(JSON.parse(readFileSync(`content/lessons/${id}.json`, "utf8")), true); await page.click("text=Check my answers"); await expectText("#result", /Passed/); }
+  else { for (const b of await page.$$('input[type="checkbox"]')) await b.check(); await page.click("text=Finish quest"); }
+}
 await page.goto(base + "#/track/software-requirements");
 await page.click("text=Mark capstone done");
 await expectText("main", /Track code: TRK-/);
 await page.goto(base + "#/badges");
 await expectText("main", /Software requirements to SSR track\s*Earned/);
 
-// 8. overlay: loaded file replaces a token, kept in this tab only
+// 7b. reference page: every PKM event listed, SSR filled in
+await page.goto(base + "#/reference");
+await expectText("main", /Done when/);
+assert.equal(await page.$$eval("main .card", c => c.length), 12);
+
+// 7c. phone width: no sideways scrolling of the page
+await page.setViewportSize({ width: 375, height: 800 });
+for (const h of ["#/item/ssr-documents", "#/item/rate-a-software-requirement", "#/reference"]) {
+  await page.goto(base + h); await page.waitForSelector("h2");
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "page scrolls sideways at " + h);
+}
+await page.setViewportSize({ width: 1280, height: 800 });
+
+// 8. progress is saved in the browser and holds no overlay text (this does not load an overlay)
 await page.goto(base + "#/settings");
 await expectText("main", /Progress is saved in: browser/);
 assert.equal(await page.evaluate(() => localStorage.getItem("seqa-progress-v1").includes("R. Role")), false);

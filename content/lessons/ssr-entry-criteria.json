@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "ssr-entry-criteria",
+  "title": "Are we ready to hold the SSR?",
+  "group": "SSR",
+  "order": 3,
+  "minutes": 7,
+  "concepts": [
+    "entry-criteria"
+  ],
+  "body": "Holding a review too early wastes everyone's time. The findings pile up, and they all have to be closed before the PDR.\n\n## The ten things to check\n\n1. The SFR is done and its findings are closed.\n2. Software functions have been picked out of the functional flow diagrams.\n3. The software requirements (SRS) are drafted for every CSCI.\n4. The software interface requirements are drafted.\n5. The software development plan is approved.\n6. The software configuration management plan is approved.\n7. A rough software architecture idea exists. It is not reviewed yet.\n8. Checks on bought and reused software have started.\n9. The traceability matrix links functions to software requirements.\n10. Safety and security requirements are identified.\n\n## Some are hard stops\n\nThis course treats items 1, 5 and 6 as hard stops. Without them there is no agreed starting point, no agreed process, and no version control.\n\nOthers can have a few open actions, if each has an owner and a date.\n\n> warn: Item 10 is often treated as optional. If your software can hurt someone or break something, treat it as a hard stop too.\n\n> note: Guides differ here. Some ask only for a **drafted** development plan at this point. Check your own program's criteria, and agree them before the review, not during it.\n\n## Ask for evidence\n\n\"Yes, done\" is not evidence. Ask to see the closed findings, the signature page, and the matrix.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "ssr-entry-criteria"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The development plan is still a draft on review day, and your program lists it as a hard stop. What do you do?",
+        "choices": [
+          "Hold the review and fix it later",
+          "Approve the plan in the meeting",
+          "Postpone the review"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "A hard stop means the review does not start. Fixing it first costs less than redoing the review."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which one is the best evidence that the SFR is closed?",
+        "choices": [
+          "The list of SFR findings, each one closed",
+          "A verbal yes from the project lead",
+          "A date on the schedule"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Evidence is something you can check for yourself."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why should a rough software architecture exist, if it is not reviewed here?",
+        "choices": [
+          "To pick the programming language",
+          "To show the software can really be split the way you plan",
+          "To replace the PDR"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It shows the CSCI split is workable. The detail waits for the PDR."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR lesson 3, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SSR / PDR entrance and exit criteria",
+        "quote": false
+      },
+      {
+        "citation": "DI-SESS-81757A, Design Review Information Package (DRIP), Section 4, SSR content",
+        "quote": false
+      }
+    ]
+  }
+}

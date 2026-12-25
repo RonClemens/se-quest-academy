@@ -1,0 +1,88 @@
+{
+  "kind": "lesson",
+  "id": "ssr-traceability",
+  "title": "The traceability matrix at the SSR",
+  "group": "SSR",
+  "order": 9,
+  "minutes": 6,
+  "concepts": [
+    "requirements-traceability"
+  ],
+  "body": "The traceability matrix (RTM) grows at each review. At the SSR it gains the software columns.\n\n| System need | Function | Software requirement | CSCI | How checked | Status |\n| Speed within 2% | Run pump | PTS-DCS-001 | DCS | Test | Ready |\n| Run operator tests | Control test | PTS-TCS-001 | TCS | Test | Partial |\n| Prevent overspeed | Run pump | PTS-DCS-003 | DCS | Test | Not ready |\n| Cool the motor | Cool motor | Hardware only: fan is always on | None | Inspection | Ready |\n\n## Read it both ways\n\n- **Down:** does every function have a software requirement, or a reason it needs none?\n- **Up:** does every software requirement have a parent, or a reason it has none?\n\nReading one way finds only half the gaps.\n\n## A gap is a risk, not paperwork\n\nA function with no requirement may never be built. A requirement with no parent may be something nobody asked for. Both turn up at the final audit, when they cost the most to fix.\n\n> warn: \"We will fill in the matrix after the PDR\" rarely works. By then the design is moving, and people link to design choices instead of needs.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "arena",
+      "text": "Practise in the Workbench.",
+      "ref": "requirements-traceability"
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "ssr-traceability"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "You check that every function has a software requirement. What have you missed?",
+        "choices": [
+          "Nothing",
+          "The spelling of the titles",
+          "Software requirements that have no parent"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "You have only read down. Read up as well to find orphans."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why keep a row for a function done by hardware alone?",
+        "choices": [
+          "To show it was considered, and why no software is needed",
+          "To make the table longer",
+          "Because hardware needs software requirements"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The reason is what tells a decision apart from a mistake."
+      },
+      {
+        "id": "q3",
+        "prompt": "When should you start the matrix?",
+        "choices": [
+          "After the PDR",
+          "At the first requirements review, and keep it current",
+          "At the final audit"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Links are easy to record while people still remember them."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR lesson 9, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SSR / PDR entrance and exit criteria",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81433, Software Requirements Specification (SRS)",
+        "quote": false
+      }
+    ]
+  }
+}

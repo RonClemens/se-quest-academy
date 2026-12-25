@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "ssr-place-in-sequence",
+  "title": "Where the SSR fits",
+  "group": "SSR",
+  "order": 2,
+  "minutes": 5,
+  "concepts": [
+    "setr-sequence"
+  ],
+  "body": "Reviews come in an order for a reason. Each one uses what the last one settled.\n\n| Review | Main question | Main product | Look at design? |\n| SFR | Does every function have an owner? | Functional requirements | No |\n| SSR | Are the software requirements traced and testable? | Software requirements (SRS) | No |\n| PDR | Does the early design meet the requirements? | Early design | Yes |\n\n## Hold it soon after the SFR\n\nThe software team should start turning functions into requirements as soon as the SFR results are ready. If months go by, the team fills the gap with its own guesses. Those guesses become requirements that trace to nothing.\n\n> warn: A long gap between the SFR and the SSR often leads to the most common SSR failure: requirements written alone, with no link to the system's functions.\n\n## What it opens up\n\nAt the PDR, the design is judged against the software requirements. If those are weak, the PDR turns into a slide show with nothing to measure against.\n\n## Does every program hold one?\n\nNo. The SSR is common on programs with a lot of software. Some guides fold it into getting ready for the PDR. Your program's systems engineering plan says which reviews you hold.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "ssr-place-in-sequence"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which review comes just before the SSR?",
+        "choices": [
+          "PDR",
+          "CDR",
+          "SFR"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The SFR settles the functions. The SSR turns the software ones into requirements."
+      },
+      {
+        "id": "q2",
+        "prompt": "What often goes wrong when the SSR is held months after the SFR?",
+        "choices": [
+          "The software team writes requirements from its own guesses",
+          "The hardware is built too early",
+          "The test team runs out of work"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "With no fresh link to the SFR results, requirements stop tracing to the system."
+      },
+      {
+        "id": "q3",
+        "prompt": "Where do you find out whether your program holds an SSR?",
+        "choices": [
+          "In the software code",
+          "In the program's systems engineering plan",
+          "It is always required"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Reviews are tailored. The plan says which ones apply."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR lesson 2, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SSR / PDR entrance and exit criteria",
+        "quote": false
+      }
+    ]
+  }
+}

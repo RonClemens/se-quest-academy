@@ -1,0 +1,40 @@
+{
+  "kind": "concept",
+  "id": "findings-and-exit",
+  "title": "Finish a review: findings and exit criteria",
+  "summary": "A review ends when the exit criteria are met. Every finding gets a severity, an owner and a closing date.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-ssr"
+  ],
+  "pkm": [
+    {
+      "entity": "Gap"
+    },
+    {
+      "entity": "ActionItem"
+    },
+    {
+      "entity": "ChecklistItem"
+    }
+  ],
+  "buildsOn": [
+    "entry-criteria"
+  ],
+  "glossary": [
+    {
+      "term": "RID",
+      "plain": "Review item discrepancy: a written finding from a review."
+    },
+    {
+      "term": "Exit criteria",
+      "plain": "What must be true for the review to count as done."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR lesson 13"
+  }
+}

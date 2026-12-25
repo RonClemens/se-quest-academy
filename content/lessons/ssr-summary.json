@@ -1,0 +1,67 @@
+{
+  "kind": "lesson",
+  "id": "ssr-summary",
+  "title": "Wrap-up, and on to the PDR",
+  "group": "SSR",
+  "order": 14,
+  "minutes": 4,
+  "concepts": [
+    "findings-and-exit",
+    "setr-sequence"
+  ],
+  "body": "## Five things to keep\n\n1. **It is a handoff.** Systems and software engineers check it together.\n2. **Split the software early.** The split shapes control, safety and testing.\n3. **Say what, not how.** It keeps good choices open for the designers.\n4. **Set safety levels now.** The hazard decides, not the budget.\n5. **Keep the matrix alive.** Read it both ways, at every review.\n\n## What happens next\n\nThe PDR looks at the design for the first time. Reviewers will hold the requirements in one hand and the design in the other. They will ask:\n\n- does every requirement have a design that meets it?\n- does every design choice serve a requirement?\n\nThe software requirements become final around the PDR. Good work at the SSR makes that a short talk.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "ssr-summary"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What changes between the SSR and the PDR?",
+        "choices": [
+          "The PDR looks at design",
+          "The PDR drops the requirements",
+          "Nothing"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The SSR covers what the software must do. The PDR covers how it will do it."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which habit helps most at the PDR?",
+        "choices": [
+          "Leaving the matrix until later",
+          "Naming algorithms in the requirements",
+          "Clean requirements, each one traced"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The design is judged against them, so they have to be sound."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR lesson 14, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SSR / PDR entrance and exit criteria",
+        "quote": false
+      }
+    ]
+  }
+}

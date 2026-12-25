@@ -24,9 +24,10 @@ export function loadBundle() {
   const of = k => docs.filter(d => d.kind === k).sort((a, b) => a.id.localeCompare(b.id));
   const pkm = read("data-schema/vendored/pkm/setr-events.json");
   return {
-    concepts: of("concept"), lessons: of("lesson"), quests: of("quest"), exercises: of("exercise"), tracks: of("track"),
+    concepts: of("concept"), lessons: of("lesson").sort((a, b) => (a.group ?? "").localeCompare(b.group ?? "") || (a.order ?? 999) - (b.order ?? 999)), quests: of("quest"), exercises: of("exercise"), tracks: of("track"),
     setrReference: of("setr-event"),
     pkmSetrEvents: pkm.events,
+    workbenchTabs: read("data-schema/workbench-tabs.json").tabs,
     config: read("engine/config.json"),
     slots: read("content/_slots.json"),
     versions: read("data-schema/PKM_VERSIONS.json")

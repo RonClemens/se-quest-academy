@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "ssr-allocation",
+  "title": "From functions to software requirements",
+  "group": "SSR",
+  "order": 5,
+  "minutes": 7,
+  "concepts": [
+    "requirement-allocation"
+  ],
+  "body": "Every software requirement comes from somewhere. Most come from the functions settled at the SFR.\n\n## Follow one down\n\n| Level | Example |\n| System requirement | The test stand shall run pumps within 2% of the commanded speed |\n| Function | Run the pump, given to the drive subsystem |\n| Software requirement | The Drive Control Software shall hold pump speed within 1% of the commanded speed |\n\nThe software gets a tighter number than the system. The motor and the sensor use up the rest of the 2%. Splitting a limit this way is called **budgeting**.\n\n## Not everything is software\n\nSome functions are done by hardware alone. Keep the row in the matrix, write \"hardware only\", and say why. An empty cell looks the same as a mistake.\n\n## Requirements with no parent\n\nSome are needed even though no function asks for them. Checking sensor data before using it is one. These are **derived requirements**, and they are fine if you:\n\n- mark them as derived\n- write down the reason\n- tell the safety team\n\n> warn: Derived does not mean invented. If there is no parent and no written reason, it is an orphan. Remove it or explain it.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "ssr-allocation"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A function is done only by hardware. What goes in the matrix?",
+        "choices": [
+          "Nothing. Leave the row out",
+          "A row that says hardware only, with the reason",
+          "A made-up software requirement"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A blank could be a mistake. A written reason shows someone thought about it."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why might the software get a 1% limit when the system limit is 2%?",
+        "choices": [
+          "Software should always be twice as good",
+          "It is a typing mistake",
+          "The motor and sensor also use part of the 2%"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The limit is a budget shared by every part in the chain."
+      },
+      {
+        "id": "q3",
+        "prompt": "When is a requirement with no parent acceptable?",
+        "choices": [
+          "When it is marked as derived and has a written reason",
+          "When the software lead likes it",
+          "Never"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Derived requirements are normal. Unexplained ones are orphans."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR lesson 5, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DI-IPSC-81433, Software Requirements Specification (SRS)",
+        "quote": false
+      },
+      {
+        "citation": "DI-SESS-81757A, Design Review Information Package (DRIP), Section 4, SSR content",
+        "quote": false
+      }
+    ]
+  }
+}

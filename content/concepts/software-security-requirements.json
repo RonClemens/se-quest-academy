@@ -1,0 +1,42 @@
+{
+  "kind": "concept",
+  "id": "software-security-requirements",
+  "title": "Write security as behavior",
+  "summary": "Say what must be protected and from what. Cover secrecy, tampering and who is allowed in.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-ssr"
+  ],
+  "pkm": [
+    {
+      "entity": "Requirement",
+      "field": "type"
+    },
+    {
+      "entity": "Interface"
+    }
+  ],
+  "buildsOn": [
+    "behavioral-requirements"
+  ],
+  "glossary": [
+    {
+      "term": "Confidentiality",
+      "plain": "Only the right people can read it."
+    },
+    {
+      "term": "Integrity",
+      "plain": "Nobody can change it without being noticed."
+    },
+    {
+      "term": "Authentication",
+      "plain": "Proving who is asking."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR appendix A.2"
+  }
+}

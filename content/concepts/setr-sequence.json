@@ -1,0 +1,43 @@
+{
+  "kind": "concept",
+  "id": "setr-sequence",
+  "title": "Where the SSR sits",
+  "summary": "The SSR comes after the functional review (SFR) and before the preliminary design review (PDR). Order matters: requirements first, design second.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-ssr"
+  ],
+  "pkm": [
+    {
+      "entity": "Milestone"
+    },
+    {
+      "entity": "Baseline"
+    }
+  ],
+  "buildsOn": [
+    "ssr-purpose"
+  ],
+  "arena": {
+    "app": "se-workbench",
+    "route": "cdrlPath",
+    "starterPack": "fully-populated-example",
+    "instruction": "Open the chart and find the SSR. See which reviews sit on either side of it."
+  },
+  "glossary": [
+    {
+      "term": "PDR",
+      "plain": "Preliminary Design Review: the first formal look at the design."
+    },
+    {
+      "term": "Baseline",
+      "plain": "An agreed version that only changes through a formal process."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR lesson 2"
+  }
+}

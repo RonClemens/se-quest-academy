@@ -1,0 +1,37 @@
+{
+  "kind": "concept",
+  "id": "software-safety-level",
+  "title": "Match the care to the hazard",
+  "summary": "The worst thing software can cause decides how carefully it must be built. The hazard analysis sets the level, not the budget.",
+  "area": "system-safety",
+  "setrEvents": [
+    "setr-ssr"
+  ],
+  "pkm": [
+    {
+      "entity": "Hazard"
+    },
+    {
+      "entity": "CI"
+    }
+  ],
+  "buildsOn": [
+    "software-configuration-items"
+  ],
+  "glossary": [
+    {
+      "term": "DAL",
+      "plain": "Design assurance level, A (most strict) to E, from DO-178C."
+    },
+    {
+      "term": "Hazard analysis",
+      "plain": "A study of what could go wrong and how bad it would be."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR appendix A.1"
+  }
+}

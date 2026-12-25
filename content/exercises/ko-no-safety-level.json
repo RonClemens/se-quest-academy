@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-no-safety-level",
+  "title": "Boss: The missing safety level",
+  "mode": "knockout",
+  "setrEvent": "setr-ssr",
+  "scenario": "Drive Control can overspeed a pump. The team has written three months of code. You ask for its safety level. They plan to work that out before the critical design review.",
+  "failureMode": {
+    "name": "Safety-critical software not identified",
+    "whyItFails": "Much of the safety evidence has to be gathered as the work is done. Going back over finished code to create it is slow and costly.",
+    "fix": "Do the hazard analysis now. Set a level for every CSCI, and get it approved before you leave the SSR."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR failure mode KO-6, new fictional scenario"
+  }
+}

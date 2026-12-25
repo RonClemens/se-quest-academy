@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "ssr-reused-software",
+  "title": "Bought and reused software",
+  "group": "SSR",
+  "order": 10,
+  "minutes": 6,
+  "concepts": [
+    "reused-software-risk"
+  ],
+  "body": "Buying software can save years. It can also hide a problem until it is too late to change course. Start checking at the SSR.\n\n- **COTS** is bought as is from a company.\n- **NDI** was already built, often for another program.\n\n## What to ask\n\n1. **History:** how was it built and tested? Can you see the evidence?\n2. **Source code:** can you read it, or do you only get the finished program?\n3. **License:** can you change it, ship it and export it?\n4. **Support:** who fixes it, and for how long?\n5. **Proof:** has it worked in conditions like yours?\n\n> note: Something proven in a shop may be unproven in your system. Judge readiness for **your** use.\n\n## Pump Test Stand example\n\nThe motor drive comes with built-in software. The supplier will not share the source code or the test records. That software sits in the path that can overspeed a pump.\n\nGood choices:\n\n- ask the supplier for the evidence, in writing, now\n- add a separate hardware speed limit, so safety does not rest on that software\n- pick another drive while there is still time\n\n> bad: Note it as \"low risk, widely used\" and move on.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "ssr-reused-software"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A supplier says its software is used by thousands of customers. What is still missing?",
+        "choices": [
+          "Nothing. That is proof",
+          "Evidence for your use and your conditions",
+          "A lower price"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Wide use elsewhere does not show it works, or is safe, in your system."
+      },
+      {
+        "id": "q2",
+        "prompt": "You cannot get evidence for software in a safety path. What is a good move?",
+        "choices": [
+          "Add a separate hardware safeguard, or change the part",
+          "Trust it, but test the display",
+          "Hide it in the design"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Then safety no longer depends on something you cannot check."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why start these checks at the SSR?",
+        "choices": [
+          "The license is cheaper then",
+          "It fills time before the PDR",
+          "There is still time to choose something else"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "After design starts, swapping a part costs far more."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR lesson 10, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DI-SESS-81757A, Design Review Information Package (DRIP), Section 4, SSR content",
+        "quote": false
+      },
+      {
+        "citation": "RTCA DO-178C, Software Considerations in Airborne Systems and Equipment Certification",
+        "quote": false
+      }
+    ]
+  }
+}

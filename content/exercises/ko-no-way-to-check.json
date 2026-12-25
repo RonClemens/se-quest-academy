@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-no-way-to-check",
+  "title": "Boss: The blank test column",
+  "mode": "knockout",
+  "setrEvent": "setr-ssr",
+  "scenario": "Fault Detection has 19 requirements. In the \"how checked\" column, every one says TBD. The test lead has not been invited to the review.",
+  "failureMode": {
+    "name": "Requirements with no way to check them",
+    "whyItFails": "The test team cannot plan or build its equipment. Gaps will surface just before testing, when there is no time left.",
+    "fix": "Choose test, demonstration, inspection or analysis for each one. If you cannot choose, the requirement is probably not clear enough."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR failure mode KO-10, new fictional scenario"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-unapproved-plan",
+  "title": "Boss: The unsigned plan",
+  "mode": "knockout",
+  "setrEvent": "setr-ssr",
+  "scenario": "Your program lists an approved software development plan as a hard stop. On review day the plan is still a draft. The team asks to go ahead and sign it next week.",
+  "failureMode": {
+    "name": "Software development plan not approved",
+    "whyItFails": "There is no agreed process behind the requirements you are about to review. Any change to the plan could undo the work.",
+    "fix": "Postpone. Review and approve the plan first, and make sure it covers the software with the highest safety level."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR failure mode KO-9, new fictional scenario"
+  }
+}

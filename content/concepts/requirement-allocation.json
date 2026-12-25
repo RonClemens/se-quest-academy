@@ -1,0 +1,42 @@
+{
+  "kind": "concept",
+  "id": "requirement-allocation",
+  "title": "Give each function an owner",
+  "summary": "Every function the software performs becomes a software requirement with a parent and an owning CSCI. Some requirements have no parent, and those need a written reason.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-ssr"
+  ],
+  "pkm": [
+    {
+      "entity": "Requirement"
+    },
+    {
+      "entity": "DerivationStep"
+    }
+  ],
+  "buildsOn": [
+    "requirements-traceability",
+    "software-configuration-items"
+  ],
+  "glossary": [
+    {
+      "term": "Allocate",
+      "plain": "Assign a requirement to the part that will meet it."
+    },
+    {
+      "term": "Derived requirement",
+      "plain": "One with no direct parent, kept because of a written reason such as a safety analysis."
+    },
+    {
+      "term": "FFBD",
+      "plain": "Functional flow block diagram: a picture of what the system does, in order."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR lesson 5"
+  }
+}

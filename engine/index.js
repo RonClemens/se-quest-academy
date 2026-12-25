@@ -6,3 +6,4 @@ export * from "./checks.js";
 export * from "./game.js";
 export * from "./storage.js";
 export * from "./scorm.js";
+export * from "./markdown.js";

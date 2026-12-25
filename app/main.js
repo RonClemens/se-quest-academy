@@ -1,7 +1,7 @@
 // SE Quest Academy: minimal UI over the engine. DOM is built with textContent only (no innerHTML).
 import {
   buildCatalog, decodeCompact, encodeCompact, resolveTokens, scoreCheck, scoreRate, earnedXp, levelFor, dailyChallenges,
-  completeItem, allBadges, earnedBadges, streakInfo, trackCode, isoToday, createScormStorage, createBrowserStorage, createMemoryStorage
+  parseBlocks, parseInline, completeItem, allBadges, earnedBadges, streakInfo, trackCode, isoToday, createScormStorage, createBrowserStorage, createMemoryStorage
 } from "./engine/index.js";
 
 const bundle = window.SEQA_CONTENT;
@@ -24,10 +24,22 @@ function el(tag, attrs, ...kids) {
     else if (v === true) e.setAttribute(k, "");
     else if (v !== false && v != null) e.setAttribute(k, v);
   }
-  for (const kid of kids.flat()) if (kid != null) e.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  for (const kid of kids.flat(Infinity)) if (kid != null) e.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
   return e;
 }
-const para = text => String(text).split(/\n{2,}/).map(p => el("p", {}, T(p)));
+const inline = text => parseInline(T(text)).map(s => s.bold ? el("strong", {}, s.text) : s.text);
+const TONES = { good: "Good example", bad: "Weak example", note: "Key point", warn: "Watch out" };
+const para = text => parseBlocks(text).map(b => {
+  switch (b.type) {
+    case "h": return el("h3", {}, inline(b.text));
+    case "ul": case "ol": return el(b.type, {}, b.items.map(i => el("li", {}, inline(i))));
+    case "table": return el("div", { class: "scroll" }, el("table", {}, el("thead", {}, el("tr", {}, b.head.map(h => el("th", { scope: "col" }, inline(h))))),
+      el("tbody", {}, b.rows.map(r => el("tr", {}, r.map(c => el("td", {}, inline(c))))))));
+    case "callout": return el("div", { class: "callout " + b.tone }, el("strong", {}, TONES[b.tone] + ": "), inline(b.text));
+    default: return el("p", {}, inline(b.text));
+  }
+});
+const sources = d => d.meta.sources?.length ? el("div", { class: "muted sources" }, el("h3", {}, "Go to the source"), el("ul", {}, d.meta.sources.map(s => el("li", {}, s.citation)))) : null;
 const link = (href, text, cls) => el("a", { href, class: cls }, text);
 
 function toast(msg) {
@@ -65,7 +77,7 @@ function renderChip() {
   bar.firstChild.style.width = (lv.span ? Math.round((lv.into / lv.span) * 100) : 100) + "%";
   chip.replaceChildren(el("span", {}, `Level ${lv.level} ${lv.title}`), bar, el("span", {}, `${xp} XP`));
 }
-const NAV = [["today", "Today"], ["quests", "Quests"], ["tracks", "Tracks"], ["badges", "Badges"], ["settings", "Settings"]];
+const NAV = [["today", "Today"], ["quests", "Quests"], ["tracks", "Tracks"], ["reference", "Reference"], ["badges", "Badges"], ["settings", "Settings"]];
 function renderNav(route) {
   const section = route[0] === "item" ? "quests" : route[0] === "track" ? "tracks" : route[0];
   document.getElementById("nav").replaceChildren(...NAV.map(([k, label]) => el("a", { href: "#/" + k, "aria-current": k === section ? "page" : null }, label)));
@@ -129,7 +141,7 @@ function viewTrack(id) {
       })))),
     el("div", { class: "card" }, el("h3", {}, "Capstone: " + T(cap.title)), ...para(cap.brief),
       cap.arena ? el("div", { class: "notice" }, el("strong", {}, "Practice in the Workbench: "), T(cap.arena.instruction),
-        el("div", { class: "muted" }, `App: ${cap.arena.app}, page: ${cap.arena.route}${cap.arena.starterPack ? ", starter pack: " + cap.arena.starterPack : ""}`)) : null,
+        el("div", { class: "muted" }, `App: ${cap.arena.app}, page: ${bundle.workbenchTabs[cap.arena.route] ?? cap.arena.route}${cap.arena.starterPack ? ", starter pack: " + cap.arena.starterPack : ""}`)) : null,
       state.done[t.id] !== undefined ? el("div", {}, el("p", { class: "right" }, "Capstone done."),
         t.report?.codeEnabled ? el("p", {}, "Track code: ", el("strong", {}, trackCode(t, state.name)), el("span", { class: "muted" }, " (a completion token for the LMS page, not proof)")) : null)
         : el("button", { disabled: !p.stepsComplete, onclick: () => finish(t.id) }, p.stepsComplete ? "Mark capstone done" : `Finish the ${p.total - p.done} remaining step(s) first`)));
@@ -139,6 +151,19 @@ function viewBadges() {
   const got = new Set(earnedBadges(state, catalog, config));
   return el("div", {}, el("h2", {}, "Badges"), el("div", { class: "card" }, el("ul", { class: "plain" },
     allBadges(catalog, config).map(b => el("li", {}, el("strong", {}, T(b.title)), " ", got.has(b.id) ? el("span", { class: "tag done" }, "Earned") : el("span", { class: "tag" }, "Not yet"), el("div", { class: "muted" }, b.how))))));
+}
+
+function viewReference() {
+  const events = [...bundle.pkmSetrEvents].sort((a, b) => a.sequence - b.sequence);
+  return el("div", {}, el("h2", {}, "Review reference"),
+    el("p", { class: "muted" }, "A typical order. Your program's plan decides which reviews apply and when."),
+    events.map(ev => {
+      const ref = bundle.setrReference.find(r => r.id === ev.id);
+      const section = (title, items) => items?.length ? [el("h3", {}, title), el("ul", {}, items.map(i => el("li", {}, inline(i))))] : [];
+      return el("div", { class: "card", id: ev.id }, el("h3", {}, `${ev.abbr}: ${ev.name}`),
+        ref ? [el("p", {}, inline(ref.purpose)), section("Key questions", ref.keyQuestions), section("Ready to start when", ref.entryCriteria), section("Done when", ref.exitCriteria), section("Documents", ref.artifacts), sources(ref)].flat()
+          : el("p", { class: "muted" }, "Not written yet."));
+    }));
 }
 
 function viewSettings() {
@@ -172,7 +197,7 @@ function itemConcept(c) {
   return el("div", {}, el("h2", {}, T(c.title)), doneTag(c.id), bestAfterNote(c.id), el("p", {}, T(c.summary)),
     c.glossary?.length ? el("dl", {}, c.glossary.flatMap(g => [el("dt", {}, g.term), el("dd", {}, T(g.plain))])) : null,
     c.arena ? el("div", { class: "notice" }, el("strong", {}, "Practice: "), T(c.arena.instruction),
-      el("div", { class: "muted" }, `App: ${c.arena.app}, page: ${c.arena.route}${c.arena.starterPack ? ", starter pack: " + c.arena.starterPack : ""}`)) : null,
+      el("div", { class: "muted" }, `App: ${c.arena.app}, page: ${bundle.workbenchTabs[c.arena.route] ?? c.arena.route}${c.arena.starterPack ? ", starter pack: " + c.arena.starterPack : ""}`)) : null,
     state.done[c.id] === undefined ? el("button", { onclick: () => finish(c.id) }, "I've got it") : null);
 }
 
@@ -201,9 +226,9 @@ function itemLesson(l) {
     if (r.pass) finish(l.id, r.score, true);
   } }, "Check my answers");
   return el("div", {}, el("h2", {}, T(l.title)), doneTag(l.id), l.minutes ? el("p", { class: "muted" }, `${l.minutes} min`) : null, bestAfterNote(l.id),
+    el("ol", {}, l.steps.map(s => el("li", {}, el("span", { class: "tag" }, s.type), " ", T(s.text), s.ref && s.ref !== l.id && catalog.get(s.ref) ? [" ", itemLink(s.ref)] : null))),
     l.body ? para(l.body) : null,
-    el("ol", {}, l.steps.map(s => el("li", {}, el("span", { class: "tag" }, s.type), " ", T(s.text)))),
-    qs.length ? [el("h3", {}, "Knowledge check"), form, submit, result] : el("button", { onclick: () => finish(l.id) }, "Mark done"));
+    qs.length ? [el("h3", {}, "Knowledge check"), form, submit, result] : el("button", { onclick: () => finish(l.id) }, "Mark done"), sources(l));
 }
 
 function itemExercise(x) {
@@ -223,12 +248,15 @@ function itemExercise(x) {
     rows.forEach(r => { ratings[r.it.id] = {}; r.selects.forEach(s => { ratings[r.it.id][s.dataset.c] = s.value; }); });
     const r = scoreRate(x, ratings);
     result.replaceChildren(el("p", { class: r.score >= 1 ? "right" : "wrong" }, `${r.right} of ${r.total} match the expert.`),
-      el("ul", { class: "plain" }, x.items.map(it => el("li", {}, T(it.text), " ", Object.entries(it.expert).map(([c, v]) => `${x.criteria.find(k => k.id === c)?.label ?? c}: ${v}`).join("; "), it.rationale ? el("div", { class: "muted" }, T(it.rationale)) : null))));
+      ...x.items.map(it => el("div", { class: "card" }, el("p", {}, el("strong", {}, T(it.text))), it.rationale ? el("p", {}, T(it.rationale)) : null,
+        el("ul", { class: "plain" }, x.criteria.map(c => { const ok = r.detail[it.id][c.id]; return el("li", {}, el("strong", {}, `${T(c.label)}: ${it.expert[c.id]} `),
+          el("span", { class: ok ? "right" : "wrong" }, ok ? "(you matched)" : `(you said ${ratings[it.id][c.id] || "nothing"})`), it.why?.[c.id] ? el("div", { class: "muted" }, T(it.why[c.id])) : null); })),
+        it.rewrite ? el("div", { class: "callout good" }, el("strong", {}, "Better: "), T(it.rewrite)) : null)));
     finish(x.id, r.score, true);
   } }, "Score my ratings");
-  return el("div", {}, el("h2", {}, T(x.title)), doneTag(x.id),
-    el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Item"), x.criteria.map(c => el("th", {}, T(c.label))))),
-      el("tbody", {}, rows.map(r => el("tr", {}, el("td", {}, T(r.it.text)), r.selects.map(s => el("td", {}, s)))))), btn, result);
+  return el("div", {}, el("h2", {}, T(x.title)), doneTag(x.id), x.scenario ? el("p", {}, T(x.scenario)) : null,
+    el("table", { class: "rate" }, el("thead", {}, el("tr", {}, el("th", {}, "Item"), x.criteria.map(c => el("th", {}, T(c.label))))),
+      el("tbody", {}, rows.map(r => el("tr", {}, el("td", {}, T(r.it.text)), r.selects.map((s, i) => el("td", { "data-label": T(x.criteria[i].label) }, s)))))), btn, result);
 }
 
 function viewItem(id) {
@@ -248,7 +276,7 @@ function viewItem(id) {
 function render() {
   const route = (location.hash.replace(/^#\//, "") || "today").split("/");
   renderChip(); renderNav(route);
-  const views = { today: viewToday, quests: viewQuests, tracks: viewTracks, badges: viewBadges, settings: viewSettings };
+  const views = { today: viewToday, quests: viewQuests, tracks: viewTracks, reference: viewReference, badges: viewBadges, settings: viewSettings };
   const v = route[0] === "item" ? viewItem(route[1]) : route[0] === "track" ? viewTrack(route[1]) : (views[route[0]] ?? notFound)();
   const main = document.getElementById("view");
   main.replaceChildren(v);

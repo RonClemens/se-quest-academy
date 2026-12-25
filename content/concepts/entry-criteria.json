@@ -1,0 +1,33 @@
+{
+  "kind": "concept",
+  "id": "entry-criteria",
+  "title": "Ready to start: entry criteria",
+  "summary": "Entry criteria are the evidence you need before a review is worth holding. They protect you from reviewing something that is not ready.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-ssr"
+  ],
+  "pkm": [
+    {
+      "entity": "ChecklistItem"
+    },
+    {
+      "entity": "Milestone"
+    }
+  ],
+  "buildsOn": [
+    "ssr-purpose"
+  ],
+  "glossary": [
+    {
+      "term": "Entry criteria",
+      "plain": "What must be true before the review starts."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR lesson 3"
+  }
+}

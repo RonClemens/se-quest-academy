@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "ssr-interfaces",
+  "title": "Interfaces: both sides must agree",
+  "group": "SSR",
+  "order": 7,
+  "minutes": 6,
+  "concepts": [
+    "software-interfaces"
+  ],
+  "body": "An interface is where two parts swap something. Problems here are costly, because they often stay hidden until the parts are joined.\n\n## Three kinds\n\n- software to software\n- software to hardware\n- software to an outside system\n\n## What to write down\n\n| Item | Pump Test Stand example |\n| Who to whom | Drive Control Software to Data Recording Software |\n| What is sent | Commanded speed, measured speed, time, state |\n| How often | 100 times a second |\n| Limits | Speed from 0 to the rated limit |\n| If it goes wrong | Mark the data as bad and raise a flag |\n\n## Check three ways\n\nFor each interface, compare:\n\n1. what the sender promises\n2. what the receiver expects\n3. what the hardware can do\n\nAll three must match on content, rate and format.\n\n> bad: Drive Control sends 200 commands a second. The motor drive accepts 100. Each document looks fine alone.\n\n## When silence is dangerous\n\nIf an interface can cause harm, say what happens when it fails. The Drive Control Software must stop the motor when it loses the link to Test Control. The safe state must be the one you get when nothing is said.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "ssr-interfaces"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The sender's requirement exists, but the receiver has none. What do you have?",
+        "choices": [
+          "A finished interface",
+          "A design problem for later",
+          "Half an interface"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Each side needs its own matching requirement."
+      },
+      {
+        "id": "q2",
+        "prompt": "Three documents describe one interface. Which must agree?",
+        "choices": [
+          "Sender, receiver and hardware",
+          "Only sender and receiver",
+          "Only the newest two"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The hardware limit catches people out most often, because another team wrote it."
+      },
+      {
+        "id": "q3",
+        "prompt": "The link to the operator is lost while a pump is spinning. What should the software do?",
+        "choices": [
+          "Carry on at the last speed",
+          "Go to a safe state and stop the motor",
+          "Wait for the operator to notice"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Losing the link must lead to the safe state, without anyone having to act."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR lesson 7, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DI-IPSC-81434, Interface Requirements Specification (IRS)",
+        "quote": false
+      },
+      {
+        "citation": "DI-SESS-81757A, Design Review Information Package (DRIP), Section 4, SSR content",
+        "quote": false
+      }
+    ]
+  }
+}

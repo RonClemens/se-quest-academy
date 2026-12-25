@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-one-big-package",
+  "title": "Boss: The one big package",
+  "mode": "knockout",
+  "setrEvent": "setr-ssr",
+  "scenario": "The slides show a single box called Test Stand Software. Motor control and report writing are in the same program. The configuration management plan lists one item.",
+  "failureMode": {
+    "name": "No split into CSCIs",
+    "whyItFails": "The risky code cannot be kept apart. All of it now needs the strictest care, and no part can be changed or tested on its own.",
+    "fix": "Split by job, risk and timing. Put motor control in its own CSCI, and list every CSCI in the plan."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR failure mode KO-2, new fictional scenario"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "ssr-software-items",
+  "title": "Splitting software into items",
+  "group": "SSR",
+  "order": 4,
+  "minutes": 7,
+  "concepts": [
+    "software-configuration-items"
+  ],
+  "body": "A **computer software configuration item (CSCI)** is a piece of software you control on its own. It has its own requirements, its own design record and its own tests.\n\n## Three reasons to split\n\n- **Different jobs.** Software that does one clear job is a good candidate.\n- **Different risk.** Keep software that can cause harm apart from software that cannot.\n- **Different timing.** Software you deliver, test or update on its own should stand on its own.\n\n## Why risk matters most\n\nIf risky and harmless code share one item, you usually have to build all of it to the strictest standard. That costs time and money for no benefit.\n\nOn the Pump Test Stand, only the Drive Control Software can overspeed a pump. Kept apart, only that part needs the strictest care.\n\n> bad: \"The test stand software is one package.\" Now the report writer must be built as carefully as the motor control.\n\n> good: Four CSCIs, with motor control on its own.\n\n## Who decides\n\nSystems engineers propose the split, using the functions and the hazard analysis. The software team checks that it can be built. The customer's configuration management authority agrees to it.\n\n## How deep to go\n\nStop at the CSCI. Smaller pieces inside it are design, and they come later.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "ssr-software-items"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Why keep motor control in its own CSCI?",
+        "choices": [
+          "It has the most lines of code",
+          "It can cause harm, so only it needs the strictest care",
+          "It was written first"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Splitting by risk keeps the costly rules on the part that needs them."
+      },
+      {
+        "id": "q2",
+        "prompt": "Who proposes how to split the software?",
+        "choices": [
+          "Systems engineers, using the functions and the hazard analysis",
+          "The coder who starts first",
+          "The test team, after testing"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The split drives control, safety and testing for the whole system, so it is a systems engineering job."
+      },
+      {
+        "id": "q3",
+        "prompt": "How far down should the split go at the SSR?",
+        "choices": [
+          "To each source file",
+          "To each function in the code",
+          "To the CSCI"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Smaller pieces are design detail for later reviews."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR lesson 4, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "MIL-STD-498, Software Development and Documentation",
+        "quote": false
+      },
+      {
+        "citation": "DI-SESS-81757A, Design Review Information Package (DRIP), Section 4, SSR content",
+        "quote": false
+      }
+    ]
+  }
+}

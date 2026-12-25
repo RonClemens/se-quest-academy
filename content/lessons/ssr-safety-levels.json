@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "ssr-safety-levels",
+  "title": "Software safety levels",
+  "group": "SSR",
+  "order": 11,
+  "minutes": 7,
+  "concepts": [
+    "software-safety-level"
+  ],
+  "body": "Some software needs far more care than the rest. The worst harm it could cause sets the level.\n\n## One common scale\n\nDO-178C comes from aircraft software. Some other programs use it by contract. It has five design assurance levels (DAL).\n\n| Level | If the software fails, the effect could be |\n| A | Catastrophic |\n| B | Hazardous |\n| C | Major |\n| D | Minor |\n| E | No safety effect |\n\nA higher level asks for more evidence. For example, testing at level C must cover every code statement. Level B must also cover every decision.\n\n> note: MIL-STD-882E takes another route. It looks at how much control the software has and how bad the harm could be, and sets a level of rigor from both. Use the method your contract names. Do not mix the two.\n\n## Pump Test Stand example\n\n| CSCI | Worst effect | Example level |\n| Drive Control | A pump could burst | B |\n| Test Control | A test is lost | C |\n| Fault Detection | A bad pump could pass | C |\n| Data Recording | A test is repeated | D |\n\nThese come from a pretend hazard analysis. Yours will differ.\n\n## Who sets the level\n\nThe hazard analysis does. Systems and safety engineers own that decision.\n\n> bad: \"Level B costs too much, so we will call it level C.\"\n\nSet levels by the SSR. Adding the evidence after the code is written is one of the slowest ways to recover.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "ssr-safety-levels"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What sets the safety level of a CSCI?",
+        "choices": [
+          "The budget",
+          "The number of lines of code",
+          "The worst harm its failure could cause"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The hazard analysis sets it. Cost does not change what could go wrong."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why set levels by the SSR?",
+        "choices": [
+          "Evidence has to be gathered while the work is done",
+          "The PDR does not cover software",
+          "So the code can be finished sooner"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Much of the evidence comes from doing the work a certain way. It is hard to add later."
+      },
+      {
+        "id": "q3",
+        "prompt": "Your contract calls for MIL-STD-882E. Which method do you use for software?",
+        "choices": [
+          "DO-178C, because it is better known",
+          "The one in 882E",
+          "A mix of both"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Use the method the contract names. The two scales are built differently."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR appendix A.1. Reworked: DO-178C and MIL-STD-882E are kept apart, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "RTCA DO-178C, Software Considerations in Airborne Systems and Equipment Certification",
+        "quote": false
+      },
+      {
+        "citation": "MIL-STD-882E, System Safety",
+        "quote": false
+      }
+    ]
+  }
+}

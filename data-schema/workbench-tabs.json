@@ -1,0 +1,8 @@
+{
+  "note": "SE Workbench tabs that a practice task may point to. Keys and labels copied from client/src/App.tsx in MK--710-SSR-SysEng-Story. Update by hand if the Workbench renames a tab.",
+  "tabs": {
+    "subsystems": "Subsystems", "n2": "N² Diagram", "cis": "CI Inventory", "cots": "COTS Records", "specifications": "Specifications",
+    "requirements": "Requirements", "safetyDeliverables": "Safety Deliverables", "planningDeliverables": "Program Planning",
+    "riskItems": "Risks & Issues", "definitionOfDone": "Definition of Done", "cdrlPath": "CDRL Path"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "kind": "concept",
+  "id": "review-document-set",
+  "title": "Know which documents matter, and how finished they are",
+  "summary": "Each document has an expected maturity at each review. Draft, final and outline mean different things.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-ssr"
+  ],
+  "pkm": [
+    {
+      "entity": "CDRLItem"
+    },
+    {
+      "entity": "Deliverable"
+    }
+  ],
+  "buildsOn": [
+    "entry-criteria"
+  ],
+  "arena": {
+    "app": "se-workbench",
+    "route": "cdrlPath",
+    "starterPack": "fully-populated-example",
+    "instruction": "Open CDRL Path. Find the software documents and see when each is draft and when it is final."
+  },
+  "glossary": [
+    {
+      "term": "CDRL",
+      "plain": "Contract data requirements list: the documents the contract asks for."
+    },
+    {
+      "term": "DID",
+      "plain": "Data item description: the standard that says what a document must hold."
+    },
+    {
+      "term": "TBD",
+      "plain": "To be determined: a value not known yet."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR lesson 8"
+  }
+}

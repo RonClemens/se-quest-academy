@@ -1,0 +1,88 @@
+{
+  "kind": "lesson",
+  "id": "ssr-behavioral-requirements",
+  "title": "Writing good software requirements",
+  "group": "SSR",
+  "order": 6,
+  "minutes": 8,
+  "concepts": [
+    "behavioral-requirements"
+  ],
+  "body": "Ask four questions about every software requirement.\n\n1. **Derived:** where did it come from?\n2. **Behavioral:** does it say what, and not how?\n3. **Verifiable:** could a test clearly pass or fail it?\n4. **Safe and secure:** does it cover what could go wrong, and who could misuse it?\n\n## Say what, not how\n\nNaming a method takes a choice away from the designer. If the method turns out badly, you now need a formal change to fix it.\n\n> bad: The Drive Control Software shall use a PID loop to control pump speed.\n\n> good: The Drive Control Software shall hold pump speed within 1% of the commanded speed during every test step.\n\n## Make it checkable\n\nA checkable requirement has a number, a condition and a way to check it. Be wary of words like safe, adequate, fast, easy and as needed.\n\n> bad: The Drive Control Software shall be safe.\n\n> good: The Drive Control Software shall stop the motor within 100 ms of measuring a speed above the pump's rated limit.\n\n## Real limits are allowed\n\nSometimes a method really is required, such as by law or by an interface you cannot change. Then it is a constraint. Write down where it comes from.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "exercise",
+      "text": "Then try rating six requirements.",
+      "ref": "rate-a-software-requirement"
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "ssr-behavioral-requirements"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What is wrong with: \"The software shall store results in a SQL database\"?",
+        "choices": [
+          "It names a method, not a result",
+          "It has no number",
+          "Nothing"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Say what must be kept, for how long and how fast it must be found. Let design pick the storage."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which one can a test clearly pass or fail?",
+        "choices": [
+          "The display shall be easy to read",
+          "The software shall respond quickly",
+          "The software shall show an alarm within 1 second of a sensor fault"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "It has a trigger, a result and a time."
+      },
+      {
+        "id": "q3",
+        "prompt": "When is it fine for a requirement to name a method?",
+        "choices": [
+          "When the developer prefers it",
+          "When an outside rule or fixed interface demands it, and you record the source",
+          "Whenever it saves time"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "That is a true constraint. Recording the source shows it was not just a preference."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR lesson 6, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DI-IPSC-81433, Software Requirements Specification (SRS)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-STD-498, Software Development and Documentation",
+        "quote": false
+      }
+    ]
+  }
+}

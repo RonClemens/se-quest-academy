@@ -2,10 +2,41 @@
   "kind": "concept",
   "id": "ssr-purpose",
   "title": "What the Software Specification Review is for",
-  "summary": "The SSR checks that the software requirements are complete, testable and traced to the system requirements before software design goes deeper.",
-  "area": "data-process-risk",
-  "setrEvents": ["setr-ssr"],
-  "pkm": [{ "entity": "Deliverable", "appType": "Specification" }, { "entity": "Milestone" }],
-  "buildsOn": ["requirements-traceability"],
-  "meta": { "classification": "public", "contentVersion": "0.1.0", "origin": "SYNTHETIC EXAMPLE" }
+  "summary": "The SSR checks that the software requirements are complete, testable and traced to what the system needs, before software design goes deeper.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-ssr"
+  ],
+  "pkm": [
+    {
+      "entity": "Milestone"
+    },
+    {
+      "entity": "Deliverable",
+      "appType": "Specification"
+    }
+  ],
+  "buildsOn": [
+    "requirements-traceability"
+  ],
+  "glossary": [
+    {
+      "term": "SSR",
+      "plain": "Software Specification Review."
+    },
+    {
+      "term": "SRS",
+      "plain": "Software Requirements Specification: what the software must do."
+    },
+    {
+      "term": "SFR",
+      "plain": "System Functional Review: the review before it, which settles what each part of the system does."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR lesson 1"
+  }
 }

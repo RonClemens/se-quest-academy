@@ -1,0 +1,39 @@
+{
+  "kind": "quest",
+  "id": "fix-the-requirements",
+  "title": "Fix the requirements",
+  "starter": false,
+  "region": "setr-ssr",
+  "why": "Unclear requirements are cheap to fix on paper and costly to fix in code.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn the four questions.",
+      "ref": "ssr-behavioral-requirements"
+    },
+    {
+      "type": "exercise",
+      "text": "Rate six requirements.",
+      "ref": "rate-a-software-requirement"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the design in disguise.",
+      "ref": "ko-design-in-disguise"
+    },
+    {
+      "type": "reflect",
+      "text": "Rewrite one requirement from your own work so that a test could fail it."
+    }
+  ],
+  "opensUp": [
+    "ssr-security-requirements"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New"
+  }
+}

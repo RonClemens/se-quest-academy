@@ -1,30 +1,83 @@
 {
   "kind": "lesson",
   "id": "ssr-intro",
-  "title": "SSR in five minutes",
-  "minutes": 5,
-  "concepts": ["ssr-purpose"],
-  "body": "The SSR sits between the system-level review and the preliminary design review. Its job is to make sure software requirements are good enough to design against.",
+  "title": "What the SSR is for",
+  "group": "SSR",
+  "order": 1,
+  "minutes": 6,
+  "concepts": [
+    "ssr-purpose"
+  ],
+  "body": "The Software Specification Review (SSR) asks one question: **did the software team understand what the system needs?** It asks before software design goes deeper.\n\nAt the review before it, the System Functional Review (SFR), the team settled what each part of the system does. The SSR checks that the software part of that was turned into good software requirements.\n\n## It is a handoff\n\nSystems engineers hand over the functions. Software engineers hand back requirements. Both groups need to be in the room, because each one can see mistakes the other cannot.\n\n## It is not a design review\n\nNobody should be choosing algorithms or code structure here. That comes at the Preliminary Design Review (PDR). If a requirement names a method, it is a design choice in the wrong place.\n\n> bad: The Drive Control Software shall use a PID loop to control pump speed.\n\n> good: The Drive Control Software shall hold pump speed within 2% of the commanded speed.\n\nThe first names a method. The second names a result you can measure.\n\n## The example in this course\n\nWe use a made-up system, the **Pump Test Stand**. It spins a pump, measures it, and decides if it passes. Its software has four parts:\n\n| Part | What it does |\n| Drive Control Software (DCS) | Runs the motor that spins the pump |\n| Test Control Software (TCS) | Takes operator commands and runs the test |\n| Data Recording Software (DRS) | Records and reduces the measurements |\n| Fault Detection Software (FDS) | Spots faults in the test stand |\n\n> note: Spinning a pump too fast can burst it. Keep that in mind. It makes the Drive Control Software the one to worry about.",
   "steps": [
-    { "type": "read", "text": "Read what the SSR is for and what it must not decide." },
-    { "type": "arena", "text": "Find the SSR gate on the Workbench milestone list.", "ref": "ssr-purpose" },
-    { "type": "check", "text": "Answer the knowledge check.", "ref": "ssr-intro" }
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "ssr-intro"
+    }
   ],
   "check": {
     "passMark": 0.8,
     "questions": [
       {
-        "id": "ssr-q1",
-        "prompt": "Which question is the SSR mainly asking?",
+        "id": "q1",
+        "prompt": "What is the SSR mainly asking?",
         "choices": [
-          "Are the software requirements complete, testable and traced?",
-          "Is the hardware ready to build?",
-          "Has the product passed its final audit?"
+          "Is the code ready to test?",
+          "Did the software team turn the system's needs into good requirements?",
+          "Is the hardware ready to build?"
         ],
-        "answer": [0],
-        "why": "The SSR is about software requirements, before deeper software design. Hardware readiness and final audits come at other reviews."
+        "answer": [
+          1
+        ],
+        "why": "The SSR looks at software requirements. Code and hardware come at later reviews."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which of these belongs at the SSR?",
+        "choices": [
+          "The choice of control algorithm",
+          "The class structure of the code",
+          "How closely pump speed must be held"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "How closely speed must be held is a result, so it is a requirement. The other two are design choices."
+      },
+      {
+        "id": "q3",
+        "prompt": "Who needs to be at the SSR?",
+        "choices": [
+          "Systems engineers and software engineers",
+          "Software engineers only",
+          "The test team only"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It is a handoff. Each side catches mistakes the other cannot see."
       }
     ]
   },
-  "meta": { "classification": "public", "contentVersion": "0.1.0", "origin": "SYNTHETIC EXAMPLE" }
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR lesson 1, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DI-IPSC-81433, Software Requirements Specification (SRS)",
+        "quote": false
+      },
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SSR / PDR entrance and exit criteria",
+        "quote": false
+      }
+    ]
+  }
 }

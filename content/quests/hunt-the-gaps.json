@@ -1,0 +1,40 @@
+{
+  "kind": "quest",
+  "id": "hunt-the-gaps",
+  "title": "Hunt the gaps",
+  "starter": false,
+  "region": "setr-ssr",
+  "why": "Gaps hide between documents and between teams. Reading both ways finds them.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn to read the matrix both ways.",
+      "ref": "ssr-traceability"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the orphan requirement.",
+      "ref": "ko-untraced-requirements"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the mismatched pair.",
+      "ref": "ko-mismatched-interface"
+    },
+    {
+      "type": "arena",
+      "text": "Follow one requirement up and down in the Workbench.",
+      "ref": "requirements-traceability"
+    }
+  ],
+  "opensUp": [
+    "ssr-exit"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New"
+  }
+}

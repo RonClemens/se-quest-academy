@@ -1,0 +1,35 @@
+{
+  "kind": "concept",
+  "id": "behavioral-requirements",
+  "title": "Say what, not how",
+  "summary": "A good software requirement states a result you can check. It leaves the method to the designers.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-ssr"
+  ],
+  "pkm": [
+    {
+      "entity": "Requirement",
+      "field": "type"
+    }
+  ],
+  "buildsOn": [
+    "requirement-allocation"
+  ],
+  "glossary": [
+    {
+      "term": "Behavioral",
+      "plain": "Describes what the software does, seen from outside."
+    },
+    {
+      "term": "Verifiable",
+      "plain": "A test, demonstration, inspection or analysis can clearly pass or fail it."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR lesson 6"
+  }
+}

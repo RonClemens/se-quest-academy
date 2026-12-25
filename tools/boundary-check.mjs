@@ -9,6 +9,7 @@
 //  B4 verbatim government text (meta.sources[].quote) needs meta.reviewed by a person
 //  B5 no outside hosts in shipped files (app/, engine/): no http(s):// or protocol-relative URLs
 //  B6 app/index.html carries a Content-Security-Policy with no outside host and no unsafe-inline/eval for scripts
+//  B8 no program names in public content (weapon designations and the like)
 //  B7 public content must not contain {{pdkm:...}} tokens without a fallback
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, extname, relative } from "node:path";
@@ -45,6 +46,7 @@ for (const f of files) {
   if (BINARY.has(extname(f).toLowerCase()) && !allow.has(f)) fail("B2", f, "data/binary file not in data-boundary-allow.json");
 }
 
+const PROGRAM_TERMS = /\bMK[\s_-]*\d{2,3}\b|\bADCAP\b|\btorpedo/i;
 const walkJson = f => { try { return JSON.parse(readFileSync(join(root, f), "utf8")); } catch { return null; } };
 const strings = (v, out = []) => { if (typeof v === "string") out.push(v); else if (v && typeof v === "object") for (const x of Object.values(v)) strings(x, out); return out; };
 
@@ -57,6 +59,8 @@ for (const f of files.filter(f => /^(content|reference|mock-data)\/.*\.json$/.te
   if (f.startsWith("content/") || f.startsWith("reference/")) {
     const n = strings(d).reduce((c, s) => c + [...s.matchAll(/\{\{pdkm:[^}|]*\}\}/g)].length, 0);
     if (n) fail("B7", f, `${n} token(s) without a fallback`);
+    const named = strings(d).filter(s => PROGRAM_TERMS.test(s)).length;
+    if (named) fail("B8", f, `${named} string(s) name a specific program`);
   }
 }
 

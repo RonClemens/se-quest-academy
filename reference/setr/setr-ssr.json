@@ -1,11 +1,59 @@
 {
   "kind": "setr-event",
   "id": "setr-ssr",
-  "purpose": "Confirm the software requirements are complete, testable and traced before deeper software design.",
-  "keyQuestions": ["Does every software requirement trace to a system requirement?"],
+  "purpose": "Confirm that everything given to software is written as clear, testable, traced requirements, before software design goes deeper.",
+  "keyQuestions": [
+    "Does every software function have a requirement, or a reason it needs none?",
+    "Does every requirement say what, and not how?",
+    "Can each requirement be checked, and do we know how?",
+    "Do both sides of every interface agree, and does the hardware agree too?",
+    "Has each software item been given a safety level?",
+    "What must be protected, and who is allowed in?"
+  ],
+  "entryCriteria": [
+    "The functional review is done and its findings are closed",
+    "Draft software and interface requirements exist",
+    "The development and configuration management plans are in place, at the maturity your program calls for",
+    "The matrix links functions to software requirements",
+    "Checks on bought and reused software have started"
+  ],
+  "exitCriteria": [
+    "Every software item has complete, traced requirements",
+    "Interfaces are agreed by everyone who uses them",
+    "Safety levels and security requirements are in place",
+    "Risks have an owner and a plan",
+    "Every open finding has an owner and a date"
+  ],
+  "artifacts": [
+    "Software Requirements Specification (SRS)",
+    "Interface Requirements Specification (IRS)",
+    "Software development plan",
+    "Configuration management plan",
+    "Traceability matrix (RTM)",
+    "Software test plan outline"
+  ],
   "meta": {
     "classification": "public",
-    "contentVersion": "0.1.0",
-    "origin": "SYNTHETIC EXAMPLE. Real data comes from SoYouWantSETRs app.js EVENTS after a verbatim-text distribution check."
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "Original wording. Topics compared with SoYouWantSETRs SSR and SETR_Trng/SSR; no TRM or DRIP text copied",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SSR / PDR entrance and exit criteria",
+        "quote": false
+      },
+      {
+        "citation": "DI-SESS-81757A, Design Review Information Package (DRIP), Section 4, SSR content",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81433, Software Requirements Specification (SRS)",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81434, Interface Requirements Specification (IRS)",
+        "quote": false
+      }
+    ]
   }
 }

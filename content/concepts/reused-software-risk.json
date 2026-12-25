@@ -1,0 +1,42 @@
+{
+  "kind": "concept",
+  "id": "reused-software-risk",
+  "title": "Check bought and reused software early",
+  "summary": "Software you did not write still needs evidence: its history, its license, its support and who can see the source code.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-ssr"
+  ],
+  "pkm": [
+    {
+      "entity": "CI",
+      "appType": "CotsRecord"
+    },
+    {
+      "entity": "RiskItem"
+    }
+  ],
+  "buildsOn": [
+    "software-configuration-items"
+  ],
+  "glossary": [
+    {
+      "term": "COTS",
+      "plain": "Commercial off the shelf: bought as is."
+    },
+    {
+      "term": "NDI",
+      "plain": "Non-developmental item: already built, often for another program."
+    },
+    {
+      "term": "TRL",
+      "plain": "Technology readiness level: a 1 to 9 scale of how proven something is."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR lesson 10"
+  }
+}

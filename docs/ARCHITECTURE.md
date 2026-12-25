@@ -26,7 +26,7 @@ Content references PKM entities by **name only** (`pkm: [{ entity: "Milestone" }
 - Public text may contain tokens such as `{{pdkm:Role.LSE.name|the Lead Systems Engineer}}`. With no overlay, the fallback shows. With an overlay, the program's value shows. Public text is always readable on its own.
 - An overlay is one JSON document (`kind: overlay`) plus optional overlay-only content. It is loaded at deploy time and is never committed (`.gitignore` blocks `/overlay/`, `/private/`, `*.overlay.json`).
 - Verbatim text from government documents (NAVSEA TRM, DIDs) needs a distribution check by a person before it is marked public (`meta.reviewed`). An AI session does not attest this.
-- `tools/boundary-check.mjs` enforces this (rules B1 to B7: private paths, binary files, classification, unreviewed verbatim text, outside URLs, the page CSP, tokens without fallback). It never prints the text it matched. It runs in CI and as a pre-push hook (`tools/install-hooks.sh`).
+- `tools/boundary-check.mjs` enforces this (rules B1 to B8: private paths, binary files, classification, unreviewed verbatim text, outside URLs, the page CSP, tokens without fallback, program names). It never prints the text it matched. It runs in CI and as a pre-push hook (`tools/install-hooks.sh`).
 - `app/index.html` sets `connect-src 'none'` and allows no outside host, so the page cannot send data anywhere. A loaded overlay is held in memory for that tab and is never written to storage.
 
 ## 3a. SETR list
@@ -47,6 +47,8 @@ Documents (see `schema/content.schema.json`):
 | `setr-event` | Reference data for one review | SoYouWantSETRs EVENTS |
 | `overlay` | Private program facts | new |
 
+Lesson `body` uses a small Markdown subset (`engine/markdown.js`), turned into page elements with `textContent`, so content cannot add HTML. Practice tasks name a Workbench tab from `data-schema/workbench-tabs.json`, and the validator rejects any other.
+
 Rules carried over from `ipb_viz`: nothing is locked (the UI says "Best after"), `buildsOn` has no cycles, and a test fails when the catalog names something that does not exist.
 
 Saved progress uses an append-only slot registry (`content/_slots.json`) so a long course fits in a SCORM 1.2 `suspend_data` string (about 4 KB). Ids are only ever appended. The validator fails if a content id has no slot (`--update-slots` appends it).
@@ -64,7 +66,7 @@ A concept can carry an `arena` task: Workbench page, a starter pack (`baseline-a
 
 ## 7. Phases
 
-1. Foundation. Done so far: skeleton, schema, boundary check, CI, minimal engine (XP, levels, starter quests, tracks, badges, daily challenges, streaks, rate-items and knockout exercises), browser and SCORM storage, SCORM 1.2 and 2004 packager, headless-browser smoke test. Still to do: migrate one SETR_Trng course (SSR) end to end, and test the package in Moodle.
+1. Foundation. Done so far: skeleton, schema, boundary check, CI, minimal engine (XP, levels, starter quests, tracks, badges, daily challenges, streaks, rate-items and knockout exercises), browser and SCORM storage, SCORM 1.2 and 2004 packager, headless-browser smoke test. The SSR course is migrated (`docs/SSR-MIGRATION.md`). Still to do: subject-matter review of it, and test the package in Moodle.
 2. Content migration: other SETR courses, SoYouWantSETRs reference data, durable IPPD concepts, first track and capstone.
 3. Arena integration with the Workbench.
 4. LMS testing, remaining tracks, daily challenges, level card, optional ipb_viz side quest.

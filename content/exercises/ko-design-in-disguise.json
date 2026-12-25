@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-design-in-disguise",
+  "title": "Boss: The design in disguise",
+  "mode": "knockout",
+  "setrEvent": "setr-ssr",
+  "scenario": "A requirement reads: \"The Drive Control Software shall use a PID loop with a 5 ms update.\" The team says this will save time at the PDR.",
+  "failureMode": {
+    "name": "Requirements that contain design",
+    "whyItFails": "The method is locked in before anyone has studied it. Choosing a better one later would need a formal change.",
+    "fix": "State the result: how closely speed is held, and under which conditions. Leave the method to the designers."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR failure mode KO-3, new fictional scenario"
+  }
+}

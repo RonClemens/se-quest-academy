@@ -1,0 +1,95 @@
+{
+  "kind": "lesson",
+  "id": "ssr-documents",
+  "title": "The SSR document set",
+  "group": "SSR",
+  "order": 8,
+  "minutes": 6,
+  "concepts": [
+    "review-document-set"
+  ],
+  "body": "You do not need every document finished. You need each one finished **enough**.\n\n| Document | DID | At the SSR |\n| Software requirements (SRS) | DI-IPSC-81433 | Draft for review. Final at the PDR |\n| Interface requirements (IRS) | DI-IPSC-81434 | Up to date and consistent with the SRS |\n| Software development plan | Set by contract | Approved |\n| Configuration management plan | DI-CMAN-80858 | Approved, and lists every CSCI |\n| Software test plan | DI-IPSC-81438 | Outline. Draft at the PDR |\n| Traceability matrix | No standard DID | Functions linked to software requirements |\n\n> note: Your contract decides which documents you owe, which version of each DID applies, and when. Treat this table as a starting point.\n\n## Draft does not mean half done\n\nA draft SRS should hold every requirement you know about today. A few values can be marked TBD if the analysis is not finished. Each TBD needs an owner and a date before the PDR.\n\n> bad: \"TBD\" against the overspeed limit, with no owner and no date.\n\n> good: \"TBD, owner: drive lead, due two weeks before the PDR.\"\n\n## Why the plan comes first\n\nThe development plan says how the requirements were written and checked. Without an agreed plan, you cannot judge whether the process that made them was sound.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "ssr-documents"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What should a draft SRS hold at the SSR?",
+        "choices": [
+          "Only the headings",
+          "Every requirement known today, with owners and dates for any TBDs",
+          "Only the easy requirements"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Draft means not yet baselined. It does not mean half empty."
+      },
+      {
+        "id": "q2",
+        "prompt": "How finished should the test plan be at the SSR?",
+        "choices": [
+          "Final and signed",
+          "Finished, with test results",
+          "An outline of the approach"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "An outline shows that testing has been thought about. Detail comes with the design."
+      },
+      {
+        "id": "q3",
+        "prompt": "Who decides exactly which documents you owe?",
+        "choices": [
+          "The contract",
+          "The loudest reviewer",
+          "The software team"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The contract data list is what counts. General tables like this one are guides."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR lesson 8, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DI-IPSC-81433, Software Requirements Specification (SRS)",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81434, Interface Requirements Specification (IRS)",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81438, Software Test Plan (STP)",
+        "quote": false
+      },
+      {
+        "citation": "DI-CMAN-80858, Contractor's Configuration Management Plan",
+        "quote": false
+      },
+      {
+        "citation": "DI-SESS-81757A, Design Review Information Package (DRIP), Section 4, SSR content",
+        "quote": false
+      }
+    ]
+  }
+}

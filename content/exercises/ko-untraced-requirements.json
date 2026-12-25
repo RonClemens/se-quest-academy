@@ -1,15 +1,20 @@
 {
   "kind": "exercise",
   "id": "ko-untraced-requirements",
-  "title": "Boss: the orphan requirements",
+  "title": "Boss: The orphan requirement",
   "mode": "knockout",
   "setrEvent": "setr-ssr",
-  "scenario": "A review package lists software requirements, but several have no parent in the system specification and no verification method.",
+  "scenario": "One requirement says the Test Control Software shall save every operator command for ten years. The parent cell in the matrix is blank. Nobody remembers who asked for it.",
   "failureMode": {
-    "name": "Untraced requirements",
-    "whyItFails": "Nobody can show why the requirement exists or how it will be proven, so the review cannot close it.",
-    "fix": "Trace each one to a parent, or remove it. Give each a verification method."
+    "name": "Requirements with no parent and no reason",
+    "whyItFails": "Nobody can say if it is needed. It will cost money to build and test, and the final audit will have nothing to check it against.",
+    "fix": "Find the real parent, or mark it as derived and write down the reason. If there is neither, remove it."
   },
-  "xp": 50,
-  "meta": { "classification": "public", "contentVersion": "0.1.0", "origin": "SYNTHETIC EXAMPLE (pattern from SETR_Trng KO-n failure modes)" }
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR failure mode KO-5, new fictional scenario"
+  }
 }

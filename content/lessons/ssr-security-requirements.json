@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "ssr-security-requirements",
+  "title": "Security requirements that work",
+  "group": "SSR",
+  "order": 12,
+  "minutes": 6,
+  "concepts": [
+    "software-security-requirements"
+  ],
+  "body": "\"The system shall be secure\" has the same problem as \"the system shall be safe\". Nobody can test it.\n\n## Cover three things\n\n- **Confidentiality:** only the right people can read it.\n- **Integrity:** nobody can change it without being noticed.\n- **Authentication:** you know who is asking.\n\n## Security can be safety\n\nIf a stranger can send a speed command to the Pump Test Stand, a pump could burst. For software that moves things, authentication is often the most important of the three.\n\n## Say what, not how\n\n> bad: The Test Control Software shall encrypt operator commands using AES-256.\n\nIt names a method. It also covers only secrecy, and says nothing about tampering or who is sending.\n\n> good: The Test Control Software shall accept commands only from signed-in, authorized operators, and shall reject and log any command that was changed on the way.\n\nIf policy names an approved standard, point to the policy as the source. Then it is a true constraint.\n\n## Do not hide it in a word\n\n\"Shall run valid commands\" sounds safe. Does valid mean well formed, or sent by the right person? Say both.\n\n## Point to the plan\n\nEach security requirement should trace to your program's security plan. \"Shall comply with the security process\" is not a software requirement.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "ssr-security-requirements"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "\"Shall encrypt all commands\" leaves out something important. What?",
+        "choices": [
+          "The color of the screen",
+          "The programming language",
+          "Checking who sent the command, and whether it was changed"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Encryption covers secrecy. Tampering and identity need their own words."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why is authentication so important on the Pump Test Stand?",
+        "choices": [
+          "A false command could make a pump unsafe",
+          "It makes tests faster",
+          "It saves disk space"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "When software moves things, a security gap can become a safety gap."
+      },
+      {
+        "id": "q3",
+        "prompt": "What is the trouble with \"shall run valid commands\"?",
+        "choices": [
+          "It is too short",
+          "It does not say what valid means",
+          "It names a method"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "One reader checks the format. Another checks the sender. Spell out both."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR appendix A.2, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DI-IPSC-81433, Software Requirements Specification (SRS)",
+        "quote": false
+      },
+      {
+        "citation": "DI-SESS-81757A, Design Review Information Package (DRIP), Section 4, SSR content",
+        "quote": false
+      }
+    ]
+  }
+}

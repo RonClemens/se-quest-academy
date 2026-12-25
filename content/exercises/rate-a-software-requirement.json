@@ -4,18 +4,164 @@
   "title": "Rate this software requirement",
   "mode": "rate-items",
   "setrEvent": "setr-ssr",
+  "scenario": "The Pump Test Stand spins pumps and measures them. A pump that spins too fast can burst. The matrix gives a parent for every requirement here. Rate each one on four questions.",
   "criteria": [
-    { "id": "testable", "label": "Can it be tested?" },
-    { "id": "no-design", "label": "Is it free of design choices?" }
+    {
+      "id": "derived",
+      "label": "Traces to a parent",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "behavioral",
+      "label": "Says what, not how",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "verifiable",
+      "label": "Can be checked",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "safe-secure",
+      "label": "Covers safety and security",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    }
   ],
   "items": [
     {
-      "id": "item-1",
-      "text": "The software shall respond quickly.",
-      "expert": { "testable": "Fail", "no-design": "Pass" },
-      "rationale": "'Quickly' has no number, so no test can pass or fail it."
+      "id": "speed-accuracy",
+      "text": "The Drive Control Software shall hold pump speed within 1% of the commanded speed during every test step. (Parent: system speed accuracy, 2%)",
+      "expert": {
+        "derived": "Yes",
+        "behavioral": "Yes",
+        "verifiable": "Yes",
+        "safe-secure": "Yes"
+      },
+      "rationale": "A strong requirement. Use it as your model.",
+      "why": {
+        "derived": "It takes its share of the system's 2% limit.",
+        "behavioral": "It gives a result and names no method.",
+        "verifiable": "It has a number and a condition.",
+        "safe-secure": "Holding speed closely also helps to prevent overspeed."
+      }
+    },
+    {
+      "id": "pid-loop",
+      "text": "The Drive Control Software shall use a PID loop to control pump speed. (Parent: system speed accuracy, 2%)",
+      "expert": {
+        "derived": "Partial",
+        "behavioral": "No",
+        "verifiable": "Yes",
+        "safe-secure": "Yes"
+      },
+      "rationale": "You can check it, and it is still the wrong kind of requirement.",
+      "why": {
+        "derived": "The parent asks for accuracy. It does not ask for this method.",
+        "behavioral": "It names a method.",
+        "verifiable": "An inspection can confirm the method is there. That does not show the speed is right.",
+        "safe-secure": "The method adds no safety or security problem of its own."
+      },
+      "rewrite": "The Drive Control Software shall hold pump speed within 1% of the commanded speed during every test step."
+    },
+    {
+      "id": "valid-commands",
+      "text": "The Test Control Software shall receive and run valid commands from the operator. (Parent: run operator tests)",
+      "expert": {
+        "derived": "Yes",
+        "behavioral": "Yes",
+        "verifiable": "Partial",
+        "safe-secure": "Partial"
+      },
+      "rationale": "One loose word hides two gaps.",
+      "why": {
+        "derived": "It comes straight from the function.",
+        "behavioral": "It describes what happens, not how.",
+        "verifiable": "The word valid is not defined, so two testers could disagree.",
+        "safe-secure": "It never says that the sender must be checked."
+      },
+      "rewrite": "The Test Control Software shall run only commands that match the command list and come from a signed-in, authorized operator, and shall reject and log all others."
+    },
+    {
+      "id": "be-safe",
+      "text": "The Drive Control Software shall be safe. (Parent: prevent overspeed)",
+      "expert": {
+        "derived": "Yes",
+        "behavioral": "No",
+        "verifiable": "No",
+        "safe-secure": "Partial"
+      },
+      "rationale": "A good aim, but not yet a requirement.",
+      "why": {
+        "derived": "The parent is real, and this is the right CSCI.",
+        "behavioral": "Safe is a wish. It does not describe an action.",
+        "verifiable": "No test could pass or fail it.",
+        "safe-secure": "It points at the right concern, then stops short."
+      },
+      "rewrite": "The Drive Control Software shall stop the motor within 100 ms of measuring a speed above the pump's rated limit, and shall keep it stopped until an operator resets it."
+    },
+    {
+      "id": "detect-faults",
+      "text": "The Fault Detection Software shall raise an alarm within 1 second of any fault on the critical fault list. (Parent: find test stand faults)",
+      "expert": {
+        "derived": "Yes",
+        "behavioral": "Yes",
+        "verifiable": "Yes",
+        "safe-secure": "Yes"
+      },
+      "rationale": "Pointing to a controlled list makes the word any testable.",
+      "why": {
+        "derived": "It comes from the fault detection function.",
+        "behavioral": "It gives a result and a time.",
+        "verifiable": "The fault list and the time make a clear test.",
+        "safe-secure": "Fast alarms help the operator stop a bad test."
+      }
+    },
+    {
+      "id": "aes-commands",
+      "text": "The Test Control Software shall encrypt all operator commands using AES-256. (Parent: protect operator commands)",
+      "expert": {
+        "derived": "Yes",
+        "behavioral": "Partial",
+        "verifiable": "Yes",
+        "safe-secure": "Partial"
+      },
+      "rationale": "If policy requires this algorithm, cite the policy. Then it is a true constraint.",
+      "why": {
+        "derived": "The parent asks for protection.",
+        "behavioral": "The aim is a behavior, but the algorithm is a design choice.",
+        "verifiable": "An inspection and a test can confirm it.",
+        "safe-secure": "It covers secrecy only. Tampering and identity are missing."
+      },
+      "rewrite": "The Test Control Software shall protect operator commands from being read or changed on the way, and shall accept them only from authorized operators, as set out in the security plan."
     }
   ],
-  "xp": 30,
-  "meta": { "classification": "public", "contentVersion": "0.1.0", "origin": "SYNTHETIC EXAMPLE (pattern from SETR_Trng quiz.jsx)" }
+  "xp": 60,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR quiz (six requirements, four criteria), rewritten with fictional requirements",
+    "sources": [
+      {
+        "citation": "DI-IPSC-81433, Software Requirements Specification (SRS)",
+        "quote": false
+      }
+    ]
+  }
 }

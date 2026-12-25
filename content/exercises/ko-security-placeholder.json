@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-security-placeholder",
+  "title": "Boss: The security placeholder",
+  "mode": "knockout",
+  "setrEvent": "setr-ssr",
+  "scenario": "The security section has one line: \"The software shall use suitable security measures (TBD).\"",
+  "failureMode": {
+    "name": "Security requirements that are only a placeholder",
+    "whyItFails": "It cannot be designed to or tested. Security added at the end often means redoing the design.",
+    "fix": "Write what must be protected: who may send commands, how changes are caught, and what must stay private. Trace each one to the security plan."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR failure mode KO-7, new fictional scenario"
+  }
+}

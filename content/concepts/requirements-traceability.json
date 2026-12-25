@@ -2,25 +2,46 @@
   "kind": "concept",
   "id": "requirements-traceability",
   "title": "Trace every requirement up and down",
-  "summary": "Each requirement points up to the one it came from and down to what satisfies it and how it will be checked. A gap in that chain is a finding at a review.",
-  "area": "data-process-risk",
-  "setrEvents": ["setr-srr", "setr-sfr", "setr-ssr", "setr-pdr"],
+  "summary": "Each requirement points up to the one it came from, and down to what satisfies it and how it will be checked. A gap in that chain is a finding at a review.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-srr",
+    "setr-sfr",
+    "setr-ssr",
+    "setr-pdr"
+  ],
   "pkm": [
-    { "entity": "Requirement", "field": "parentRequirementId" },
-    { "entity": "VerificationEvent" }
+    {
+      "entity": "Requirement",
+      "field": "parentRequirementId"
+    },
+    {
+      "entity": "VerificationEvent"
+    }
   ],
   "buildsOn": [],
   "arena": {
     "app": "se-workbench",
     "route": "requirements",
     "starterPack": "baseline-a-quickstart",
-    "instruction": "Open Requirements. Pick one requirement and follow its parent, the items that satisfy it, and its verification event.",
+    "instruction": "Open Requirements. Pick one that has a parent. Follow it up to the parent, then down to what satisfies it and how it is checked.",
     "verify": [
-      { "entity": "Requirement", "assert": "no-orphan-references" }
+      {
+        "entity": "Requirement",
+        "assert": "no-orphan-references"
+      }
     ]
   },
   "glossary": [
-    { "term": "RTM", "plain": "Requirements traceability matrix: the table that shows the chain from each requirement to its source, its design, and its test." }
+    {
+      "term": "RTM",
+      "plain": "Requirements traceability matrix: the table that links each requirement to its source, its owner and its check."
+    }
   ],
-  "meta": { "classification": "public", "contentVersion": "0.1.0", "origin": "SYNTHETIC EXAMPLE" }
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR lesson 9"
+  }
 }

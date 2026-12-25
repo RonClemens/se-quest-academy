@@ -1,0 +1,43 @@
+{
+  "kind": "concept",
+  "id": "software-configuration-items",
+  "title": "Split software into configuration items",
+  "summary": "A computer software configuration item (CSCI) is a piece of software you control, specify and test on its own.",
+  "area": "cm-plm",
+  "setrEvents": [
+    "setr-ssr"
+  ],
+  "pkm": [
+    {
+      "entity": "CI"
+    },
+    {
+      "entity": "LogicalSubsystem"
+    }
+  ],
+  "buildsOn": [
+    "ssr-purpose"
+  ],
+  "arena": {
+    "app": "se-workbench",
+    "route": "cis",
+    "starterPack": "fully-populated-example",
+    "instruction": "Open the CI list. For each item, ask what makes it worth controlling on its own."
+  },
+  "glossary": [
+    {
+      "term": "CSCI",
+      "plain": "Computer software configuration item: a separately controlled piece of software."
+    },
+    {
+      "term": "CM",
+      "plain": "Configuration management: knowing exactly which version of everything you have."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR lesson 4"
+  }
+}

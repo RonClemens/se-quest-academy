@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-requirements-in-isolation",
+  "title": "Boss: The lone writer",
+  "mode": "knockout",
+  "setrEvent": "setr-ssr",
+  "scenario": "The Fault Detection requirements look complete, and the matrix shows a parent for each one. You ask where a 2 second limit came from. The writer says it was in the last project's document. The parent in this project says 1 second.",
+  "failureMode": {
+    "name": "Requirements not derived from this system's functions",
+    "whyItFails": "The links were filled in after the fact. The software would be built to an old project's needs, and the mismatch would show up when the parts are joined.",
+    "fix": "Go back to this system's functions. Derive each requirement again, and check the values as well as the links."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.2.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SSR failure mode KO-1, new fictional scenario"
+  }
+}
