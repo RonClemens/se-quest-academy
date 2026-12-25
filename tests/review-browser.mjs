@@ -1,0 +1,91 @@
+// Browser check of the Guide / Test panel. Run after: node tools/build.mjs --review
+//   NODE_PATH=/opt/node22/lib/node_modules node tests/review-browser.mjs [screenshot folder]
+import http from "node:http";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+const { chromium } = createRequire("/opt/node22/lib/node_modules/")("playwright");
+const root = new URL("../dist-review", import.meta.url).pathname, types = { html: "text/html", js: "text/javascript", css: "text/css" };
+const srv = http.createServer((q, r) => { const p = q.url === "/" ? "/index.html" : q.url; try { const b = readFileSync(root + p); r.writeHead(200, { "content-type": types[p.split(".").pop()] ?? "text/plain" }); r.end(b); } catch { r.writeHead(404); r.end(); } }).listen(0);
+const base = `http://127.0.0.1:${srv.address().port}/`, shots = process.argv[2];
+const browser = await chromium.launch(), problems = [];
+// Stand-in for the hosted store: frozen snapshots, a slow first answer, and "outside" writes like Claude's replies.
+const mock = () => {
+  const cols = JSON.parse(sessionStorage.getItem("mock") ?? '{"edits":{},"reviews":{}}'), subs = {};
+  const fire = (c, fromCache = false) => { sessionStorage.setItem("mock", JSON.stringify(cols)); const docs = Object.keys(cols[c]).sort().map(id => ({ id, exists: true, data: () => Object.freeze(structuredClone(cols[c][id])) })); (subs[c] ?? []).forEach(f => f({ docs, size: docs.length, empty: !docs.length, metadata: { fromCache } })); };
+  window.mock = { cols, fail: false, outside: (c, id, v) => { cols[c][id] = { ...cols[c][id], ...v }; fire(c); } };
+  const db = { doc: p => { const [c, id] = p.split("/"); return { set: async v => { if (window.mock.fail) throw { code: "unavailable" }; cols[c][id] = structuredClone(v); fire(c); }, delete: async () => { delete cols[c][id]; fire(c); } }; },
+    collection: c => ({ onSnapshot: f => { (subs[c] ??= []).push(f); setTimeout(() => fire(c, true), 20); setTimeout(() => fire(c), 120); } }) };
+  Object.defineProperty(window, "claude", { value: { use: async n => n === "db" ? db : null } });
+};
+async function open(width, height, withDb = true) {
+  const p = await browser.newPage({ viewport: { width, height } });
+  p.on("pageerror", e => problems.push(String(e))); p.on("console", m => { if (m.type() === "error") problems.push(m.text()); });
+  if (withDb) await p.addInitScript(mock);
+  await p.goto(base); await p.waitForSelector(".rv h3");
+  if (withDb) await p.waitForSelector("text=Changes save as you go.");
+  return p;
+}
+const has = async (p, sel, re) => { for (let i = 0; i < 60; i++) { if (re.test(await p.textContent(sel) ?? "")) return; await p.waitForTimeout(50); } assert.fail(`${sel} lacks ${re}: ${(await p.textContent(sel)).slice(0, 300)}`); };
+const cols = p => p.evaluate(() => structuredClone(window.mock.cols));
+const tab = (p, n) => p.click(`.rv-tabs button:has-text("${n}")`);
+const pick = async (p, sel) => { await p.click('.rv button:has-text("Pick text to change")'); await p.click(sel); };
+
+const p = await open(1280, 860);
+// Docked beside the app, which still works
+const view = await p.locator("#view").boundingBox(), pane = await p.locator(".rv").boundingBox();
+assert.ok(view.x + view.width <= pane.x + 1, "app and docked panel do not overlap");
+await p.click('nav a:has-text("Quests")'); await p.click('a[href="#/item/pdr-intro"]'); await has(p, ".rv-body", /What the PDR is for/);
+if (shots) await p.screenshot({ path: shots + "/rv-guide.png" });
+// Pick a paragraph, change it: saved, and shown in the page at once
+await pick(p, "#view p:has-text('Until now, the reviews asked')");
+assert.match(await p.inputValue("#rv-proposed"), /\*\*what\*\* the system must do/);
+await p.fill("#rv-proposed", "Earlier reviews asked **what** the system must do.\n\nThis one asks how."); await p.fill("#rv-note", "Shorter");
+if (shots) await p.screenshot({ path: shots + "/rv-edit.png" });
+await p.click('.rv button:has-text("Save")');
+await has(p, "#view", /Earlier reviews asked what the system must do/); await has(p, "#view", /This one asks how/);
+let e = Object.values((await cols(p)).edits)[0];
+assert.equal(e.item, "pdr-intro"); assert.equal(e.path, "body"); assert.equal(e.block, 0); assert.equal(e.status, "open"); assert.match(e.original, /^Until now/); assert.equal(e.note, "Shorter");
+// Picking changed text goes back to the same edit
+await pick(p, "#view p:has-text('This one asks how')"); assert.match(await p.inputValue("#rv-proposed"), /^Earlier reviews/); await p.click('.rv button:has-text("Cancel")');
+// Table cell, callout, title, quiz choice and guide land on the right field
+await p.goto(base + "#/item/pdr-allocated-baseline"); await has(p, "#view h2", /allocated baseline/);
+for (const [sel, path, text] of [["#view td:has-text('How each item is built')", "body", /^\| Baseline/], ["#view .callout.note", "body", /^> note: Think/], ["#view h2", "title", /^The allocated baseline$/], ["#view label:has-text('If the font is right')", "check/questions/2/choices/1", /font/], ["#view .guidance td:has-text('MIL-HDBK-61')", "guidance/options/1/name", /^MIL-HDBK-61/], ["#view legend:has-text('fix?')", "check/questions/0/prompt", /fix\?$/]]) {
+  await pick(p, sel); assert.match(await p.inputValue("#rv-proposed"), text, sel);
+  await p.fill("#rv-note", "at " + path); await p.click('.rv button:has-text("Save")'); await p.waitForSelector("#rv-note", { state: "detached" });
+  assert.equal(Object.values((await cols(p)).edits).find(x => x.note === "at " + path)?.path, path, sel);
+  if (path !== "title") await p.evaluate(n => { for (const [k, v] of Object.entries(window.mock.cols.edits)) if (v.note === n) delete window.mock.cols.edits[k]; window.mock.outside("edits", "zz", { item: "gone", status: "declined", label: "x", at: "0" }); }, "at " + path);
+}
+// Picking does not press the app's own controls; when off, the quiz works
+assert.equal(await p.$$eval("#view input:checked", x => x.length), 0); await p.click("#view label:has-text('If the font is right')"); assert.equal(await p.$$eval("#view input:checked", x => x.length), 1);
+// The question for the owner
+await tab(p, "Guide"); await has(p, ".rv-body", /functional baseline is often set around the SFR/); await p.click('.rv button:has-text("Answer")'); await p.fill("#rv-note", "Yes, SFR"); await p.click('.rv button:has-text("Save")');
+await p.waitForSelector("#rv-note", { state: "detached" }); assert.match(Object.values((await cols(p)).edits).find(x => x.note === "Yes, SFR").question, /functional baseline/);
+// Test results
+await tab(p, "Test"); await p.click(".rv label:has-text('The facts are right')"); await p.click('.rv button:has-text("Looks right")'); await p.waitForSelector('.rv button[aria-pressed="true"]');
+let r = (await cols(p)).reviews["pdr-allocated-baseline"]; assert.equal(r.verdict, "ok"); assert.equal(r.checks.facts, true);
+await p.evaluate(() => window.mock.outside("reviews", "pdr-allocated-baseline", { print: "old" })); await has(p, ".rv-body", /changed after you tested it/);
+// A reply arrives while typing: the text being typed is safe; a failed save keeps it too
+await tab(p, "Edits"); await p.click('.rv button:has-text("Pick text to change")'); await p.click("#view h2"); await p.fill("#rv-proposed", "My new title");
+const id = Object.entries((await cols(p)).edits).find(([, v]) => v.path === "body" && v.item === "pdr-intro")[0];
+await p.evaluate(i => window.mock.outside("edits", i, { status: "question", reply: "Do you mean every review?" }), id); assert.equal(await p.inputValue("#rv-proposed"), "My new title");
+await p.evaluate(() => { window.mock.fail = true; }); await p.click('.rv button:has-text("Save")'); await has(p, ".rv-status", /Not saved/); assert.equal(await p.inputValue("#rv-proposed"), "My new title");
+await p.evaluate(() => { window.mock.fail = false; }); await p.click('.rv button:has-text("Save")'); await has(p, "#view h2", /My new title/); await has(p, ".rv-body", /Do you mean every review\?/);
+if (shots) await p.screenshot({ path: shots + "/rv-list.png" });
+// Reload: still there. Switch the preview off: the page shows the published text
+await p.reload(); await has(p, "#view h2", /My new title/); await tab(p, "Edits"); await p.click(".rv label:has-text('Show my changes')"); await has(p, "#view h2", /^The allocated baseline$/);
+// Pop out, drag, dock, hide
+await p.click('.rv button:has-text("Pop out")'); const b1 = await p.locator(".rv").boundingBox(); await p.mouse.move(b1.x + 60, b1.y + 15); await p.mouse.down(); await p.mouse.move(b1.x - 140, b1.y + 75, { steps: 4 }); await p.mouse.up();
+const b2 = await p.locator(".rv").boundingBox(); assert.ok(Math.abs(b1.x - b2.x - 200) < 3 && Math.abs(b2.y - b1.y - 60) < 3, JSON.stringify([b1, b2])); assert.equal(await p.evaluate(() => getComputedStyle(document.body).paddingRight), "0px");
+if (shots) await p.screenshot({ path: shots + "/rv-float.png" });
+await p.click('.rv button:has-text("Dock")'); await p.click('.rv button:has-text("Hide")'); assert.equal(await p.isVisible(".rv"), false); await p.click(".rv-open"); assert.equal(await p.isVisible(".rv"), true);
+// Reference page: the card decides the item
+await p.goto(base + "#/reference"); await has(p, "#view h2", /Review reference/); await tab(p, "Guide"); await pick(p, "#setr-pdr li:has-text('Weight, power and space have margin')"); assert.match(await p.inputValue("#rv-proposed"), /margin/); await has(p, ".rv-body", /Done when/);
+// Phone: a bottom sheet, nothing wider than the screen, picking hides the sheet
+const m = await open(375, 780); await m.goto(base + "#/item/pdr-interface-design"); await has(m, ".rv-body", /Interfaces you can build to/);
+assert.ok(await m.evaluate(() => document.documentElement.scrollWidth <= 375), "phone width"); if (shots) await m.screenshot({ path: shots + "/rv-phone.png" });
+await m.click('.rv button:has-text("Pick text to change")'); assert.equal(await m.isVisible(".rv"), false); await m.click("#view p:has-text('Earlier reviews named')"); assert.match(await m.inputValue("#rv-proposed"), /^Earlier reviews named/);
+// No store: says so, still works in this browser
+const n = await open(1000, 700, false); await has(n, ".rv-status", /this browser only/); await n.goto(base + "#/item/pdr-exit"); await tab(n, "Test"); await n.click('.rv button:has-text("Needs changes")'); await n.waitForSelector('.rv button[aria-pressed="true"]');
+assert.deepEqual(problems, []);
+await browser.close(); srv.close(); console.log("review browser OK");

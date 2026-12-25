@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-review/
 packages/
 # Private, program-specific (PDKM) overlays are never committed. See docs/ARCHITECTURE.md section 3.
 /overlay/

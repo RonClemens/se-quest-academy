@@ -128,6 +128,11 @@ await page.goto(base + "#/reference");
 await expectText("main", /Done when/);
 assert.equal(await page.$$eval("main .card", c => c.length), 12);
 
+// 7b2. a page opened from far down a list starts at its top
+await page.goto(base + "#/quests"); await page.waitForSelector('a[href="#/item/pdr-summary"]');
+await page.click('a[href="#/item/pdr-summary"]'); await expectText("main h2", /on to the CDR/);
+await page.waitForFunction(() => scrollY === 0);
+
 // 7c. phone width: no sideways scrolling of the page
 await page.setViewportSize({ width: 375, height: 800 });
 for (const h of ["#/item/ssr-documents", "#/item/rate-a-software-requirement", "#/item/pdr-documents", "#/item/pdr-interface-design", "#/quests", "#/reference"]) {

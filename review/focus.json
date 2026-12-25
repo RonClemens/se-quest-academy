@@ -1,0 +1,12 @@
+{
+  "pdr-make-buy-reuse": ["The lesson says many programs want technology readiness level 6 by the PDR, or a strong plan. The old course used level 5. Which should we teach?"],
+  "pdr-interface-design": ["The lesson says the interface control document is agreed at the PDR and final at the CDR, as in the Workbench. The old course set it at the PDR. Is the Workbench right?"],
+  "pdr-allocated-baseline": ["The lesson says the functional baseline is often set around the SFR. The old course gave two other answers. Does SFR match your practice?"],
+  "pdr-changes": ["Is this short version of the Class I and Class II tests good enough for your contracts?"],
+  "pdr-exit": ["Must every critical finding be fixed before the PDR closes, or can one stay open with an approved plan?"],
+  "ssr-documents": ["The course has the software test plan as an outline at the SSR and a first draft at the PDR. Is that right?"],
+  "ssr-safety-levels": ["Are these the right guides to list as alternatives, and are the \"when it often applies\" notes right?"],
+  "cdr-exit": ["The course treats three things as hard stops at the CDR: PDR findings closed, detailed design complete, interfaces final. Do you agree?"],
+  "trr-equipment": ["The course teaches a 4 to 1 accuracy ratio as a common rule. Does your program use a different one?"],
+  "svr-fca": ["The sampling rule here is a suggested practice, not a cited one. Is it what you would do?"]
+}

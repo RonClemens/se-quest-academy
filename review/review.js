@@ -1,0 +1,297 @@
+// Guide / Test panel for reviewing the content in the running app. Only in the review build (tools/build.mjs --review).
+// Saves suggested edits and test results to the page's private store when it has one, else to this browser.
+// Text is set with textContent only.
+import { listFields, applyEdit, unitsOf, keyOf, fingerprint, isGenerated, splitBlocks } from "./fields.js";
+
+const B = window.SEQA_CONTENT, FOCUS = window.SEQA_REVIEW.focus, BUILD = window.SEQA_REVIEW.build;
+const docs = new Map(["concepts", "lessons", "quests", "exercises", "tracks", "setrReference"].flatMap(k => B[k]).map(d => [d.id, d]));
+const base = new Map([...docs].map(([id, d]) => [id, JSON.stringify(d)]));
+const baseDoc = id => JSON.parse(base.get(id));
+const prints = new Map([...docs].map(([id, d]) => [id, fingerprint(d)]));
+const $view = document.getElementById("view");
+
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs ?? {})) {
+    if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v === true) e.setAttribute(k, ""); else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false) e.append(kid.nodeType ? kid : String(kid));
+  return e;
+}
+const memo = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* this visit only */ } } };
+const plain = s => s.replace(/\*\*/g, "");
+const short = (s, n = 90) => { const t = plain(s).replace(/\s+/g, " "); return t.length > n ? t.slice(0, n - 1) + "…" : t; };
+
+// ---------- store ----------
+const data = { edits: {}, reviews: {} };
+let store = null, status = { text: "Connecting to the review store…", bad: false };
+const setStatus = (text, bad = false) => { status = { text, bad }; drawStatus(); };
+function localStore() {
+  Object.assign(data, memo.get("seqa-review", { edits: {}, reviews: {} }));
+  store = {
+    local: true,
+    async put(c, id, v) { data[c][id] = v; memo.set("seqa-review", data); changed(c); },
+    async del(c, id) { delete data[c][id]; memo.set("seqa-review", data); changed(c); }
+  };
+  setStatus("Saved in this browser only. Use Copy all in the Edits tab to send them.", true);
+  changed("edits");
+}
+async function connect() {
+  if (typeof window.claude?.use !== "function") return localStore();
+  const slow = setTimeout(() => setStatus("The review store is slow to answer. Wait before you type.", true), 10000);
+  let db = null;
+  try { db = await window.claude.use("db"); } catch { /* treated as absent */ }
+  if (!db) { clearTimeout(slow); return localStore(); }
+  const ready = { edits: false, reviews: false };
+  for (const c of ["edits", "reviews"]) db.collection(c).onSnapshot(s => {
+    data[c] = Object.fromEntries(s.docs.map(d => [d.id, d.data()]));
+    if (!s.metadata.fromCache) ready[c] = true;
+    if (ready.edits && ready.reviews && !store) {
+      clearTimeout(slow);
+      store = { put: (col, id, v) => db.doc(`${col}/${id}`).set(v), del: (col, id) => db.doc(`${col}/${id}`).delete() };
+      setStatus("Changes save as you go.");
+    }
+    changed(c);
+  }, () => { clearTimeout(slow); store = null; setStatus("Lost the review store. Copy your text, then reload the page.", true); });
+}
+const busy = new Set();
+async function write(kind, c, id, v) {
+  if (!store) { setStatus("Not saved. The review store is not ready.", true); return false; }
+  const k = c + id; if (busy.has(k)) return false; busy.add(k);
+  try { await store[kind](c, id, v); if (!store?.local) setStatus("Saved."); return true; }
+  catch (e) { setStatus(`Not saved (${e?.code ?? "error"}). Your text is still here. Try again.`, true); return false; }
+  finally { busy.delete(k); }
+}
+const editsOf = id => Object.entries(data.edits).map(([k, v]) => ({ key: k, ...v })).filter(e => !id || e.item === id).sort((a, b) => String(a.at).localeCompare(String(b.at)));
+
+// ---------- show open edits in the app ----------
+let ui = { mode: "dock", tab: "guide", w: 368, x: null, y: 60, preview: true, ...memo.get("seqa-review-ui", {}) };
+const keepUi = () => memo.set("seqa-review-ui", ui);
+let shown = "";
+function preview() {
+  const open = ui.preview ? editsOf().filter(e => e.status === "open") : [];
+  const sig = JSON.stringify(open.map(e => [e.item, e.path, e.block, e.original, e.proposed]));
+  if (sig === shown) return;
+  shown = sig;
+  for (const [id, d] of docs) if (JSON.stringify(d) !== base.get(id)) { for (const k of Object.keys(d)) delete d[k]; Object.assign(d, baseDoc(id)); }
+  for (const e of open) if (docs.has(e.item)) applyEdit(docs.get(e.item), e);
+  const y = scrollY; window.dispatchEvent(new Event("seqa:render")); scrollTo(0, y);
+}
+function changed(c) { if (c === "edits") preview(); if (!draft && !typing()) draw(); }
+const typing = () => panel.contains(document.activeElement) && document.activeElement.tagName === "TEXTAREA";
+
+// ---------- what is on screen ----------
+const route = () => (location.hash.replace(/^#\//, "") || "today").split("/");
+let refItem = null;
+function currentItem() {
+  const [a, b] = route();
+  if ((a === "item" || a === "track") && docs.has(b)) return b;
+  return a === "reference" ? refItem : null;
+}
+const hrefOf = id => { const d = docs.get(id); return d.kind === "track" ? `#/track/${id}` : d.kind === "setr-event" ? "#/reference" : `#/item/${id}`; };
+function goTo(id) { if (docs.get(id).kind === "setr-event") refItem = id; location.hash = hrefOf(id); draw(); if (refItem === id) setTimeout(() => document.getElementById(id)?.scrollIntoView(), 80); }
+// Review order: each course's track, step by step, then the track page, its reference entry, then what is left (concepts).
+const order = (() => {
+  const seq = ev => B.pkmSetrEvents.find(e => e.id === ev)?.sequence ?? 99, first = t => Math.min(...t.tiers.flatMap(x => x.steps).map(s => { const g = docs.get(s)?.group; return g ? B.pkmSetrEvents.find(e => e.abbr === g)?.sequence ?? 99 : 99; }));
+  const ids = [...B.tracks].sort((a, b) => first(a) - first(b)).flatMap(t => [...t.tiers.flatMap(x => x.steps), t.id]);
+  return [...new Set([...ids, ...[...B.setrReference].sort((a, b) => seq(a.id) - seq(b.id)).map(r => r.id), ...docs.keys()])];
+})();
+const verdictOf = id => { const r = data.reviews[id]; return r?.verdict ? { ...r, stale: r.print !== prints.get(id) } : null; };
+const nextToReview = from => { const i = Math.max(0, order.indexOf(from) + (from ? 1 : 0)); return [...order.slice(i), ...order.slice(0, i)].find(id => id !== from && (!verdictOf(id) || verdictOf(id).stale)) ?? null; };
+
+// ---------- picking text ----------
+let picking = false;
+function setPicking(on) { picking = on; document.body.classList.toggle("rv-pick", on); if (!on) $view.querySelectorAll(".rv-hover").forEach(x => x.classList.remove("rv-hover")); }
+const STOPS = "li,td,th,p,h2,h3,legend,label,dt,dd,.callout,.notice";
+function findField(node) {
+  const start = node.closest?.(STOPS); if (!start || !$view.contains(start)) return null;
+  const card = start.closest('.card[id^="setr-"]'); if (card) refItem = card.id;
+  const id = currentItem(); if (!id) return null;
+  const fields = listFields(docs.get(id)).map(f => ({ f, u: unitsOf(f) }));
+  const row = start.closest("tr"), nodes = [...(row ? [row] : [])];
+  for (let n = start; n && n !== $view; n = n.parentElement) nodes.push(n);
+  const scope = card ?? $view;
+  for (const n of nodes.slice(0, 5)) {
+    const k = keyOf(n.textContent); if (!k) continue;
+    const hits = fields.filter(x => x.u.includes(k));
+    if (hits.length) { const same = [...scope.querySelectorAll(n.tagName)].filter(x => keyOf(x.textContent) === k); return { id, f: hits[Math.min(same.indexOf(n), hits.length - 1)].f, node: n }; }
+    if (n === row) continue;
+    const part = fields.flatMap(x => x.u.filter(u => u.length >= 10 && k.includes(u)).map(u => ({ f: x.f, len: u.length }))).sort((a, b) => b.len - a.len)[0];   // a label sits in front of the text on screen
+    if (part && part.len >= k.length * 0.4) return { id, f: part.f, node: n };
+  }
+  return null;
+}
+$view.addEventListener("pointerover", e => { if (!picking) return; $view.querySelectorAll(".rv-hover").forEach(x => x.classList.remove("rv-hover")); e.target.closest?.(STOPS)?.classList.add("rv-hover"); });
+$view.addEventListener("click", e => {
+  if (!picking) return;
+  e.preventDefault(); e.stopPropagation();
+  const hit = findField(e.target);
+  if (!hit) { setStatus(currentItem() ? "That text comes from the app, not the course. Use Comment instead." : "Open a lesson, boss, quest or concept first, then pick its text.", true); return; }
+  setPicking(false); setStatus("Change the text, then save."); openField(hit.id, hit.f);
+  $view.querySelectorAll(".rv-picked").forEach(x => x.classList.remove("rv-picked")); hit.node.classList.add("rv-picked");
+}, true);
+
+// ---------- the edit form ----------
+let draft = null;   // { key, item, path, block, label, original, proposed, note, question }
+function openField(item, f) {
+  // Text already changed by an open edit: carry on with that edit
+  const mine = editsOf(item).find(e => e.status === "open" && e.path === f.path && (f.block === null || splitBlocks(e.proposed ?? "").includes(f.text) || e.original === f.text));
+  if (mine) draft = { ...mine };
+  else {
+    const at = listFields(baseDoc(item)).filter(x => x.path === f.path), src = at.find(x => x.block === f.block && x.text === f.text) ?? at.find(x => x.text === f.text) ?? f;
+    draft = { key: null, item, path: src.path, block: src.block, label: src.label, original: src.text, proposed: src.text, note: "" };
+  }
+  ui.tab = "edits"; showPanel(); draw(); panel.querySelector("#rv-proposed")?.focus();
+}
+function openComment(item, question = null) {
+  const mine = question && editsOf(item).find(e => e.question === question);
+  draft = mine ? { ...mine } : { key: null, item, path: null, block: null, label: question ? "Answer" : "Comment", original: null, proposed: null, note: "", question };
+  ui.tab = "edits"; showPanel(); draw(); panel.querySelector("#rv-note")?.focus();
+}
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+async function saveDraft() {
+  const d = draft, same = d.path && d.proposed.trim() === d.original.trim();
+  if ((!d.path || same) && !d.note.trim()) { setStatus("Change the text or write a comment first.", true); return; }
+  if (d.path && d.block === null && !d.proposed.trim()) { setStatus("This text cannot be empty. Write a comment if it should go.", true); return; }
+  const { key, ...v } = d;
+  const ok = await write("put", "edits", key ?? (d.key = newId()), { ...v, kind: docs.get(d.item)?.kind ?? null, status: "open", reply: v.reply ?? null, build: BUILD, at: new Date().toISOString() });
+  if (!ok) return;
+  draft = null; $view.querySelectorAll(".rv-picked").forEach(x => x.classList.remove("rv-picked")); preview(); draw();
+}
+function form() {
+  const d = draft, set = k => e => { d[k] = e.target.value; };
+  return [el("h3", {}, `${docs.get(d.item)?.title ?? d.item}: ${d.label}`),
+    d.question ? el("p", {}, d.question) : null,
+    d.path ? [el("details", {}, el("summary", {}, "Text now"), el("div", { class: "rv-was" }, d.original)),
+      el("label", { class: "block", for: "rv-proposed" }, "Your version"),
+      el("textarea", { id: "rv-proposed", rows: Math.min(14, 3 + Math.ceil(d.proposed.length / 45)), oninput: set("proposed") }),
+      d.block !== null ? el("p", { class: "muted" }, "Keep marks such as ##, -, |, > good: and **bold**. They set the layout. Empty the box to remove this part.") : null] : null,
+    el("label", { class: "block", for: "rv-note" }, d.path ? "Why, or a comment (optional)" : d.question ? "Your answer" : "Comment"),
+    el("textarea", { id: "rv-note", rows: d.path ? 2 : 5, oninput: set("note") }),
+    el("div", { class: "row" }, el("button", { onclick: saveDraft }, "Save"), el("button", { class: "secondary", onclick: () => { draft = null; draw(); } }, "Cancel"))];
+}
+
+// ---------- tabs ----------
+const CHECKS = {
+  lesson: [["facts", "The facts are right"], ["plain", "A new engineer would understand it"], ["quiz", "The quiz answers and reasons are right"], ["guides", "The guides listed are the right ones"]],
+  exercise: [["facts", "The situation is realistic"], ["answer", "The answer or ratings are right"], ["fix", "The fix is what you would do"]],
+  quest: [["steps", "The steps make sense in this order"], ["worth", "It is worth doing"]],
+  concept: [["facts", "The meaning is right"], ["plain", "The words are plain"]],
+  track: [["order", "The order works"], ["capstone", "The capstone is a fair test"]],
+  "setr-event": [["entry", "Ready to start: complete and right"], ["exit", "Done when: complete and right"], ["docs", "The document list is right"]]
+};
+const HOW = {
+  lesson: "Read it as a new engineer would. Then take the quiz, once with a wrong answer.",
+  exercise: "Decide your answer before you reveal ours. If you disagree, that is what we need to know.",
+  quest: "Read the steps. You do not have to do them all.", concept: "Check the meaning and each term.",
+  track: "Look at the order of the steps and the final task.", "setr-event": "Compare the lists with how you run this review."
+};
+function tabGuide(id) {
+  const n = order.filter(x => { const v = verdictOf(x); return v && !v.stale; }).length, next = nextToReview(id);
+  const qs = (FOCUS[id] ?? []).map(q => ({ q, done: editsOf(id).some(e => e.question === q) }));
+  const waiting = Object.entries(FOCUS).flatMap(([i, l]) => l.map(q => [i, q])).filter(([i, q]) => docs.has(i) && i !== id && !editsOf(i).some(e => e.question === q));
+  return [
+    id ? [el("h3", {}, docs.get(id).title), el("p", {}, HOW[docs.get(id).kind]),
+      isGenerated(docs.get(id)) ? el("p", { class: "notice" }, "The table here comes from the shared Workbench data. Comment on it, and the fix is made at the source.") : null,
+      el("div", { class: "row" }, el("button", { onclick: () => pickMode() }, "Pick text to change"), el("button", { class: "secondary", onclick: () => openComment(id) }, "Comment")),
+      qs.length ? [el("h3", {}, "Question for you"), qs.map(({ q, done }) => el("div", { class: "rv-edit" }, el("p", {}, q), el("button", { class: "secondary", onclick: () => openComment(id, q) }, done ? "Change my answer" : "Answer")))] : null]
+      : [el("h3", {}, "How to review"), el("ol", {}, el("li", {}, "Open any lesson, boss, quest or concept."), el("li", {}, "Press Pick text to change, then tap the text. Write your version and save. The page shows it at once."), el("li", {}, "In the Test tab, say if the item is right."), el("li", {}, "Ask Claude to pick up your changes when you are ready.")),
+        route()[0] === "reference" ? el("p", {}, "On this page, tap any text in a review's card to choose that review.") : null, route()[0] === "reference" ? el("button", { onclick: () => pickMode() }, "Pick text to change") : null],
+    el("p", { class: "notice" }, "Do not type program details, names or CUI. The course is public."),
+    el("h3", {}, "Progress"), el("p", {}, `${n} of ${order.length} items tested.`),
+    next ? el("button", { onclick: () => goTo(next) }, id || n ? "Next item to test" : "Start with the first lesson") : null,
+    waiting.length ? [el("h3", {}, "Other questions for you"), el("ul", { class: "plain" }, waiting.map(([i, q]) => el("li", {}, el("a", { href: hrefOf(i) }, docs.get(i).title), el("div", { class: "muted" }, short(q, 120)))))] : null
+  ];
+}
+function tabTest(id) {
+  if (!id) return [el("p", {}, "Open an item to test it."), el("button", { onclick: () => goTo(nextToReview(null) ?? order[0]) }, "Next item to test")];
+  const d = docs.get(id), r = data.reviews[id] ?? {}, v = verdictOf(id);
+  const put = p => write("put", "reviews", id, { kind: d.kind, verdict: r.verdict ?? null, checks: r.checks ?? {}, ...p, print: prints.get(id), build: BUILD, at: new Date().toISOString() });
+  const next = nextToReview(id);
+  return [el("h3", {}, d.title),
+    v?.stale ? el("p", { class: "notice" }, "This changed after you tested it. Please look again.") : null,
+    CHECKS[d.kind].map(([k, label]) => el("label", { class: "tick" }, el("input", { type: "checkbox", checked: !!r.checks?.[k], onchange: e => put({ checks: { ...(r.checks ?? {}), [k]: e.target.checked } }) }), label)),
+    el("h3", {}, "Your result"),
+    el("div", { class: "row" }, [["ok", "Looks right"], ["changes", "Needs changes"]].map(([k, label]) => el("button", { class: r.verdict === k ? "" : "secondary", "aria-pressed": String(r.verdict === k), onclick: () => put({ verdict: r.verdict === k ? null : k }) }, label))),
+    r.verdict === "changes" && !editsOf(id).some(e => e.status === "open") ? el("p", { class: "muted" }, "Now say what to change: pick the text, or leave a comment.") : null,
+    el("div", { class: "row", style: null }, el("button", { class: "secondary", onclick: () => pickMode() }, "Pick text to change"), el("button", { class: "secondary", onclick: () => openComment(id) }, "Comment")),
+    next ? el("p", {}, el("button", { class: "secondary", onclick: () => goTo(next) }, "Next item to test")) : null,
+    el("details", { class: "rv-fields" }, el("summary", {}, "All text in this item, hidden text too"),
+      listFields(d).map(f => el("button", { onclick: () => openField(id, f) }, el("small", {}, f.label), short(f.text))))];
+}
+const STATE = { open: "Waiting", applied: "Done", question: "Claude has a question", declined: "Not changed" };
+function tabEdits(id) {
+  if (draft) return form();
+  const list = editsOf().reverse(), here = list.filter(e => e.item === id), rest = list.filter(e => e.item !== id);
+  const row = e => el("div", { class: "rv-edit" },
+    el("div", { class: "row" }, el("a", { href: docs.has(e.item) ? hrefOf(e.item) : null }, docs.get(e.item)?.title ?? e.item), el("span", { class: "tag" + (e.status === "applied" ? " done" : e.status === "question" ? " next" : "") }, STATE[e.status] ?? e.status)),
+    el("div", { class: "muted" }, e.label), e.question ? el("div", { class: "muted" }, e.question) : null,
+    e.path && e.proposed !== e.original ? el("div", { class: "new" }, e.proposed.trim() ? short(e.proposed, 260) : "Remove this part") : null, e.note ? el("p", {}, e.note) : null,
+    e.reply ? el("div", { class: "reply" }, el("strong", {}, "Claude: "), e.reply) : null,
+    e.status === "applied" ? null : el("div", { class: "row" }, el("button", { class: "secondary", onclick: () => { draft = { ...e }; draw(); } }, "Change"), el("button", { class: "secondary", onclick: async ev => { const b = ev.currentTarget; if (b.dataset.sure) { await write("del", "edits", e.key); } else { b.dataset.sure = "1"; b.textContent = "Really delete?"; } } }, "Delete")));
+  return [
+    el("div", { class: "row" }, id ? el("button", { onclick: () => pickMode() }, "Pick text to change") : null, el("button", { class: "secondary", onclick: copyAll }, "Copy all")),
+    el("label", { class: "tick" }, el("input", { type: "checkbox", checked: ui.preview, onchange: e => { ui.preview = e.target.checked; keepUi(); preview(); } }), "Show my changes in the page"),
+    list.length ? null : el("p", { class: "muted" }, "No changes yet."),
+    here.length ? [el("h3", {}, "On this item"), here.map(row)] : null, rest.length ? [el("h3", {}, here.length || id ? "Everywhere else" : "All changes"), rest.map(row)] : null];
+}
+async function copyAll() {
+  const text = JSON.stringify({ format: "seqa-review", build: BUILD, edits: editsOf().map(({ key, ...e }) => ({ id: key, ...e })), reviews: data.reviews }, null, 1);
+  try { await navigator.clipboard.writeText(text); setStatus("Copied. Paste it to Claude."); }
+  catch { const t = el("textarea", { rows: 8, readonly: true }); t.value = text; bodyEl.prepend(el("p", {}, "Select all of this and copy it:"), t); t.select(); }
+}
+function pickMode() { if (matchMedia("(max-width: 640px)").matches) hidePanel(); setPicking(true); setStatus("Tap the text you want to change. Press Escape to stop."); openBtn.textContent = "Stop picking"; if (!panel.hidden) draw(); }
+
+// ---------- panel ----------
+const bodyEl = el("div", { class: "rv-body", role: "tabpanel", tabindex: 0 }), tabsEl = el("div", { class: "rv-tabs", role: "tablist" }), statusEl = el("div", { class: "rv-status", role: "status" });
+const modeBtn = el("button", { class: "rv-mode", onclick: () => { ui.mode = ui.mode === "dock" ? "float" : "dock"; keepUi(); place(); } });
+const sizer = el("div", { class: "rv-size", title: "Drag to resize" });
+const head = el("div", { class: "rv-head" }, el("strong", {}, "Guide / Test"), modeBtn, el("button", { onclick: () => hidePanel(), "aria-label": "Hide the panel" }, "Hide"));
+const panel = el("aside", { class: "rv", "aria-label": "Guide and test panel" }, sizer, head, tabsEl, bodyEl, statusEl);
+const openBtn = el("button", { class: "rv-open", hidden: true, onclick: () => { setPicking(false); showPanel(); draw(); } }, "Guide / Test");
+document.body.append(panel, openBtn);
+const clamp = (v, a, b) => Math.min(Math.max(v, a), Math.max(a, b));
+function place() {
+  const dock = ui.mode === "dock";
+  panel.className = "rv " + ui.mode; modeBtn.textContent = dock ? "Pop out" : "Dock";
+  document.documentElement.style.setProperty("--rv-w", `${clamp(ui.w, 260, innerWidth * 0.55)}px`);
+  document.body.classList.toggle("rv-docked", !panel.hidden && (dock || innerWidth <= 640));
+  panel.style.left = dock ? "" : `${clamp(ui.x ?? innerWidth - panel.offsetWidth - 16, 4, innerWidth - panel.offsetWidth - 4)}px`;
+  panel.style.top = dock || innerWidth <= 640 ? "" : `${clamp(ui.y, 4, innerHeight - panel.offsetHeight - 4)}px`;
+}
+function showPanel() { panel.hidden = false; openBtn.hidden = true; openBtn.textContent = "Guide / Test"; place(); }
+function hidePanel() { panel.hidden = true; openBtn.hidden = false; place(); }
+function drag(handle, move, when = () => true) {
+  handle.addEventListener("pointerdown", e => {
+    if (!when() || e.target.closest("button")) return;
+    const from = { x: e.clientX, y: e.clientY, left: panel.offsetLeft, top: panel.offsetTop, w: panel.offsetWidth };
+    handle.setPointerCapture(e.pointerId);
+    const on = m => { move(from, m); place(); }, off = () => { handle.removeEventListener("pointermove", on); keepUi(); };
+    handle.addEventListener("pointermove", on); handle.addEventListener("pointerup", off, { once: true }); handle.addEventListener("pointercancel", off, { once: true });
+  });
+}
+drag(head, (f, m) => { ui.x = f.left + m.clientX - f.x; ui.y = f.top + m.clientY - f.y; }, () => ui.mode === "float");
+drag(sizer, (f, m) => { ui.w = f.w + f.x - m.clientX; }, () => ui.mode === "dock");
+addEventListener("resize", place);
+addEventListener("keydown", e => { if (e.key === "Escape" && picking) { setPicking(false); showPanel(); setStatus("Stopped picking."); draw(); } });
+
+function drawStatus() { statusEl.textContent = status.text; statusEl.classList.toggle("bad", status.bad); }
+let lastTab = "";
+function draw() {
+  const id = currentItem(), open = editsOf().filter(e => e.status === "open").length;
+  tabsEl.replaceChildren(...[["guide", "Guide"], ["test", "Test"], ["edits", open ? `Edits (${open})` : "Edits"]].map(([k, label]) => el("button", { role: "tab", "aria-selected": String(ui.tab === k), onclick: () => { ui.tab = k; keepUi(); draw(); } }, label)));
+  const y = bodyEl.scrollTop, where = `${ui.tab}/${id}/${draft ? draft.key ?? "new" : ""}`;
+  bodyEl.replaceChildren(...[{ guide: tabGuide, test: tabTest, edits: tabEdits }[ui.tab](id)].flat(Infinity).filter(x => x != null && x !== false));
+  if (ui.tab === "edits" && draft) { if (draft.path) bodyEl.querySelector("#rv-proposed").value = draft.proposed; bodyEl.querySelector("#rv-note").value = draft.note ?? ""; }
+  bodyEl.scrollTop = where === lastTab ? y : 0; lastTab = where;
+  drawStatus();
+}
+addEventListener("hashchange", () => { if (route()[0] !== "reference") refItem = null; draw(); });
+
+// An update of this page reloads it: keep the place and any unsaved text.
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ hash: location.hash, draft, tab: ui.tab }));
+const start = d => { if (d?.hash) location.hash = d.hash; if (d?.draft && docs.has(d.draft.item)) { draft = d.draft; ui.tab = "edits"; } draw(); };
+showPanel(); draw(); connect();
+if (hot?.ready) hot.ready(start); else if (hot?.data) start(hot.data);

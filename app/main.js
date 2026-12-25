@@ -288,6 +288,7 @@ function render() {
   main.replaceChildren(v);
 }
 let lastHash = null;
-window.addEventListener("hashchange", () => { if (location.hash !== lastHash) { lastHash = location.hash; render(); document.getElementById("view").focus(); } });
+window.addEventListener("hashchange", () => { if (location.hash !== lastHash) { lastHash = location.hash; render(); document.getElementById("view").focus({ preventScroll: true }); scrollTo(0, 0); } });
 lastHash = location.hash;
+window.addEventListener("seqa:render", render);   // the review build redraws after a suggested edit
 render();

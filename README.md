@@ -31,6 +31,7 @@ npm run build                                   # writes dist/ (static files)
 NODE_PATH=/opt/node22/lib/node_modules node tests/browser-smoke.mjs   # headless Chromium, needs dist/
 node tools/package-scorm.mjs --version 1.2      # or 2004; writes packages/*.zip
 node tools/package-scorm.mjs --version 1.2 --track preliminary-design   # one package per course
+node tools/build.mjs --review                  # writes dist-review/: the app plus the Guide / Test panel
 node tools/install-hooks.sh                     # pre-push: check
 ```
 
