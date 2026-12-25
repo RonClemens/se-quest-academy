@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-coverage-gaps",
+  "title": "Boss: The empty column",
+  "mode": "knockout",
+  "setrEvent": "setr-trr",
+  "scenario": "Nine requirements due in this phase have no test step. Three steps check nothing in the matrix.",
+  "failureMode": {
+    "name": "Gaps in the test procedure column",
+    "whyItFails": "Requirements go untested. Test time is spent on things nobody needs.",
+    "fix": "Trace every test requirement to a step, and every step to a requirement."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/TRR failure mode KO-6, new fictional scenario"
+  }
+}

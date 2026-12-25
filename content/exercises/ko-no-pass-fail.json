@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-no-pass-fail",
+  "title": "Boss: Works as expected",
+  "mode": "knockout",
+  "setrEvent": "setr-trr",
+  "scenario": "Half the steps in the recording procedure say \"verify the data looks correct\".",
+  "failureMode": {
+    "name": "No clear pass or fail",
+    "whyItFails": "Two testers can reach two answers. The result cannot be defended.",
+    "fix": "Give every step a value and a tolerance from a controlled document."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/TRR failure mode KO-4, new fictional scenario"
+  }
+}

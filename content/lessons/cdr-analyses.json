@@ -1,0 +1,73 @@
+{
+  "kind": "lesson",
+  "id": "cdr-analyses",
+  "title": "Analyses on the real design",
+  "group": "CDR",
+  "order": 6,
+  "minutes": 7,
+  "concepts": [
+    "build-to-package"
+  ],
+  "body": "At the PDR, analyses used estimates. At the CDR they must use the **detailed design**: the real parts, the real layout and the real code.\n\n## Which analyses\n\n| Analysis | What it shows |\n| Heat | Every part stays within its temperature limit |\n| Stress and vibration | Brackets and mounts hold under load |\n| Electrical worst case | Circuits work at the ends of every tolerance |\n| Timing | Software meets its deadlines on the real processor |\n| Weight and power | Totals and margins from the parts list |\n\n## Can it be built and tested?\n\n- **Producibility:** can the shop hold these tolerances? Has manufacturing read the drawings?\n- **Testability:** are there test points? Can each part be tested before it goes into the stand?\n\n> warn: An analysis run on the PDR design and not re-run is a common finding. Check the date and the drawing revision on every analysis.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "cdr-analyses"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A heat analysis was run on the PDR layout. The parts have changed since. What do you do?",
+        "choices": [
+          "Ask for it to be re-run on the detailed design",
+          "Accept it",
+          "Delete it"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "An analysis is only as good as the design it describes."
+      },
+      {
+        "id": "q2",
+        "prompt": "What does producibility ask?",
+        "choices": [
+          "Is it cheap?",
+          "Can it be built as drawn, with the processes we have?",
+          "Is it pretty?"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Tight tolerances the shop cannot hold cause scrap and delay."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why look for test points at the CDR?",
+        "choices": [
+          "They are required by law",
+          "To reduce weight",
+          "They are cheap to add now and costly later"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Adding a test point after boards are built means a redesign."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/CDR lesson 7"
+  }
+}

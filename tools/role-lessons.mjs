@@ -1,0 +1,79 @@
+// Writes content/lessons/<event>-every-role.json: what each of the nine lifecycle-series roles makes, and needs from
+// others, at one review. The table is worked out by the SE Workbench's lifecycle engine from the vendored series and
+// CDRL path model (data-schema/vendored/se-workbench), the same source ipb_viz and SETR_Trng use, so the "every role"
+// view agrees across the apps. PKM role ids come from data-schema/crosswalk/lifecycle-series.json.
+// Never edit the output by hand: re-run this.
+//   node tools/role-lessons.mjs            write the lessons
+//   node tools/role-lessons.mjs --check    exit 1 if a written lesson is out of date
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const V = path.join(ROOT, "data-schema", "vendored", "se-workbench");
+const read = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
+const L = await import(pathToFileURL(path.join(V, "lifecycle.mjs")).href);
+const S = read(path.join(V, "series.json")), M = read(path.join(V, "cdrl-model.json")), VENDOR = read(path.join(V, "VENDOR.json"));
+const X = read(path.join(ROOT, "data-schema", "crosswalk", "lifecycle-series.json"));
+
+// Hand-written per review: the title, order in its group, and a short knowledge check. The table and the gap note are generated.
+const LESSONS = {
+  SSR: { title: "Every role at the SSR", order: 15, checks: [
+    ["At the SSR, who needs the software requirements besides the software team?", ["Nobody until the PDR", "Systems, test and safety, among others", "Only the customer"], 1, "Test plans their checks from them, safety checks the safety levels, and systems checks the allocation."],
+    ["Where does this table come from?", ["The shared lifecycle series, so other training apps show the same thing", "It was written by hand for this course", "From the contract"], 0, "It is worked out from the same model the Workbench and the other training apps use."],
+    ["A role has nothing to make at a review. What should you do?", ["Leave them out of the review", "Check what they need from others, and invite them to check it", "Give them a document to write"], 1, "Reading what you need is work too. Catching a gap early is cheap."]] },
+  PDR: { title: "Every role at the PDR", order: 15, checks: [
+    ["At the PDR, which documents does the software engineer finalize?", ["The software design and database design", "The software requirements and interface design", "The software test report"], 1, "The software design is still a draft here. It becomes final at the CDR."],
+    ["Why do so many roles need the system design description at the PDR?", ["Their own designs and analyses build on it", "It is the longest document", "It replaces their own documents"], 0, "Hardware, software, safety and sustainment all work from the same chosen design."],
+    ["Safety's failure analysis is only a draft at the PDR. Who still needs it now?", ["Nobody until it is final", "Only the customer", "Sustainment, to start planning support and repair"], 2, "A first failure analysis already shows what will break and need support."]] },
+  CDR: { title: "Every role at the CDR", order: 12, checks: [
+    ["At the CDR, which role finalizes the drawings and parts lists?", ["Test and evaluation", "Mechanical and drawings, with electrical and harness", "Sustainment"], 1, "The drawings are the build-to package. The designers who own them finalize them."],
+    ["Why does sustainment take part in the CDR?", ["To write the test procedures", "To check the design can be supported: spares, tools, manuals", "They don't"], 1, "The design is about to be frozen. Support problems are cheaper to fix now."],
+    ["What should a role do with its \"Needs\" column?", ["Ignore it until production", "Confirm each item is at the state it needs, and raise a finding if not", "Write the documents itself"], 1, "A mismatch between what one role makes and what another needs is a finding."]] },
+  TRR: { title: "Every role at the TRR", order: 12, checks: [
+    ["At the TRR, which document does test and evaluation finalize?", ["The test descriptions (procedures)", "The drawings", "The failure summary"], 0, "The procedures must be final before formal testing starts."],
+    ["Sustainment has no document due at the TRR. What does that mean?", ["They can skip it", "Their part is the test equipment: is it what the field will use?", "The model is wrong and should be ignored"], 1, "The gap in the model makes the service check the only place sustainment shows up. Invite them."],
+    ["Which document gets its first draft at the TRR?", ["The software version description", "The system requirements", "The test plan"], 0, "The first time a specific software build is tied to evidence is the first formal test."]] },
+  SVR_FCA: { title: "Every role at the SVR and FCA", order: 12, checks: [
+    ["What do most roles finalize at the SVR and FCA?", ["The drawings", "The audit record for their part", "The test plan"], 1, "Each owner signs the audit record that shows their part meets its requirements."],
+    ["Which report becomes final here, with no draft before it?", ["The software test report", "The software design", "The interface specification"], 0, "It reports what happened in testing, so there is nothing to draft ahead of time."],
+    ["Sustainment again has nothing due. Where do they belong?", ["Nowhere until the field", "On the audit team, checking that maintenance was shown on real hardware", "Writing the test report"], 1, "Maintainability must be shown, not only predicted. Sustainment should see it done."]] },
+};
+const GROUP = { SSR: "SSR", PDR: "PDR", CDR: "CDR", TRR: "TRR", SVR_FCA: "SVR" };
+const EV = Object.fromEntries(X.gates.map((g) => [g.gate, g.setrEvents[0]]));
+const roleOf = Object.fromEntries(X.personas.map((p) => [p.persona, p.roles.map((r) => X.pkmRoles[r]).join(", ") || "None yet"]));
+const cell = (xs) => xs.length ? xs.map((x) => (x.state ? `${x.title} (${x.state.toLowerCase()})` : x.title)).join("; ") : "Nothing due";
+const plain = (s) => s.replace(/\s+/g, " ").replace(/\|/g, "/").trim();
+
+function lesson(gateId) {
+  const g = S.gates.find((x) => x.id === gateId), cfg = LESSONS[gateId], ev = EV[gateId];
+  const rows = S.personas.map((p) => { const v = L.personaAtGate(M, S, gateId, p.id); return `| ${plain(p.title)} | ${roleOf[p.id]} | ${plain(cell(v.makes))} | ${plain(cell(v.needs))} |`; });
+  const gaps = L.gaps(M, S).filter((x) => x.gate === gateId).map((x) => S.personas.find((p) => p.id === x.persona).title.toLowerCase());
+  const body = [
+    `A review is not one team's event. This table shows what each of the nine roles in the lifecycle series makes at this review, and what it needs from the others. It is worked out from the same model the SE Workbench and the other training apps use, so they all show the same thing.`,
+    `> note: The question this review answers: ${g.question}`,
+    `## Who makes what`,
+    [`| Role | PKM role | Makes | Needs from others |`, ...rows].join("\n"),
+    `The words in brackets say how far along each document is: draft, final or update. A document with no word after it is needed later, or has no set stages.`,
+    gaps.length ? `> warn: In the model, ${gaps.join(" and ")} ${gaps.length > 1 ? "have" : "has"} nothing due at this review. That does not mean they can skip it. Check what they need, and invite them.` : null,
+    `## How to use it`,
+    `1. Before the review, each lead reads their "Needs" column and checks every item is ready.\n2. A mismatch between what one role makes and what another needs is a finding.\n3. Swap roles for an exercise: let someone from another team rate your work.`,
+    `> note: "None yet" in the PKM role column means the shared role list has no default role for that job. Your program may name one.`,
+  ].filter(Boolean).join("\n\n");
+  return {
+    kind: "lesson", id: `${ev.replace(/^setr-/, "")}-every-role`, title: cfg.title, group: GROUP[gateId], order: cfg.order, minutes: 6,
+    concepts: ["lifecycle-roles"], body,
+    steps: [{ type: "read", text: "Read the lesson and find your own role." }, { type: "check", text: "Answer the knowledge check.", ref: `${ev.replace(/^setr-/, "")}-every-role` }],
+    check: { passMark: 0.67, questions: cfg.checks.map(([prompt, choices, a, why], i) => ({ id: `q${i + 1}`, prompt, choices, answer: [a], why })) },
+    meta: { classification: "public", contentVersion: "0.1.0", pkmEntityModelVersion: "0.25.0",
+      origin: `Generated by tools/role-lessons.mjs from the lifecycle series ${S.format} v${S.version} (SE Workbench @${VENDOR.commit.slice(0, 7)}); do not edit` },
+  };
+}
+
+const check = process.argv.includes("--check"), stale = [];
+for (const gateId of Object.keys(LESSONS)) {
+  const d = lesson(gateId), f = path.join(ROOT, "content", "lessons", `${d.id}.json`), text = JSON.stringify(d, null, 2) + "\n";
+  if (check) { if (!fs.existsSync(f) || fs.readFileSync(f, "utf8") !== text) stale.push(path.relative(ROOT, f)); }
+  else { fs.writeFileSync(f, text); console.log(`wrote ${path.relative(ROOT, f)}`); }
+}
+if (check) { if (stale.length) { console.log(`out of date (run node tools/role-lessons.mjs): ${stale.join(", ")}`); process.exit(1); } console.log("role lessons up to date"); }

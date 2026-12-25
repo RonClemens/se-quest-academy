@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-partial-coverage",
+  "title": "Boss: The room-temperature run",
+  "mode": "knockout",
+  "setrEvent": "setr-svr",
+  "scenario": "The requirement covers the full temperature range. The cited run was at room temperature only.",
+  "failureMode": {
+    "name": "Evidence does not cover the whole requirement",
+    "whyItFails": "The untested part becomes a field surprise.",
+    "fix": "Check every condition, range and mode the requirement states. Add runs or submit a waiver."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SVR failure mode KO-2, new fictional scenario"
+  }
+}

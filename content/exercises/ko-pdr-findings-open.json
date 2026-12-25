@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-pdr-findings-open",
+  "title": "Boss: The promised fixes",
+  "mode": "knockout",
+  "setrEvent": "setr-cdr",
+  "scenario": "Twelve PDR findings say \"closed, to be handled in detailed design\". The drawings do not show the fixes.",
+  "failureMode": {
+    "name": "PDR findings closed without evidence",
+    "whyItFails": "Known problems are carried into the build.",
+    "fix": "Close each finding with a pointer to where the fix can be seen."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/CDR failure mode KO-10, new fictional scenario"
+  }
+}

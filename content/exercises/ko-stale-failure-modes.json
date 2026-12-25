@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-stale-failure-modes",
+  "title": "Boss: The functional failure list",
+  "mode": "knockout",
+  "setrEvent": "setr-cdr",
+  "scenario": "The failure modes analysis lists functions, not parts. It was not updated when the parts were chosen.",
+  "failureMode": {
+    "name": "Failure modes not updated to the parts list",
+    "whyItFails": "Real part failures and their effects are missed. Reliability and spares numbers are guesses.",
+    "fix": "Update the analysis and predictions from the real parts list."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/CDR failure mode KO-5, new fictional scenario"
+  }
+}

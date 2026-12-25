@@ -4,7 +4,7 @@
   "title": "Boss: The vague connection",
   "mode": "knockout",
   "setrEvent": "setr-pdr",
-  "scenario": "The interface document says: \"Analog signal, sensor to Measurement Unit.\" The sensor team is planning for 5 volts. The Measurement Unit team is planning for 10. Both are sure they are right.",
+  "scenario": "The interface document says: \"Analog signal, Sensor Unit to Overspeed Trip.\" The Sensor Unit team is planning for 5 volts. The Overspeed Trip team is planning for 10. Both are sure they are right.",
   "failureMode": {
     "name": "Interfaces not defined well enough to design to",
     "whyItFails": "Each team fills the gap with its own guess. Both designs look fine alone and fail when joined.",

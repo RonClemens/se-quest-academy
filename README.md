@@ -1,11 +1,12 @@
 # SE Quest Academy
 
-A quest-based systems engineering training program. DRAFT: the engine and two full courses are in place: the Software Specification Review (SSR) and the Preliminary Design Review (PDR). **Neither course has been reviewed by a subject-matter expert yet.** See `docs/SSR-MIGRATION.md` and `docs/PDR-MIGRATION.md`.
+A quest-based systems engineering training program. DRAFT: the engine and five courses are in place: the Software Specification Review (SSR), the Preliminary Design Review (PDR), the Critical Design Review (CDR), the Test Readiness Review (TRR) and the System Verification Review with the Functional Configuration Audit (SVR/FCA). **The courses have not been reviewed by a subject-matter expert yet.** See `docs/SSR-MIGRATION.md`, `docs/PDR-MIGRATION.md` and `docs/CDR-TRR-SVR-MIGRATION.md`.
 
 ## What this is
 
 - **Engine**: a small static web app with levels, XP, starter quests, role tracks, badges, daily challenges, and progress that survives in a browser or in an LMS. The design follows the `ipb_viz` Quest mode and Training center.
 - **Curriculum**: SETR and program-process lessons, exercises and tracks, migrated from `SETR_Trng`, `SoYouWantSETRs` and the durable parts of `IPPDTraining`.
+- **Lifecycle series**: the nine-gate, nine-role model shared with the SE Workbench, `ipb_viz` and `SETR_Trng`, vendored under `data-schema/vendored/se-workbench/` and mapped onto PKM ids in `data-schema/crosswalk/`. The "Every role at ..." lessons are generated from it.
 - **Arena**: the SE Workbench (`MK--710-SSR-SysEng-Story`) is where learners practise on demo data. This repo links to it and does not copy it.
 
 ## Layers

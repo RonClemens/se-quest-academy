@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-open-items-no-plan",
+  "title": "Boss: Verify in the field",
+  "mode": "knockout",
+  "setrEvent": "setr-svr",
+  "scenario": "Seven requirements say \"to be verified in the field\", with no plan, owner or date.",
+  "failureMode": {
+    "name": "Open items with no owner or date",
+    "whyItFails": "Open items drift into production.",
+    "fix": "Give every open item an owner, a plan and a date, agreed with the customer."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SVR failure mode KO-10, new fictional scenario"
+  }
+}

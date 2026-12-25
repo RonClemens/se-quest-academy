@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-maintainability-predicted",
+  "title": "Boss: The predicted repair",
+  "mode": "knockout",
+  "setrEvent": "setr-svr",
+  "scenario": "Repair time was closed using the prediction from the CDR. Nobody has changed a Sensor Unit on the real stand.",
+  "failureMode": {
+    "name": "Maintainability predicted, not shown",
+    "whyItFails": "Access and tool problems show up in service.",
+    "fix": "Demonstrate the maintenance tasks on real hardware with field technicians and tools."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SVR failure mode KO-8, new fictional scenario"
+  }
+}

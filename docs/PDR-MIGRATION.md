@@ -12,9 +12,10 @@ Status: **not yet reviewed by a subject-matter expert.** An AI session wrote it.
 | Lesson 11, failure modes KO-1 to KO-10 | Ten `ko-pdr-*` boss exercises |
 | Lesson 12, six design statements rated on four questions | `rate-a-design-statement` |
 | Entry and exit criteria | `reference/setr/setr-pdr.json` and two lessons |
+| None (shared lifecycle series) | `pdr-every-role`, **generated** by `tools/role-lessons.mjs`. Do not edit it by hand |
 | None | **New:** 41 knowledge check questions, 3 quests, the track tiers and the capstone |
 
-The rules are the same as for the SSR course: own wording, references only, no program detail, the made-up **Pump Test Stand** as the example, and `guidance` alternatives where a lesson leans on a guide. All weights, percentages and shares in the lessons are invented for the example.
+The rules are the same as for the SSR course: own wording, references only, no program detail, the made-up **Pump Test Stand** as the example, and `guidance` alternatives where a lesson leans on a guide. The hardware items use the same names as the CDR, TRR and SVR/FCA courses: Motor Drive Cabinet, Pump Fixture, Sensor Unit and Overspeed Trip. All weights, percentages and shares in the lessons are invented for the example.
 
 ## Owner decisions applied
 

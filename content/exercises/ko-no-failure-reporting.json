@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-no-failure-reporting",
+  "title": "Boss: The forgotten failure",
+  "mode": "knockout",
+  "setrEvent": "setr-trr",
+  "scenario": "A dropout in a dry run was fixed on the spot. There is no record and no review board.",
+  "failureMode": {
+    "name": "Failure reporting not running",
+    "whyItFails": "Failures are lost. The same fault returns later with no history.",
+    "fix": "Start failure reporting before the first formal run. Name the review board."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/TRR failure mode KO-8, new fictional scenario"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "kind": "lesson",
+  "id": "svr-safety-and-service",
+  "title": "Safety, failure history and maintainability",
+  "group": "SVR",
+  "order": 9,
+  "minutes": 6,
+  "concepts": [
+    "verification-evidence"
+  ],
+  "body": "## Failure summary: final\n\nDrafted at the TRR, final now. It covers every failure in qualification: cause, fix and proof the fix works. It keeps being updated in service from field data.\n\n## Safety assessment\n\nEach hazard control now needs evidence: the Overspeed Trip tested, the Drive Control's stop tested on the delivered build. A control that is designed but not verified leaves its hazard open.\n\n## Maintainability shown, not only predicted\n\n- Maintenance tasks done on the real hardware, by technicians like the field's, with the field's tools.\n- Times recorded against the requirements. Access and handling problems written up.\n- Built-in test and fault finding shown by inserting faults.\n\n> warn: In the shared document model, sustainment again has nothing due here. The maintainability demonstration is where their requirements are proven. Put a sustainment lead on the audit team.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "svr-safety-and-service"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A hazard control is designed but never tested. What is the hazard's status?",
+        "choices": [
+          "Still open",
+          "Closed",
+          "Gone"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Verification closes it."
+      },
+      {
+        "id": "q2",
+        "prompt": "Who should do the maintainability demonstration?",
+        "choices": [
+          "The designers with lab tools",
+          "Technicians like the field's, with field tools",
+          "Nobody"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It must show what the field can do."
+      },
+      {
+        "id": "q3",
+        "prompt": "When does the failure summary become final?",
+        "choices": [
+          "At the SRR",
+          "At the CDR",
+          "At the SVR"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "After qualification testing."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SVR lesson 10"
+  }
+}

@@ -5,7 +5,9 @@
   "summary": "An interface needs a matching requirement on each side, and both must match the hardware.",
   "area": "systems-engineering",
   "setrEvents": [
-    "setr-ssr"
+    "setr-ssr",
+    "setr-pdr",
+    "setr-cdr"
   ],
   "pkm": [
     {

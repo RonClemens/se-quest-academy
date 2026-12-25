@@ -5,7 +5,11 @@
   "summary": "The SSR comes after the functional review (SFR) and before the preliminary design review (PDR). Order matters: requirements first, design second.",
   "area": "systems-engineering",
   "setrEvents": [
-    "setr-ssr"
+    "setr-ssr",
+    "setr-pdr",
+    "setr-cdr",
+    "setr-trr",
+    "setr-svr"
   ],
   "pkm": [
     {

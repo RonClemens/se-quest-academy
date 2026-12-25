@@ -1,0 +1,90 @@
+{
+  "kind": "lesson",
+  "id": "svr-fca",
+  "title": "Running the Functional Configuration Audit",
+  "group": "SVR",
+  "order": 6,
+  "minutes": 7,
+  "concepts": [
+    "configuration-audit"
+  ],
+  "body": "The FCA is an **audit**. The team samples real closures and opens the records behind them.\n\n## How it runs\n\n1. **Scope:** the item, its specification at a revision, and the evidence index.\n2. **Sample:** every safety-related and critical requirement, every row closed by a changed method or with a failure history, and a random sample of the rest.\n3. **Open:** for each sampled row, open the cited record and check it against four questions (the rating exercise).\n4. **Record:** write up each problem with a severity. Sign the item's audit record, listing open items.\n\n| Item | Requirements | Sampled | Problems found |\n| Overspeed Trip | 22 | 22 (all: safety) | 0 |\n| Sensor Unit | 64 | 24 | 1 (temperature coverage) |\n| Drive Control Software | 48 | 48 (all: safety) | 1 (version) |\n| Data Recording Software | 140 | 40 | 1 (citation) |\n\n> note: Sample everything that can hurt someone. Sampling is for volume, not for rows where a wrong closure costs most.",
+  "guidance": {
+    "topic": "How to run configuration audits",
+    "options": [
+      {
+        "name": "MIL-HDBK-61B, Configuration Management Guidance",
+        "useWhen": "Defense contracts that follow the DoD handbook"
+      },
+      {
+        "name": "SAE EIA-649, Configuration Management Standard",
+        "useWhen": "Contracts that call for the industry standard"
+      },
+      {
+        "name": "IEEE 15288.2, Technical Reviews and Audits on Defense Programs",
+        "useWhen": "Contracts that name it for reviews and audits"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "svr-fca"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which rows should always be in the sample?",
+        "choices": [
+          "Safety-related ones",
+          "The easiest ones",
+          "Only random ones"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A wrong safety closure costs the most."
+      },
+      {
+        "id": "q2",
+        "prompt": "What does the audit team do with a sampled row?",
+        "choices": [
+          "Reads the summary slide",
+          "Opens the cited record and checks it",
+          "Asks the designer"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "That is what makes it an audit."
+      },
+      {
+        "id": "q3",
+        "prompt": "What does the item's audit record list?",
+        "choices": [
+          "Only passes",
+          "Nothing, it is a signature",
+          "Open items and problems found"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Open items must be visible."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SVR lesson 6"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "kind": "exercise",
+  "id": "rate-a-verification-closure",
+  "title": "Rate this verification closure",
+  "mode": "rate-items",
+  "setrEvent": "setr-svr",
+  "scenario": "These are closures from the Pump Test Stand's traceability matrix at the SVR. Rate each one on four questions.",
+  "criteria": [
+    {
+      "id": "linked",
+      "label": "Cites a record you can open",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "sufficient",
+      "label": "Covers the whole requirement",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "configuration",
+      "label": "From the configuration that will be built",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "settled",
+      "label": "Failures and shortfalls settled",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "trip-closed",
+      "text": "Overspeed stop: CLOSED. Trip test report rev A, section 5.3, runs 3 and 4: power off within 20 ms at 110% speed, all three test speeds. Stand serial 002 at current drawing revisions. No failures.",
+      "expert": {
+        "linked": "Yes",
+        "sufficient": "Yes",
+        "configuration": "Yes",
+        "settled": "Yes"
+      },
+      "rationale": "A strong closure. Use it as your model.",
+      "why": {
+        "linked": "Report, revision, section and runs.",
+        "sufficient": "All the conditions the requirement names.",
+        "configuration": "Serial and drawing revisions match what will be built.",
+        "settled": "No failures, and it says so."
+      }
+    },
+    {
+      "id": "sensor-partial",
+      "text": "Sensor range: CLOSED. Sensor qualification, run 9 (room temperature), PASS.",
+      "expert": {
+        "linked": "Partial",
+        "sufficient": "No",
+        "configuration": "Partial",
+        "settled": "Partial"
+      },
+      "rationale": "Not closed.",
+      "why": {
+        "linked": "A run, but no report or revision.",
+        "sufficient": "The requirement covers a temperature range; this is one point.",
+        "configuration": "No serial or software version given.",
+        "settled": "Silent on the dropouts seen in other runs."
+      }
+    },
+    {
+      "id": "stop-old-build",
+      "text": "Stop time: CLOSED. Drive Control test report rev A, cases 11 to 14, on build 2.1.0, all PASS. Delivered build: 2.1.3.",
+      "expert": {
+        "linked": "Yes",
+        "sufficient": "Yes",
+        "configuration": "No",
+        "settled": "Partial"
+      },
+      "rationale": "The evidence is on the wrong build.",
+      "why": {
+        "linked": "Report, revision and cases.",
+        "sufficient": "The cases cover the requirement.",
+        "configuration": "2.1.3 changed the timing. Retest it or show the change cannot matter.",
+        "settled": "The version change is an open item until assessed."
+      }
+    },
+    {
+      "id": "speed-waiver",
+      "text": "Speed accuracy: WAIVER REQUESTED. Speed test report rev A, section 4: 1.2% on serial 002 against 1%. Failure record opened: cause found in a sensor offset; fix planned for production. Waiver submitted for serial 002 only.",
+      "expert": {
+        "linked": "Yes",
+        "sufficient": "Yes",
+        "configuration": "Yes",
+        "settled": "Yes"
+      },
+      "rationale": "This is how a shortfall should be handled.",
+      "why": {
+        "linked": "Report, section and reading.",
+        "sufficient": "The whole requirement was measured; the shortfall is stated.",
+        "configuration": "The waiver covers only the tested serial; production gets the fix.",
+        "settled": "Failure record, cause, fix and waiver: nothing hidden."
+      }
+    },
+    {
+      "id": "calibration-demo",
+      "text": "Calibration time: CLOSED. Demonstration record rev A: three field technicians, field adapter, average 22 minutes, longest 27, on the production-standard stand.",
+      "expert": {
+        "linked": "Yes",
+        "sufficient": "Yes",
+        "configuration": "Yes",
+        "settled": "Yes"
+      },
+      "rationale": "Good. This is maintainability shown, not predicted.",
+      "why": {
+        "linked": "A signed record with times.",
+        "sufficient": "Time and method both shown.",
+        "configuration": "Production-standard stand and field adapter.",
+        "settled": "No shortfalls."
+      }
+    }
+  ],
+  "xp": 60,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SVR quiz (six closures, four criteria), rewritten with five fictional closures"
+  }
+}

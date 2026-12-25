@@ -1,0 +1,39 @@
+{
+  "kind": "quest",
+  "id": "go-or-no-go",
+  "title": "Go or no-go?",
+  "starter": false,
+  "region": "setr-trr",
+  "why": "Learn to decide whether formal testing should start.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn the five legs of readiness.",
+      "ref": "trr-five-legs"
+    },
+    {
+      "type": "exercise",
+      "text": "Rate five procedure steps.",
+      "ref": "rate-a-procedure-step"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the coarse meter.",
+      "ref": "ko-low-accuracy-ratio"
+    },
+    {
+      "type": "reflect",
+      "text": "Name the readiness leg your own team most often forgets."
+    }
+  ],
+  "opensUp": [
+    "trr-procedure-traceability"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New"
+  }
+}

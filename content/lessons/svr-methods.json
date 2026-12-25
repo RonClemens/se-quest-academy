@@ -1,0 +1,73 @@
+{
+  "kind": "lesson",
+  "id": "svr-methods",
+  "title": "Four methods, four kinds of evidence",
+  "group": "SVR",
+  "order": 5,
+  "minutes": 7,
+  "concepts": [
+    "verification-evidence"
+  ],
+  "body": "| Method | Evidence | A good closure shows | A weak closure |\n| Test | Test report: runs, readings, article and version | Every condition, measured well enough | One condition; old build |\n| Analysis | Analysis report: model, inputs, margins | Model of the current design, checked inputs, positive margins | Old model; used to dodge a planned test |\n| Demonstration | Signed record of a task done | Representative people, tools and hardware | Engineers instead of technicians; lab tools |\n| Inspection | Signed inspection record | Feature checked against the current drawing | Checked against an old drawing |\n\n> bad: Closed by analysis (planned: test).\n\n> good: Closed by analysis under an approved method change, using the frame model at the current drawing revision, with positive margins.\n\n> note: \"Verified by similarity\" to an older product is an analysis. Show what is the same, what differs, and why the differences do not matter.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "svr-methods"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which is a weak demonstration?",
+        "choices": [
+          "Done by the design engineers with lab tools",
+          "Done by representative technicians with field tools",
+          "Witnessed and recorded"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It may not show what the field can do."
+      },
+      {
+        "id": "q2",
+        "prompt": "\"Verified by similarity\" is which method?",
+        "choices": [
+          "Test",
+          "Analysis",
+          "Inspection"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It is an argument, so it needs the analysis behind it."
+      },
+      {
+        "id": "q3",
+        "prompt": "An inspection used an old drawing revision. Is the closure sound?",
+        "choices": [
+          "Yes",
+          "Only if it passed",
+          "No, check against the current drawing"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The feature may have changed."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SVR lesson 5"
+  }
+}

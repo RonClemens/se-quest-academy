@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-closure-without-citation",
+  "title": "Boss: The uncited pass",
+  "mode": "knockout",
+  "setrEvent": "setr-svr",
+  "scenario": "Forty Sensor Unit requirements say \"PASS: qualification\". The report has 300 pages and six runs. No row names a run or a section.",
+  "failureMode": {
+    "name": "Closure without a citation",
+    "whyItFails": "Nobody can audit the closure. The audit team must rebuild the trail, or the customer refuses it.",
+    "fix": "Cite the report, revision, section and run for every closure."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SVR failure mode KO-1, new fictional scenario"
+  }
+}

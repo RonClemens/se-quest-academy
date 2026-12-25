@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-drawings-not-build-to",
+  "title": "Boss: The unfinished drawing set",
+  "mode": "knockout",
+  "setrEvent": "setr-cdr",
+  "scenario": "Half the Pump Fixture drawings say \"tolerance per engineering\". The parts list has three items marked TBD.",
+  "failureMode": {
+    "name": "Drawings that are not build-to",
+    "whyItFails": "The shop cannot make the parts without asking. Every answer becomes an undocumented change.",
+    "fix": "Finish every view, size, tolerance and part number before the review. Move the CDR if they are not ready."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/CDR failure mode KO-1, new fictional scenario"
+  }
+}

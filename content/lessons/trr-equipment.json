@@ -1,0 +1,90 @@
+{
+  "kind": "lesson",
+  "id": "trr-equipment",
+  "title": "Equipment accurate enough to trust",
+  "group": "TRR",
+  "order": 7,
+  "minutes": 8,
+  "concepts": [
+    "measurement-uncertainty"
+  ],
+  "body": "## The accuracy ratio\n\nCompare the tolerance being checked with how uncertain the measurement is. A common rule is at least **4 to 1**. Below that, either use a better instrument or tighten the pass mark by the uncertainty (a guard band).\n\n| Measurement | Tolerance | Instrument uncertainty | Ratio | Verdict |\n| Pump speed | 1% | 0.2% | 5 to 1 | Good enough |\n| Pump speed, old meter | 1% | 0.5% | 2 to 1 | Too low: change meter or guard band |\n| Trip time | 20 ms | 0.1 ms | 200 to 1 | Good enough |\n\n## Calibration\n\n- In date for the **whole** test window.\n- Fixtures and adapters checked and under control, like the article.\n- A plan for what happens if an instrument is found out of tolerance after use.\n\n## Test with what the field will use\n\nThe test equipment and adapters should be the ones the field will use, or shown to match them. Otherwise a pass in the lab may not mean a pass in service.\n\n> note: Guides set different ratio and guard-band rules. Your contract says which applies.",
+  "guidance": {
+    "topic": "How to judge measurement uncertainty and calibration",
+    "options": [
+      {
+        "name": "ANSI/NCSL Z540.3, calibration of measuring and test equipment",
+        "useWhen": "US defense contracts that call for it"
+      },
+      {
+        "name": "ISO/IEC 17025, competence of testing and calibration laboratories",
+        "useWhen": "Accredited labs and international work"
+      },
+      {
+        "name": "Your program's test and evaluation plan",
+        "useWhen": "Always. It sets the ratio and guard-band rules"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "trr-equipment"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Tolerance 1%, uncertainty 0.5%. Is that good enough under a 4 to 1 rule?",
+        "choices": [
+          "No, the ratio is only 2 to 1",
+          "Yes",
+          "It depends on the weather"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "1 divided by 0.5 is 2. Change the meter or tighten the pass mark."
+      },
+      {
+        "id": "q2",
+        "prompt": "What is a guard band?",
+        "choices": [
+          "A safety fence",
+          "Tightening the pass mark by the measurement uncertainty",
+          "A spare instrument"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It keeps a doubtful reading from counting as a pass."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why use the field's adapters in qualification?",
+        "choices": [
+          "They are cheaper",
+          "To save time",
+          "So a pass in the lab means a pass in service"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Different adapters can hide or add problems."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/TRR lesson 7"
+  }
+}

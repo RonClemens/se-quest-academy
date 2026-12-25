@@ -1,0 +1,48 @@
+{
+  "kind": "concept",
+  "id": "lifecycle-roles",
+  "title": "Every role at every review",
+  "summary": "Nine roles take part in every review: what each one makes, and what it needs from the others, comes from one shared model, so the Workbench and the other training apps all show the same thing.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-ssr",
+    "setr-pdr",
+    "setr-cdr",
+    "setr-trr",
+    "setr-svr"
+  ],
+  "pkm": [
+    {
+      "entity": "Role"
+    },
+    {
+      "entity": "CDRLItem"
+    },
+    {
+      "entity": "Milestone"
+    }
+  ],
+  "buildsOn": [],
+  "arena": {
+    "app": "se-workbench",
+    "route": "cdrlPath",
+    "starterPack": "fully-populated-example",
+    "instruction": "Open the CDRL Path. Pick your role's documents at one review, and find who needs each one next."
+  },
+  "glossary": [
+    {
+      "term": "Makes",
+      "plain": "Documents a role brings to a review, with how far along each one is."
+    },
+    {
+      "term": "Needs",
+      "plain": "Documents from other roles that this role depends on at that review."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, from the SETR_Trng CDR, TRR and SVR/FCA modules"
+  }
+}

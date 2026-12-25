@@ -5,7 +5,9 @@
   "summary": "Each document has an expected maturity at each review. Draft, final and outline mean different things.",
   "area": "systems-engineering",
   "setrEvents": [
-    "setr-ssr"
+    "setr-ssr",
+    "setr-pdr",
+    "setr-cdr"
   ],
   "pkm": [
     {

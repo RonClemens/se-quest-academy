@@ -4,7 +4,7 @@
   "title": "Boss: The same old boxes",
   "mode": "knockout",
   "setrEvent": "setr-pdr",
-  "scenario": "The Drive Unit slide shows three boxes: controller, motor, pump. You saw the same slide at the SFR. You ask which motor type was chosen. The team says they are keeping their options open.",
+  "scenario": "The Motor Drive Cabinet slide shows three boxes: supply, controller, motor drive. You saw the same slide at the SFR. You ask which motor drive was chosen. The team says they are keeping their options open.",
   "failureMode": {
     "name": "A design that has not been decided",
     "whyItFails": "There is nothing to review yet. No requirement can be pinned to a part, and other teams cannot design around a box.",

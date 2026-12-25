@@ -1,0 +1,73 @@
+{
+  "kind": "lesson",
+  "id": "pdr-every-role",
+  "title": "Every role at the PDR",
+  "group": "PDR",
+  "order": 15,
+  "minutes": 6,
+  "concepts": [
+    "lifecycle-roles"
+  ],
+  "body": "A review is not one team's event. This table shows what each of the nine roles in the lifecycle series makes at this review, and what it needs from the others. It is worked out from the same model the SE Workbench and the other training apps use, so they all show the same thing.\n\n> note: The question this review answers: Does the design approach meet every requirement, within budget and risk?\n\n## Who makes what\n\n| Role | PKM role | Makes | Needs from others |\n| Program manager and chief engineer | Program Manager, Chief Engineer | Integrated Master Plan / Integrated Master Schedule (update); Risk/Issue/Opportunity Management Plan (update) | Systems Engineering Management Plan (update) |\n| Systems engineer | Lead Systems Engineer | Systems Engineering Management Plan (update); System/Subsystem Specification (update); Interface Requirements Specification (update); System/Subsystem Design Description (final); Interface Design Description (final) | Systems Engineering Plan |\n| Software engineer | Software Lead | Interface Requirements Specification (update); Software Requirements Specification (final); Interface Design Description (final); Software Design Description (draft); Database Design Description (draft); Software/Hardware Requirements Specification (SHRS) (final) | System/Subsystem Specification (update); System/Subsystem Design Description (final) |\n| Mechanical and drawings | IPT Lead | Interface Requirements Specification (update); Interface Design Description (final); Engineering Drawings / Technical Data Package (draft); Software/Hardware Requirements Specification (SHRS) (final) | System/Subsystem Specification (update); System/Subsystem Design Description (final) |\n| Electrical and harness | IPT Lead | Interface Requirements Specification (update); Interface Design Description (final); Engineering Drawings / Technical Data Package (draft); Software/Hardware Requirements Specification (SHRS) (final) | System/Subsystem Specification (update); System/Subsystem Design Description (final) |\n| Test and evaluation | None yet | Software Test Plan (draft) | System/Subsystem Specification (update); Software Requirements Specification (final) |\n| Safety and reliability | Safety Lead | Safety Assessment Report (draft); Failure Modes, Effects & Criticality Analysis (draft); Reliability & Maintainability Predictions (draft) | System/Subsystem Design Description (final); Software/Hardware Requirements Specification (SHRS) (final); System/Subsystem Specification (update) |\n| Sustainment and technical publications | None yet | Life Cycle Sustainment Plan (draft); Level of Repair Analysis (LORA) Report (draft); Calibration and Measurement Requirements Summary (CMRS) (draft) | Failure Modes, Effects & Criticality Analysis (draft); System/Subsystem Design Description (final); Reliability & Maintainability Predictions (draft); Software/Hardware Requirements Specification (SHRS) (final) |\n| Quality and configuration management | CM Lead | Integrated Master Plan / Integrated Master Schedule (update); Risk/Issue/Opportunity Management Plan (update) | Systems Engineering Management Plan (update) |\n\nThe words in brackets say how far along each document is: draft, final or update. A document with no word after it is needed later, or has no set stages.\n\n## How to use it\n\n1. Before the review, each lead reads their \"Needs\" column and checks every item is ready.\n2. A mismatch between what one role makes and what another needs is a finding.\n3. Swap roles for an exercise: let someone from another team rate your work.\n\n> note: \"None yet\" in the PKM role column means the shared role list has no default role for that job. Your program may name one.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson and find your own role."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "pdr-every-role"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "At the PDR, which documents does the software engineer finalize?",
+        "choices": [
+          "The software design and database design",
+          "The software requirements and interface design",
+          "The software test report"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The software design is still a draft here. It becomes final at the CDR."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why do so many roles need the system design description at the PDR?",
+        "choices": [
+          "Their own designs and analyses build on it",
+          "It is the longest document",
+          "It replaces their own documents"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Hardware, software, safety and sustainment all work from the same chosen design."
+      },
+      {
+        "id": "q3",
+        "prompt": "Safety's failure analysis is only a draft at the PDR. Who still needs it now?",
+        "choices": [
+          "Nobody until it is final",
+          "Only the customer",
+          "Sustainment, to start planning support and repair"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "A first failure analysis already shows what will break and need support."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "Generated by tools/role-lessons.mjs from the lifecycle series lifecycle-series/1 v0.1.0 (SE Workbench @09ddf25); do not edit"
+  }
+}

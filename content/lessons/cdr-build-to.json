@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "cdr-build-to",
+  "title": "Drawings someone else can build from",
+  "group": "CDR",
+  "order": 4,
+  "minutes": 8,
+  "concepts": [
+    "build-to-package"
+  ],
+  "body": "The build-to package is the set of documents a supplier or a shop needs to make, inspect and assemble each part. For software, it is the detailed design a programmer codes from.\n\n## What a build-to drawing has\n\n- Every view, size and tolerance needed. No \"per engineering\" notes.\n- Materials and finishes by specification.\n- A parts list where every item has a real part number and source.\n- How to inspect it, and which features are critical.\n\n## Software has a build-to too\n\nThe software design description says, for each unit: what it does, its inputs and outputs, its timing, and how it handles errors. A programmer should not need to guess.\n\n## The product baseline starts here\n\nThe drawings and code designs released after the CDR become the first draft of the **product baseline**. It is set later, at the Physical Configuration Audit, when a built item is checked against them.\n\n> warn: A drawing that only its author can build from is not build-to. Ask someone from the shop to read it.",
+  "guidance": {
+    "topic": "How to prepare technical data packages",
+    "options": [
+      {
+        "name": "MIL-STD-31000, Technical Data Packages",
+        "useWhen": "Defense contracts that call for a technical data package"
+      },
+      {
+        "name": "ASME Y14 series (drawing practice)",
+        "useWhen": "Drawing format, tolerancing and notes"
+      },
+      {
+        "name": "Your company's drafting manual",
+        "useWhen": "Always, for local practice"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "cdr-build-to"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which note does not belong on a build-to drawing?",
+        "choices": [
+          "Tolerance per engineering",
+          "Material per specification",
+          "Inspect per note 4"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "\"Per engineering\" means the drawing is not finished."
+      },
+      {
+        "id": "q2",
+        "prompt": "When is the product baseline set?",
+        "choices": [
+          "At the CDR",
+          "At the Physical Configuration Audit",
+          "At the SRR"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The CDR drafts it. The audit sets it after an item is built and checked."
+      },
+      {
+        "id": "q3",
+        "prompt": "Who is the best judge of whether a drawing is build-to?",
+        "choices": [
+          "The person who drew it",
+          "The program manager",
+          "Someone who has to make or inspect the part"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "They read it without the designer's memory."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/CDR lessons 4 and 5",
+    "sources": [
+      {
+        "citation": "MIL-STD-31000, Technical Data Packages",
+        "quote": false
+      }
+    ]
+  }
+}

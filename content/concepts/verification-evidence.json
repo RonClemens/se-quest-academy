@@ -1,0 +1,48 @@
+{
+  "kind": "concept",
+  "id": "verification-evidence",
+  "title": "Close every requirement with evidence",
+  "summary": "A requirement is closed when it cites a record someone can open, that covers the whole requirement, on the configuration that will be built, with failures and shortfalls settled. Otherwise it stays open or needs an approved waiver.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-trr",
+    "setr-svr"
+  ],
+  "pkm": [
+    {
+      "entity": "Requirement"
+    },
+    {
+      "entity": "VerificationEvent"
+    },
+    {
+      "entity": "FailureEvent"
+    }
+  ],
+  "buildsOn": [
+    "requirements-traceability",
+    "test-readiness"
+  ],
+  "arena": {
+    "app": "se-workbench",
+    "route": "requirements",
+    "starterPack": "fully-populated-example",
+    "instruction": "Open Requirements. Pick one with a verification method. Say what record would close it, and what would make that closure weak."
+  },
+  "glossary": [
+    {
+      "term": "Waiver",
+      "plain": "Approval to accept a built item that does not meet a requirement."
+    },
+    {
+      "term": "Deviation",
+      "plain": "Approval, before building, to build an item differently from its documents."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, from the SETR_Trng CDR, TRR and SVR/FCA modules"
+  }
+}

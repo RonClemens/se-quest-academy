@@ -4,7 +4,7 @@
   "title": "Boss: The one giant owner",
   "mode": "knockout",
   "setrEvent": "setr-pdr",
-  "scenario": "The matrix is fully green. All 60 Drive Unit requirements have the same entry in the design column: \"Drive Unit\". You ask which part provides the overspeed stop. Three people give three answers.",
+  "scenario": "The matrix is fully green. All 60 Overspeed Trip requirements have the same entry in the design column: \"Overspeed Trip\". You ask which part cuts the power. Three people give three answers.",
   "failureMode": {
     "name": "Requirements not allocated deep enough",
     "whyItFails": "The column is full but tells you nothing. At the CDR nobody will be able to check a part against its own requirements.",

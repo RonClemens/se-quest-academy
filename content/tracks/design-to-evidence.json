@@ -1,0 +1,131 @@
+{
+  "kind": "track",
+  "id": "design-to-evidence",
+  "title": "From detailed design to evidence",
+  "audience": "Engineers, testers and leads who take a design from the CDR through formal testing to verification.",
+  "role": "role-lse",
+  "tiers": [
+    {
+      "name": "CDR: is the design ready to build?",
+      "steps": [
+        "cdr-intro",
+        "cdr-place-in-sequence",
+        "cdr-entry-criteria",
+        "cdr-build-to",
+        "cdr-interfaces",
+        "cdr-analyses",
+        "rate-a-build-to-statement",
+        "freeze-the-design",
+        "cdr-documents",
+        "cdr-detail-traceability",
+        "cdr-support-thread",
+        "cdr-every-role"
+      ]
+    },
+    {
+      "name": "CDR bosses",
+      "steps": [
+        "ko-drawings-not-build-to",
+        "ko-interfaces-not-final",
+        "ko-no-detail-column",
+        "ko-old-analyses",
+        "ko-stale-failure-modes",
+        "ko-safety-not-traced",
+        "ko-test-planning-behind",
+        "ko-not-producible",
+        "ko-no-sustainment",
+        "ko-pdr-findings-open",
+        "cdr-exit",
+        "cdr-summary"
+      ]
+    },
+    {
+      "name": "TRR: are we ready to test?",
+      "steps": [
+        "trr-intro",
+        "trr-place-in-sequence",
+        "trr-entry-criteria",
+        "trr-five-legs",
+        "trr-procedures",
+        "trr-test-article",
+        "trr-equipment",
+        "rate-a-procedure-step",
+        "go-or-no-go",
+        "trr-procedure-traceability",
+        "trr-safety-and-failures",
+        "trr-every-role"
+      ]
+    },
+    {
+      "name": "TRR bosses",
+      "steps": [
+        "ko-never-dry-run",
+        "ko-article-not-design",
+        "ko-unknown-software-version",
+        "ko-no-pass-fail",
+        "ko-low-accuracy-ratio",
+        "ko-coverage-gaps",
+        "ko-test-hazards",
+        "ko-no-failure-reporting",
+        "ko-lab-equipment-only",
+        "ko-no-schedule-margin",
+        "trr-exit",
+        "trr-summary"
+      ]
+    },
+    {
+      "name": "SVR and FCA: does it meet every requirement?",
+      "steps": [
+        "svr-intro",
+        "svr-place-in-sequence",
+        "svr-entry-criteria",
+        "svr-verification-chain",
+        "svr-methods",
+        "svr-fca",
+        "svr-shortfalls",
+        "rate-a-verification-closure",
+        "open-the-evidence",
+        "svr-evidence-column",
+        "svr-safety-and-service",
+        "svr-every-role"
+      ]
+    },
+    {
+      "name": "SVR bosses",
+      "steps": [
+        "ko-closure-without-citation",
+        "ko-partial-coverage",
+        "ko-wrong-configuration",
+        "ko-retest-until-pass",
+        "ko-method-changed",
+        "ko-hidden-waiver",
+        "ko-fix-not-in-design",
+        "ko-maintainability-predicted",
+        "ko-slide-audit",
+        "ko-open-items-no-plan",
+        "svr-exit",
+        "svr-summary"
+      ]
+    }
+  ],
+  "capstone": {
+    "title": "Take one requirement from drawing to evidence",
+    "brief": "Use the demo data in the Workbench.\n\n1. Pick a safety requirement. Name the drawing or code unit that meets it.\n2. Write the procedure step that will check it, with a pass mark and a stop condition.\n3. Say which instrument you would use, and check its accuracy ratio.\n4. Write the closure you would want at the SVR, citing a record.\n5. Name two ways that closure could be weak, and how an auditor would spot them.\n\nTalk your answers through with a mentor or a teammate.",
+    "arena": {
+      "app": "se-workbench",
+      "route": "requirements",
+      "starterPack": "fully-populated-example",
+      "instruction": "Load the example data, then start at Requirements."
+    }
+  },
+  "report": {
+    "codeEnabled": true,
+    "passMark": 0.8
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, built from the SETR_Trng CDR, TRR and SVR/FCA lesson order"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-lab-equipment-only",
+  "title": "Boss: The lab-only adapter",
+  "mode": "knockout",
+  "setrEvent": "setr-trr",
+  "scenario": "Qualification uses a lab adapter. The field will use a different one nobody has tested.",
+  "failureMode": {
+    "name": "Test equipment unlike the field's",
+    "whyItFails": "A pass in the lab may not mean a pass in service.",
+    "fix": "Use the field's equipment, or show it matches. Invite sustainment."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/TRR failure mode KO-9, new fictional scenario"
+  }
+}

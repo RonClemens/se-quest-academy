@@ -8,7 +8,10 @@
     "setr-srr",
     "setr-sfr",
     "setr-ssr",
-    "setr-pdr"
+    "setr-pdr",
+    "setr-cdr",
+    "setr-trr",
+    "setr-svr"
   ],
   "pkm": [
     {

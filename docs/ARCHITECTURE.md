@@ -33,6 +33,14 @@ Content references PKM entities by **name only** (`pkm: [{ entity: "Milestone" }
 
 The SETR event vocabulary (names, abbreviations, aliases, typical order, default or not) is owned by PKM: `pkm/data/setr-events.json` in `udm-exchange` (PKM v0.25.0). This repo vendors a pinned copy under `data-schema/vendored/pkm/` and the validator checks that every `setrEvents` id in content exists there. The teaching text for each event lives here, under `reference/setr/`, keyed by the PKM id.
 
+## 3b. Lifecycle series (shared with the other training apps)
+
+The SE Workbench owns a methodology model, the **lifecycle series** (`lifecycle-series/1`): nine gates (SRR to ISR), nine roles, and what each role makes and needs at each gate, worked out from the Workbench's CDRL path model. `ipb_viz` and `SETR_Trng` read the same model at the same commit, so every app in the series shows the same roles, documents and maturities.
+
+- `data-schema/vendored/se-workbench/`: `series.json`, `lifecycle.mjs` and `cdrl-model.json`, verbatim, pinned in `VENDOR.json` with sha256s. Refresh with `node tools/vendor-lifecycle.mjs <workbench checkout>`; `--check` confirms nothing changed. Never hand-edit.
+- `data-schema/crosswalk/lifecycle-series.json`: series gates to PKM SETR event ids (the series holds SVR with FCA and PRR with PCA; PKM keeps PCA separate), and series roles to PKM default Role ids, marked exact, nearest or none. Gaps go upstream (`udm-exchange` for roles, the Workbench for gates), not patched here.
+- `tools/role-lessons.mjs` writes the "Every role at ..." lessons from the series. Never edit them by hand; `tests/lifecycle.test.mjs` fails if they are out of date, if a vendored file changed, or if the crosswalk misses a gate, role or PKM event.
+
 ## 4. Content model
 
 Documents (see `schema/content.schema.json`):
@@ -69,7 +77,7 @@ A concept can carry an `arena` task: Workbench page, a starter pack (`baseline-a
 
 ## 7. Phases
 
-1. Foundation. Done so far: skeleton, schema, boundary check, CI, minimal engine (XP, levels, starter quests, tracks, badges, daily challenges, streaks, rate-items and knockout exercises), browser and SCORM storage, SCORM 1.2 and 2004 packager, headless-browser smoke test. The SSR and PDR courses are migrated (`docs/SSR-MIGRATION.md`, `docs/PDR-MIGRATION.md`). Still to do: subject-matter review of both, and a trial on the target Moodle.
-2. Content migration: other SETR courses, SoYouWantSETRs reference data, durable IPPD concepts, first track and capstone.
+1. Foundation. Done so far: skeleton, schema, boundary check, CI, minimal engine (XP, levels, starter quests, tracks, badges, daily challenges, streaks, rate-items and knockout exercises), browser and SCORM storage, SCORM 1.2 and 2004 packager, headless-browser smoke test. The SSR, PDR, CDR, TRR and SVR/FCA courses are migrated (`docs/SSR-MIGRATION.md`, `docs/PDR-MIGRATION.md`, `docs/CDR-TRR-SVR-MIGRATION.md`). Still to do: subject-matter review of them, and a trial on the target Moodle.
+2. Content migration: remaining SETR courses (SRR, SFR, PRR/PCA, ISR), SoYouWantSETRs reference data, durable IPPD concepts, first track and capstone.
 3. Arena integration with the Workbench.
 4. LMS testing, remaining tracks, daily challenges, level card, optional ipb_viz side quest.

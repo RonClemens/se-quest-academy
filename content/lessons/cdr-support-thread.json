@@ -1,0 +1,90 @@
+{
+  "kind": "lesson",
+  "id": "cdr-support-thread",
+  "title": "Failure modes, reliability and support",
+  "group": "CDR",
+  "order": 9,
+  "minutes": 7,
+  "concepts": [
+    "software-safety-level"
+  ],
+  "body": "At the CDR the parts are known. That makes three analyses possible for real: failure modes, reliability, and supportability.\n\n## Failure modes analysis\n\nFor each part: how can it fail, what happens then, and how is it noticed? At the CDR this uses the real parts list, not just functions.\n\n## Reliability and maintainability\n\nPredictions use real parts and their failure rates. Maintainability asks how long a repair takes, and what tools and skills it needs.\n\n## The support thread\n\nSomeone from sustainment should read the design now. Can a technician reach the Sensor Unit without taking the frame apart? Are there test points? Which spares will the field need?\n\n> warn: If nobody from sustainment reviews the design, access and spares problems show up in the field, where they cost the most to fix.\n\n> note: Guides differ on how to do these analyses. Your contract says which applies.",
+  "guidance": {
+    "topic": "How to analyse failure modes and reliability",
+    "options": [
+      {
+        "name": "MIL-STD-1629A, Failure Mode, Effects and Criticality Analysis",
+        "useWhen": "Older defense contracts that still call it out"
+      },
+      {
+        "name": "SAE ARP5580 or IEC 60812",
+        "useWhen": "Contracts that call for a current industry standard"
+      },
+      {
+        "name": "Your program's reliability program plan",
+        "useWhen": "Always. It says which method and level"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "cdr-support-thread"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What changes about the failure modes analysis at the CDR?",
+        "choices": [
+          "It uses the real parts list",
+          "It is deleted",
+          "It moves to the customer"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "With real parts, each failure mode can be named."
+      },
+      {
+        "id": "q2",
+        "prompt": "Who should check that a technician can reach a part for repair?",
+        "choices": [
+          "Only the designer",
+          "Sustainment, with the designers",
+          "Nobody"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "They know what the field can and cannot do."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why look at spares at the CDR?",
+        "choices": [
+          "Spares are free",
+          "To finish the drawings",
+          "Long-lead spares must be ordered early"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The parts list now tells you what can fail and must be stocked."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/CDR lesson 10"
+  }
+}

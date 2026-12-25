@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-safety-not-traced",
+  "title": "Boss: The trip nobody tests",
+  "mode": "knockout",
+  "setrEvent": "setr-cdr",
+  "scenario": "The hazard analysis credits the Overspeed Trip. No drawing feature or test is linked to it.",
+  "failureMode": {
+    "name": "Safety features not traced to detail and check",
+    "whyItFails": "A hazard control that is not built or tested does not protect anyone.",
+    "fix": "Trace every hazard control to a drawing or code unit, and to a planned check."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/CDR failure mode KO-6, new fictional scenario"
+  }
+}

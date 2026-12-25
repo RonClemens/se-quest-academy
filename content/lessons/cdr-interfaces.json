@@ -1,0 +1,73 @@
+{
+  "kind": "lesson",
+  "id": "cdr-interfaces",
+  "title": "Interfaces that match at both ends",
+  "group": "CDR",
+  "order": 5,
+  "minutes": 7,
+  "concepts": [
+    "software-interfaces"
+  ],
+  "body": "At the PDR, interfaces could still have open items. At the CDR they must be **final**: agreed, signed and with nothing left to be decided.\n\n## Agreeing with the document is not enough\n\nTwo teams can both \"agree\" with the interface document and still disagree with each other. One updated their connector; the other did not.\n\n## Check three ways\n\nFor each interface, compare:\n\n1. The interface document.\n2. Side A's drawing or code.\n3. Side B's drawing or code.\n\n| Pump Test Stand example | Check |\n| Motor Drive Cabinet to Overspeed Trip | Connector type, pins, signal levels, and which side powers the trip |\n| Sensor Unit to Data Recording Software | Message format, rate, units and what happens on a bad reading |\n| Harness | Every wire end lands on a pin that exists, with the same signal name both ends |\n\n> good: The harness drawing, the cabinet drawing and the trip drawing all show pin 3 as TRIP-OUT, 24 V, active low.\n\n> bad: The interface document says pin 3. The cabinet drawing moved it to pin 5 last month.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "cdr-interfaces"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Both teams say they match the interface document. Is the interface checked?",
+        "choices": [
+          "No, compare the two sides with each other too",
+          "Yes",
+          "Only if the customer signed"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The document can be out of date, or read two ways."
+      },
+      {
+        "id": "q2",
+        "prompt": "What does \"final\" mean for an interface at the CDR?",
+        "choices": [
+          "Most items agreed",
+          "No open items, and both sides have signed",
+          "Drafted"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Open items at the CDR mean parts may not fit."
+      },
+      {
+        "id": "q3",
+        "prompt": "A wire goes to a pin that does not exist on the connector. Where would you catch that?",
+        "choices": [
+          "In the requirements",
+          "In the schedule",
+          "Comparing the harness drawing with both connector drawings"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Only a side-by-side check finds it."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/CDR lesson 6"
+  }
+}

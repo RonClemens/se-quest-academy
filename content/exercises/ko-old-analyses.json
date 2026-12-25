@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-old-analyses",
+  "title": "Boss: The PDR heat analysis",
+  "mode": "knockout",
+  "setrEvent": "setr-cdr",
+  "scenario": "The heat analysis is dated before the PDR. The cabinet now has a bigger drive and a smaller fan.",
+  "failureMode": {
+    "name": "Analyses on the old design",
+    "whyItFails": "The margins shown are not real. The first hot test may fail.",
+    "fix": "Re-run every analysis on the detailed design. Check the revision on each one."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/CDR failure mode KO-4, new fictional scenario"
+  }
+}

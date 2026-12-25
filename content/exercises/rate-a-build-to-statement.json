@@ -1,0 +1,140 @@
+{
+  "kind": "exercise",
+  "id": "rate-a-build-to-statement",
+  "title": "Rate this build-to statement",
+  "mode": "rate-items",
+  "setrEvent": "setr-cdr",
+  "scenario": "These are statements from the Pump Test Stand's detailed design. Rate each one on four questions.",
+  "criteria": [
+    {
+      "id": "build-to",
+      "label": "Can be built from",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "interface-final",
+      "label": "Interface agreed both sides",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "traced",
+      "label": "Traced to a requirement",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "checkable",
+      "label": "Can be checked and supported",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "trip-relay",
+      "text": "Overspeed Trip, drawing OST-210 rev C sheet 2: relay K1 opens motor power within 20 ms when comparator U3 sees speed above 110%. Pin 3, TRIP-OUT, 24 V active low, as in the interface document and the cabinet drawing. Traces to the overspeed requirement. Test point TP4.",
+      "expert": {
+        "build-to": "Yes",
+        "interface-final": "Yes",
+        "traced": "Yes",
+        "checkable": "Yes"
+      },
+      "rationale": "A strong statement. Use it as your model.",
+      "why": {
+        "build-to": "Part, values and timing are all given.",
+        "interface-final": "Pin, level and both drawings agree.",
+        "traced": "It names its requirement.",
+        "checkable": "It has a test point and a timed response to check."
+      }
+    },
+    {
+      "id": "bracket",
+      "text": "Pump Fixture bracket: aluminium, strong enough for the largest pump. Holes as required.",
+      "expert": {
+        "build-to": "No",
+        "interface-final": "No",
+        "traced": "No",
+        "checkable": "Partial"
+      },
+      "rationale": "Still a requirement, not a design.",
+      "why": {
+        "build-to": "No size, alloy or tolerance. \"As required\" is not an instruction.",
+        "interface-final": "The mounting holes depend on the motor, which is not stated.",
+        "traced": "No requirement named.",
+        "checkable": "It could be inspected once there is a drawing."
+      }
+    },
+    {
+      "id": "sensor-message",
+      "text": "Sensor Unit sends speed, pressure and flow to Data Recording 100 times a second, format per interface document rev D. Data Recording reads it at 50 times a second.",
+      "expert": {
+        "build-to": "Yes",
+        "interface-final": "No",
+        "traced": "Partial",
+        "checkable": "Partial"
+      },
+      "rationale": "The two sides disagree.",
+      "why": {
+        "build-to": "Format and rate are clear.",
+        "interface-final": "The two sides read different rates. Half the data is lost.",
+        "traced": "The requirement it serves is not named.",
+        "checkable": "The rate can be checked, but the mismatch must be fixed first."
+      }
+    },
+    {
+      "id": "speed-loop",
+      "text": "Drive Control, speed loop unit: see software design description section 5.2 for inputs, outputs, timing and error handling. Traces to the speed accuracy requirement. Checked by test.",
+      "expert": {
+        "build-to": "Yes",
+        "interface-final": "Yes",
+        "traced": "Yes",
+        "checkable": "Yes"
+      },
+      "rationale": "Good. A code unit with a design a programmer can follow.",
+      "why": {
+        "build-to": "The design section gives what a programmer needs.",
+        "interface-final": "Its inputs come from defined interfaces.",
+        "traced": "It names its requirement.",
+        "checkable": "Checked by test."
+      }
+    },
+    {
+      "id": "harness",
+      "text": "Test stand harness, drawing HAR-001 rev A: wire list per attached table. Connector J7 pin assignments TBD pending the cabinet design.",
+      "expert": {
+        "build-to": "Partial",
+        "interface-final": "No",
+        "traced": "Yes",
+        "checkable": "Partial"
+      },
+      "rationale": "Not final while pins are TBD.",
+      "why": {
+        "build-to": "Most of the harness can be made, but not J7.",
+        "interface-final": "J7 is still open, so it cannot be agreed.",
+        "traced": "The harness traces to the interface document.",
+        "checkable": "It can be checked once J7 is settled."
+      }
+    }
+  ],
+  "xp": 60,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/CDR quiz (six statements, four criteria), rewritten with five fictional statements"
+  }
+}

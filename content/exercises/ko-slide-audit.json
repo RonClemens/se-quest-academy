@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-slide-audit",
+  "title": "Boss: The slide-deck audit",
+  "mode": "knockout",
+  "setrEvent": "setr-svr",
+  "scenario": "The audit team sees \"98.6% verified\" on a slide and signs. Nobody opened a record.",
+  "failureMode": {
+    "name": "The audit is a slide review",
+    "whyItFails": "Weak closures go unnoticed. The audit record certifies something nobody checked.",
+    "fix": "Sample by risk and open the records behind each sampled row."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SVR failure mode KO-9, new fictional scenario"
+  }
+}

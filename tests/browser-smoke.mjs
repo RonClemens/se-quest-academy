@@ -52,7 +52,7 @@ assert.equal(await xp(), 30);
 
 const lesson = JSON.parse(readFileSync("content/lessons/ssr-intro.json", "utf8"));
 const rate = JSON.parse(readFileSync("content/exercises/rate-a-software-requirement.json", "utf8"));
-const tracks = ["software-requirements", "preliminary-design"].map(id => JSON.parse(readFileSync(`content/tracks/${id}.json`, "utf8")));
+const tracks = ["software-requirements", "preliminary-design", "design-to-evidence"].map(id => JSON.parse(readFileSync(`content/tracks/${id}.json`, "utf8")));
 const answer = async (l, right) => { for (const [i, q] of l.check.questions.entries()) await page.check(`input[name="q${i}"][value="${right ? q.answer[0] : (q.answer[0] + 1) % q.choices.length}"]`); };
 
 // 3. lesson: wrong answer does not pass, right answer does and result text stays visible
@@ -108,7 +108,7 @@ for (const id of track.tiers.flatMap(t => t.steps)) {
     for (const [i, s] of (await page.$$("select")).entries()) await s.selectOption(want[i]);
     await page.click("text=Score my ratings"); await expectText("#result", new RegExp(`${want.length} of ${want.length}`));
   }
-  else if (/^(ssr|pdr)-/.test(id)) { await answer(JSON.parse(readFileSync(`content/lessons/${id}.json`, "utf8")), true); await page.click("text=Check my answers"); await expectText("#result", /Passed/); }
+  else if (/^(ssr|pdr|cdr|trr|svr)-/.test(id)) { await answer(JSON.parse(readFileSync(`content/lessons/${id}.json`, "utf8")), true); await page.click("text=Check my answers"); await expectText("#result", /Passed/); }
   else { for (const b of await page.$$('input[type="checkbox"]')) await b.check(); await page.click("text=Finish quest"); }
 }
 await page.goto(base + "#/track/" + track.id);

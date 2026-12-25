@@ -45,15 +45,15 @@
   ],
   "items": [
     {
-      "id": "drive-unit",
-      "text": "The Drive Unit uses a bought motor and drive, plus a separate overspeed cutout with its own sensor. The motor meets the speed requirement, and the cutout meets the overspeed requirement. The connection to the Power Unit is defined in the interface document, section 3.",
+      "id": "overspeed-trip",
+      "text": "The Overspeed Trip has its own speed sensor, a comparator and a relay. The comparator meets the speed limit requirement, and the relay meets the power cut requirement. Weight share: 20 kg. The connection to the Motor Drive Cabinet is defined in the interface document, section 3.",
       "expert": {
         "allocated": "Yes",
         "decided": "Yes",
         "interfaces": "Yes",
         "baseline": "Yes"
       },
-      "rationale": "A strong statement. The separate cutout also shows that failures were thought about.",
+      "rationale": "A strong statement. The separate sensor also shows that failures were thought about.",
       "why": {
         "allocated": "Each requirement is tied to a named part.",
         "decided": "The main choices are made.",
@@ -63,7 +63,7 @@
     },
     {
       "id": "power-later",
-      "text": "The Power Unit will use a linear or a switching supply. The type will be chosen at the CDR.",
+      "text": "The Motor Drive Cabinet will use a linear or a switching power supply. The type will be chosen at the CDR.",
       "expert": {
         "allocated": "Partial",
         "decided": "No",
@@ -72,16 +72,16 @@
       },
       "rationale": "A choice put off here blocks every team that uses power.",
       "why": {
-        "allocated": "The unit owns the need for power, but no part can be named yet.",
+        "allocated": "The cabinet owns the need for power, but no part can be named yet.",
         "decided": "Two options are not a decision.",
         "interfaces": "Noise, heat and connections all depend on the choice.",
         "baseline": "You cannot control a design that has not been picked."
       },
-      "rewrite": "The Power Unit uses a linear supply for the sensors and a switching supply for the motor, as chosen in the trade study. Weight share: 48 kg. Its outputs are defined in the interface document, section 3."
+      "rewrite": "The Motor Drive Cabinet uses a linear supply for the sensors and a switching supply for the motor, as chosen in the trade study. The two supplies meet the sensor power and motor power requirements. Weight share: 148 kg. Its outputs are defined in the interface document, section 3."
     },
     {
-      "id": "measurement",
-      "text": "The Measurement Unit uses two bought cards that sample each channel 100 times a second. Card 1 meets the speed reading requirement. Card 2 meets the pressure and flow requirements. Weight share: 32 kg. The sensor and software connections are defined in the interface document, sections 4 and 5.",
+      "id": "sensor-unit",
+      "text": "The Sensor Unit uses two bought cards that sample each channel 100 times a second. Card 1 meets the speed reading requirement. Card 2 meets the pressure, flow and vibration requirements. Weight share: 32 kg. The sensor and software connections are defined in the interface document, sections 4 and 5.",
       "expert": {
         "allocated": "Yes",
         "decided": "Yes",
@@ -115,19 +115,19 @@
       "rewrite": "The Drive Control Software has three components: speed control, safety monitor and status reporting. The safety monitor is kept apart from the rest. Status goes to the Data Recording Software 100 times a second, in the format defined in the interface document, section 6."
     },
     {
-      "id": "frame",
-      "text": "The Frame is welded steel with a fixed guard around the pump. The guard meets the operator protection requirement. Weight share: 160 kg. The mounting points for each unit are defined in the interface document, section 2.",
+      "id": "pump-fixture",
+      "text": "The Pump Fixture is welded steel with a fixed guard around the pump. The guard meets the operator protection requirement. Weight share: 160 kg. The mounting points for the pump and motor are defined in the interface document, section 2.",
       "expert": {
         "allocated": "Yes",
         "decided": "Yes",
         "interfaces": "Yes",
         "baseline": "Yes"
       },
-      "rationale": "Simple items need the same care. Everyone bolts to this one.",
+      "rationale": "Simple items need the same care. The pump and the motor both bolt to this one.",
       "why": {
         "allocated": "The guard is tied to the protection requirement.",
         "decided": "Material and layout are chosen.",
-        "interfaces": "Each unit's mounting points are defined.",
+        "interfaces": "The mounting points are defined.",
         "baseline": "It can be approved and controlled."
       }
     },

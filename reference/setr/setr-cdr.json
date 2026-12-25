@@ -1,0 +1,47 @@
+{
+  "kind": "setr-event",
+  "id": "setr-cdr",
+  "purpose": "Confirm the detailed design is complete, can be built, and still meets every requirement, before the build-to drawings and code are released.",
+  "keyQuestions": [
+    "Is every part designed in enough detail to build, buy and inspect it?",
+    "Do both sides of every interface match each other, not only the interface document?",
+    "Do the analyses use the detailed design, with its real parts?",
+    "Is every requirement traced down to a drawing, part or code unit, and to how it will be checked?",
+    "Can it be built, tested and supported as drawn?"
+  ],
+  "entryCriteria": [
+    "The PDR is done and its findings are closed with evidence",
+    "Detailed design is complete for every part and software item",
+    "Interfaces are final and agreed by both sides",
+    "Analyses, failure modes and hazard analysis are updated to the detailed design",
+    "Test plans are ready for qualification"
+  ],
+  "exitCriteria": [
+    "Drawings and code designs are ready to release to build",
+    "Every interface is final, with no open items",
+    "Every requirement traces to a design detail and a check",
+    "Risks and margins are known and accepted",
+    "Every open finding has an owner and a date"
+  ],
+  "artifacts": [
+    "Engineering drawings and parts lists (build-to package)",
+    "Software design description (final)",
+    "Interface control documents (final)",
+    "Failure modes analysis and reliability predictions",
+    "Safety assessment",
+    "Software test plan (final)",
+    "Product specifications (draft)"
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "Original wording. Topics compared with SETR_Trng/CDR; no TRM text copied",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, entrance and exit criteria",
+        "quote": false
+      }
+    ]
+  }
+}

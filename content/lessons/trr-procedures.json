@@ -1,0 +1,73 @@
+{
+  "kind": "lesson",
+  "id": "trr-procedures",
+  "title": "Procedures anyone can run",
+  "group": "TRR",
+  "order": 5,
+  "minutes": 8,
+  "concepts": [
+    "test-readiness"
+  ],
+  "body": "A good procedure step can be run the same way by any trained tester. It gives a clear pass or fail, and it says which requirement it checks.\n\n## What a step needs\n\n| Part of a step | Question it answers |\n| Setup | What state must the article, software and equipment be in? |\n| Action | What exactly does the tester do, with which tool, at which value? |\n| Measurement | What is measured, with which calibrated instrument? |\n| Pass or fail | What value and tolerance, from which document? |\n| Requirement | Which requirement does this step check? |\n| Stop | When must the tester stop and make it safe? |\n\n> bad: Raise the speed and check that the trip works promptly.\n\n> good: Command 110% speed. Measure time from 110% to motor power off with the timer TM-2. PASS: 20 ms or less. Checks the overspeed requirement. STOP if power is still on at 115%.\n\n## The dry run\n\nRun every procedure on the real article, with the real equipment, by the people who will run it formally. Mark every change. Write the changes in and approve them before the TRR.\n\n> warn: A dry run that finds nothing is suspicious. It usually means it was not run as written.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "trr-procedures"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which step is ready to run?",
+        "choices": [
+          "Command 110% speed; PASS if power is off within 20 ms, measured with TM-2",
+          "Check the trip works promptly",
+          "Test the trip"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It has an action, a measurement, an instrument and a pass mark."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why must a step name its requirement?",
+        "choices": [
+          "For decoration",
+          "So the evidence can be credited to it",
+          "So the tester can skip it"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Without it, a passing step proves nothing about a requirement."
+      },
+      {
+        "id": "q3",
+        "prompt": "The dry run found no problems at all. What do you suspect?",
+        "choices": [
+          "Perfect procedures",
+          "The article is broken",
+          "It was not run as written"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Real dry runs almost always find something."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/TRR lesson 5"
+  }
+}

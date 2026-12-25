@@ -27,10 +27,9 @@ test("right answers are not always in the same place", () => {
   for (const x of n) assert.ok(x / total > 0.2 && x / total < 0.5, n.join("/"));
 });
 
-test("lessons come in review order: SSR before PDR", () => {
+test("lessons come in review order, one course after another", () => {
   const groups = bundle.lessons.map(l => l.group);
-  assert.deepEqual([...new Set(groups)], ["SSR", "PDR"]);
-  assert.equal(groups.lastIndexOf("SSR") + 1, groups.indexOf("PDR"));
+  assert.deepEqual(groups.filter((g, i) => g !== groups[i - 1]), ["SSR", "PDR", "CDR", "TRR", "SVR"]);
 });
 
 test("LMS completion: a one-course package completes on its own track only", () => {

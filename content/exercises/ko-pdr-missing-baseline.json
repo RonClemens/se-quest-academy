@@ -4,7 +4,7 @@
   "title": "Boss: The missing specification",
   "mode": "knockout",
   "setrEvent": "setr-pdr",
-  "scenario": "Three of the four hardware items have a specification. For the Measurement Unit, the supplier sends a six-page \"concept paper\". They say the real document is only running late.",
+  "scenario": "Three of the four hardware items have a specification. For the Sensor Unit, the supplier sends a six-page \"concept paper\". They say the real document is only running late.",
   "failureMode": {
     "name": "Allocated baseline documents missing",
     "whyItFails": "With no approved specification, there is nothing to hold the design to and nothing to control changes against. The late document may be hiding a design that is not decided.",

@@ -1,0 +1,73 @@
+{
+  "kind": "lesson",
+  "id": "trr-every-role",
+  "title": "Every role at the TRR",
+  "group": "TRR",
+  "order": 12,
+  "minutes": 6,
+  "concepts": [
+    "lifecycle-roles"
+  ],
+  "body": "A review is not one team's event. This table shows what each of the nine roles in the lifecycle series makes at this review, and what it needs from the others. It is worked out from the same model the SE Workbench and the other training apps use, so they all show the same thing.\n\n> note: The question this review answers: Are we ready to start formal testing?\n\n## Who makes what\n\n| Role | PKM role | Makes | Needs from others |\n| Program manager and chief engineer | Program Manager, Chief Engineer | Integrated Master Plan / Integrated Master Schedule (update); Risk/Issue/Opportunity Management Plan (update) | Systems Engineering Management Plan (update) |\n| Systems engineer | Lead Systems Engineer | Systems Engineering Management Plan (update); System/Subsystem Specification (update); Interface Requirements Specification (update); Interface Control Document (update); System/Subsystem Design Description (update); Interface Design Description (update) | Systems Engineering Plan |\n| Software engineer | Software Lead | Interface Requirements Specification (update); Interface Control Document (update); Software Requirements Specification (update); Interface Design Description (update); Software Design Description (update); Database Design Description (update); Software Version Description (draft) | System/Subsystem Specification (update); System/Subsystem Design Description (update); Software Test Report |\n| Mechanical and drawings | IPT Lead | Interface Requirements Specification (update); Interface Control Document (update); Interface Design Description (update); Engineering Drawings / Technical Data Package (update) | System/Subsystem Specification (update); System/Subsystem Design Description (update) |\n| Electrical and harness | IPT Lead | Interface Requirements Specification (update); Interface Control Document (update); Interface Design Description (update); Engineering Drawings / Technical Data Package (update) | System/Subsystem Specification (update); System/Subsystem Design Description (update) |\n| Test and evaluation | None yet | Software Test Description (final) | Software Design Description (update) |\n| Safety and reliability | Safety Lead | Failure Summary and Analysis Report (draft) | Software Test Report |\n| Sustainment and technical publications | None yet | Nothing due | Nothing due |\n| Quality and configuration management | CM Lead | Integrated Master Plan / Integrated Master Schedule (update); Risk/Issue/Opportunity Management Plan (update) | Systems Engineering Management Plan (update) |\n\nThe words in brackets say how far along each document is: draft, final or update. A document with no word after it is needed later, or has no set stages.\n\n> warn: In the model, sustainment and technical publications has nothing due at this review. That does not mean they can skip it. Check what they need, and invite them.\n\n## How to use it\n\n1. Before the review, each lead reads their \"Needs\" column and checks every item is ready.\n2. A mismatch between what one role makes and what another needs is a finding.\n3. Swap roles for an exercise: let someone from another team rate your work.\n\n> note: \"None yet\" in the PKM role column means the shared role list has no default role for that job. Your program may name one.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson and find your own role."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "trr-every-role"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "At the TRR, which document does test and evaluation finalize?",
+        "choices": [
+          "The test descriptions (procedures)",
+          "The drawings",
+          "The failure summary"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The procedures must be final before formal testing starts."
+      },
+      {
+        "id": "q2",
+        "prompt": "Sustainment has no document due at the TRR. What does that mean?",
+        "choices": [
+          "They can skip it",
+          "Their part is the test equipment: is it what the field will use?",
+          "The model is wrong and should be ignored"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The gap in the model makes the service check the only place sustainment shows up. Invite them."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which document gets its first draft at the TRR?",
+        "choices": [
+          "The software version description",
+          "The system requirements",
+          "The test plan"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The first time a specific software build is tied to evidence is the first formal test."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "Generated by tools/role-lessons.mjs from the lifecycle series lifecycle-series/1 v0.1.0 (SE Workbench @09ddf25); do not edit"
+  }
+}

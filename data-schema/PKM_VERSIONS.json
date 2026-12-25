@@ -4,5 +4,11 @@
   "pkmEntityModelVersion": "0.24.0",
   "pkmEntityModelDate": "2026-09-15",
   "contentSchemaVersion": "0.1.0",
-  "appVersion": "0.0.1"
+  "appVersion": "0.0.1",
+  "lifecycleSeries": {
+    "format": "lifecycle-series/1",
+    "version": "0.1.0",
+    "workbenchCommit": "09ddf25bd26a",
+    "vendoredAt": "data-schema/vendored/se-workbench"
+  }
 }

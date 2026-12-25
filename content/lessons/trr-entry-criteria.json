@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "trr-entry-criteria",
+  "title": "Are we ready to hold the TRR?",
+  "group": "TRR",
+  "order": 3,
+  "minutes": 6,
+  "concepts": [
+    "entry-criteria"
+  ],
+  "body": "## The ten things to check\n\n1. CDR findings that affect testing are closed.\n2. Procedures are final, approved and traced to requirements.\n3. Every procedure has been dry-run, and changes are written in.\n4. Test articles are built to released drawings. Differences are approved.\n5. The software version under test is known and locked.\n6. Test equipment is calibrated through the end of testing.\n7. Measurements are accurate enough for what they check.\n8. Test hazards are analysed and controlled.\n9. Failure reporting is running and a review board is named.\n10. Testers are trained, and witnesses are booked.\n\n> note: The same idea runs twice: an internal readiness check before the customer TRR, and the dry runs before either.\n\n> warn: \"Calibrated\" on review day is not enough. The calibration must last through the whole test window.",
+  "guidance": {
+    "topic": "How to run technical reviews",
+    "options": [
+      {
+        "name": "NAVSEA Technical Review Manual (TRM)",
+        "useWhen": "Navy ship and combat system work"
+      },
+      {
+        "name": "IEEE 15288.2, Technical Reviews and Audits on Defense Programs",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It tailors the guide the contract names"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "trr-entry-criteria"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "An instrument's calibration runs out in the middle of the test campaign. Is it ready?",
+        "choices": [
+          "No, it must stay calibrated through testing",
+          "Yes, it is calibrated today",
+          "Only for software tests"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Results after the date runs out may not count."
+      },
+      {
+        "id": "q2",
+        "prompt": "When should failure reporting start?",
+        "choices": [
+          "After the first failure",
+          "Before the first formal run",
+          "At the SVR"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Every failure in a formal run must be recorded from the start."
+      },
+      {
+        "id": "q3",
+        "prompt": "What should happen before the customer TRR?",
+        "choices": [
+          "Nothing",
+          "The audit",
+          "An internal readiness check, and dry runs"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Find your own problems first."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/TRR lesson 3",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, entrance and exit criteria",
+        "quote": false
+      }
+    ]
+  }
+}

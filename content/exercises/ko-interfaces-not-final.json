@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-interfaces-not-final",
+  "title": "Boss: The moved pin",
+  "mode": "knockout",
+  "setrEvent": "setr-cdr",
+  "scenario": "The cabinet team moved the trip signal from pin 3 to pin 5. The interface document and the harness still say pin 3.",
+  "failureMode": {
+    "name": "Interfaces not final",
+    "whyItFails": "Parts made by two teams do not fit or do not work together. It is found at first power-up.",
+    "fix": "Compare the interface document with both sides' drawings. Sign it only when all three agree."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/CDR failure mode KO-2, new fictional scenario"
+  }
+}

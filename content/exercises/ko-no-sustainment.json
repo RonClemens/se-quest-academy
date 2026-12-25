@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-no-sustainment",
+  "title": "Boss: The buried sensor",
+  "mode": "knockout",
+  "setrEvent": "setr-cdr",
+  "scenario": "To reach the Sensor Unit, a technician must take the frame apart. Nobody from sustainment was invited.",
+  "failureMode": {
+    "name": "Sustainment absent from the review",
+    "whyItFails": "Maintenance problems are found in the field, where fixes cost the most.",
+    "fix": "Invite sustainment. Check access, test points, tools and spares."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/CDR failure mode KO-9, new fictional scenario"
+  }
+}

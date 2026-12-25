@@ -1,0 +1,86 @@
+{
+  "kind": "lesson",
+  "id": "trr-safety-and-failures",
+  "title": "Test safety and failure reporting",
+  "group": "TRR",
+  "order": 9,
+  "minutes": 6,
+  "concepts": [
+    "test-readiness"
+  ],
+  "body": "## Test safety\n\n- A hazard analysis of the **tests themselves**: fault injection, over-speed runs, high power, moving parts.\n- Controls written into the steps where the hazard is: current limits, guards, interlocks, stop conditions.\n- **Anyone can call a stop.** The test director decides when to resume.\n\n## Failure reporting\n\nEvery failure in a formal run is recorded, analysed by a review board, and settled before the test is credited. The failure summary report is first drafted at the TRR from development and dry-run failures, and becomes final after testing.\n\n> warn: In the shared document model, sustainment has nothing due at the TRR. Their part is the test equipment check. Put a sustainment lead on the board.\n\n> note: Guides differ on failure reporting. Your contract's reliability plan says which process applies.",
+  "guidance": {
+    "topic": "How to run failure reporting",
+    "options": [
+      {
+        "name": "MIL-HDBK-2155, Failure Reporting, Analysis and Corrective Action System",
+        "useWhen": "Defense contracts that call for it"
+      },
+      {
+        "name": "Your program's reliability program plan",
+        "useWhen": "Always. It sets the board and the process"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "trr-safety-and-failures"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Who can call a stop during a test?",
+        "choices": [
+          "Anyone",
+          "Only the customer",
+          "Only the test director"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Anyone who sees danger stops the test. The director decides when to resume."
+      },
+      {
+        "id": "q2",
+        "prompt": "When is the failure summary report first drafted?",
+        "choices": [
+          "At the SRR",
+          "At the TRR",
+          "Never"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "From development and dry-run failures."
+      },
+      {
+        "id": "q3",
+        "prompt": "Sustainment has no document due at the TRR. What should you do?",
+        "choices": [
+          "Leave them out",
+          "Give them the test report",
+          "Invite them to check the test equipment"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The equipment check is how the field's needs reach the tests."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/TRR lesson 10"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "concept",
+  "id": "measurement-uncertainty",
+  "title": "Measure well enough to decide",
+  "summary": "Every measurement has some uncertainty. Compare it with the tolerance being checked. If the ratio is too low, use a better instrument or tighten the pass mark.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-trr",
+    "setr-svr"
+  ],
+  "buildsOn": [
+    "test-readiness"
+  ],
+  "glossary": [
+    {
+      "term": "Accuracy ratio",
+      "plain": "The tolerance checked divided by the measurement uncertainty. 4 to 1 is a common floor."
+    },
+    {
+      "term": "Guard band",
+      "plain": "Tightening the pass mark by the uncertainty, so a doubtful reading does not pass."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, from the SETR_Trng CDR, TRR and SVR/FCA modules"
+  }
+}

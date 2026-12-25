@@ -1,0 +1,34 @@
+{
+  "kind": "concept",
+  "id": "test-readiness",
+  "title": "Ready to produce evidence",
+  "summary": "Formal testing is ready only when procedures, the test article, test equipment, the facility and safety, and people and records are all ready together. Then each run produces evidence that counts.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-trr"
+  ],
+  "pkm": [
+    {
+      "entity": "VerificationEvent"
+    }
+  ],
+  "buildsOn": [
+    "requirements-traceability"
+  ],
+  "glossary": [
+    {
+      "term": "Dry run",
+      "plain": "An informal run of a procedure on the real setup, to find problems before the formal run."
+    },
+    {
+      "term": "Formal run",
+      "plain": "A watched, recorded run whose results are credited against requirements."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, from the SETR_Trng CDR, TRR and SVR/FCA modules"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "exercise",
+  "id": "ko-not-producible",
+  "title": "Boss: The impossible tolerance",
+  "mode": "knockout",
+  "setrEvent": "setr-cdr",
+  "scenario": "The bracket calls for a tolerance the shop's machines cannot hold. Manufacturing has not seen the drawings.",
+  "failureMode": {
+    "name": "Producibility not reviewed",
+    "whyItFails": "Parts are scrapped or reworked, and the build slips.",
+    "fix": "Have manufacturing and quality review the drawings before the CDR."
+  },
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/CDR failure mode KO-8, new fictional scenario"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "kind": "quest",
+  "id": "freeze-the-design",
+  "title": "Freeze the design",
+  "starter": false,
+  "region": "setr-cdr",
+  "why": "Learn to tell a design that is ready to build from one that is still moving.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn what build-to means.",
+      "ref": "cdr-build-to"
+    },
+    {
+      "type": "exercise",
+      "text": "Rate five build-to statements.",
+      "ref": "rate-a-build-to-statement"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the moved pin.",
+      "ref": "ko-interfaces-not-final"
+    },
+    {
+      "type": "reflect",
+      "text": "Name one drawing on your own program that only its author could build from."
+    }
+  ],
+  "opensUp": [
+    "cdr-detail-traceability"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New"
+  }
+}

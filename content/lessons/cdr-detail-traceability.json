@@ -1,0 +1,73 @@
+{
+  "kind": "lesson",
+  "id": "cdr-detail-traceability",
+  "title": "Trace every requirement to the detail",
+  "group": "CDR",
+  "order": 8,
+  "minutes": 7,
+  "concepts": [
+    "requirements-traceability"
+  ],
+  "body": "At the CDR, every requirement should trace down to the **detail** that meets it: a drawing, a part, a wire or a code unit. And it should still say how it will be checked.\n\n| Requirement | Detail | How checked |\n| Stop the motor if speed goes over the limit | Overspeed Trip drawing, sheet 2; relay K1 | Test |\n| Hold speed within 1% | Drive Control, speed loop unit | Test |\n| Fit in the bay | Frame drawing, overall sizes | Inspection |\n| Run 8 hours without overheating | Heat analysis rev C | Analysis |\n\n## Two common gaps\n\n1. **The detail names a whole part.** \"Motor Drive Cabinet\" is not a detail. Which drawing? Which part?\n2. **Safety features not traced.** A hazard control in the safety analysis must appear as a real feature on a drawing or in code, with a check.\n\n> good: Overspeed: Overspeed Trip sheet 2, relay K1 and comparator U3; checked by test at 110% speed.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "cdr-detail-traceability"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which is a good entry in the detail column?",
+        "choices": [
+          "Overspeed Trip drawing sheet 2, relay K1",
+          "Motor Drive Cabinet",
+          "Hardware"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It points to a real feature someone can find."
+      },
+      {
+        "id": "q2",
+        "prompt": "A hazard control appears only in the safety analysis. What is missing?",
+        "choices": [
+          "Nothing",
+          "The design feature that provides it, and its check",
+          "A new requirement"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A control nobody built or tests does not control anything."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why keep the \"how checked\" column at the CDR?",
+        "choices": [
+          "It is decoration",
+          "It replaces the test plan",
+          "Test planning depends on it"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The test team builds its equipment from it."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/CDR lesson 9"
+  }
+}

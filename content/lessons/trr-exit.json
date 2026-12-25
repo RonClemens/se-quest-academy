@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "trr-exit",
+  "title": "Finishing the TRR",
+  "group": "TRR",
+  "order": 10,
+  "minutes": 5,
+  "concepts": [
+    "findings-and-exit"
+  ],
+  "body": "## Exit criteria\n\n1. Every requirement due for test has a step that checks it.\n2. Procedures are final and dry-run.\n3. Articles are identified; differences approved; software version known.\n4. Equipment is calibrated through the test window, with an adequate ratio.\n5. Test hazards are controlled, and stop authority is clear.\n6. Failure reporting is running.\n7. Testers are trained and witnesses are scheduled.\n8. All critical findings are closed, and the team agrees testing can start.\n\n## Finding severity at the TRR\n\n| Severity | Meaning | Must close |\n| Critical | A formal run would be invalid, unsafe or unable to check a requirement | Before that test starts |\n| Major | Would cause a repeat run or doubtful evidence | Before that test, or with an agreed workaround |\n| Minor | Clarity or records | During testing |",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "trr-exit"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A finding means a test would be unsafe. What severity?",
+        "choices": [
+          "Critical",
+          "Minor",
+          "Major"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Unsafe runs must not start."
+      },
+      {
+        "id": "q2",
+        "prompt": "When must a critical TRR finding close?",
+        "choices": [
+          "At the SVR",
+          "Before the affected test starts",
+          "Never"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Otherwise the run would not count, or would hurt someone."
+      },
+      {
+        "id": "q3",
+        "prompt": "What does the TRR decide?",
+        "choices": [
+          "Whether the design is good",
+          "Whether to ship",
+          "Whether formal testing can start"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Shipping comes after verification and audits."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/TRR lesson 13",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, entrance and exit criteria",
+        "quote": false
+      }
+    ]
+  }
+}

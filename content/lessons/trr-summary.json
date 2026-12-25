@@ -1,0 +1,73 @@
+{
+  "kind": "lesson",
+  "id": "trr-summary",
+  "title": "TRR in five points",
+  "group": "TRR",
+  "order": 11,
+  "minutes": 4,
+  "concepts": [
+    "test-readiness"
+  ],
+  "body": "1. **Formal runs are evidence.** The TRR makes sure they count.\n2. **Five legs together:** procedures, article, equipment, facility and safety, people and data.\n3. **Every step can be run, measured and traced,** and has been dry-run.\n4. **Test what you will ship:** article matches the drawings, software version known.\n5. **Test with what the field will use,** or show it matches.\n\n## Next\n\nFormal tests run. Failures go through the review board. Fixes are made, retested and reported. The SVR and FCA then ask: does it meet every requirement?",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "trr-summary"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What comes after the TRR?",
+        "choices": [
+          "Formal testing, then the SVR and FCA",
+          "The CDR",
+          "Requirements"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Testing produces the evidence the SVR reviews."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which point is about the field?",
+        "choices": [
+          "Formal runs are evidence",
+          "Test with what the field will use",
+          "Five legs"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Equipment the field will use."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which is NOT a TRR point?",
+        "choices": [
+          "Dry-run every procedure",
+          "Know the software version",
+          "Release the drawings to build"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Release to build happens after the CDR."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/TRR lesson 14"
+  }
+}

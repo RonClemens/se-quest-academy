@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "trr-intro",
+  "title": "What the TRR is for",
+  "group": "TRR",
+  "order": 1,
+  "minutes": 6,
+  "concepts": [
+    "test-readiness"
+  ],
+  "body": "The Test Readiness Review (TRR) asks one question: **are we ready to start formal testing?**\n\nIt does not review the design. It reviews whether the tests will produce **evidence that counts**.\n\n## Formal runs are evidence\n\nA formal test run is watched, recorded and credited against requirements. A run on an unready setup is worse than wasted time. Its results may be thrown out, and its failures may be impossible to explain.\n\n## Not a formality\n\nUnder schedule pressure, a TRR can turn into a briefing before testing that will happen anyway. The board's job is to say \"not yet\" when the answer is not yet.\n\n> warn: Two weeks of delay at the TRR is cheaper than a failed or thrown-out test campaign.\n\n## The example\n\nThe Pump Test Stand from the CDR course is now built. Before qualification, its Overspeed Trip, Sensor Unit and four software items must be tested formally.",
+  "guidance": {
+    "topic": "How to run technical reviews",
+    "options": [
+      {
+        "name": "NAVSEA Technical Review Manual (TRM)",
+        "useWhen": "Navy ship and combat system work"
+      },
+      {
+        "name": "IEEE 15288.2, Technical Reviews and Audits on Defense Programs",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It tailors the guide the contract names"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "trr-intro"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does the TRR review?",
+        "choices": [
+          "Whether formal tests will produce evidence that counts",
+          "The design",
+          "The production line"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The design was reviewed at the CDR."
+      },
+      {
+        "id": "q2",
+        "prompt": "Testing is due to start Monday, but procedures have not been dry-run. What should the board say?",
+        "choices": [
+          "Start anyway",
+          "Not yet",
+          "Skip the TRR"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Unready runs waste witness time and may be thrown out."
+      },
+      {
+        "id": "q3",
+        "prompt": "What makes a test run \"formal\"?",
+        "choices": [
+          "It is run by managers",
+          "It runs at night",
+          "It is watched, recorded and credited against requirements"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Formal runs produce evidence."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/TRR lesson 1, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, entrance and exit criteria",
+        "quote": false
+      }
+    ]
+  }
+}

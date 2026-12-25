@@ -4,7 +4,7 @@
   "title": "Boss: The lab wonder",
   "mode": "knockout",
   "setrEvent": "setr-pdr",
-  "scenario": "The Measurement Unit depends on a new kind of flow sensor. It has worked once, on a lab bench, with clean water. The plan proves it in real conditions one week before the CDR. There is no backup.",
+  "scenario": "The Sensor Unit depends on a new kind of flow sensor. It has worked once, on a lab bench, with clean water. The plan proves it in real conditions one week before the CDR. There is no backup.",
   "failureMode": {
     "name": "A key technology that is not ready",
     "whyItFails": "New technology often runs late. With no spare time and no backup, one slip moves the whole program.",

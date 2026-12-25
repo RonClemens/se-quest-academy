@@ -1,0 +1,73 @@
+{
+  "kind": "lesson",
+  "id": "svr-evidence-column",
+  "title": "The evidence column",
+  "group": "SVR",
+  "order": 8,
+  "minutes": 6,
+  "concepts": [
+    "requirements-traceability"
+  ],
+  "body": "At the SVR, the traceability matrix gains its last engineering column: **evidence**, the record that closes each requirement.\n\n| Requirement | Test procedure | Evidence | Status |\n| Stop the motor above the speed limit | Trip procedure, step 6 | Trip test report rev A, section 5.3, runs 3 and 4 | Closed |\n| Hold speed within 1% | Speed procedure, step 3 | Speed test report rev A; waiver for serial 002 | Waiver |\n| Read every sensor over the temperature range | Sensor procedure, step 9 | Sensor test report, run 9 (room temperature only) | Partial |\n| Calibrate in 30 minutes or less | Calibration demo | Demonstration record rev A (22 minutes) | Closed |\n| Fold back power on a short | Power procedure, step 4 | None | Open |\n\n- **Closed** rows cite a record precisely enough to open it in a minute.\n- **Partial** rows need the missing conditions, or a waiver.\n- **Open** rows need an owner, a plan and a date before the SVR can finish.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "svr-evidence-column"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which evidence entry is good enough?",
+        "choices": [
+          "Trip test report rev A, section 5.3, runs 3 and 4",
+          "\"Qualification\"",
+          "\"Passed\""
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Someone can open exactly that."
+      },
+      {
+        "id": "q2",
+        "prompt": "A row is Partial. What is needed?",
+        "choices": [
+          "Nothing",
+          "Evidence for the missing conditions, or a waiver",
+          "A new requirement"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Partial is not closed."
+      },
+      {
+        "id": "q3",
+        "prompt": "An Open row has no owner. Can the SVR finish?",
+        "choices": [
+          "Yes",
+          "Only on Fridays",
+          "No"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Open items need an owner, a plan and a date."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SVR lesson 9"
+  }
+}

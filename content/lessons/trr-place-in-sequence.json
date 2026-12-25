@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "trr-place-in-sequence",
+  "title": "Where the TRR sits",
+  "group": "TRR",
+  "order": 2,
+  "minutes": 5,
+  "concepts": [
+    "setr-sequence"
+  ],
+  "body": "The TRR comes after the CDR and before the System Verification Review (SVR).\n\n| Review | Question | Column added to the matrix |\n| CDR | Is the detailed design ready to build? | Detail |\n| TRR | Are we ready to start formal testing? | Test procedure |\n| SVR and FCA | Does it meet every requirement? | Evidence |\n\n## Several TRRs\n\nA program often holds a TRR before each formal test phase: software qualification, hardware qualification, system integration, environmental tests, and the customer's tests. Each one checks readiness for the tests about to start.\n\n## Between the CDR and the TRR\n\nParts are made to the released drawings. Software is coded and tested. Procedures are written and dry-run. Test equipment is built and calibrated.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "trr-place-in-sequence"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What column does the TRR add to the traceability matrix?",
+        "choices": [
+          "Test procedure",
+          "Evidence",
+          "Detail"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Detail came at the CDR; evidence comes at the SVR."
+      },
+      {
+        "id": "q2",
+        "prompt": "Can a program hold more than one TRR?",
+        "choices": [
+          "No",
+          "Yes, one before each formal test phase",
+          "Only for software"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Each test phase needs its own readiness check."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which review comes after the TRR?",
+        "choices": [
+          "The PDR",
+          "The SRR",
+          "The SVR and FCA"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "After testing, the evidence is reviewed."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/TRR lesson 2",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, entrance and exit criteria",
+        "quote": false
+      }
+    ]
+  }
+}

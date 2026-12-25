@@ -1,0 +1,73 @@
+{
+  "kind": "lesson",
+  "id": "cdr-summary",
+  "title": "CDR in five points",
+  "group": "CDR",
+  "order": 11,
+  "minutes": 4,
+  "concepts": [
+    "build-to-package"
+  ],
+  "body": "1. **Build-to:** drawings and code designs others can work from.\n2. **Interfaces final,** checked at both ends.\n3. **Analyses on the real design,** with real parts.\n4. **Every requirement traced** to a detail and a check.\n5. **Can it be built, tested and supported** as drawn?\n\n## Next\n\nBetween the CDR and the TRR, parts are made, software is coded, procedures are written and test equipment is built. The TRR then asks: are we ready to start formal testing?",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "cdr-summary"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What comes after the CDR?",
+        "choices": [
+          "Building, coding and getting ready to test",
+          "Writing requirements",
+          "Retirement"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The next review, the TRR, checks test readiness."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which point is about the shop and the field?",
+        "choices": [
+          "Interfaces final",
+          "Can it be built, tested and supported",
+          "Traced requirements"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Producibility and supportability."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which is NOT a CDR point?",
+        "choices": [
+          "Build-to drawings",
+          "Interfaces final",
+          "Test evidence for every requirement"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Evidence comes at the SVR and FCA."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/CDR lesson 14"
+  }
+}
