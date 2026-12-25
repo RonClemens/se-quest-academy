@@ -9,6 +9,9 @@ a { color:var(--accent); }
 .bar > span { display:block; height:100%; background:#fff; }
 nav { display:flex; flex-wrap:wrap; gap:.25rem; padding:.5rem 1rem; background:#fff; border-bottom:1px solid var(--line); }
 nav a { padding:.4rem .8rem; border-radius:.4rem; text-decoration:none; color:var(--ink); }
+@media (max-width: 640px) { nav { position:relative; flex-wrap:nowrap; overflow-x:auto;
+  background:linear-gradient(90deg, #fff 1.5rem, transparent) left / 3rem 100% no-repeat local, linear-gradient(270deg, #fff 1.5rem, transparent) right / 3rem 100% no-repeat local,
+    linear-gradient(90deg, #9aa7b8, transparent) left / 1rem 100% no-repeat scroll, linear-gradient(270deg, #9aa7b8, transparent) right / 1rem 100% no-repeat scroll, #fff; /* a shaded edge means: slide for more */ } nav a { flex:none; } }
 nav a[aria-current="page"] { background:var(--accent); color:var(--accent-ink); }
 main { max-width:52rem; margin:0 auto; padding:1rem; outline:none; }
 h2 { margin-top:0; } h3 { margin-bottom:.3rem; }

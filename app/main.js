@@ -83,6 +83,9 @@ const NAV = [["today", "Today"], ["quests", "Quests"], ["tracks", "Tracks"], ["r
 function renderNav(route) {
   const section = route[0] === "item" ? "quests" : route[0] === "track" ? "tracks" : route[0];
   document.getElementById("nav").replaceChildren(...NAV.map(([k, label]) => el("a", { href: "#/" + k, "aria-current": k === section ? "page" : null }, label)));
+  // On a phone the menu is one row that slides: keep the open page in view.
+  const nav = document.getElementById("nav"), on = nav.querySelector("[aria-current]");
+  if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2;
 }
 
 // ---------- views ----------

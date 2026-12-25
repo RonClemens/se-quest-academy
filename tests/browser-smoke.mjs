@@ -148,6 +148,7 @@ await page.setViewportSize({ width: 375, height: 800 });
 for (const h of ["#/item/ssr-documents", "#/item/rate-a-software-requirement", "#/item/pdr-documents", "#/item/pdr-interface-design", "#/quests", "#/reference"]) {
   await page.goto(base + h); await page.waitForSelector("h2");
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "page scrolls sideways at " + h);
+  assert.ok(await page.evaluate(() => { const n = document.getElementById("nav"), a = n.querySelector("[aria-current]").getBoundingClientRect(); return n.offsetHeight < 70 && a.left >= 0 && a.right <= innerWidth; }), "menu is one row with the open page in view at " + h);
 }
 await page.setViewportSize({ width: 1280, height: 800 });
 

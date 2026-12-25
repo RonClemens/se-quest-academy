@@ -1,5 +1,5 @@
 /* Review panel. Only in the review build (tools/build.mjs --review). */
-:root { --rv-w: 23rem; --rv-h: 54dvh; }
+:root { --rv-w: 23rem; }
 #ov-file { display:none; }
 .rv { position:fixed; z-index:50; display:flex; flex-direction:column; background:#fff; color:var(--ink); border:1px solid #8a97a8; font-size:.95rem; min-width:0; }
 .rv[hidden], .rv-open[hidden] { display:none; }
@@ -40,8 +40,14 @@ body.rv-docked { padding-right:var(--rv-w); }
 .rv-open { position:fixed; z-index:50; right:0; top:45%; writing-mode:vertical-rl; border-radius:.5rem 0 0 .5rem; padding:.9rem .5rem; }
 body.rv-pick #view { cursor:crosshair; } body.rv-pick #view .rv-hover { outline:3px solid var(--warn); outline-offset:2px; }
 .rv-picked { outline:3px solid var(--accent); outline-offset:2px; }
-@media (max-width: 640px) {
-  .rv.dock, .rv.float { top:auto; left:0 !important; right:0; bottom:0; width:100%; height:var(--rv-h); border-width:1px 0 0; border-radius:.7rem .7rem 0 0; box-shadow:0 -6px 24px rgba(20,30,50,.25); overflow:hidden; }
-  body.rv-docked { padding-right:0; padding-bottom:var(--rv-h); } .rv-size, .rv-mode { display:none; }
-  .rv-open { top:auto; bottom:1rem; writing-mode:horizontal-tb; border-radius:.5rem 0 0 .5rem; }
-}
+.rv-up[hidden], .rv-status[hidden] { display:none; }
+/* Phone: closed, the whole screen, or a slim bar with one step. */
+.rv.phone { left:0; right:0; bottom:0; width:100%; overflow:hidden; } .rv.phone .rv-size, .rv.phone .rv-mode { display:none; }
+.rv.phone .rv-head { touch-action:none; } .rv.phone .rv-head strong { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.rv.phone.full { top:0; border:0; } body.rv-full { overflow:hidden; }
+.rv.phone.slim { max-height:50dvh; border-width:1px 0 0; border-radius:.7rem .7rem 0 0; box-shadow:0 -6px 24px rgba(20,30,50,.25); }
+.rv.phone.slim .rv-side, .rv.phone.slim .rv-tabs { display:none; }
+.rv.phone.slim .rv-body { padding:.5rem .75rem .6rem; } .rv.phone.slim .rv-body p { margin:0 0 .3rem; } .rv.phone.slim .see { color:var(--muted); font-size:.88rem; }
+.rv.phone.slim .row { flex-wrap:nowrap; gap:.4rem; margin:.4rem 0 0; } .rv.phone.slim .row button { flex:1 1 auto; padding:.4rem .5rem; min-height:2.75rem; white-space:nowrap; }
+.rv.phone.slim .row .ok[aria-pressed="true"] { background:var(--good); border-color:var(--good); color:#fff; } .rv.phone.slim .row .bad[aria-pressed="true"] { background:var(--bad); border-color:var(--bad); color:#fff; }
+@media (max-width: 640px) { .rv-open { top:auto; bottom:1rem; writing-mode:horizontal-tb; } }

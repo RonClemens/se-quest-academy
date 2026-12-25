@@ -67,7 +67,7 @@ async function write(kind, c, id, v) {
 const editsOf = id => Object.entries(data.edits).map(([k, v]) => ({ key: k, ...v })).filter(e => !id || e.item === id).sort((a, b) => String(a.at).localeCompare(String(b.at)));
 
 // ---------- show open edits in the app ----------
-let ui = { mode: "dock", side: "guide", tab: "features", last: "features", feature: null, w: 368, x: null, y: 60, preview: true, ...memo.get("seqa-review-panel", {}) };
+let ui = { mode: "dock", side: "guide", tab: "features", last: "features", feature: null, step: 0, w: 368, x: null, y: 60, preview: true, ...memo.get("seqa-review-panel", {}) };
 const keepUi = () => memo.set("seqa-review-panel", ui);
 let shown = "";
 function preview() {
@@ -86,6 +86,28 @@ const typing = () => panel.contains(document.activeElement) && document.activeEl
 const featureOf = id => FEATURES.find(f => f.id === id);
 const nameOf = e => e.feature ? featureOf(e.feature)?.title ?? e.feature : docs.get(e.item)?.title ?? e.item;
 const printOf = f => hash(f.steps.map(s => [s.id, s.do, s.see].join("\u0001")).join("\u0002"));
+const here = s => phone() && s.phone ? { ...s, ...s.phone } : s;   // a step can read differently on a phone
+const testOf = f => { const r = data.features[f.id]; return r?.print === printOf(f) ? r.steps ?? {} : {}; };
+const putTest = (f, s, v) => write("put", "features", f.id, { steps: { ...testOf(f), [s.id]: v }, print: printOf(f), build: BUILD, at: new Date().toISOString() });
+const lastNote = (f, s) => editsOf().filter(e => e.feature === f.id && e.step === s.id).at(-1);
+function replyBox(f, s) {
+  const e = lastNote(f, s);
+  return e?.reply ? el("div", { class: "notice" }, el("strong", {}, "Claude: "), e.reply, e.status === "applied" && testOf(f)[s.id] === "bad" ? " Please test this step again." : "") : null;
+}
+function stepButtons(f, s, n) {
+  const v = testOf(f)[s.id], at = here(s).at;
+  return [ui.side === "test" ? [el("button", { class: "ok secondary", "aria-pressed": String(v === "ok"), onclick: () => putTest(f, s, v === "ok" ? null : "ok") }, "Works"),
+    el("button", { class: "bad secondary", "aria-pressed": String(v === "bad"), onclick: async () => { if (await putTest(f, s, "bad")) openAppNote(f, s); } }, "Problem")] : null,
+    at ? el("button", { class: "secondary", onclick: () => { ui.step = n; if (phone()) { showPanel("bar"); draw(); } showMe(f, here(s)); } }, "Show me") : null];
+}
+/** The phone's slim bar: one step at a time, with the app in view above it. */
+function barStep(f) {
+  const n = Math.min(ui.step, f.steps.length - 1), s = f.steps[n], last = n === f.steps.length - 1;
+  const go = k => { ui.step = k; setStatus(""); keepUi(); draw(); };
+  return [el("p", { class: "do" }, el("strong", {}, `Step ${n + 1} of ${f.steps.length}: `), here(s).do), el("p", { class: "see" }, "You should see: ", here(s).see), replyBox(f, s),
+    el("div", { class: "row" }, stepButtons(f, s, n), last ? el("button", { onclick: () => openFeature(null) }, "Done") : el("button", { onclick: () => go(n + 1) }, "Next"))];
+}
+function backToFeature(d) { ui.tab = "features"; if (phone()) showPanel(d.step ? "bar" : "full"); }
 const resultOf = f => {
   const r = data.features[f.id]; if (!r) return null;
   const v = f.steps.map(s => r.steps?.[s.id]);
@@ -112,25 +134,20 @@ function picture(f) {
   img.addEventListener("error", () => b.remove());
   return b;
 }
-const openFeature = id => { ui.feature = id; ui.tab = ui.last = "features"; keepUi(); draw(); };
+function openFeature(id) {
+  const f = featureOf(id), left = f && ui.side === "test" ? f.steps.findIndex(s => !testOf(f)[s.id]) : 0;
+  ui.feature = id; ui.step = Math.max(left, 0); ui.tab = ui.last = "features"; keepUi();
+  if (phone()) { setStatus(""); showPanel(f ? "bar" : "full"); if (f) location.hash = f.open; }
+  draw();
+}
 function tabFeatures() {
   const test = ui.side === "test", f = featureOf(ui.feature);
   if (!f) return [
     el("p", {}, test ? "Pick a feature and try each step. Say if it works." : "Pick a feature to learn what it does and how to use it."),
     test ? el("p", { class: "muted" }, `${FEATURES.filter(x => ["ok", "bad"].includes(resultOf(x))).length} of ${FEATURES.length} tested.`) : null,
     el("div", { class: "rv-list" }, FEATURES.map(x => el("button", { onclick: () => openFeature(x.id) }, x.title, test ? resultTag(x) : null)))];
-  const i = FEATURES.indexOf(f), next = FEATURES[i + 1], r = data.features[f.id] ?? {}, fresh = r.print === printOf(f);
-  const mine = s => editsOf().filter(e => e.feature === f.id && e.step === s.id).at(-1);
-  const put = (s, v) => write("put", "features", f.id, { steps: { ...(fresh ? r.steps : {}), [s.id]: v }, print: printOf(f), build: BUILD, at: new Date().toISOString() });
-  const step = (s, n) => {
-    const v = fresh ? r.steps?.[s.id] : null, e = mine(s);
-    return el("li", {}, el("div", {}, el("strong", {}, `${n + 1}. `), s.do), el("div", { class: "see" }, "You should see: ", s.see),
-      e?.reply ? el("div", { class: "notice" }, el("strong", {}, "Claude: "), e.reply, e.status === "applied" && v === "bad" ? " Please test this step again." : "") : null,
-      el("div", { class: "row" },
-        test ? [el("button", { class: "ok secondary", "aria-pressed": String(v === "ok"), onclick: () => put(s, v === "ok" ? null : "ok") }, "Works"),
-          el("button", { class: "bad secondary", "aria-pressed": String(v === "bad"), onclick: async () => { if (await put(s, "bad")) openAppNote(f, s); } }, "Problem")] : null,
-        s.at ? el("button", { class: "secondary", onclick: () => showMe(f, s) }, "Show me") : null));
-  };
+  const i = FEATURES.indexOf(f), next = FEATURES[i + 1], fresh = data.features[f.id]?.print === printOf(f);
+  const step = (s, n) => el("li", {}, el("div", {}, el("strong", {}, `${n + 1}. `), here(s).do), el("div", { class: "see" }, "You should see: ", here(s).see), replyBox(f, s), el("div", { class: "row" }, stepButtons(f, s, n)));
   return [
     el("button", { class: "secondary", onclick: () => openFeature(null) }, "All features"),
     el("h3", {}, f.title, " ", test ? resultTag(f) : null), el("p", {}, f.what), picture(f),
@@ -142,7 +159,7 @@ function tabFeatures() {
 }
 function openAppNote(f, s) {
   const old = s && editsOf().find(e => e.feature === f.id && e.step === s.id && e.status !== "applied");
-  draft = old ? { ...old } : { key: null, item: null, feature: f.id, step: s?.id ?? null, path: null, block: null, label: s ? `Problem at step ${f.steps.indexOf(s) + 1}` : "Improvement", question: s ? `${s.do} You should see: ${s.see}` : null, original: null, proposed: null, note: "" };
+  draft = old ? { ...old } : { key: null, item: null, feature: f.id, step: s?.id ?? null, path: null, block: null, label: s ? `Problem at step ${f.steps.indexOf(s) + 1}` : "Improvement", question: s ? `${here(s).do} You should see: ${here(s).see}` : null, original: null, proposed: null, note: "" };
   ui.tab = "edits"; showPanel(); draw(); panel.querySelector("#rv-note")?.focus();
 }
 
@@ -222,7 +239,7 @@ async function saveDraft() {
   const { key, ...v } = d;
   const ok = await write("put", "edits", key ?? (d.key = newId()), { ...v, kind: d.feature ? "app" : docs.get(d.item)?.kind ?? null, page: location.hash, screen: `${innerWidth}x${innerHeight}`, status: "open", reply: v.reply ?? null, build: BUILD, at: new Date().toISOString() });
   if (!ok) return;
-  setStatus("Saved. Say \"pick up my edits\" to Claude when you are ready."); if (d.feature) ui.tab = "features"; else ui.tab = "edits";
+  setStatus("Saved. Say \"pick up my edits\" to Claude when you are ready."); if (d.feature) backToFeature(d); else ui.tab = "edits";
   draft = null; $view.querySelectorAll(".rv-picked").forEach(x => x.classList.remove("rv-picked")); preview(); draw();
 }
 function form() {
@@ -235,7 +252,7 @@ function form() {
       d.block !== null ? el("p", { class: "muted" }, "Keep marks such as ##, -, |, > good: and **bold**. They set the layout. Empty the box to remove this part.") : null] : null,
     el("label", { class: "block", for: "rv-note" }, d.path ? "Why, or a comment (optional)" : d.feature ? (d.step ? "What happened instead?" : "What should change?") : d.question ? "Your answer" : "Comment"),
     el("textarea", { id: "rv-note", rows: d.path ? 2 : 5, oninput: set("note") }),
-    el("div", { class: "row" }, el("button", { onclick: saveDraft }, "Save"), el("button", { class: "secondary", onclick: () => { if (d.feature) ui.tab = "features"; draft = null; draw(); } }, "Cancel"))];
+    el("div", { class: "row" }, el("button", { onclick: saveDraft }, "Save"), el("button", { class: "secondary", onclick: () => { if (d.feature) { backToFeature(d); setStatus(""); } draft = null; draw(); } }, "Cancel"))];
 }
 
 // ---------- tabs ----------
@@ -307,26 +324,40 @@ async function copyAll() {
   try { await navigator.clipboard.writeText(text); setStatus("Copied. Paste it to Claude."); }
   catch { const t = el("textarea", { rows: 8, readonly: true }); t.value = text; bodyEl.prepend(el("p", {}, "Select all of this and copy it:"), t); t.select(); }
 }
-function pickMode() { if (matchMedia("(max-width: 640px)").matches) hidePanel(); setPicking(true); setStatus("Tap the text you want to change. Press Escape to stop."); openBtn.textContent = "Stop picking"; if (!panel.hidden) draw(); }
+function pickMode() { if (phone()) hidePanel(); setPicking(true); setStatus("Tap the text you want to change. Press Escape to stop."); openBtn.textContent = "Stop picking"; if (!panel.hidden) draw(); }
 
 // ---------- panel ----------
+// On a phone the panel is closed, full (the whole screen) or bar (one step at the bottom, the app in view).
+const small = matchMedia("(max-width: 640px)");
+function phone() { return small.matches; }
+let size = "full";
+const barFeature = () => phone() && size === "bar" && ui.tab === "features" ? featureOf(ui.feature) : null;
+const canShrink = () => ui.tab === "features" && !!featureOf(ui.feature);
 const bodyEl = el("div", { class: "rv-body", role: "tabpanel", tabindex: 0 }), sideEl = el("div", { class: "rv-side", role: "group", "aria-label": "Guide or Test" }), tabsEl = el("div", { class: "rv-tabs", role: "tablist" }), statusEl = el("div", { class: "rv-status", role: "status" });
 const modeBtn = el("button", { class: "rv-mode", onclick: () => { ui.mode = ui.mode === "dock" ? "float" : "dock"; keepUi(); place(); } });
+const upBtn = el("button", { class: "rv-up", onclick: () => { if (swiped) return; showPanel(size === "bar" ? "full" : "bar"); draw(); } });
 const sizer = el("div", { class: "rv-size", title: "Drag to resize" });
-const head = el("div", { class: "rv-head" }, el("strong", {}, "Guide / Test"), modeBtn, el("button", { onclick: () => hidePanel(), "aria-label": "Hide the panel" }, "Hide"));
+const head = el("div", { class: "rv-head" }, el("strong", {}, "Guide / Test"), upBtn, modeBtn, el("button", { onclick: () => hidePanel(), "aria-label": "Hide the panel" }, "Hide"));
 const panel = el("aside", { class: "rv", "aria-label": "Guide and test panel" }, sizer, head, sideEl, tabsEl, bodyEl, statusEl);
-const openBtn = el("button", { class: "rv-open", hidden: true, onclick: () => { setPicking(false); showPanel(); draw(); } }, "Guide / Test");
+const openBtn = el("button", { class: "rv-open", hidden: true, onclick: () => { setPicking(false); showPanel(canShrink() ? "bar" : "full"); draw(); } }, "Guide / Test");
 document.body.append(panel, openBtn);
 const clamp = (v, a, b) => Math.min(Math.max(v, a), Math.max(a, b));
 function place() {
+  document.body.classList.toggle("rv-full", phone() && !panel.hidden && size === "full");
+  if (phone()) {
+    panel.className = "rv phone " + (size === "bar" ? "slim" : "full"); panel.style.left = panel.style.top = "";
+    document.body.classList.remove("rv-docked"); document.body.style.paddingBottom = !panel.hidden && size === "bar" ? `${panel.offsetHeight}px` : "";
+    return;
+  }
+  document.body.style.paddingBottom = "";
   const dock = ui.mode === "dock";
   panel.className = "rv " + ui.mode; modeBtn.textContent = dock ? "Pop out" : "Dock";
   document.documentElement.style.setProperty("--rv-w", `${clamp(ui.w, 260, innerWidth * 0.55)}px`);
-  document.body.classList.toggle("rv-docked", !panel.hidden && (dock || innerWidth <= 640));
+  document.body.classList.toggle("rv-docked", !panel.hidden && dock);
   panel.style.left = dock ? "" : `${clamp(ui.x ?? innerWidth - panel.offsetWidth - 16, 4, innerWidth - panel.offsetWidth - 4)}px`;
-  panel.style.top = dock || innerWidth <= 640 ? "" : `${clamp(ui.y, 4, innerHeight - panel.offsetHeight - 4)}px`;
+  panel.style.top = dock ? "" : `${clamp(ui.y, 4, innerHeight - panel.offsetHeight - 4)}px`;
 }
-function showPanel() { panel.hidden = false; openBtn.hidden = true; openBtn.textContent = "Guide / Test"; place(); }
+function showPanel(as = "full") { size = as; panel.hidden = false; openBtn.hidden = true; openBtn.textContent = "Guide / Test"; place(); }
 function hidePanel() { panel.hidden = true; openBtn.hidden = false; place(); }
 function drag(handle, move, when = () => true) {
   handle.addEventListener("pointerdown", e => {
@@ -337,28 +368,46 @@ function drag(handle, move, when = () => true) {
     handle.addEventListener("pointermove", on); handle.addEventListener("pointerup", off, { once: true }); handle.addEventListener("pointercancel", off, { once: true });
   });
 }
-drag(head, (f, m) => { ui.x = f.left + m.clientX - f.x; ui.y = f.top + m.clientY - f.y; }, () => ui.mode === "float");
+drag(head, (f, m) => { ui.x = f.left + m.clientX - f.x; ui.y = f.top + m.clientY - f.y; }, () => !phone() && ui.mode === "float");
 drag(sizer, (f, m) => { ui.w = f.w + f.x - m.clientX; }, () => ui.mode === "dock");
+// Phone: swipe the top of the panel up to open it, down to shrink or hide it.
+let swiped = false;
+head.addEventListener("pointerdown", e => {
+  swiped = false; if (!phone()) return;
+  const stop = new AbortController();   // no pointer capture: it would swallow taps on the buttons
+  addEventListener("pointercancel", () => stop.abort(), { signal: stop.signal });
+  addEventListener("pointerup", u => {
+    stop.abort(); const dy = u.clientY - e.clientY; if (Math.abs(dy) < 40) return;
+    swiped = true; setTimeout(() => { swiped = false; }, 50);
+    if (dy < 0) showPanel("full"); else if (size === "full" && canShrink()) showPanel("bar"); else return hidePanel();
+    draw();
+  }, { signal: stop.signal });
+});
 addEventListener("resize", place);
+small.addEventListener("change", () => { if (!panel.hidden) showPanel(phone() && canShrink() ? "bar" : "full"); draw(); });
 addEventListener("keydown", e => { if (e.key === "Escape" && picking) { setPicking(false); showPanel(); setStatus("Stopped picking."); draw(); } });
 
-function drawStatus() { statusEl.textContent = status.text; statusEl.classList.toggle("bad", status.bad); }
+function drawStatus() { statusEl.textContent = status.text; statusEl.hidden = !status.text; statusEl.classList.toggle("bad", status.bad); }
 let lastTab = "";
 function draw() {
   const id = currentItem(), open = editsOf().filter(e => e.status === "open").length;
   sideEl.replaceChildren(...[["guide", "Guide"], ["test", "Test"]].map(([k, label]) => el("button", { "aria-pressed": String(ui.side === k), onclick: () => { ui.side = k; if (ui.tab === "edits" && !draft) ui.tab = ui.last; keepUi(); draw(); } }, label)));
   tabsEl.replaceChildren(...[["features", "Features"], ["content", "Content"], ["edits", open ? `Feedback (${open})` : "Feedback"]].map(([k, label]) => el("button", { role: "tab", "aria-selected": String(ui.tab === k), onclick: () => { ui.tab = k; if (k !== "edits") ui.last = k; keepUi(); draw(); } }, label)));
+  const slim = barFeature();
+  head.firstChild.textContent = phone() && canShrink() ? `${ui.side === "test" ? "Test" : "Guide"}: ${featureOf(ui.feature).title}` : "Guide / Test";
+  upBtn.hidden = !phone() || !canShrink(); upBtn.textContent = slim ? "More" : "Shrink"; upBtn.setAttribute("aria-label", slim ? "Show all steps and the screenshot" : "Shrink to one step");
   const y = bodyEl.scrollTop, where = `${ui.side}/${ui.tab}/${ui.tab === "features" ? ui.feature : id}/${draft ? draft.key ?? "new" : ""}`;
-  bodyEl.replaceChildren(...[ui.tab === "edits" ? tabEdits(id) : ui.tab === "features" ? tabFeatures() : ui.side === "test" ? tabTest(id) : tabGuide(id)].flat(Infinity).filter(x => x != null && x !== false));
+  bodyEl.replaceChildren(...[slim ? barStep(slim) : ui.tab === "edits" ? tabEdits(id) : ui.tab === "features" ? tabFeatures() : ui.side === "test" ? tabTest(id) : tabGuide(id)].flat(Infinity).filter(x => x != null && x !== false));
   if (ui.tab === "edits" && draft) { if (draft.path) bodyEl.querySelector("#rv-proposed").value = draft.proposed; bodyEl.querySelector("#rv-note").value = draft.note ?? ""; }
   bodyEl.scrollTop = where === lastTab ? y : 0; lastTab = where;
-  drawStatus();
+  drawStatus(); if (phone()) place();
 }
-addEventListener("hashchange", () => { if (route()[0] !== "reference") refItem = null; draw(); });
+addEventListener("hashchange", () => { if (route()[0] !== "reference") refItem = null; if (phone() && !panel.hidden && size === "full" && !draft) hidePanel(); draw(); });   // a link was followed: show its page
 
 // An update of this page reloads it: keep the place and any unsaved text.
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({ hash: location.hash, draft }));
-const start = d => { if (d?.hash) location.hash = d.hash; if (d?.draft && (d.draft.feature || docs.has(d.draft.item))) { draft = d.draft; ui.tab = "edits"; } draw(); };
-showPanel(); draw(); connect();
+const start = d => { if (d?.hash) location.hash = d.hash; if (d?.draft && (d.draft.feature || docs.has(d.draft.item))) { draft = d.draft; ui.tab = "edits"; showPanel(); } draw(); };
+if (phone()) hidePanel(); else showPanel();
+draw(); connect();
 if (hot?.ready) hot.ready(start); else if (hot?.data) start(hot.data);

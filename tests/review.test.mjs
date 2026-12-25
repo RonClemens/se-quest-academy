@@ -56,7 +56,7 @@ test("apply-review reads each input form, skips finished edits and generated les
 test("app features: unique ids, and every page they open exists", () => {
   const fs = JSON.parse(readFileSync(new URL("../review/features.json", import.meta.url), "utf8")), ids = new Set(all.map(d => d.id));
   assert.equal(new Set(fs.map(f => f.id)).size, fs.length);
-  for (const f of fs) { assert.ok(f.title && f.what && f.steps.length); assert.equal(new Set(f.steps.map(s => s.id)).size, f.steps.length); for (const s of f.steps) assert.ok(s.do && s.see); const m = /^#\/(item|track)\/(.+)$/.exec(f.open); if (m) assert.ok(ids.has(m[2]), f.open); }
+  for (const f of fs) { assert.ok(f.title && f.what && f.steps.length); assert.equal(new Set(f.steps.map(s => s.id)).size, f.steps.length); for (const s of f.steps) { assert.ok(s.do && s.see); if (s.phone) assert.ok(s.phone.do && s.phone.see); } const m = /^#\/(item|track)\/(.+)$/.exec(f.open); if (m) assert.ok(ids.has(m[2]), f.open); }
 });
 
 test("focus questions point at real items; the normal page has no panel", () => {

@@ -1,6 +1,8 @@
 # Reviewing the content in the app
 
-The review copy is the normal app plus a **Guide / Test** panel. The panel docks on the right, pops out as a window you can drag, or hides. On a phone it is a sheet at the bottom. The app stays usable beside it.
+The review copy is the normal app plus a **Guide / Test** panel. The panel docks on the right, pops out as a window you can drag, or hides. The app stays usable beside it.
+
+On a phone it starts closed, with a **Guide / Test** button in the corner. The feature list and the note box use the whole screen. Picking a feature shrinks the panel to a slim bar with one step at a time, so the app stays in view. **More** or a swipe up shows all the steps and the screenshot. A step in `review/features.json` can have a `phone` version when it works differently there.
 
 The switch at the top picks **Guide** (learn it) or **Test** (try it and say if it works).
 

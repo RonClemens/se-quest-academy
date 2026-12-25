@@ -43,7 +43,10 @@
    {"id":"return","do":"Finish any item, then close this page and open it again.","see":"The same level and points as before.","at":"#chip"},
    {"id":"erase","do":"Press Erase my progress twice. Skip this if you want to keep your points.","see":"It asks once, then your points go to zero.","at":"#view .card:last-of-type button"}]},
  {"id":"panel","title":"This panel","what":"Use it to learn a feature, test it, and send feedback while the app stays open.","open":"#/item/pdr-intro","panel":true,"shot":[["click",".rv-tabs button:nth-child(2)"]],
-  "steps":[{"id":"move","do":"Press Pop out, drag the panel by its top bar, then press Dock.","see":"It floats over the app, then goes back to the right side. A phone has no Pop out.","at":".rv-mode"},
-   {"id":"pick","do":"Open Content and press Pick text to change. Then tap a sentence in the lesson.","see":"That sentence opens in a box for you to edit.","at":".rv-tabs button:nth-child(2)"},
-   {"id":"save","do":"Change a word and press Save.","see":"The page shows your version. It is listed under Feedback.","at":".rv-tabs button:nth-child(3)"}]}
+  "steps":[{"id":"move","do":"Press Pop out, drag the panel by its top bar, then press Dock.","see":"It floats over the app, then goes back to the right side. A phone has no Pop out.","at":".rv-mode",
+    "phone":{"do":"Press More at the top of this bar. Then press Shrink.","see":"The panel fills the screen, then goes back to this bar. You can also swipe it up and down.","at":".rv-up"}},
+   {"id":"pick","do":"Open Content and press Pick text to change. Then tap a sentence in the lesson.","see":"That sentence opens in a box for you to edit.","at":".rv-tabs button:nth-child(2)",
+    "phone":{"do":"Press More, open Content, and press Pick text to change. Then tap a sentence in the lesson.","see":"That sentence opens in a box for you to edit.","at":".rv-up"}},
+   {"id":"save","do":"Change a word and press Save.","see":"The page shows your version. It is listed under Feedback.","at":".rv-tabs button:nth-child(3)",
+    "phone":{"do":"Change a word and press Save. Then press Hide.","see":"The page shows your version. It is listed under Feedback.","at":".rv-up"}}]}
 ]
