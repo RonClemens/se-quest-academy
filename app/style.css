@@ -90,3 +90,18 @@ select { font:inherit; padding:.25rem; }
 @keyframes pop { from { transform:scale(.8); opacity:0; } } @keyframes star { from { transform:scale(0) rotate(-90deg); } } @keyframes shake { 25% { transform:translateX(-8px); } 75% { transform:translateX(8px); } } @keyframes hit { 30% { transform:scale(.85) rotate(-8deg); } }
 @media (max-width: 640px) { .board { padding:.5rem; } .choices { grid-template-columns:1fr; } .region .tile { width:4.6rem; height:3.6rem; } }
 @media (prefers-reduced-motion: reduce) { .popcard, .burst .ico, .hit .monster, .shake { animation:none; } .pawn, .tile { transition:none; } }
+
+/* ---------- lesson cards ---------- */
+.deck { perspective:1400px; overflow-x:clip; overflow-clip-margin:.5rem; } .deckhead { display:flex; align-items:center; gap:.75rem; margin:.25rem 0 .6rem; } .where { margin:0; white-space:nowrap; }
+.segs { display:flex; gap:3px; flex:1; padding:0 2px; } .segs span { flex:1; height:.5rem; border-radius:.25rem; background:#d5dce5; } .segs .quiz { background:#e9dcbd; } .segs .on { background:var(--accent); } .segs .quiz.on { background:#d99a00; } .segs .miss { background:var(--bad) !important; } .segs .now { box-shadow:0 0 0 2px var(--ink); }
+.dcard { background:#fff; border:2px solid var(--accent); border-radius:1.1rem; padding:1.25rem 1.5rem; min-height:19rem; font-size:1.08rem; box-shadow:0 5px 0 #c3ccd8, 0 10px 0 #dfe5ec; margin-bottom:1.4rem; outline:none; scroll-margin-top:.5rem; } .dcard[hidden] { display:none; }
+.dcard > :first-child { margin-top:0; } .dcard h3 { font-size:1.35rem; line-height:1.25; margin:.2rem 0 .6rem; } .dcard.quiz { border-color:#d99a00; background:#fffdf6; } .dcard.end { text-align:center; } .dcard.end .row { justify-content:center; margin:.75rem 0; } .dcard.end ul { text-align:left; }
+.dcard .guidance { border:0; padding:0; margin:0; } .dcard .choices { grid-template-columns:1fr; } .verdict { font-size:1.35rem; margin:.25rem 0; } .burst .off { color:#cdd4dd; } .burst .on { color:#d99a00; }
+.decknav button { min-width:6.5rem; min-height:2.9rem; font-weight:600; } .decknav [hidden] { display:none; } .under-deck { margin:1rem 0 .5rem; } .linky { background:none; border:0; color:var(--accent); text-decoration:underline; padding:.4rem 0; } .src summary { cursor:pointer; color:var(--accent); } .src .sources { margin-top:.25rem; } .src .sources h3 { display:none; }
+.whole .dcard { min-height:0; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fill, minmax(11.5rem, 1fr)); gap:.6rem; align-items:start; } .flip { background:#eef4fb; color:var(--ink); border:2px solid var(--accent); border-radius:.8rem; text-align:left; padding:.7rem .8rem; min-height:4.2rem; font-size:.98rem; }
+.flip .back { display:none; } .flip[aria-expanded="true"] { background:#fff; border-color:#d99a00; animation:over .3s; } .flip[aria-expanded="true"] .back { display:block; margin-top:.35rem; } .cell { display:block; margin-top:.25rem; }
+.t-right { animation:fromright .28s ease-out; } .t-left { animation:fromleft .28s ease-out; } .t-over { animation:over .4s ease-out; }
+@keyframes fromright { from { transform:translateX(40px) rotateY(-35deg); opacity:.2; } } @keyframes fromleft { from { transform:translateX(-40px) rotateY(35deg); opacity:.2; } } @keyframes over { from { transform:rotateY(90deg); } }
+@media (max-width: 640px) { .dcard { padding:1rem 1.1rem; min-height:16rem; } .decknav button { flex:1; } .tiles { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion: reduce) { .t-right, .t-left, .t-over, .flip[aria-expanded="true"] { animation:none; } }

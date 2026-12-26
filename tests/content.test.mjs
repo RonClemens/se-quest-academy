@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { loadBundle } from "../tools/build.mjs";
-import { buildBoards, boardSteps, buildCatalog, newState, withDone, encodeCompact, decodeCompact, parseBlocks, parseInline, scoreRate, lmsSummary } from "../engine/index.js";
+import { lessonCards, wordsOf, buildBoards, boardSteps, buildCatalog, newState, withDone, encodeCompact, decodeCompact, parseBlocks, parseInline, scoreRate, lmsSummary } from "../engine/index.js";
 
 const bundle = loadBundle();
 const catalog = buildCatalog(bundle, bundle.config);
@@ -69,4 +69,12 @@ test("game boards: every playable item is on exactly one board, and no space is 
   for (const k of ["concept", "lesson", "quest", "exercise"]) for (const d of catalog.list[k]) assert.ok(all.includes(d.id), `${d.id} is on no board`);
   assert.deepEqual(boards.filter(b => b.stages.length).map(b => b.abbr), ["Base camp", "SSR", "PDR", "CDR", "TRR", "SVR"].map(a => boards.find(b => b.abbr.startsWith(a)).abbr));
   assert.deepEqual(boards.map(b => b.capstone).filter(Boolean), ["software-requirements", "preliminary-design", "design-to-evidence"]);
+});
+
+test("lesson cards: no text is lost, and no card is a wall of text", () => {
+  for (const l of bundle.lessons) {
+    const cards = lessonCards(l.body), text = bs => bs.filter(b => b.type !== "h");
+    assert.deepEqual(text(cards.flatMap(c => c.blocks)), text(parseBlocks(l.body)), l.id);
+    for (const c of cards) { assert.ok(text(c.blocks).length, l.id + ": a card with only a heading"); const n = text(c.blocks).filter(b => !(b.rows?.length > 6)).reduce((a, b) => a + wordsOf(b), 0); assert.ok(n <= 125, `${l.id}: a card of ${n} words`); }
+  }
 });

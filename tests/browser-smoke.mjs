@@ -17,7 +17,7 @@ const server = http.createServer((req, res) => {
 const base = `http://127.0.0.1:${server.address().port}/`;
 
 const browser = await chromium.launch();
-const ctx = await browser.newContext();
+const ctx = await browser.newContext({ reducedMotion: "reduce" });   // the review test covers the animations
 const page = await ctx.newPage();
 const problems = [], outside = [];
 await page.route("**/*", r => { const u = r.request().url(); if (u.startsWith(base) || u.startsWith("data:")) r.continue(); else { outside.push(u); r.abort(); } });
@@ -54,20 +54,29 @@ assert.equal(await xp(), 40);
 const lesson = JSON.parse(readFileSync("content/lessons/ssr-intro.json", "utf8"));
 const rate = JSON.parse(readFileSync("content/exercises/rate-a-software-requirement.json", "utf8"));
 const tracks = ["software-requirements", "preliminary-design", "design-to-evidence"].map(id => JSON.parse(readFileSync(`content/tracks/${id}.json`, "utf8")));
-const answer = async (l, right) => { for (const [i, q] of l.check.questions.entries()) await page.check(`input[name="q${i}"][value="${right ? q.answer[0] : (q.answer[0] + 1) % q.choices.length}"]`); };
+const shown = ".dcard:not([hidden])";
+// Play a lesson's quiz from its first card. `wrong` is how many questions to miss.
+const answer = async (l, wrong = 0) => {
+  await page.click("text=Skip to the quiz");
+  for (const [i, q] of l.check.questions.entries()) {
+    const miss = i < wrong; await page.click(`${shown} .choice >> nth=${miss ? (q.answer[0] + 1) % q.choices.length : q.answer[0]}`);
+    await expectText(shown, miss ? /Not this time.*Answer: .*Why: /s : /Right!.*Why: /s); await page.click(".decknav button:has-text('" + (i === l.check.questions.length - 1 ? "See my score" : "Next question") + "')");
+  }
+};
 
-// 3. lesson: wrong answer does not pass, right answer does and result text stays visible
-await page.goto(base + "#/item/ssr-intro");
-assert.equal(await page.$$eval("main table tbody tr", r => r.length), 4);
-assert.ok(await page.$(".callout.good"));
-await answer(lesson, false);
-await page.click("text=Check my answers");
-await expectText("#result", /Not yet/);
-assert.equal(await xp(), 40);
-await answer(lesson, true);
-await page.click("text=Check my answers");
-await expectText("#result", /Passed/);
-assert.equal(await xp(), 60);
+// 3. lesson: cards turn, a missed quiz card comes back alone, and passing wins the prize
+await page.goto(base + "#/item/ssr-intro"); await page.waitForSelector(".deck");
+assert.equal(await page.$$eval(shown, x => x.length), 1); await expectText(".where", /Card 1 of 9/); assert.equal(await page.isDisabled(".decknav button:has-text('Back')"), true);
+const first = await page.textContent(shown); await page.click(".decknav button:has-text('Next')"); await expectText(".where", /Card 2 of 9/); assert.notEqual(await page.textContent(shown), first);
+await page.keyboard.press("ArrowRight"); await expectText(".where", /Card 3 of 9/); await page.keyboard.press("ArrowLeft"); await page.click(".decknav button:has-text('Back')"); await expectText(".where", /Card 1 of 9/);
+await page.click("text=See it as one page"); assert.equal(await page.$$eval("main table tbody tr", r => r.filter(x => x.getClientRects().length).length), 4); assert.ok(await page.$(".callout.good")); assert.equal(await page.$$eval(".dcard.read", x => x.filter(y => y.hidden).length), 0); await page.click("text=See it as cards");
+await answer(lesson, 1); await expectText("#result", /2 of 3 right. Not yet/); assert.equal(await xp(), 40);
+await page.click("text=Play missed cards"); await expectText(shown, /Question 1 of 3/); await page.click(`${shown} .choice >> nth=${lesson.check.questions[0].answer[0]}`); await page.click("text=See my score");
+await expectText("#result", /3 of 3 right. Passed/); await expectText(".popcard", /\+20 XP/); assert.equal(await xp(), 60);
+await page.goto(base + "#/today"); await page.goto(base + "#/item/ssr-intro"); await expectText(".where", /Card 1 of 9/);
+// 3b. a role table is tiles that turn over; extra practice is offered at the end
+await page.goto(base + "#/item/pdr-every-role"); await page.click(".decknav button:has-text('Next')"); assert.equal(await page.$$eval(`${shown} .flip`, x => x.length), 9);
+assert.equal(await page.isVisible(`${shown} .flip .back`), false); await page.click(`${shown} .flip >> nth=0`); await page.waitForSelector(`${shown} .flip >> nth=0 >> .back`, { state: "visible" }); assert.equal(await page.isVisible(`${shown} .flip >> nth=1 >> .back`), false);
 
 // 4. exercise: all wrong earns no XP but still counts as done, result stays visible
 await page.goto(base + "#/item/rate-a-software-requirement");
@@ -132,7 +141,7 @@ for (const id of track.tiers.flatMap(t => t.steps)) {
     for (const [i, s] of (await page.$$("select")).entries()) await s.selectOption(want[i]);
     await page.click("text=Score my ratings"); await expectText("#result", new RegExp(`${want.length} of ${want.length}`));
   }
-  else if (/^(ssr|pdr|cdr|trr|svr)-/.test(id)) { await answer(JSON.parse(readFileSync(`content/lessons/${id}.json`, "utf8")), true); await page.click("text=Check my answers"); await expectText("#result", /Passed/); }
+  else if (/^(ssr|pdr|cdr|trr|svr)-/.test(id)) { await answer(JSON.parse(readFileSync(`content/lessons/${id}.json`, "utf8"))); await expectText("#result", /Passed/); }
   else {   // a quest: its pages tick themselves; the rest are ticked by hand
     for (const s of JSON.parse(readFileSync(`content/quests/${id}.json`, "utf8")).steps.filter(s => s.ref && /^ko-/.test(s.ref))) { await fight(s.ref); }
     for (const s of JSON.parse(readFileSync(`content/quests/${id}.json`, "utf8")).steps.filter(s => s.ref && /^rate-|^requirements-|^interface-/.test(s.ref))) { await page.goto(base + "#/item/" + s.ref); if (await page.$("main .tag.done")) continue; if (await page.$("text=I've got it")) await page.click("text=I've got it"); else await page.click("text=Score my ratings"); }

@@ -185,7 +185,7 @@ const nextToReview = from => { const i = Math.max(0, order.indexOf(from) + (from
 // ---------- picking text ----------
 let picking = false;
 function setPicking(on) { picking = on; document.body.classList.toggle("rv-pick", on); if (!on) $view.querySelectorAll(".rv-hover").forEach(x => x.classList.remove("rv-hover")); }
-const STOPS = "li,td,th,p,h2,h3,legend,label,dt,dd,.callout,.notice";
+const STOPS = "li,td,th,p,h2,h3,legend,label,dt,dd,.choice,.cell,.callout,.notice";
 function findField(node) {
   const start = node.closest?.(STOPS); if (!start || !$view.contains(start)) return null;
   const card = start.closest('.card[id^="setr-"]'); if (card) refItem = card.id;
@@ -265,7 +265,7 @@ const CHECKS = {
   "setr-event": [["entry", "Ready to start: complete and right"], ["exit", "Done when: complete and right"], ["docs", "The document list is right"]]
 };
 const HOW = {
-  lesson: "Read it as a new engineer would. Then take the quiz, once with a wrong answer.",
+  lesson: "Turn the cards as a new engineer would. Then take the quiz, once with a wrong answer. To see all the text, press See it as one page.",
   exercise: "Decide your answer before you play. If you disagree, that is what we need to know.",
   quest: "Read the steps. You do not have to do them all.", concept: "Check the meaning and each term.",
   track: "Look at the order of the steps and the final task.", "setr-event": "Compare the lists with how you run this review."

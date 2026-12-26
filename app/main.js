@@ -1,9 +1,10 @@
 // SE Quest Academy: minimal UI over the engine. DOM is built with textContent only (no innerHTML).
 import {
-  buildCatalog, decodeCompact, encodeCompact, resolveTokens, scoreCheck, scoreRate, earnedXp, levelFor, dailyChallenges,
+  buildCatalog, decodeCompact, encodeCompact, resolveTokens, scoreRate, earnedXp, levelFor, dailyChallenges,
   parseBlocks, parseInline, completeItem, lmsSummary, allBadges, earnedBadges, streakInfo, trackCode, isoToday, createScormStorage, createBrowserStorage, createMemoryStorage
 } from "./engine/index.js";
 import { createGame } from "./game-ui.js";
+import { createDeck } from "./deck.js";
 
 const bundle = window.SEQA_CONTENT;
 const config = bundle.config;
@@ -31,7 +32,7 @@ function el(tag, attrs, ...kids) {
 }
 const inline = text => parseInline(T(text)).map(s => s.bold ? el("strong", {}, s.text) : s.text);
 const TONES = { good: "Good example", bad: "Weak example", note: "Key point", warn: "Watch out" };
-const para = text => parseBlocks(text).map(b => {
+const blocks = list => list.map(b => {
   switch (b.type) {
     case "h": return el("h3", {}, inline(b.text));
     case "ul": case "ol": return el(b.type, {}, b.items.map(i => el("li", {}, inline(i))));
@@ -41,6 +42,7 @@ const para = text => parseBlocks(text).map(b => {
     default: return el("p", {}, inline(b.text));
   }
 });
+const para = text => blocks(parseBlocks(text));
 const guidance = d => d.guidance ? el("div", { class: "card guidance" }, el("h3", {}, "Your contract decides"),
   el("p", {}, `${T(d.guidance.topic)}: more than one guide exists. Use the one your contract's work statement (PWS) names.`),
   el("div", { class: "scroll" }, el("table", {}, el("thead", {}, el("tr", {}, ["Guide", "When it often applies"].map(h => el("th", { scope: "col" }, h)))),
@@ -95,6 +97,8 @@ const game = createGame({
   el, T, catalog, state: () => state, update: patch => { state = { ...state, ...patch }; save(); }, finish, render,
   itemLink: id => itemLink(id), doneTag: id => doneTag(id), bestAfterNote: id => bestAfterNote(id)
 }, bundle.pkmSetrEvents);
+
+const deck = createDeck({ el, T, blocks, catalog, passMark: config.passMark, finish, guidance, sources, itemLink: id => itemLink(id), doneTag: id => doneTag(id), bestAfterNote: id => bestAfterNote(id) });
 
 // ---------- views ----------
 const doneTag = id => state.done[id] !== undefined ? el("span", { class: "tag done" }, "Done") : null;
@@ -223,28 +227,6 @@ function itemConcept(c) {
     state.done[c.id] === undefined ? el("button", { onclick: () => finish(c.id) }, "I've got it") : null);
 }
 
-function itemLesson(l) {
-  const form = el("form", { onsubmit: e => { e.preventDefault(); } });
-  const qs = l.check?.questions ?? [];
-  const result = el("div", { id: "result", "aria-live": "polite" });
-  qs.forEach((q, i) => {
-    const multi = q.answer.length > 1;
-    form.append(el("fieldset", { class: "q" }, el("legend", {}, T(q.prompt)),
-      q.choices.map((c, j) => el("label", {}, el("input", { type: multi ? "checkbox" : "radio", name: "q" + i, value: j }), " ", T(c)))));
-  });
-  const submit = el("button", { type: "button", onclick: () => {
-    const answers = qs.map((_, i) => [...form.querySelectorAll(`input[name="q${i}"]:checked`)].map(x => +x.value));
-    const r = scoreCheck(qs, answers, l.check.passMark ?? config.passMark);
-    result.replaceChildren(el("p", { class: r.pass ? "right" : "wrong" }, `${r.correct} of ${r.total} right. ${r.pass ? "Passed." : "Not yet. Review the reasons and try again."}`),
-      el("ul", { class: "plain" }, qs.map((q, i) => el("li", {}, T(q.why)))));
-    if (r.pass) finish(l.id, r.score, true);
-  } }, "Check my answers");
-  return el("div", {}, el("h2", {}, T(l.title)), doneTag(l.id), l.minutes ? el("p", { class: "muted" }, `${l.minutes} min`) : null, bestAfterNote(l.id),
-    el("ol", {}, l.steps.map(s => el("li", {}, el("span", { class: "tag" }, s.type), " ", T(s.text), s.ref && s.ref !== l.id && catalog.get(s.ref) ? [" ", itemLink(s.ref)] : null))),
-    l.body ? para(l.body) : null, guidance(l),
-    qs.length ? [el("h3", {}, "Knowledge check"), form, submit, result] : el("button", { onclick: () => finish(l.id) }, "Mark done"), sources(l));
-}
-
 function itemExercise(x) {
   if (x.mode === "knockout") return game.viewBoss(x);
   const rows = x.items.map(it => ({ it, selects: x.criteria.map(c => el("select", { "aria-label": `${c.label} for: ${it.text}`, "data-c": c.id }, ["", ...(c.options ?? ["Pass", "Fail"])].map(o => el("option", { value: o }, o || "Choose")))) }));
@@ -271,7 +253,7 @@ function viewItem(id) {
   switch (it.kind) {
     case "concept": return itemConcept(it);
     case "quest": return game.viewQuest(it);
-    case "lesson": return itemLesson(it);
+    case "lesson": return deck.view(it);
     case "exercise": return itemExercise(it);
     case "track": return viewTrack(id);
     default: return notFound();
@@ -289,7 +271,7 @@ function render() {
   main.replaceChildren(...[v].flat().filter(Boolean));
 }
 let lastHash = null;
-window.addEventListener("hashchange", () => { if (location.hash !== lastHash) { lastHash = location.hash; render(); document.getElementById("view").focus({ preventScroll: true }); scrollTo(0, 0); } });
+window.addEventListener("hashchange", () => { if (location.hash !== lastHash) { lastHash = location.hash; deck.leave(); render(); document.getElementById("view").focus({ preventScroll: true }); scrollTo(0, 0); } });
 lastHash = location.hash;
 window.addEventListener("seqa:render", render);   // the review build redraws after a suggested edit
 render();

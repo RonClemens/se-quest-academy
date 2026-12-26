@@ -4,7 +4,7 @@ import { buildBoards, boardSteps, boardProgress, currentStage, nextSpace, pieceA
 import { icon, die, piece, monster, svg, PIECES } from "./art.js";
 
 const KIND = {
-  lesson: { name: "Lesson", say: "Read a short page. Then pass the quiz.", go: "Open the lesson" },
+  lesson: { name: "Lesson", say: "Turn over a few short cards. Then pass the quiz.", go: "Open the deck" },
   quest: { name: "Quest", say: "A few steps with a prize at the end.", go: "Start the quest" },
   boss: { name: "Boss battle", say: "Something is wrong at this review. Find it, then fix it.", go: "Fight the boss" },
   rate: { name: "Judge's table", say: "Rate each statement. Then see what the expert said.", go: "Take a seat" },

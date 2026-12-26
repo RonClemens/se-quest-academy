@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   buildCatalog, newState, withDone, encodeCompact, decodeCompact, resolveTokens, findTokens, scoreCheck, scoreRate,
-  buildBoards, boardSteps, boardProgress, nextSpace, pieceAt, rollPath, earnedXp, levelFor, dailyChallenges, completeItem, earnedBadges, trackCode, dayNumber, currentStreak, bestStreak, streakInfo
+  lessonCards, parseBlocks, buildBoards, boardSteps, boardProgress, nextSpace, pieceAt, rollPath, earnedXp, levelFor, dailyChallenges, completeItem, earnedBadges, trackCode, dayNumber, currentStreak, bestStreak, streakInfo
 } from "../engine/index.js";
 
 const read = p => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
@@ -135,4 +135,11 @@ test("board: a roll moves over open spaces, stays in the stage and goes round", 
   assert.deepEqual(rollPath(b, { done: { a: 1, b: 1, c: 1, d: 1 }, at: "d" }, 6), Array(6).fill("e"));
   assert.deepEqual(rollPath(b, { done: { a: 1, b: 1, c: 1, d: 1, e: 1 }, at: "d" }, 6), []);
   assert.equal(nextSpace(b, { a: 0 }), "b"); assert.equal(pieceAt(b, { done: {}, at: "zzz" }), "a"); assert.equal(boardProgress(b, { a: 0 }).done, 1);
+});
+
+test("lesson cards: headings start cards, long sections go on, and a lead-in stays with its list", () => {
+  const w = n => Array(n).fill("word").join(" ");
+  const c = lessonCards(`Intro.\n\n## One\n\n${w(50)}\n\n${w(40)}\n\n## Two\n\n${w(60)}\n\nThese matter:\n\n- ${w(10)}\n- ${w(10)}`);
+  assert.deepEqual(c.map(k => k.blocks.map(b => b.type).join()), ["p", "h,p", "h,p", "h,p", "h,p,ul"]);
+  assert.equal(c[2].blocks[0].text, "One"); assert.deepEqual(lessonCards(""), []);
 });

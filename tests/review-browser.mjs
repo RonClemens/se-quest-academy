@@ -36,7 +36,7 @@ const p = await open(1280, 860);
 const view = await p.locator("#view").boundingBox(), pane = await p.locator(".rv").boundingBox();
 assert.ok(view.x + view.width <= pane.x + 1, "app and docked panel do not overlap");
 // Feature guide: list, steps, screenshot, and Show me in the live app
-await has(p, ".rv-body", /Lesson and quiz/); await p.click('.rv-list button:has-text("Boss battle")'); await has(p, ".rv-body", /How to use it/); await p.waitForFunction(() => document.querySelector(".rv-shot")?.naturalWidth > 0);
+await has(p, ".rv-body", /Lesson cards and quiz/); await p.click('.rv-list button:has-text("Boss battle")'); await has(p, ".rv-body", /How to use it/); await p.waitForFunction(() => document.querySelector(".rv-shot")?.naturalWidth > 0);
 if (shots) await p.screenshot({ path: shots + "/rv-feature.png" });
 await p.click(".rv-shotbtn"); await p.waitForSelector(".rv-big"); await p.click(".rv-big"); await p.waitForSelector(".rv-big", { state: "detached" });
 await p.click('.rv-steps li:nth-child(2) button:has-text("Show me")'); await p.waitForSelector("#view .choices.rv-show"); await has(p, "#view h2", /vague connection/);
@@ -50,6 +50,7 @@ await p.evaluate(k => { delete window.mock.cols.edits[k]; window.mock.outside("r
 await p.click('nav a:has-text("Map")'); await p.click("details.all summary"); await p.click('a[href="#/item/pdr-intro"]'); await has(p, ".rv-body", /What the PDR is for/);
 if (shots) await p.screenshot({ path: shots + "/rv-guide.png" });
 // Pick a paragraph, change it: saved, and shown in the page at once
+await p.click("text=See it as one page");
 await pick(p, "#view p:has-text('Until now, the reviews asked')");
 assert.match(await p.inputValue("#rv-proposed"), /\*\*what\*\* the system must do/);
 await p.fill("#rv-proposed", "Earlier reviews asked **what** the system must do.\n\nThis one asks how."); await p.fill("#rv-note", "Shorter");
@@ -62,14 +63,14 @@ assert.equal(e.item, "pdr-intro"); assert.equal(e.path, "body"); assert.equal(e.
 await pick(p, "#view p:has-text('This one asks how')"); assert.match(await p.inputValue("#rv-proposed"), /^Earlier reviews/); await p.click('.rv button:has-text("Cancel")');
 // Table cell, callout, title, quiz choice and guide land on the right field
 await p.goto(base + "#/item/pdr-allocated-baseline"); await has(p, "#view h2", /allocated baseline/);
-for (const [sel, path, text] of [["#view td:has-text('How each item is built')", "body", /^\| Baseline/], ["#view .callout.note", "body", /^> note: Think/], ["#view h2", "title", /^The allocated baseline$/], ["#view label:has-text('If the font is right')", "check/questions/2/choices/1", /font/], ["#view .guidance td:has-text('MIL-HDBK-61')", "guidance/options/1/name", /^MIL-HDBK-61/], ["#view legend:has-text('fix?')", "check/questions/0/prompt", /fix\?$/]]) {
+for (const [sel, path, text] of [["#view td:has-text('How each item is built')", "body", /^\| Baseline/], ["#view .callout.note", "body", /^> note: Think/], ["#view h2", "title", /^The allocated baseline$/], ["#view .choice:has-text('How each part is manufactured')", "check/questions/0/choices/2", /manufactured/], ["#view .guidance td:has-text('MIL-HDBK-61')", "guidance/options/1/name", /^MIL-HDBK-61/], ["#view .dcard.quiz:not([hidden]) .prompt", "check/questions/0/prompt", /fix\?$/]]) {
   await pick(p, sel); assert.match(await p.inputValue("#rv-proposed"), text, sel);
   await p.fill("#rv-note", "at " + path); await p.click('.rv button:has-text("Save")'); await p.waitForSelector("#rv-note", { state: "detached" });
   assert.equal(Object.values((await cols(p)).edits).find(x => x.note === "at " + path)?.path, path, sel);
   if (path !== "title") await p.evaluate(n => { for (const [k, v] of Object.entries(window.mock.cols.edits)) if (v.note === n) delete window.mock.cols.edits[k]; window.mock.outside("edits", "zz", { item: "gone", status: "declined", label: "x", at: "0" }); }, "at " + path);
 }
 // Picking does not press the app's own controls; when off, the quiz works
-assert.equal(await p.$$eval("#view input:checked", x => x.length), 0); await p.click("#view label:has-text('If the font is right')"); assert.equal(await p.$$eval("#view input:checked", x => x.length), 1);
+assert.equal(await p.$$eval("#view .verdict", x => x.length), 0); await p.click("#view .dcard.quiz:not([hidden]) .choice >> nth=0"); assert.equal(await p.$$eval("#view .verdict", x => x.length), 1);
 // The question for the owner
 await tab(p, "Guide"); await has(p, ".rv-body", /functional baseline is often set around the SFR/); await p.click('.rv button:has-text("Answer")'); await p.fill("#rv-note", "Yes, SFR"); await p.click('.rv button:has-text("Save")');
 await p.waitForSelector("#rv-note", { state: "detached" }); assert.match(Object.values((await cols(p)).edits).find(x => x.note === "Yes, SFR").question, /functional baseline/);

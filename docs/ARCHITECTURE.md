@@ -66,6 +66,8 @@ Lesson `body` uses a small Markdown subset (`engine/markdown.js`), turned into p
 - A quest step that points to a page ticks itself when that page is done. The rest are ticked by hand.
 - The piece and where it stands are saved with progress (`p` and `w` in the compact form).
 
+**Lesson cards** (`engine/cards.js` for the split, `app/deck.js` for the screen): a lesson's `body` is cut into cards when it is shown, so authors write one text. Each `##` heading starts a card, and a section over about 75 words goes on over more cards. A table with more than six rows becomes tiles to turn over. Each quiz question is its own card. It turns over to show the answer and the reason, and missed cards can be played again. "See it as one page" shows all the reading at once. The place in a deck is kept for the visit only. It is not saved with progress.
+
 Rules carried over from `ipb_viz`: nothing is locked (the UI says "Best after"), `buildsOn` has no cycles, and a test fails when the catalog names something that does not exist.
 
 Saved progress uses an append-only slot registry (`content/_slots.json`) so a long course fits in a SCORM 1.2 `suspend_data` string (about 4 KB). Ids are only ever appended. The validator fails if a content id has no slot (`--update-slots` appends it).
