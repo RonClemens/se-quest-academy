@@ -20,6 +20,9 @@ body.rv-docked { padding-right:var(--rv-w); }
 .rv-steps { list-style:none; padding:0; margin:0; } .rv-steps > li { border-top:1px solid var(--line); padding:.6rem 0; } .rv-steps .see { color:var(--muted); margin:.15rem 0 .4rem; }
 .rv-steps button, .rv-list button { min-height:2.4rem; } .rv-steps .ok[aria-pressed="true"] { background:var(--good); border-color:var(--good); color:#fff; } .rv-steps .bad[aria-pressed="true"] { background:var(--bad); border-color:var(--bad); color:#fff; }
 .rv-list button { display:flex; justify-content:space-between; align-items:center; gap:.5rem; width:100%; text-align:left; background:#fff; color:var(--ink); border:0; border-top:1px solid var(--line); border-radius:0; padding:.6rem .1rem; }
+.rv-steps > li.now { border-left:4px solid var(--accent); padding-left:.6rem; background:#f3f7fc; }
+.rv-first { background:#fff7e0; border-left:4px solid var(--warn); padding:.4rem .6rem; margin:.3rem 0; }
+.rv button:disabled { opacity:.45; cursor:not-allowed; }
 .rv-show { outline:4px solid var(--warn); outline-offset:3px; }
 .rv-tabs { display:flex; border-bottom:1px solid var(--line); }
 .rv-tabs button { flex:1; background:#fff; color:var(--ink); border:0; border-bottom:3px solid transparent; border-radius:0; min-height:2.6rem; }

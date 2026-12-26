@@ -1,6 +1,7 @@
 // Review panel helpers and tools/apply-review.mjs, against the real content.
 import test from "node:test";
 import assert from "node:assert/strict";
+import { PAGES, list, onOf, blocker, pickStep, pageKinds } from "../review/steps.js";
 import { readFileSync } from "node:fs";
 import { loadBundle } from "../tools/build.mjs";
 import { listFields, applyEdit, fingerprint, isGenerated } from "../review/fields.js";
@@ -57,6 +58,31 @@ test("app features: unique ids, and every page they open exists", () => {
   const fs = JSON.parse(readFileSync(new URL("../review/features.json", import.meta.url), "utf8")), ids = new Set(all.map(d => d.id));
   assert.equal(new Set(fs.map(f => f.id)).size, fs.length);
   for (const f of fs) { assert.ok(f.title && f.what && f.steps.length); assert.equal(new Set(f.steps.map(s => s.id)).size, f.steps.length); for (const s of f.steps) { assert.ok(s.do && s.see); if (s.phone) assert.ok(s.phone.do && s.phone.see); } const m = /^#\/(item|track)\/(.+)$/.exec(f.open); if (m) assert.ok(ids.has(m[2]), f.open); }
+});
+
+test("test steps: every page name, step id and pattern in the feature guides is real", () => {
+  const fs = JSON.parse(readFileSync(new URL("../review/features.json", import.meta.url), "utf8"));
+  for (const f of fs) for (const s of f.steps) {
+    const at = `${f.id}/${s.id}`;
+    for (const k of [...onOf(f, s), ...list(s.then)]) assert.ok(PAGES[k], `${at}: page ${k}`);
+    for (const c of [s.done, s.phone?.done, ...list(s.needs).map(n => n.done)].filter(Boolean)) { assert.ok(c.at || c.click || c.hash || c.returned, at); if (c.text) new RegExp(c.text); }
+    for (const n of list(s.needs)) typeof n === "string" ? assert.ok(f.steps.some(x => x.id === n && x !== s), at) : assert.ok(n.do && n.done, at);
+  }
+});
+
+test("test steps: what blocks a step, and which step a page shows", () => {
+  const f = { id: "f", open: "#/item/a", on: "lesson", steps: [{ id: "one", do: "Do one", done: { at: "x" } }, { id: "two", do: "Do two", needs: ["one", { do: "Get ready", done: { at: "y" } }], done: { at: "z" } }, { id: "go", do: "Go", then: "board", done: { click: "a" } }] }, g = { id: "g", open: "#/board/b", on: "board", steps: [{ id: "roll", do: "Roll" }] };
+  const know = (kinds, met = [], sees = []) => ({ kinds, met: s => met.includes(s.id), sees: c => sees.includes(c.at) });
+  assert.deepEqual(blocker(f, f.steps[1], know(["today"])), { do: "Open a lesson.", at: undefined, open: "#/item/a", on: ["lesson"] });
+  assert.equal(blocker(f, f.steps[1], know(["lesson"])).do, "Do one");
+  assert.equal(blocker(f, f.steps[1], know(["lesson"], ["one"])).do, "Get ready");
+  assert.deepEqual(blocker(f, f.steps[1], know(["lesson"], ["one"], ["y"])), { try: true });
+  assert.equal(blocker(f, f.steps[1], know(["today"], ["two"])), null); assert.equal(blocker(g, g.steps[0], know(["board"])), null);
+  const at = (now, kinds, from, met = [], done = []) => { const r = pickStep([f, g], now, { kinds, from, met: (x, s) => met.includes(s.id), answered: (x, s) => done.includes(s.id) }); return `${r.feature}/${r.step}`; };
+  assert.equal(at({ feature: null, step: 0 }, ["board"], []), "g/0"); assert.equal(at({ feature: "g", step: 0 }, ["item", "lesson"], ["board"], [], ["one"]), "f/1");
+  assert.equal(at({ feature: "f", step: 0 }, ["board"], ["lesson"], ["go"]), "f/2"); assert.equal(at({ feature: "f", step: 0 }, ["board"], ["board"], ["go"]), "g/0"); assert.equal(at({ feature: "f", step: 2 }, ["board"], ["lesson"]), "f/2");
+  assert.equal(at({ feature: "f", step: 1 }, ["nowhere"], []), "f/1");
+  assert.deepEqual(pageKinds("#/item/x", () => ({ kind: "lesson", guidance: {} })), ["item", "lesson", "guidance"]); assert.deepEqual(pageKinds("", () => null), ["today"]); assert.deepEqual(pageKinds("#/item/x", () => ({ kind: "exercise", mode: "knockout" })), ["item", "boss"]);
 });
 
 test("focus questions point at real items; the normal page has no panel", () => {

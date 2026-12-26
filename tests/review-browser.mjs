@@ -35,13 +35,13 @@ const p = await open(1280, 860);
 // Docked beside the app, which still works
 const view = await p.locator("#view").boundingBox(), pane = await p.locator(".rv").boundingBox();
 assert.ok(view.x + view.width <= pane.x + 1, "app and docked panel do not overlap");
-// Feature guide: list, steps, screenshot, and Show me in the live app
-await has(p, ".rv-body", /Lesson cards and quiz/); await p.click('.rv-list button:has-text("Boss battle")'); await has(p, ".rv-body", /How to use it/); await p.waitForFunction(() => document.querySelector(".rv-shot")?.naturalWidth > 0);
+// It opens on the feature of the page you are on; the list has the rest. Steps, screenshot, and Show me in the live app
+await has(p, ".rv-body", /The start page/); await p.click('.rv button:has-text("All features")'); await has(p, ".rv-body", /Lesson cards and quiz/); await p.click('.rv-list button:has-text("Boss battle")'); await has(p, ".rv-body", /How to use it/); await p.waitForFunction(() => document.querySelector(".rv-shot")?.naturalWidth > 0);
 if (shots) await p.screenshot({ path: shots + "/rv-feature.png" });
 await p.click(".rv-shotbtn"); await p.waitForSelector(".rv-big"); await p.click(".rv-big"); await p.waitForSelector(".rv-big", { state: "detached" });
-await p.click('.rv-steps li:nth-child(2) button:has-text("Show me")'); await p.waitForSelector("#view .choices.rv-show"); await has(p, "#view h2", /vague connection/);
+await p.click('.rv-steps li:nth-child(2) button:has-text("Take me there")'); await p.waitForSelector("#view .choices.rv-show"); await has(p, "#view h2", /vague connection/);
 // Same feature in Test: works, then a problem with a note; the reply comes back to the step
-await tab(p, "Test"); await has(p, ".rv-body", /Try each step/); await p.click(".rv-steps li:nth-child(1) .ok"); await p.waitForSelector('.rv-steps li:nth-child(1) .ok[aria-pressed="true"]');
+await tab(p, "Test"); await has(p, ".rv-body", /Try each step/); assert.equal(await p.isDisabled(".rv-steps li:nth-child(1) .ok"), true); await p.click("#view .choice >> nth=0"); await p.click(".rv-steps li:nth-child(1) .ok"); await p.waitForSelector('.rv-steps li:nth-child(1) .ok[aria-pressed="true"]');
 if (shots) await p.screenshot({ path: shots + "/rv-feature-test.png" });
 await p.click(".rv-steps li:nth-child(2) .bad"); await p.fill("#rv-note", "Nothing opened"); await p.click('.rv button:has-text("Save")'); await p.waitForSelector('.rv-steps li:nth-child(2) .bad[aria-pressed="true"]');
 let c0 = await cols(p); assert.deepEqual(c0.features.boss.steps, { story: "ok", fix: "bad" }); const [k0, e0] = Object.entries(c0.edits)[0]; assert.equal(e0.feature, "boss"); assert.equal(e0.step, "fix"); assert.equal(e0.screen, "1280x860");
@@ -96,11 +96,11 @@ await p.click('.rv button:has-text("Dock")'); await p.click('.rv button:has-text
 await p.goto(base + "#/reference"); await has(p, "#view h2", /Review reference/); await tab(p, "Guide"); await pick(p, "#setr-pdr li:has-text('Weight, power and space have margin')"); assert.match(await p.inputValue("#rv-proposed"), /margin/); await has(p, ".rv-body", /Done when/);
 // Phone: starts closed with the whole app in view; a feature becomes a slim bar with one step
 const m = await open(375, 780), box = () => m.locator(".rv").boundingBox(), slim = async max => { const h = (await box()).height; assert.ok(h > 120 && h < max, "bar height " + h); assert.ok(await m.evaluate(() => { const b = document.querySelector(".rv-body"); return b.scrollHeight <= b.clientHeight + 1; }), "bar text is cut off"); }; assert.equal(await m.isVisible(".rv"), false); if (shots) await m.screenshot({ path: shots + "/ph-1.png" });
-await m.click(".rv-open"); await has(m, ".rv-status", /Changes save as you go/); assert.equal((await box()).height, 780); await tab(m, "Test"); if (shots) await m.screenshot({ path: shots + "/ph-2.png" });
-await m.click('.rv-list button:has-text("Boss battle")'); await has(m, "#view h2", /vague connection/); await has(m, ".rv-body", /Step 1 of 3/); await slim(260);
+await m.click(".rv-open"); await has(m, ".rv-status", /Changes save as you go/); await has(m, ".rv-body", /Step 1 of 3: Open Today/); await m.click(".rv-up"); assert.equal((await box()).height, 780); await tab(m, "Test"); await m.click('.rv button:has-text("All features")'); if (shots) await m.screenshot({ path: shots + "/ph-2.png" });
+await m.click('.rv-list button:has-text("Boss battle")'); await has(m, "#view h2", /vague connection/); await has(m, ".rv-body", /Step 1 of 3/); await slim(260); await m.locator("#view .choice").first().click();
 await m.click('.rv button:has-text("Works")'); await m.waitForSelector('.rv .ok[aria-pressed="true"]'); await has(m, ".rv-status", /Saved/); await m.click('.rv button:has-text("Next")'); await has(m, ".rv-body", /Step 2 of 3/);
-await m.click('.rv button:has-text("Show me")'); await m.waitForSelector("#view .choices.rv-show"); if (shots) await m.screenshot({ path: shots + "/ph-3.png" });
-await m.locator(".choice").first().click(); await has(m, ".log", /./);   // the app works above the bar
+if (await m.$('.rv button:has-text("Take me there")')) { await has(m, ".rv-body", /First: Win round 1/); await m.click('.rv button:has-text("Take me there")'); } else await m.click('.rv button:has-text("Show me")'); await m.waitForSelector("#view .choices.rv-show"); if (shots) await m.screenshot({ path: shots + "/ph-3.png" });
+await m.locator(".choice:not(:disabled)").first().click(); await has(m, ".log", /./);   // the app works above the bar
 await m.click('.rv button:has-text("Problem")'); await m.waitForSelector("#rv-note"); assert.equal((await box()).height, 780); if (shots) await m.screenshot({ path: shots + "/ph-4.png" });
 await m.fill("#rv-note", "Too small"); await m.click('.rv button:has-text("Save")'); await has(m, ".rv-body", /Step 2 of 3/); await slim(300); const mc = await cols(m); assert.deepEqual(mc.features.boss.steps, { story: "ok", fix: "bad" }); assert.equal(Object.values(mc.edits)[0].screen, "375x780");
 await m.click(".rv-up"); await has(m, ".rv-body", /Try each step/); await m.waitForSelector(".rv-shot"); if (shots) await m.screenshot({ path: shots + "/ph-5.png" });
@@ -115,7 +115,7 @@ await m.setViewportSize({ width: 360, height: 640 });
 for (let i = 0; i < 14; i++) { await m.locator(".rv-list button").nth(i).click(); for (let k = 0; k < 5; k++) { await slim(640 * 0.42); assert.ok(await m.evaluate(() => [...document.querySelectorAll(".rv button")].every(b => !b.getClientRects().length || b.getBoundingClientRect().right <= innerWidth)), `feature ${i} step ${k}: cut off`); const nx = m.locator('.rv-body button:text-is("Next")'); if (await nx.count()) await nx.click(); else break; } await m.click('.rv-body button:text-is("Done")'); }
 await m.setViewportSize({ width: 375, height: 780 });
 // Phone: a link to another page shows that page; the panel comes back for it
-await tab(m, "Content"); await m.goto(base + "#/item/pdr-interface-design"); await m.waitForSelector(".rv", { state: "hidden" }); await m.click(".rv-open"); await has(m, ".rv-body", /Interfaces you can build to/);
+await m.click(".rv-list button >> nth=0"); await m.click(".rv-up"); await tab(m, "Content"); await m.goto(base + "#/item/pdr-interface-design"); await m.waitForSelector(".rv", { state: "hidden" }); await m.click(".rv-open"); await has(m, ".rv-body", /Interfaces you can build to/);
 assert.ok(await m.evaluate(() => document.documentElement.scrollWidth <= 375), "phone width"); if (shots) await m.screenshot({ path: shots + "/rv-phone.png" });
 await m.click('.rv button:has-text("Pick text to change")'); assert.equal(await m.isVisible(".rv"), false); await m.click("#view p:has-text('Earlier reviews named')"); assert.match(await m.inputValue("#rv-proposed"), /^Earlier reviews named/);
 // No store: says so, still works in this browser

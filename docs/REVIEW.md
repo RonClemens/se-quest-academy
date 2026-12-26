@@ -12,9 +12,19 @@ The switch at the top picks **Guide** (learn it) or **Test** (try it and say if 
 | Content | How to check the open lesson, open questions for the reviewer, progress | A few checks, "Looks right" or "Needs changes", and all text in the item, hidden text too |
 | Feedback | Every suggested change, problem and comment, its state, and replies | The same |
 
+**The steps follow you.** The panel shows the feature and step that belong to the page you are on, and "Also on this page" lists the others. A step that is not ready says what comes **First**, with **Take me there**. **Works** opens up once the step has been tried. **Problem** is always open, for a step you cannot reach. What was tried is kept for the visit, and starts again with a new build.
+
 **Pick text to change** turns a tap on the page into an edit of that exact piece of text. The page shows the new text at once.
 
-The feature guides are data in `review/features.json`. When a feature of the app is added or changed, change its guide in the same commit. A step's `id` must stay the same, because test results are saved under it.
+The feature guides are data in `review/features.json`. When a feature of the app is added or changed, change its guide in the same commit. A step's `id` must stay the same, because test results are saved under it. Changing `do` or `see` asks for a new test.
+
+Each step also says where it fits (`review/steps.js` has the rules):
+
+- `on`: the page where you do it. The feature's `on` is the default. `then`: a page the step may take you to.
+- `needs`: what must come first. A step id, or `do`, `done`, `at`, and a page to `open` or a button to `press`.
+- `done`: the sign that it was tried: `at` (something on screen, with optional `text`), `click`, `hash` or `returned`. Leave it out for a question of opinion.
+
+`tests/review-steps.mjs` plays every feature this way. Add to it when you add a feature.
 
 ## Where it runs
 
