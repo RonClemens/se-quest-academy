@@ -185,7 +185,7 @@ const nextToReview = from => { const i = Math.max(0, order.indexOf(from) + (from
 // ---------- picking text ----------
 let picking = false;
 function setPicking(on) { picking = on; document.body.classList.toggle("rv-pick", on); if (!on) $view.querySelectorAll(".rv-hover").forEach(x => x.classList.remove("rv-hover")); }
-const STOPS = "li,td,th,p,h2,h3,legend,label,dt,dd,.choice,.cell,.callout,.notice";
+const STOPS = "li,td,th,p,h2,h3,legend,label,dt,dd,.choice,.cell,.asklabel,.callout,.notice";
 function findField(node) {
   const start = node.closest?.(STOPS); if (!start || !$view.contains(start)) return null;
   const card = start.closest('.card[id^="setr-"]'); if (card) refItem = card.id;

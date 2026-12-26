@@ -1,10 +1,11 @@
 // SE Quest Academy: minimal UI over the engine. DOM is built with textContent only (no innerHTML).
 import {
-  buildCatalog, decodeCompact, encodeCompact, resolveTokens, scoreRate, earnedXp, levelFor, dailyChallenges,
+  buildCatalog, decodeCompact, encodeCompact, resolveTokens, earnedXp, levelFor, dailyChallenges,
   parseBlocks, parseInline, completeItem, lmsSummary, allBadges, earnedBadges, streakInfo, trackCode, isoToday, createScormStorage, createBrowserStorage, createMemoryStorage
 } from "./engine/index.js";
 import { createGame } from "./game-ui.js";
 import { createDeck } from "./deck.js";
+import { createJudge } from "./judge.js";
 
 const bundle = window.SEQA_CONTENT;
 const config = bundle.config;
@@ -99,6 +100,7 @@ const game = createGame({
 }, bundle.pkmSetrEvents);
 
 const deck = createDeck({ el, T, blocks, catalog, passMark: config.passMark, finish, guidance, sources, itemLink: id => itemLink(id), doneTag: id => doneTag(id), bestAfterNote: id => bestAfterNote(id) });
+const judge = createJudge({ el, T, finish, doneTag: id => doneTag(id) });
 
 // ---------- views ----------
 const doneTag = id => state.done[id] !== undefined ? el("span", { class: "tag done" }, "Done") : null;
@@ -227,26 +229,6 @@ function itemConcept(c) {
     state.done[c.id] === undefined ? el("button", { onclick: () => finish(c.id) }, "I've got it") : null);
 }
 
-function itemExercise(x) {
-  if (x.mode === "knockout") return game.viewBoss(x);
-  const rows = x.items.map(it => ({ it, selects: x.criteria.map(c => el("select", { "aria-label": `${c.label} for: ${it.text}`, "data-c": c.id }, ["", ...(c.options ?? ["Pass", "Fail"])].map(o => el("option", { value: o }, o || "Choose")))) }));
-  const result = el("div", { id: "result", "aria-live": "polite" });
-  const btn = el("button", { onclick: () => {
-    const ratings = {};
-    rows.forEach(r => { ratings[r.it.id] = {}; r.selects.forEach(s => { ratings[r.it.id][s.dataset.c] = s.value; }); });
-    const r = scoreRate(x, ratings);
-    result.replaceChildren(el("p", { class: r.score >= 1 ? "right" : "wrong" }, `${r.right} of ${r.total} match the expert.`),
-      ...x.items.map(it => el("div", { class: "card" }, el("p", {}, el("strong", {}, T(it.text))), it.rationale ? el("p", {}, T(it.rationale)) : null,
-        el("ul", { class: "plain" }, x.criteria.map(c => { const ok = r.detail[it.id][c.id]; return el("li", {}, el("strong", {}, `${T(c.label)}: ${it.expert[c.id]} `),
-          el("span", { class: ok ? "right" : "wrong" }, ok ? "(you matched)" : `(you said ${ratings[it.id][c.id] || "nothing"})`), it.why?.[c.id] ? el("div", { class: "muted" }, T(it.why[c.id])) : null); })),
-        it.rewrite ? el("div", { class: "callout good" }, el("strong", {}, "Better: "), T(it.rewrite)) : null)));
-    finish(x.id, r.score, true);
-  } }, "Score my ratings");
-  return el("div", {}, el("h2", {}, T(x.title)), doneTag(x.id), x.scenario ? el("p", {}, T(x.scenario)) : null,
-    el("table", { class: "rate" }, el("thead", {}, el("tr", {}, el("th", {}, "Item"), x.criteria.map(c => el("th", {}, T(c.label))))),
-      el("tbody", {}, rows.map(r => el("tr", {}, el("td", {}, T(r.it.text)), r.selects.map((s, i) => el("td", { "data-label": T(x.criteria[i].label) }, s)))))), btn, result);
-}
-
 function viewItem(id) {
   const it = catalog.get(id);
   if (!it) return notFound();
@@ -254,7 +236,7 @@ function viewItem(id) {
     case "concept": return itemConcept(it);
     case "quest": return game.viewQuest(it);
     case "lesson": return deck.view(it);
-    case "exercise": return itemExercise(it);
+    case "exercise": return it.mode === "knockout" ? game.viewBoss(it) : judge.view(it);
     case "track": return viewTrack(id);
     default: return notFound();
   }
@@ -271,7 +253,7 @@ function render() {
   main.replaceChildren(...[v].flat().filter(Boolean));
 }
 let lastHash = null;
-window.addEventListener("hashchange", () => { if (location.hash !== lastHash) { lastHash = location.hash; deck.leave(); render(); document.getElementById("view").focus({ preventScroll: true }); scrollTo(0, 0); } });
+window.addEventListener("hashchange", () => { if (location.hash !== lastHash) { lastHash = location.hash; deck.leave(); judge.leave(); render(); document.getElementById("view").focus({ preventScroll: true }); scrollTo(0, 0); } });
 lastHash = location.hash;
 window.addEventListener("seqa:render", render);   // the review build redraws after a suggested edit
 render();

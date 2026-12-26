@@ -27,6 +27,10 @@ test("crosswalk: every series gate maps to PKM SETR events that exist", () => {
   for (const e of pkm.events) assert.ok(mapped.has(e.id), `PKM event ${e.id} is neither mapped nor listed as unmapped`);
 });
 
+test("role lessons do not show PKM role names to learners", () => {
+  for (const id of ["ssr", "pdr", "cdr", "trr", "svr"]) assert.doesNotMatch(fs.readFileSync(new URL(`../content/lessons/${id}-every-role.json`, import.meta.url), "utf8").split('"meta"')[0], /PKM/);
+});
+
 test("crosswalk: every series persona maps to known PKM roles, and gaps are explicit", () => {
   assert.deepEqual(X.personas.map((p) => p.persona), series.personas.map((p) => p.id));
   for (const p of X.personas) {

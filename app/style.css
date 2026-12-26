@@ -38,10 +38,6 @@ select { font:inherit; padding:.25rem; }
 .callout.good { border-color:var(--good); background:#eef8f0; } .callout.bad { border-color:var(--bad); background:#fdf0f0; }
 .callout.note { border-color:var(--accent); background:#eef4fb; } .callout.warn { border-color:var(--warn); background:#fff8e6; }
 .scroll { overflow-x:auto; } .sources { margin-top:1.5rem; }
-@media (max-width: 40rem) {
-  table.rate thead { display:none; } table.rate tr { display:block; border-top:2px solid var(--line); padding:.5rem 0; }
-  table.rate td { display:flex; justify-content:space-between; align-items:center; gap:1rem; border:0; } table.rate td[data-label]::before { content:attr(data-label); }
-}
 
 /* ---------- the game ---------- */
 #art { position:absolute; }
@@ -105,3 +101,11 @@ select { font:inherit; padding:.25rem; }
 @keyframes fromright { from { transform:translateX(40px) rotateY(-35deg); opacity:.2; } } @keyframes fromleft { from { transform:translateX(-40px) rotateY(35deg); opacity:.2; } } @keyframes over { from { transform:rotateY(90deg); } }
 @media (max-width: 640px) { .dcard { padding:1rem 1.1rem; min-height:16rem; } .decknav button { flex:1; } .tiles { grid-template-columns:1fr; } }
 @media (prefers-reduced-motion: reduce) { .t-right, .t-left, .t-over, .flip[aria-expanded="true"] { animation:none; } }
+
+/* ---------- judge's table ---------- */
+.statement { font-size:1.2rem; font-weight:600; line-height:1.4; border-left:5px solid #d99a00; padding-left:.8rem; margin:.6rem 0 1rem; }
+.ask { display:flex; align-items:center; justify-content:space-between; gap:.5rem 1rem; padding:.5rem 0; border-top:1px solid var(--line); } .asklabel { font-weight:600; } .stamps { display:flex; gap:.5rem; flex:none; }
+.stamp { --s:var(--good); background:#fff; color:var(--s); border:2px solid var(--s); border-radius:.5rem; font-weight:700; min-width:5rem; min-height:2.75rem; } .smid { --s:var(--warn); } .sno { --s:var(--bad); }
+.stamp[aria-pressed="true"] { background:var(--s); color:#fff; transform:rotate(-4deg); box-shadow:0 0 0 3px #fff, 0 0 0 5px var(--s); animation:stamp .2s ease-out; } @keyframes stamp { from { transform:scale(1.6) rotate(-4deg); opacity:.3; } }
+@media (max-width: 640px) { .ask { flex-direction:column; align-items:stretch; } .stamp { flex:1; min-width:0; } }
+@media (prefers-reduced-motion: reduce) { .stamp[aria-pressed="true"] { animation:none; } }

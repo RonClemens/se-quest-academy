@@ -6,6 +6,20 @@ import { icon } from "./art.js";
 
 const LONG_TABLE = 6;   // a table with more rows than this becomes tiles to turn over
 
+/** Arrow keys and swipes turn the cards. A swipe that scrolls a wide table is left alone. */
+export function turning(root, { next, back }) {
+  root.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); next(); } else if (e.key === "ArrowLeft") { e.preventDefault(); back(); }
+  });
+  let from = null;
+  root.addEventListener("touchstart", e => { const s = e.target.closest(".scroll"); from = e.touches.length === 1 && !(s && s.scrollWidth > s.clientWidth) ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+  root.addEventListener("touchend", e => {
+    if (!from) return; const dx = e.changedTouches[0].clientX - from[0], dy = e.changedTouches[0].clientY - from[1]; from = null;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 2) return;
+    if (dx < 0) next(); else back();
+  }, { passive: true });
+}
+
 export function createDeck(api) {
   const { el, T } = api;
   const places = new Map();   // lesson id -> { i: card, done, ans: [choice or undefined], tiles: open tiles }, for this visit
@@ -84,18 +98,7 @@ export function createDeck(api) {
       mode.textContent = whole ? "See it as cards" : "See it as one page";
       root.classList.toggle("whole", whole);
     }
-    // Arrow keys and swipes turn the cards. A swipe that scrolls a wide table is left alone.
-    root.addEventListener("keydown", e => {
-      if (e.target.closest("input, textarea, select") || whole) return;
-      if (e.key === "ArrowRight" && !next.hidden) { e.preventDefault(); forward(); } else if (e.key === "ArrowLeft" && !back.disabled) { e.preventDefault(); go(place.i - 1); }
-    });
-    let from = null;
-    root.addEventListener("touchstart", e => { const s = e.target.closest(".scroll"); from = e.touches.length === 1 && !(s && s.scrollWidth > s.clientWidth) ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
-    root.addEventListener("touchend", e => {
-      if (!from || whole) return; const dx = e.changedTouches[0].clientX - from[0], dy = e.changedTouches[0].clientY - from[1]; from = null;
-      if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 2) return;
-      if (dx < 0 && !next.hidden) forward(); else if (dx > 0 && !back.disabled) go(place.i - 1);
-    }, { passive: true });
+    turning(root, { next: () => { if (!whole && !next.hidden) forward(); }, back: () => { if (!whole && !back.disabled) go(place.i - 1); } });
     root.append(el("div", { class: "deckhead" }, label, bar), ...faces, el("div", { class: "row decknav" }, back, next, skip));
     draw();
     const src = api.sources(l);

@@ -78,18 +78,20 @@ await page.goto(base + "#/today"); await page.goto(base + "#/item/ssr-intro"); a
 await page.goto(base + "#/item/pdr-every-role"); await page.click(".decknav button:has-text('Next')"); assert.equal(await page.$$eval(`${shown} .flip`, x => x.length), 9);
 assert.equal(await page.isVisible(`${shown} .flip .back`), false); await page.click(`${shown} .flip >> nth=0`); await page.waitForSelector(`${shown} .flip >> nth=0 >> .back`, { state: "visible" }); assert.equal(await page.isVisible(`${shown} .flip >> nth=1 >> .back`), false);
 
-// 4. exercise: all wrong earns no XP but still counts as done, result stays visible
-await page.goto(base + "#/item/rate-a-software-requirement");
-await page.waitForSelector("select");
-const sels = await page.$$("select");
-await expectText("main", /A pump that spins too fast can burst/);
-const keys = rate.items.flatMap(it => rate.criteria.map(c => [it.expert[c.id], c.options]));
-assert.equal(sels.length, keys.length);
-for (const [i, s] of sels.entries()) await s.selectOption(keys[i][1].find(o => o !== keys[i][0]));
-await page.click("text=Score my ratings");
-await expectText("#result", /0 of 24/);
-await expectText("#result", /Better: .*pump speed within 1%/);
-assert.equal(await page.$$eval("#result .card", c => c.length), rate.items.length);
+// 4. judge's table: every question needs a stamp, the card turns over, and all wrong earns no XP but still counts as done
+const judge = async (x, pick) => {
+  await page.goto(base + "#/item/" + x.id); await page.click("text=Take your seat");
+  for (const [n, it] of x.items.entries()) {
+    await expectText(shown, new RegExp(`Statement ${n + 1} of ${x.items.length}`));
+    for (const [k, c] of x.criteria.entries()) await page.click(`${shown} .ask >> nth=${k} >> .stamp:text-is("${pick(it, c)}")`);
+    await page.click(".decknav button:has-text('Turn it over')"); await expectText(`${shown} .verdict`, /match/); await page.click(n === x.items.length - 1 ? "text=See my score" : "text=Next statement");
+  }
+};
+await page.goto(base + "#/item/rate-a-software-requirement"); await expectText("main", /A pump that spins too fast can burst/);
+await page.click("text=Take your seat"); assert.equal(await page.isDisabled("text=4 more to stamp"), true); await page.click(`${shown} .stamp >> nth=0`); await expectText(".decknav", /3 more to stamp/); await page.click(`${shown} .stamp >> nth=1`); await expectText(".decknav", /3 more to stamp/);
+await page.click(".decknav button:has-text('Back')");
+await judge(rate, (it, c) => c.options.find(o => o !== it.expert[c.id]));
+await expectText("#result", /Judge in training.*0 of 24/s); assert.match(await page.textContent(".deck"), /Better: .*pump speed within 1%/);
 // 5. boss battle: a wrong card costs a heart and a quarter of the prize, then both rounds are won
 const boss = id => JSON.parse(readFileSync(`content/exercises/${id}.json`, "utf8"));
 const card = async t => page.locator(".choice", { hasText: t }).click();
@@ -137,14 +139,13 @@ for (const id of track.tiers.flatMap(t => t.steps)) {
   if (await page.$("main .tag.done")) continue;
   if (id.startsWith("ko-")) await fight(id);
   else if (id.startsWith("rate-")) {
-    const x = JSON.parse(readFileSync(`content/exercises/${id}.json`, "utf8")), want = x.items.flatMap(it => x.criteria.map(c => it.expert[c.id]));
-    for (const [i, s] of (await page.$$("select")).entries()) await s.selectOption(want[i]);
-    await page.click("text=Score my ratings"); await expectText("#result", new RegExp(`${want.length} of ${want.length}`));
+    const x = JSON.parse(readFileSync(`content/exercises/${id}.json`, "utf8")), n = x.items.length * x.criteria.length;
+    await judge(x, (it, c) => it.expert[c.id]); await expectText("#result", new RegExp(`Head judge.*${n} of ${n}`, "s"));
   }
   else if (/^(ssr|pdr|cdr|trr|svr)-/.test(id)) { await answer(JSON.parse(readFileSync(`content/lessons/${id}.json`, "utf8"))); await expectText("#result", /Passed/); }
   else {   // a quest: its pages tick themselves; the rest are ticked by hand
     for (const s of JSON.parse(readFileSync(`content/quests/${id}.json`, "utf8")).steps.filter(s => s.ref && /^ko-/.test(s.ref))) { await fight(s.ref); }
-    for (const s of JSON.parse(readFileSync(`content/quests/${id}.json`, "utf8")).steps.filter(s => s.ref && /^rate-|^requirements-|^interface-/.test(s.ref))) { await page.goto(base + "#/item/" + s.ref); if (await page.$("main .tag.done")) continue; if (await page.$("text=I've got it")) await page.click("text=I've got it"); else await page.click("text=Score my ratings"); }
+    for (const s of JSON.parse(readFileSync(`content/quests/${id}.json`, "utf8")).steps.filter(s => s.ref && /^rate-|^requirements-|^interface-/.test(s.ref))) { await page.goto(base + "#/item/" + s.ref); if (await page.$("main .tag.done")) continue; if (await page.$("text=I've got it")) await page.click("text=I've got it"); else await judge(JSON.parse(readFileSync(`content/exercises/${s.ref}.json`, "utf8")), (it, c) => it.expert[c.id]); }
     await page.goto(base + "#/item/" + id); await page.waitForSelector(".qsteps"); while (await page.$('.qsteps button:has-text("I did it")')) await page.click('.qsteps button:has-text("I did it")');
     await page.click(".chest button"); await expectText(".popcard", /Quest complete/);
   }

@@ -1,7 +1,7 @@
 // Writes content/lessons/<event>-every-role.json: what each of the nine lifecycle-series roles makes, and needs from
 // others, at one review. The table is worked out by the SE Workbench's lifecycle engine from the vendored series and
 // CDRL path model (data-schema/vendored/se-workbench), the same source ipb_viz and SETR_Trng use, so the "every role"
-// view agrees across the apps. PKM role ids come from data-schema/crosswalk/lifecycle-series.json.
+// view agrees across the apps. The match to PKM roles stays in data-schema/crosswalk/lifecycle-series.json; learners do not see it.
 // Never edit the output by hand: re-run this.
 //   node tools/role-lessons.mjs            write the lessons
 //   node tools/role-lessons.mjs --check    exit 1 if a written lesson is out of date
@@ -41,24 +41,22 @@ const LESSONS = {
 };
 const GROUP = { SSR: "SSR", PDR: "PDR", CDR: "CDR", TRR: "TRR", SVR_FCA: "SVR" };
 const EV = Object.fromEntries(X.gates.map((g) => [g.gate, g.setrEvents[0]]));
-const roleOf = Object.fromEntries(X.personas.map((p) => [p.persona, p.roles.map((r) => X.pkmRoles[r]).join(", ") || "None yet"]));
 const cell = (xs) => xs.length ? xs.map((x) => (x.state ? `${x.title} (${x.state.toLowerCase()})` : x.title)).join("; ") : "Nothing due";
 const plain = (s) => s.replace(/\s+/g, " ").replace(/\|/g, "/").trim();
 
 function lesson(gateId) {
   const g = S.gates.find((x) => x.id === gateId), cfg = LESSONS[gateId], ev = EV[gateId];
-  const rows = S.personas.map((p) => { const v = L.personaAtGate(M, S, gateId, p.id); return `| ${plain(p.title)} | ${roleOf[p.id]} | ${plain(cell(v.makes))} | ${plain(cell(v.needs))} |`; });
+  const rows = S.personas.map((p) => { const v = L.personaAtGate(M, S, gateId, p.id); return `| ${plain(p.title)} | ${plain(cell(v.makes))} | ${plain(cell(v.needs))} |`; });
   const gaps = L.gaps(M, S).filter((x) => x.gate === gateId).map((x) => S.personas.find((p) => p.id === x.persona).title.toLowerCase());
   const body = [
     `A review is not one team's event. This table shows what each of the nine roles in the lifecycle series makes at this review, and what it needs from the others. It is worked out from the same model the SE Workbench and the other training apps use, so they all show the same thing.`,
     `> note: The question this review answers: ${g.question}`,
     `## Who makes what`,
-    [`| Role | PKM role | Makes | Needs from others |`, ...rows].join("\n"),
+    [`| Role | Makes | Needs from others |`, ...rows].join("\n"),
     `The words in brackets say how far along each document is: draft, final or update. A document with no word after it is needed later, or has no set stages.`,
     gaps.length ? `> warn: In the model, ${gaps.join(" and ")} ${gaps.length > 1 ? "have" : "has"} nothing due at this review. That does not mean they can skip it. Check what they need, and invite them.` : null,
     `## How to use it`,
     `1. Before the review, each lead reads their "Needs" column and checks every item is ready.\n2. A mismatch between what one role makes and what another needs is a finding.\n3. Swap roles for an exercise: let someone from another team rate your work.`,
-    `> note: "None yet" in the PKM role column means the shared role list has no default role for that job. Your program may name one.`,
   ].filter(Boolean).join("\n\n");
   return {
     kind: "lesson", id: `${ev.replace(/^setr-/, "")}-every-role`, title: cfg.title, group: GROUP[gateId], order: cfg.order, minutes: 6,

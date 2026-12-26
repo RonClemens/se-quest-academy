@@ -7,7 +7,7 @@ const KIND = {
   lesson: { name: "Lesson", say: "Turn over a few short cards. Then pass the quiz.", go: "Open the deck" },
   quest: { name: "Quest", say: "A few steps with a prize at the end.", go: "Start the quest" },
   boss: { name: "Boss battle", say: "Something is wrong at this review. Find it, then fix it.", go: "Fight the boss" },
-  rate: { name: "Judge's table", say: "Rate each statement. Then see what the expert said.", go: "Take a seat" },
+  rate: { name: "Judge's table", say: "Stamp each statement. Then turn it over to see what the expert said.", go: "Take a seat" },
   concept: { name: "Idea card", say: "One idea in a few words.", go: "Read the card" }
 };
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
