@@ -88,7 +88,7 @@ const runs = {
   },
   async panel() {
     const t = await start("panel", "#/item/pdr-intro"); await t.on("Lesson cards"); await t.pick("All features"); await t.p.click('.rv-list button:has-text("This panel")'); await t.on(); await t.locked("move"); await t.pick("Pop out"); await t.open("move"); await t.pick("Dock"); await t.first("save", /Open Content/);
-    await t.go("#/item/pdr-interface-design"); await t.on(); await t.pick("Content"); await t.pick("Pick text to change"); await t.p.click("#view h2"); await t.p.fill("#rv-proposed", "New"); await t.p.click(".rv-save"); await t.p.click('.rv-tabs button:has-text("Features")'); await t.on(); await t.open("pick"); await t.open("save");
+    await t.go("#/item/pdr-interface-design"); await t.on(); await t.pick("Content"); await t.pick("Pick text to change"); await t.p.click("#view h2"); await t.p.fill("#rv-proposed", "New"); await t.p.click(".rv-save"); await t.p.click('.rv-tabs button:has-text("Features")'); await t.on(); await t.open("pick"); await t.open("save"); await t.locked("shot");
   },
   // On a phone: the bar opens on the step for this page, follows a tap, and takes you to what comes first
   async phone() {

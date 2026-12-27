@@ -83,6 +83,38 @@ function preview() {
 function changed(c) { if (c === "edits") preview(); if (!draft && !typing()) draw(); }
 const typing = () => panel.contains(document.activeElement) && document.activeElement.tagName === "TEXTAREA";
 
+// ---------- screenshots ----------
+let assets = null, sending = 0;   // the host's picture store, and how many uploads are under way
+const shotUrl = id => "/_blob/" + encodeURIComponent(id);
+if (typeof window.claude?.use === "function") window.claude.use("assets").then(a => { assets = a; if (a && ui.tab === "edits" && !typing()) draw(); }, () => {});
+/** Smaller to send, and without a photo's hidden details such as its place. A picture this browser cannot read goes as it is. */
+async function shrink(file) {
+  try {
+    const img = await createImageBitmap(file), k = Math.min(1, 2400 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    return await new Promise(done => c.toBlob(b => done(b ?? file), "image/jpeg", 0.88));
+  } catch { return file; }
+}
+const dropShot = id => assets?.delete(id).catch(() => {});
+async function addShots(files) {
+  const d = draft, pics = [...files].filter(f => f.type.startsWith("image/")); if (!assets || !d || !pics.length) return;
+  let bad = null; sending += pics.length; setStatus(`Sending ${pics.length} picture${pics.length > 1 ? "s" : ""}…`); draw();
+  for (const f of pics) {
+    try { const a = await assets.upload(await shrink(f)); if (draft === d) { (d.shots ??= []).push(a.id); (d.added ??= []).push(a.id); } else dropShot(a.id); }
+    catch (e) { bad = e?.message ?? "unknown error"; }
+    sending--;
+  }
+  if (draft === d) { setStatus(bad ? `A picture was not added: ${bad}` : "Added. Press Save to keep it.", !!bad); draw(); }
+}
+function zoom(src, alt, back) { const big = el("button", { class: "rv-big", "aria-label": "Close the screenshot", onclick: () => { big.remove(); back?.focus(); } }, el("img", { src, alt })); document.body.append(big); big.focus(); }
+const thumbs = (ids, onRemove) => ids?.length ? el("div", { class: "rv-thumbs" }, ids.map((id, i) => { const alt = `Your screenshot ${i + 1}`; return el("span", {}, el("button", { class: "rv-thumb", "aria-label": `Show ${alt.toLowerCase()} larger`, onclick: e => zoom(shotUrl(id), alt, e.currentTarget) }, el("img", { src: shotUrl(id), alt })), onRemove ? el("button", { class: "secondary rv-drop", "aria-label": `Remove screenshot ${i + 1}`, onclick: () => onRemove(id) }, "Remove") : null); })) : null;
+function shotBox(d) {
+  if (!assets) return store?.local ? el("p", { class: "muted" }, "Pictures cannot be saved here. Add them to your chat with Claude.") : null;
+  const file = el("input", { type: "file", accept: "image/*", multiple: true, hidden: true, id: "rv-file", onchange: e => addShots(e.target.files) });
+  return [thumbs(d.shots, id => { d.shots = d.shots.filter(x => x !== id); (d.dropped ??= []).push(id); draw(); }), file, el("button", { class: "secondary rv-add", disabled: sending > 0, onclick: () => file.click() }, sending ? "Sending…" : d.shots?.length ? "Add more screenshots" : "Add screenshots")];
+}
+addEventListener("paste", e => { if (draft && assets && [...e.clipboardData?.files ?? []].some(f => f.type.startsWith("image/"))) { e.preventDefault(); addShots(e.clipboardData.files); } });
+
 // ---------- app features: learn one, or test it ----------
 const featureOf = id => FEATURES.find(f => f.id === id);
 const nameOf = e => e.feature ? featureOf(e.feature)?.title ?? e.feature : docs.get(e.item)?.title ?? e.item;
@@ -188,7 +220,7 @@ function showMe(f, s) {
 }
 function picture(f) {
   const img = el("img", { class: "rv-shot", src: `review/shots/${f.id}.jpg`, alt: `Screenshot: ${f.title}`, loading: "lazy" });
-  const b = el("button", { class: "rv-shotbtn", "aria-label": "Show the screenshot larger", onclick: () => { const big = el("button", { class: "rv-big", "aria-label": "Close the screenshot", onclick: () => { big.remove(); b.focus(); } }, el("img", { src: img.src, alt: img.alt })); document.body.append(big); big.focus(); } }, img);
+  const b = el("button", { class: "rv-shotbtn", "aria-label": "Show the screenshot larger", onclick: () => zoom(img.src, img.alt, b) }, img);
   img.addEventListener("error", () => b.remove());
   return b;
 }
@@ -219,8 +251,8 @@ function tabFeatures() {
     next ? el("p", {}, el("button", { class: "secondary", onclick: () => openFeature(next.id) }, `Next: ${next.title}`)) : null];
 }
 function openAppNote(f, s) {
-  const old = s && editsOf().find(e => e.feature === f.id && e.step === s.id && e.status !== "applied");
-  draft = old ? { ...old } : { key: null, item: null, feature: f.id, step: s?.id ?? null, path: null, block: null, label: s ? `Problem at step ${f.steps.indexOf(s) + 1}` : "Improvement", question: s ? `${here(s).do} You should see: ${here(s).see}` : null, original: null, proposed: null, note: "" };
+  const old = s && editsOf().find(e => e.feature === f.id && e.step === s.id && !["applied", "declined"].includes(e.status));
+  draft = old ? structuredClone(old) : { key: null, item: null, feature: f.id, step: s?.id ?? null, path: null, block: null, label: s ? `Problem at step ${f.steps.indexOf(s) + 1}` : "Improvement", question: s ? `${here(s).do} You should see: ${here(s).see}` : null, original: null, proposed: null, note: "" };
   ui.tab = "edits"; showPanel(); draw(); panel.querySelector("#rv-note")?.focus();
 }
 
@@ -280,7 +312,7 @@ let draft = null;   // { key, item, path, block, label, original, proposed, note
 function openField(item, f) {
   // Text already changed by an open edit: carry on with that edit
   const mine = editsOf(item).find(e => e.status === "open" && e.path === f.path && (f.block === null || splitBlocks(e.proposed ?? "").includes(f.text) || e.original === f.text));
-  if (mine) draft = { ...mine };
+  if (mine) draft = structuredClone(mine);
   else {
     const at = listFields(baseDoc(item)).filter(x => x.path === f.path), src = at.find(x => x.block === f.block && x.text === f.text) ?? at.find(x => x.text === f.text) ?? f;
     draft = { key: null, item, path: src.path, block: src.block, label: src.label, original: src.text, proposed: src.text, note: "" };
@@ -289,17 +321,19 @@ function openField(item, f) {
 }
 function openComment(item, question = null) {
   const mine = question && editsOf(item).find(e => e.question === question);
-  draft = mine ? { ...mine } : { key: null, item, path: null, block: null, label: question ? "Answer" : "Comment", original: null, proposed: null, note: "", question };
+  draft = mine ? structuredClone(mine) : { key: null, item, path: null, block: null, label: question ? "Answer" : "Comment", original: null, proposed: null, note: "", question };
   ui.tab = "edits"; showPanel(); draw(); panel.querySelector("#rv-note")?.focus();
 }
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 async function saveDraft() {
   const d = draft, same = d.path && d.proposed.trim() === d.original.trim();
-  if ((!d.path || same) && !d.note.trim()) { setStatus("Change the text or write a comment first.", true); return; }
+  if (sending) { setStatus("Wait for the pictures to finish.", true); return; }
+  if ((!d.path || same) && !d.note.trim() && !d.shots?.length) { setStatus("Change the text, write a comment or add a screenshot first.", true); return; }
   if (d.path && d.block === null && !d.proposed.trim()) { setStatus("This text cannot be empty. Write a comment if it should go.", true); return; }
-  const { key, ...v } = d;
+  const { key, added, dropped, ...v } = d;
   const ok = await write("put", "edits", key ?? (d.key = newId()), { ...v, kind: d.feature ? "app" : docs.get(d.item)?.kind ?? null, page: location.hash, screen: `${innerWidth}x${innerHeight}`, status: "open", reply: v.reply ?? null, build: BUILD, at: new Date().toISOString() });
   if (!ok) return;
+  dropped?.forEach(dropShot);   // only now: until the save, the old version still shows them
   setStatus("Saved. Say \"pick up my edits\" to Claude when you are ready."); if (d.feature) backToFeature(d); else ui.tab = "edits";
   draft = null; $view.querySelectorAll(".rv-picked").forEach(x => x.classList.remove("rv-picked")); preview(); draw();
 }
@@ -313,7 +347,8 @@ function form() {
       d.block !== null ? el("p", { class: "muted" }, "Keep marks such as ##, -, |, > good: and **bold**. They set the layout. Empty the box to remove this part.") : null] : null,
     el("label", { class: "block", for: "rv-note" }, d.path ? "Why, or a comment (optional)" : d.feature ? (d.step ? "What happened instead?" : "What should change?") : d.question ? "Your answer" : "Comment"),
     el("textarea", { id: "rv-note", rows: d.path ? 2 : 5, oninput: set("note") }),
-    el("div", { class: "row" }, el("button", { class: "rv-save", onclick: saveDraft }, "Save"), el("button", { class: "secondary", onclick: () => { if (d.feature) { backToFeature(d); setStatus(""); } draft = null; draw(); } }, "Cancel"))];
+    shotBox(d),
+    el("div", { class: "row" }, el("button", { class: "rv-save", onclick: saveDraft }, "Save"), el("button", { class: "secondary", onclick: () => { d.added?.forEach(dropShot); if (d.feature) { backToFeature(d); setStatus(""); } draft = null; draw(); } }, "Cancel"))];
 }
 
 // ---------- tabs ----------
@@ -371,9 +406,9 @@ function tabEdits(id) {
   const row = e => el("div", { class: "rv-edit" },
     el("div", { class: "row" }, e.feature ? el("a", { href: "#", onclick: ev => { ev.preventDefault(); openFeature(e.feature); } }, nameOf(e)) : el("a", { href: docs.has(e.item) ? hrefOf(e.item) : null }, nameOf(e)), el("span", { class: "tag" + (e.status === "applied" ? " done" : e.status === "question" ? " next" : "") }, STATE[e.status] ?? e.status)),
     el("div", { class: "muted" }, e.label), e.question ? el("div", { class: "muted" }, e.question) : null,
-    e.path && e.proposed !== e.original ? el("div", { class: "new" }, e.proposed.trim() ? short(e.proposed, 260) : "Remove this part") : null, e.note ? el("p", {}, e.note) : null,
+    e.path && e.proposed !== e.original ? el("div", { class: "new" }, e.proposed.trim() ? short(e.proposed, 260) : "Remove this part") : null, e.note ? el("p", {}, e.note) : null, thumbs(e.shots),
     e.reply ? el("div", { class: "reply" }, el("strong", {}, "Claude: "), e.reply) : null,
-    e.status === "applied" ? null : el("div", { class: "row" }, el("button", { class: "secondary", onclick: () => { draft = { ...e }; draw(); } }, "Change"), el("button", { class: "secondary", onclick: async ev => { const b = ev.currentTarget; if (b.dataset.sure) { await write("del", "edits", e.key); } else { b.dataset.sure = "1"; b.textContent = "Really delete?"; } } }, "Delete")));
+    e.status === "applied" ? null : el("div", { class: "row" }, el("button", { class: "secondary", onclick: () => { draft = structuredClone(e); draw(); } }, "Change"), el("button", { class: "secondary", onclick: async ev => { const b = ev.currentTarget; if (b.dataset.sure) { if (await write("del", "edits", e.key)) e.shots?.forEach(dropShot); } else { b.dataset.sure = "1"; b.textContent = "Really delete?"; } } }, "Delete")));
   return [
     el("div", { class: "row" }, id ? el("button", { onclick: () => pickMode() }, "Pick text to change") : null, el("button", { class: "secondary", onclick: copyAll }, "Copy all")),
     el("label", { class: "tick" }, el("input", { type: "checkbox", checked: ui.preview, onchange: e => { ui.preview = e.target.checked; keepUi(); preview(); } }), "Show my changes in the page"),

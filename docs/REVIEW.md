@@ -30,20 +30,22 @@ Each step also says where it fits (`review/steps.js` has the rules):
 
 `node tools/build.mjs --review` writes `dist-review/`. Then `node tools/review-shots.mjs` takes the screenshots from the real app. It fails if a step points at something the app no longer has. Only this build has the panel. The normal build and the SCORM packages keep `connect-src 'none'` and contain no panel code. The review build refuses a program overlay, because the copy must hold public text only.
 
-It is published as a private claude.ai artifact that declares the `db` capability. Opened anywhere else, the panel saves in that browser only, and **Copy all** gives the edits as text.
+It is published as a private claude.ai artifact that declares the `db` and `assets` capabilities. **Add screenshots** (or paste) needs `assets`. Opened anywhere else, the panel saves in that browser only, and **Copy all** gives the edits as text.
 
 ## Data
 
-- `edits/<id>`: `item` (course text) or `feature` and `step` (the app), `page`, `screen`, `path`, `block`, `label`, `original`, `proposed`, `note`, `question`, `status`, `reply`, `build`, `at`. `status` is `open`, `applied`, `question` or `declined`.
+- `edits/<id>`: `item` (course text) or `feature` and `step` (the app), `page`, `screen`, `path`, `block`, `label`, `original`, `proposed`, `note`, `question`, `shots` (picture ids), `status`, `reply`, `build`, `at`. `status` is `open`, `applied`, `question` or `declined`.
 - `reviews/<item id>`: `verdict` (`ok`, `changes`), `checks`, `print` (a fingerprint of the text that was tested), `build`, `at`.
 
 - `features/<feature id>`: `steps` (step id to `ok` or `bad`), `print`, `build`, `at`.
+
+Pictures are assets of the artifact, not files in this repo. An edit lists their ids in `shots`. The panel makes them smaller first, which also removes hidden details such as a place. Never commit them: a screenshot can show private things.
 
 Keep these names. Saved reviews must still load after the page is updated.
 
 ## Picking up the edits
 
-1. Read `edits`, `reviews` and `features` from the artifact's database and save the edits to a file outside the repo.
+1. Read `edits`, `reviews` and `features` from the artifact's database and save the edits to a file outside the repo. Look at the pictures in `shots` too (`read_asset`).
 2. `node tools/apply-review.mjs edits.json` shows what each open edit would do. Read every one. `conflict` means the text changed since the reviewer saw it. `generated` means the fix belongs in `tools/role-lessons.mjs` or the Workbench data. `app` is feedback on how the app works: fix the code and add a test. `comment` needs a person or Claude to act on it.
 3. `--write` changes the files. Then handle the comments and answers by hand, and carry a change to other lessons that say the same thing.
 4. `npm run check`, build, smoke test, commit, push. The owner approved pushing each round of their review edits to `main` once the tests pass (2026-12-25). Other work still needs their say-so.

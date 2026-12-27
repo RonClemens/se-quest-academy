@@ -22,7 +22,7 @@ export function applyAll(docs, edits) {
   return edits.filter(e => e.status === "open").sort((a, b) => String(a.at).localeCompare(String(b.at))).map(e => {
     const doc = docs.get(e.item);
     const result = e.feature ? "app" : !doc ? "missing" : !e.path || e.proposed === e.original ? "comment" : isGenerated(doc) ? "generated" : applyEdit(doc, e);
-    return { id: e.id, item: e.item ?? `feature ${e.feature}${e.step ? "/" + e.step : ""}`, label: e.label, note: e.note || null, question: e.question || null, result };
+    return { id: e.id, item: e.item ?? `feature ${e.feature}${e.step ? "/" + e.step : ""}`, label: e.label, note: e.note || null, screenshots: e.shots ?? [], question: e.question || null, result };
   });
 }
 function main() {

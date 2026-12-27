@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 const { chromium } = createRequire("/opt/node22/lib/node_modules/")("playwright");
 const root = new URL("../dist-review", import.meta.url).pathname, types = { html: "text/html", js: "text/javascript", css: "text/css", jpg: "image/jpeg" };
-const srv = http.createServer((q, r) => { const p = q.url === "/" ? "/index.html" : q.url; try { const b = readFileSync(root + p); r.writeHead(200, { "content-type": types[p.split(".").pop()] ?? "text/plain" }); r.end(b); } catch { r.writeHead(404); r.end(); } }).listen(0);
+const srv = http.createServer((q, r) => { const p = q.url === "/" ? "/index.html" : q.url.startsWith("/_blob/") ? "/review/shots/today.jpg" : q.url; try { const b = readFileSync(root + p); r.writeHead(200, { "content-type": types[p.split(".").pop()] ?? "text/plain" }); r.end(b); } catch { r.writeHead(404); r.end(); } }).listen(0);
 const base = `http://127.0.0.1:${srv.address().port}/`, shots = process.argv[2];
 const browser = await chromium.launch(), problems = [];
 // Stand-in for the hosted store: frozen snapshots, a slow first answer, and "outside" writes like Claude's replies.
@@ -16,7 +16,7 @@ const mock = () => {
   window.mock = { cols, fail: false, outside: (c, id, v) => { cols[c][id] = { ...cols[c][id], ...v }; fire(c); } };
   const db = { doc: p => { const [c, id] = p.split("/"); return { set: async v => { if (window.mock.fail) throw { code: "unavailable" }; cols[c][id] = structuredClone(v); fire(c); }, delete: async () => { delete cols[c][id]; fire(c); } }; },
     collection: c => ({ onSnapshot: f => { (subs[c] ??= []).push(f); setTimeout(() => fire(c, true), 20); setTimeout(() => fire(c), 120); } }) };
-  Object.defineProperty(window, "claude", { value: { use: async n => n === "db" ? db : null } });
+  Object.defineProperty(window, "claude", { value: { use: async n => n === "db" ? db : n === "assets" ? { upload: async b => { await new Promise(r => setTimeout(r, 60)); if (window.mock.fail) throw new Error("Too many uploads"); (window.mock.sent ??= []).push({ type: b.type, size: b.size }); return { id: "pic" + window.mock.sent.length }; }, delete: async id => { (window.mock.gone ??= []).push(id); } } : null } });
 };
 async function open(width, height, withDb = true) {
   const p = await browser.newPage({ viewport: { width, height }, hasTouch: width <= 640, isMobile: width <= 640 });
@@ -71,6 +71,16 @@ for (const [sel, path, text] of [["#view td:has-text('How each item is built')",
 }
 // Picking does not press the app's own controls; when off, the quiz works
 assert.equal(await p.$$eval("#view .verdict", x => x.length), 0); await p.click("#view .dcard.quiz:not([hidden]) .choice >> nth=0"); assert.equal(await p.$$eval("#view .verdict", x => x.length), 1);
+// Screenshots: several at once, smaller, with or without a note; a failed one says so; removed and cancelled ones are deleted
+const pic = { name: "a.png", mimeType: "image/png", buffer: Buffer.from((await p.evaluate(() => { const c = document.createElement("canvas"); c.width = 3000; c.height = 1500; c.getContext("2d").fillRect(0, 0, 9, 9); return c.toDataURL("image/png"); })).split(",")[1], "base64") }, shotsOf = async () => Object.values((await cols(p)).edits).find(x => x.feature === "boss")?.shots;
+await tab(p, "Features"); await p.click('.rv button:has-text("All features")'); await p.click('.rv-list button:has-text("Boss battle")'); await tab(p, "Test"); await p.click(".rv-steps li:nth-child(1) .bad"); await p.fill("#rv-note", "");
+await p.setInputFiles("#rv-file", [pic, pic]); assert.equal(await p.isDisabled(".rv-add"), true); await p.waitForFunction(() => document.querySelectorAll(".rv-thumb img").length === 2); await p.waitForFunction(() => [...document.querySelectorAll(".rv-thumb img")].every(i => i.naturalWidth)); assert.equal((await p.evaluate(() => window.mock.sent))[0].type, "image/jpeg");
+if (shots) await p.screenshot({ path: shots + "/rv-shots.png" });
+await p.click(".rv-thumb >> nth=0"); await p.click(".rv-big"); await p.click(".rv-save"); await p.waitForSelector(".rv-save", { state: "detached" }); assert.deepEqual(await shotsOf(), ["pic1", "pic2"]);
+await tab(p, "Feedback"); assert.equal(await p.$$eval(".rv-edit .rv-thumb", x => x.length), 2); await p.click('.rv-edit:has(.rv-thumb) button:has-text("Change")'); await p.click('[aria-label="Remove screenshot 1"]'); await p.setInputFiles("#rv-file", pic); await p.waitForFunction(() => window.mock.sent.length === 3 && document.querySelectorAll(".rv-thumb").length === 2); await p.click('.rv button:has-text("Cancel")'); assert.deepEqual(await shotsOf(), ["pic1", "pic2"]); assert.deepEqual(await p.evaluate(() => window.mock.gone), ["pic3"]);
+await tab(p, "Feedback"); await p.click('.rv-edit:has(.rv-thumb) button:has-text("Change")'); await p.evaluate(() => { window.mock.fail = true; }); await p.fill("#rv-note", "Kept"); await p.setInputFiles("#rv-file", pic); await has(p, ".rv-status", /not added: Too many uploads/); assert.equal(await p.inputValue("#rv-note"), "Kept"); await p.evaluate(() => { window.mock.fail = false; });
+await p.click('[aria-label="Remove screenshot 1"]'); await p.click(".rv-save"); await p.waitForSelector(".rv-save", { state: "detached" }); assert.deepEqual(await shotsOf(), ["pic2"]); assert.deepEqual(await p.evaluate(() => window.mock.gone), ["pic3", "pic1"]);
+await tab(p, "Feedback"); const del = p.locator('.rv-edit:has(.rv-thumb) button').last(); await del.click(); await del.click(); await p.waitForSelector(".rv-edit .rv-thumb", { state: "detached" }); assert.deepEqual(await p.evaluate(() => window.mock.gone), ["pic3", "pic1", "pic2"]); await tab(p, "Content"); await p.goto(base + "#/item/pdr-allocated-baseline");
 // The question for the owner
 await tab(p, "Guide"); await has(p, ".rv-body", /functional baseline is often set around the SFR/); await p.click('.rv button:has-text("Answer")'); await p.fill("#rv-note", "Yes, SFR"); await p.click('.rv button:has-text("Save")');
 await p.waitForSelector("#rv-note", { state: "detached" }); assert.match(Object.values((await cols(p)).edits).find(x => x.note === "Yes, SFR").question, /functional baseline/);
@@ -102,7 +112,7 @@ await m.click('.rv button:has-text("Works")'); await m.waitForSelector('.rv .ok[
 if (await m.$('.rv button:has-text("Take me there")')) { await has(m, ".rv-body", /First: Win round 1/); await m.click('.rv button:has-text("Take me there")'); } else await m.click('.rv button:has-text("Show me")'); await m.waitForSelector("#view .choices.rv-show"); if (shots) await m.screenshot({ path: shots + "/ph-3.png" });
 await m.locator(".choice:not(:disabled)").first().click(); await has(m, ".log", /./);   // the app works above the bar
 await m.click('.rv button:has-text("Problem")'); await m.waitForSelector("#rv-note"); assert.equal((await box()).height, 780); if (shots) await m.screenshot({ path: shots + "/ph-4.png" });
-await m.fill("#rv-note", "Too small"); await m.click('.rv button:has-text("Save")'); await has(m, ".rv-body", /Step 2 of 3/); await slim(300); const mc = await cols(m); assert.deepEqual(mc.features.boss.steps, { story: "ok", fix: "bad" }); assert.equal(Object.values(mc.edits)[0].screen, "375x780");
+await m.fill("#rv-note", "Too small"); await m.setInputFiles("#rv-file", [pic]); await m.waitForFunction(() => document.querySelector(".rv-thumb img")?.naturalWidth); if (shots) await m.screenshot({ path: shots + "/ph-shot.png" }); await m.click('.rv button:has-text("Save")'); await has(m, ".rv-body", /Step 2 of 3/); await slim(300); const mc = await cols(m); assert.deepEqual(mc.features.boss.steps, { story: "ok", fix: "bad" }); assert.equal(Object.values(mc.edits)[0].screen, "375x780");
 await m.click(".rv-up"); await has(m, ".rv-body", /Try each step/); await m.waitForSelector(".rv-shot"); if (shots) await m.screenshot({ path: shots + "/ph-5.png" });
 await m.click(".rv-up"); await has(m, ".rv-body", /Step 2 of 3/);
 await m.tap(".rv-up"); assert.equal((await box()).height, 780); await m.tap(".rv-up"); await slim(300); await m.tap('.rv button:has-text("Hide")'); assert.equal(await m.isVisible(".rv"), false); await m.tap(".rv-open"); await slim(300);
