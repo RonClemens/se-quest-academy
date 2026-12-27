@@ -46,10 +46,15 @@ const runs = {
     await t.p.click(".board .space[data-space='ko-pdr-vague-connection']"); await t.p.click(".popcard a[data-main]"); await t.on(); await t.now("win"); await beat(t.p, "ko-pdr-vague-connection"); await t.p.click(".popcard.win a[data-main]"); await t.on(); await t.open("win");
   },
   async quest() {
-    const t = await start("quest", "#/item/fit-together"); await t.on(); await t.locked("go"); await t.first("back", /Finish one step/); await t.first("chest", /every step/);
+    const t = await start("quest", "#/item/fit-together"); await t.on(); await t.locked("go"); await t.first("back", /Finish a step/); await t.first("chest", /every step/);
     const q = read("quests", "fit-together"); await t.p.click(".qsteps li:nth-child(2) .btn"); await t.on(); await t.open("go"); await t.works("go"); await beat(t.p, "ko-pdr-vague-connection"); await t.p.click(".popcard.win a[data-main]"); await t.on(); await t.now("back"); await t.open("back"); await t.works("back");
     await t.p.evaluate(() => 0); for (const s of q.steps) { await t.go("#/item/" + s.ref); if (s.ref.startsWith("ko-")) { if (!await t.p.$("main .tag.done")) await beat(t.p, s.ref); } else if (await t.p.$("text=I've got it")) await t.p.click("text=I've got it"); else await pass(t.p, s.ref); await t.p.waitForTimeout(60); }
     await t.go("#/item/fit-together"); await t.on(); await t.locked("chest"); await t.p.click("#view .chest button"); await t.open("chest");
+  },
+  // The first steps of this quest have no Go button: the panel must still make sense there
+  async starter() {
+    const t = await start("quest", "#/item/find-your-way"); await t.on(); await t.locked("go"); await t.take("back"); await t.outlined(".qsteps .cur button"); for (let i = 0; i < 2; i++) await t.p.click(".qsteps .cur button"); await t.locked("go");
+    await t.p.click(".qsteps .cur .btn"); await t.p.waitForSelector(".tracker"); await t.on(); await t.now("go"); await t.open("go");
   },
   async lesson() {
     const t = await start("lesson"); await t.go("#/item/pdr-intro"); await t.on(); await t.now("read"); await t.locked("read"); await t.p.click(".decknav button:has-text('Next')"); await t.open("read"); await t.works("read"); await t.p.click(".decknav button:has-text('Back')");
