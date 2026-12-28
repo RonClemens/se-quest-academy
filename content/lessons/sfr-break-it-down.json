@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "sfr-break-it-down",
+  "title": "Break the big job into smaller jobs",
+  "group": "SFR",
+  "order": 4,
+  "minutes": 7,
+  "concepts": [
+    "functional-analysis"
+  ],
+  "body": "\"Test a pump\" is too big for one team. Break it down until each piece can have one owner.\n\n## Start with a verb\n\nName each job with a doing word and a thing.\n\n- Hold the pump\n- Spin the pump\n- Measure the pump\n- Compare the results\n- Stop in an emergency\n\nIf you wrote a noun, such as \"motor\", you have named a part. Ask what the part is **for**.\n\n## Go down one level at a time\n\n| Big job | Smaller jobs |\n| Spin the pump | Start it, hold the speed, slow it down |\n| Measure the pump | Measure speed, measure pressure, measure flow |\n| Protect people | Notice overspeed, cut the power, show a warning |\n\n## When to stop\n\nStop when a job fits one group and you can say how to check it. If you go further, you start to design.\n\n> bad: \"Read the sensor with a 24-bit card every millisecond.\"\n\n> good: \"Measure pressure to within 1% of the true value.\"\n\n## The test for \"enough\"\n\nDo all the small jobs, together, add up to the big one? Walk through a normal day **and** a bad day. If something happens in the story and no job covers it, one is missing.",
+  "guidance": {
+    "topic": "How to describe functions",
+    "options": [
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It says which kind of picture your program uses"
+      },
+      {
+        "name": "NASA Systems Engineering Handbook, SP-2016-6105",
+        "useWhen": "Background help with function flow and N² pictures"
+      },
+      {
+        "name": "SysML activity diagrams",
+        "useWhen": "A program that keeps its functions in a model"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sfr-break-it-down"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which is a good name for a job?",
+        "choices": [
+          "Pressure sensor",
+          "Measure the pressure",
+          "The measurement cabinet"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It has a doing word and a thing."
+      },
+      {
+        "id": "q2",
+        "prompt": "When should you stop breaking a job down?",
+        "choices": [
+          "When it fits one group and can be checked",
+          "When each part has a part number",
+          "When the page is full"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Past that point you are choosing parts."
+      },
+      {
+        "id": "q3",
+        "prompt": "How do you find a missing job?",
+        "choices": [
+          "Count how many jobs each group has",
+          "Ask which group has the most free time",
+          "Walk through the stories of use, good days and bad"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "If something happens in the story and no job covers it, you found a gap."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR lesson 4 and appendix A.1, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, pages 65 to 67 (System Functional Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, pages 132 to 133 (functional architecture)",
+        "quote": false
+      }
+    ]
+  }
+}

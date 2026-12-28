@@ -1,0 +1,46 @@
+{
+  "kind": "concept",
+  "id": "n2-diagram",
+  "title": "See every connection at once",
+  "summary": "A grid with the groups on the diagonal. Read across for what a group gives, and down for what it gets.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-sfr"
+  ],
+  "pkm": [
+    {
+      "entity": "Interface"
+    },
+    {
+      "entity": "LogicalSubsystem"
+    }
+  ],
+  "buildsOn": [
+    "function-flow",
+    "system-boundary"
+  ],
+  "arena": {
+    "app": "se-workbench",
+    "route": "n2",
+    "starterPack": "fully-populated-example",
+    "instruction": "Open the N² Diagram. Pick an empty square and say whether it should be empty."
+  },
+  "glossary": [
+    {
+      "term": "N² diagram",
+      "plain": "A grid that shows every connection between groups."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR lesson 7",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, pages 65 to 67 (System Functional Review)",
+        "quote": false
+      }
+    ]
+  }
+}

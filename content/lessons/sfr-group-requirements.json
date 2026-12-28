@@ -1,0 +1,105 @@
+{
+  "kind": "lesson",
+  "id": "sfr-group-requirements",
+  "title": "Write what each group must do",
+  "group": "SFR",
+  "order": 7,
+  "minutes": 7,
+  "concepts": [
+    "function-allocation",
+    "system-requirements"
+  ],
+  "body": "Once a job has an owner, write it as a requirement for that group. The rules are the same as at the SRR, one level down.\n\n## Four questions\n\n1. **Right owner?** Is this really that group's job?\n2. **Has a parent?** Which system requirement does it help to meet?\n3. **What, not how?** Does it leave the design open?\n4. **Can you check it?** Is there a number, and a way to measure it?\n\n> bad: \"Records shall save data in a brand-name database on a 2 terabyte drive.\"\n\n> good: \"Records shall keep the results of every test for at least five years.\"\n\n## Needed, but with no parent\n\nSometimes a group needs a rule nobody asked for. \"Measurement shall check each sensor before a test starts\" may have no parent. It is still needed. This is a **derived requirement**.\n\nMark it as derived, write the reason, and tell the safety team.\n\n## Clean words, clean trace\n\nIf a design choice slips in, it is hard to trace. The parent says \"hold the speed\". The child says \"use this brand of motor\". The two do not match, because one is a need and the other is an answer.\n\n> note: Watch for materials, brand names, and names of methods. Those are signs that someone has started to design.",
+  "guidance": {
+    "topic": "How to write requirements",
+    "options": [
+      {
+        "name": "ISO/IEC/IEEE 29148, Requirements Engineering",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "MIL-STD-961, Defense and Program-Unique Specifications Format and Content",
+        "useWhen": "A contract that calls for a defense specification format"
+      },
+      {
+        "name": "INCOSE Guide to Writing Requirements",
+        "useWhen": "Background help. A guide, not a requirement"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sfr-group-requirements"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "\"Drive shall use a water-cooled motor.\" What is wrong?",
+        "choices": [
+          "It names a design choice",
+          "It has no number for the water",
+          "Drive is the wrong owner"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Say what the motor must achieve, and leave the choice open."
+      },
+      {
+        "id": "q2",
+        "prompt": "A group needs a rule that no system requirement asks for. What do you do?",
+        "choices": [
+          "Delete it, because it has no parent",
+          "Link it to the nearest parent you can find",
+          "Mark it as derived and write down why"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Derived is fine when the reason is written down."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which is the best requirement for Records?",
+        "choices": [
+          "Records shall be easy to search",
+          "Records shall find any test result within 10 seconds",
+          "Records shall use a fast search tool"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It has a number, and it leaves the design open."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR lessons 1 and 4, and appendix A.1, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, pages 65 to 67 (System Functional Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 113 (tracing both ways, and orphaned requirements)",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81431, System/Subsystem Specification (SSS)",
+        "quote": false
+      }
+    ]
+  }
+}

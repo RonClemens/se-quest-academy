@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "sfr-summary",
+  "title": "Wrap-up, and on to the software and the design",
+  "group": "SFR",
+  "order": 15,
+  "minutes": 4,
+  "concepts": [
+    "sfr-purpose"
+  ],
+  "body": "## Five things to keep\n\n1. **Jobs, not parts.** Name each one with a doing word.\n2. **Every job has an owner.** If it is shared, say who does what.\n3. **A change of owner is a connection.** Put it in the grid.\n4. **Look for what is missing,** most of all on the bad days.\n5. **The functional baseline is approved at the end.** After that, changes are formal.\n\n## What happens next\n\nThe software team takes its jobs to the Software Specification Review (SSR). Then everyone meets at the Preliminary Design Review (PDR) to show **how** each job will be done.\n\n## Which bosses did you meet?\n\n| Common failure | Quick fix |\n| A job nobody owns | Read the owner column, row by row |\n| Two pictures that disagree | Put the flow, the grid and the documents side by side |\n| Design hiding in a requirement | Ask \"why?\" until you reach the job |",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sfr-summary"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What is the best single check of an SFR?",
+        "choices": [
+          "Every system requirement has an owner",
+          "The slides are finished",
+          "Each group has the same number of jobs"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It shows at a glance if a job was forgotten."
+      },
+      {
+        "id": "q2",
+        "prompt": "Where do missing connections hide?",
+        "choices": [
+          "In the diagonal of the grid",
+          "In the empty squares",
+          "In the longest document"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Ask both owners about each empty square."
+      },
+      {
+        "id": "q3",
+        "prompt": "What comes after the SFR?",
+        "choices": [
+          "Building and joining the first unit",
+          "The final tests and the audit",
+          "The software requirements and the early design"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The SSR and the PDR come next."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR lesson 14, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, pages 65 to 67 (System Functional Review)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "kind": "exercise",
+  "id": "ko-sfr-old-leftovers",
+  "title": "Boss: Leftovers from last time",
+  "mode": "knockout",
+  "setrEvent": "setr-sfr",
+  "scenario": "The SRR ended with a finding: is the test time 10 minutes or 20? It is still open. The team has already shared 10 minutes out among the groups. They say they will fix it later if the answer changes.",
+  "failureMode": {
+    "name": "Earlier findings are still open",
+    "whyItFails": "If the answer is 20, every share is wrong, and so is every draft that uses it. The work must be done twice.",
+    "fix": "Settle the test time first and update the system specification. Then share it out, and hold the SFR."
+  },
+  "decoys": [
+    "ko-sfr-yesterdays-plan",
+    "ko-sfr-empty-column"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR failure mode KO-6, new fictional scenario"
+  }
+}

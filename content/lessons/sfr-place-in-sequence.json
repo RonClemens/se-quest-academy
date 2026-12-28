@@ -1,0 +1,84 @@
+{
+  "kind": "lesson",
+  "id": "sfr-place-in-sequence",
+  "title": "Where the SFR fits",
+  "group": "SFR",
+  "order": 2,
+  "minutes": 5,
+  "concepts": [
+    "sfr-purpose",
+    "setr-sequence"
+  ],
+  "body": "The SFR sits between knowing what you want and deciding how to build it.\n\n| Review | Main question | What it leaves behind |\n| SRR | What must the system do? | An approved system specification |\n| SFR | Who does each job? | The functional baseline, with an owner for each job |\n| SSR | What must the software do? | Software requirements, traced to the jobs |\n| PDR | How will we build it? | An early design and the allocated baseline |\n\n## Why you cannot skip it\n\nGo straight from the SRR to the PDR and the designers must guess who does what. Two teams may do the same job. Worse, a job may belong to nobody.\n\n> warn: A forgotten job stays hidden for a long time. It usually shows up when the parts are first joined together.\n\n## Do not start with old problems\n\nEvery action from the SRR must be closed before the SFR starts. If the test time is still being argued about, you cannot share it out.\n\n> bad: \"We'll close the SRR findings during the SFR.\"\n\n> good: \"The last SRR finding closed on Monday. The specification shows the new number.\"",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sfr-place-in-sequence"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does the SFR add to the SRR results?",
+        "choices": [
+          "An owner for each job",
+          "A drawing for each part",
+          "A price for each part"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The SRR says what the system must do. The SFR says who does it."
+      },
+      {
+        "id": "q2",
+        "prompt": "An SRR finding about test time is still open. Can the SFR start?",
+        "choices": [
+          "Yes, if the finding is on a list",
+          "Yes, it can be closed at the PDR",
+          "No. Close it first"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Sharing out a number that may change means doing the work twice."
+      },
+      {
+        "id": "q3",
+        "prompt": "What often happens when a program skips this step?",
+        "choices": [
+          "The design is finished sooner",
+          "A job is left with no owner",
+          "The tests become easier to run"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Nobody notices until the parts are joined."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR lesson 2, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, pages 65 to 67 (System Functional Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, page 66 (earlier reviews closed first)",
+        "quote": false
+      }
+    ]
+  }
+}

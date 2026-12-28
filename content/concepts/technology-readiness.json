@@ -6,6 +6,7 @@
   "area": "data-process-risk",
   "setrEvents": [
     "setr-srr",
+    "setr-sfr",
     "setr-pdr"
   ],
   "pkm": [

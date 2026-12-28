@@ -1,0 +1,40 @@
+{
+  "kind": "concept",
+  "id": "sfr-purpose",
+  "title": "What the SFR is for",
+  "summary": "The SFR checks that every job the system must do has an owner, before anyone designs the parts.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-sfr"
+  ],
+  "pkm": [
+    {
+      "entity": "Milestone"
+    }
+  ],
+  "buildsOn": [
+    "functional-baseline"
+  ],
+  "glossary": [
+    {
+      "term": "Function",
+      "plain": "A job the system does. It starts with a doing word."
+    },
+    {
+      "term": "Functional architecture",
+      "plain": "The jobs, how they connect, and who owns each one."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR lesson 1",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, pages 65 to 67 (System Functional Review)",
+        "quote": false
+      }
+    ]
+  }
+}

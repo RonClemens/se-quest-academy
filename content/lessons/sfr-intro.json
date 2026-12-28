@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "sfr-intro",
+  "title": "What the SFR is for",
+  "group": "SFR",
+  "order": 1,
+  "minutes": 6,
+  "concepts": [
+    "sfr-purpose"
+  ],
+  "body": "The System Functional Review (SFR) asks: **does every job the system must do have an owner?**\n\nAt the SRR the system was a closed box. Now you open it. Inside you find **functions**: the jobs the system does. You do not find parts yet.\n\n## Jobs, not hardware\n\nThink of a kitchen. \"Keep the food cold\" is a job. \"A white fridge with two doors\" is a choice. The SFR settles the jobs. The choices come at the Preliminary Design Review (PDR).\n\n> bad: \"The Drive group shall use a 30 kilowatt motor.\"\n\n> good: \"The Drive group shall bring the pump to test speed within 20 seconds.\"\n\n## The example\n\nThe **Pump Test Stand** spins a repaired pump, measures it, and says pass or fail. In this course its jobs are shared among seven groups.\n\n| Group | Its main job |\n| Pump Mount | Hold the pump and connect it |\n| Drive | Spin the pump at the speed asked for |\n| Measurement | Measure speed, pressure and flow |\n| Test Control | Run the test steps and talk to the operator |\n| Fault Finding | Work out what is wrong with a bad pump |\n| Safety Stop | Stop the pump if it spins too fast |\n| Records | Keep the results |\n\n> note: A group is a home for jobs. It is not a box on the floor. The real hardware and software are chosen later.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sfr-intro"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does the SFR ask?",
+        "choices": [
+          "Is the hardware ready to build?",
+          "Does every job have an owner?",
+          "Did the system pass its tests?"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Each function needs a home before design starts."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which one is a function?",
+        "choices": [
+          "Keep the pump at the speed asked for",
+          "A 30 kilowatt electric motor",
+          "A steel frame with four bolts"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It says what must happen. The other two are design choices."
+      },
+      {
+        "id": "q3",
+        "prompt": "Can a system pass the SFR with no design picked?",
+        "choices": [
+          "No, the board must see drawings first",
+          "No, the motor has to be chosen by then",
+          "Yes. The jobs are settled, not the parts"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The design is judged at the PDR."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR lesson 1, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, pages 65 to 67 (System Functional Review)",
+        "quote": false
+      }
+    ]
+  }
+}

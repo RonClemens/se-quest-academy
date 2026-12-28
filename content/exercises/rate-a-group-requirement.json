@@ -1,0 +1,168 @@
+{
+  "kind": "exercise",
+  "id": "rate-a-group-requirement",
+  "title": "Rate this group requirement",
+  "mode": "rate-items",
+  "setrEvent": "setr-sfr",
+  "scenario": "These lines come from the groups' first drafts. The words in brackets name the system requirement each one helps to meet. Rate each one on four questions.",
+  "criteria": [
+    {
+      "id": "owner",
+      "label": "Right owner",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "parent",
+      "label": "Has a parent",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "what",
+      "label": "Says what, not how",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Can be checked",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "name-the-fault",
+      "text": "Fault Finding shall name the correct faulty part in at least 95% of the faults in Table 3. (Parent: the stand shall name the faulty part of a bad pump)",
+      "expert": {
+        "owner": "Yes",
+        "parent": "Yes",
+        "what": "Yes",
+        "check": "Yes"
+      },
+      "rationale": "A strong requirement. The result is clear, and the method is open.",
+      "why": {
+        "owner": "Finding faults is this group's job.",
+        "parent": "The parent asks for the same thing for the whole system.",
+        "what": "It does not say how to work it out.",
+        "check": "You can try each fault in the table and count."
+      }
+    },
+    {
+      "id": "brand-name",
+      "text": "Records shall store results in a brand-name database on a 2 terabyte drive. (Parent: the stand shall keep test results for five years)",
+      "expert": {
+        "owner": "Yes",
+        "parent": "Partial",
+        "what": "No",
+        "check": "Yes"
+      },
+      "rationale": "It is easy to check, but it is a design choice.",
+      "why": {
+        "owner": "Keeping results is this group's job.",
+        "parent": "The five years has a parent. The database and the drive do not.",
+        "what": "It names the product and the size of the drive.",
+        "check": "You can look and see. That does not make it a good requirement."
+      },
+      "rewrite": "Records shall keep the results of every test for at least five years. (Parent: the stand shall keep test results for five years)"
+    },
+    {
+      "id": "process-data",
+      "text": "Measurement shall process test data. (Parent: the stand shall measure speed, pressure and flow)",
+      "expert": {
+        "owner": "Yes",
+        "parent": "Yes",
+        "what": "Partial",
+        "check": "No"
+      },
+      "rationale": "The right idea, with nearly everything left out.",
+      "why": {
+        "owner": "Test data is this group's job.",
+        "parent": "It points to a system requirement that fits.",
+        "what": "It names no parts, but it hardly says what is wanted.",
+        "check": "Which data? How well? Nobody can write a test for this."
+      },
+      "rewrite": "Measurement shall measure pump pressure to within 1% of the true value, 100 times a second. (Parent: the stand shall measure speed, pressure and flow)"
+    },
+    {
+      "id": "wrong-home",
+      "text": "Records shall cut the power within 0.5 seconds when the pump spins too fast. (Parent: the stand shall stop a pump that spins too fast)",
+      "expert": {
+        "owner": "No",
+        "parent": "Yes",
+        "what": "Yes",
+        "check": "Yes"
+      },
+      "rationale": "A good requirement in the wrong home. The words are fine. The owner is not.",
+      "why": {
+        "owner": "Records keeps results. Stopping the pump belongs to Safety Stop.",
+        "parent": "It points straight to the overspeed requirement.",
+        "what": "It does not say what cuts the power.",
+        "check": "You can cause an overspeed and time it."
+      },
+      "rewrite": "Safety Stop shall cut the power within 0.5 seconds when the pump spins too fast. (Parent: the stand shall stop a pump that spins too fast)"
+    },
+    {
+      "id": "orphan-ramp",
+      "text": "Drive shall change speed by no more than 50 turns a minute each second. (Parent: none written)",
+      "expert": {
+        "owner": "Yes",
+        "parent": "No",
+        "what": "Yes",
+        "check": "Yes"
+      },
+      "rationale": "Clear and easy to check, but nobody knows why it is there.",
+      "why": {
+        "owner": "Changing speed is this group's job.",
+        "parent": "No parent, and no reason. It is an orphan.",
+        "what": "It leaves the motor and the method open.",
+        "check": "You can record the speed and measure how fast it changes."
+      },
+      "rewrite": "Keep the words, and add the reason: derived requirement. Faster changes can damage the pump seals. The safety team has been told."
+    },
+    {
+      "id": "two-in-one",
+      "text": "Pump Mount shall hold the pumps in Table 1 and shall seal the pipes with no leaks. (Parent: the stand shall accept the pumps in Table 1)",
+      "expert": {
+        "owner": "Yes",
+        "parent": "Partial",
+        "what": "Yes",
+        "check": "Partial"
+      },
+      "rationale": "Two requirements in one. One half is strong. The other half needs work.",
+      "why": {
+        "owner": "Holding and connecting the pump is this group's job.",
+        "parent": "Holding the pump has a parent here. The leaks need one of their own.",
+        "what": "It does not say how to hold or seal.",
+        "check": "You can check the first half. \"No leaks\" needs a limit and a pressure."
+      },
+      "rewrite": "Write two requirements. Pump Mount shall hold each pump in Table 1. Pump Mount shall leak no more than one drop a minute at full test pressure. Give the second one its own parent."
+    }
+  ],
+  "xp": 60,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR quiz (six requirements, four criteria), rewritten with fictional requirements",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, pages 65 to 67 (System Functional Review)",
+        "quote": false
+      }
+    ]
+  }
+}

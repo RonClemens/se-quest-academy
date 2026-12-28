@@ -1,0 +1,89 @@
+{
+  "kind": "track",
+  "id": "system-functional-review",
+  "title": "System functions to SFR",
+  "audience": "Anyone who shares out work between teams, or connects one team's work to another's.",
+  "role": "role-lse",
+  "tiers": [
+    {
+      "name": "Base: know the review",
+      "steps": [
+        "sfr-intro",
+        "sfr-place-in-sequence",
+        "sfr-entry-criteria",
+        "sfr-every-role"
+      ]
+    },
+    {
+      "name": "Tier 1: find the jobs",
+      "steps": [
+        "sfr-break-it-down",
+        "sfr-function-flow",
+        "follow-the-flow"
+      ]
+    },
+    {
+      "name": "Tier 2: give each job a home",
+      "steps": [
+        "sfr-find-an-owner",
+        "sfr-group-requirements",
+        "rate-a-group-requirement",
+        "everybody-has-a-job",
+        "sfr-traceability"
+      ]
+    },
+    {
+      "name": "Tier 3: connect and prove",
+      "steps": [
+        "sfr-n2",
+        "check-the-empty-squares",
+        "sfr-plan-the-proof",
+        "sfr-documents",
+        "sfr-baseline",
+        "sfr-to-pdr"
+      ]
+    },
+    {
+      "name": "Tier 4: face the bosses",
+      "steps": [
+        "ko-sfr-nobodys-job",
+        "ko-sfr-missing-parent",
+        "ko-sfr-two-stories",
+        "ko-sfr-empty-column",
+        "ko-sfr-sunny-day",
+        "ko-sfr-old-leftovers",
+        "ko-sfr-answer-in-the-question",
+        "ko-sfr-mismatched-maps",
+        "ko-sfr-yesterdays-plan",
+        "ko-sfr-no-way-to-check"
+      ]
+    },
+    {
+      "name": "Tier 5: finish the review",
+      "steps": [
+        "sfr-exit",
+        "sfr-summary"
+      ]
+    }
+  ],
+  "capstone": {
+    "title": "Run an SFR from start to finish",
+    "brief": "Use the demo data in the Workbench and act as the review lead.\n\n1. Pick one story of use. Write its jobs in order, with an owner for each.\n2. Draw one bad day the same way.\n3. Mark each place where the owner changes. Find those connections in the N² Diagram.\n4. Pick five system requirements. Find the owner of each one.\n5. Find one job with no owner, or one requirement with no parent.\n6. Write three findings, each with an owner and a date.\n7. Say if the functional baseline can be approved, and why.\n\nTalk your answers through with a mentor or a teammate.",
+    "arena": {
+      "app": "se-workbench",
+      "route": "n2",
+      "starterPack": "fully-populated-example",
+      "instruction": "Load the example data, then start at the N² Diagram."
+    }
+  },
+  "report": {
+    "codeEnabled": true,
+    "passMark": 0.8
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, built from the SETR_Trng/SFR lesson order"
+  }
+}

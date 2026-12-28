@@ -1,0 +1,34 @@
+{
+  "kind": "quest",
+  "id": "follow-the-flow",
+  "title": "Follow the flow",
+  "starter": false,
+  "region": "setr-sfr",
+  "why": "Draw what happens, step by step. The gaps show themselves.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn to draw the jobs in order.",
+      "ref": "sfr-function-flow"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the sunny day drawing.",
+      "ref": "ko-sfr-sunny-day"
+    },
+    {
+      "type": "reflect",
+      "text": "Draw one bad day on your own project. Which job was missing?"
+    }
+  ],
+  "opensUp": [
+    "sfr-n2"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "sfr-traceability",
+  "title": "Fill in the owner column",
+  "group": "SFR",
+  "order": 10,
+  "minutes": 6,
+  "concepts": [
+    "requirements-traceability"
+  ],
+  "body": "The traceability matrix gets a new column at the SFR: **owner**. It is the quickest way to see if the work is done.\n\n## What it looks like\n\n| System requirement | Owner | Group requirement | Check by |\n| Hold speed within 2% | Drive, Measurement | DRV-1, MEA-4 | Test |\n| Name the faulty part | Fault Finding | FLT-2 | Test |\n| Stop within 0.5 seconds of overspeed | Safety Stop | STP-1 | Test |\n| Work from 5 to 40 degrees Celsius | TBD | None | TBD |\n\nThe last row is a finding. Heat affects several groups, so everyone thought someone else had it.\n\n## Read it both ways\n\n- **Down:** does every system requirement reach a group? If not, a job was forgotten.\n- **Up:** does every group requirement have a parent, or a written reason? If not, it is an **orphan**.\n\n> bad: \"The table is 97% full, so we are ready.\"\n\n> good: \"Two rows are empty. Both are about heat. Here is who will fix them, and by when.\"\n\n> note: A percentage hides which rows are missing. One empty row about safety matters more than ten about labels.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sfr-traceability"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What column does the SFR add to the matrix?",
+        "choices": [
+          "Owner",
+          "Price",
+          "Test result"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It shows which group must meet each requirement."
+      },
+      {
+        "id": "q2",
+        "prompt": "A group requirement has no parent and no written reason. What is it?",
+        "choices": [
+          "A derived requirement",
+          "An orphan",
+          "A system requirement"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Give it a parent, write down the reason, or remove it."
+      },
+      {
+        "id": "q3",
+        "prompt": "The matrix is 97% full. What should you ask?",
+        "choices": [
+          "Can we round it up to 100%?",
+          "Who filled in the most rows?",
+          "Which rows are empty, and do they matter?"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The number does not tell you what is missing."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR lesson 9, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, pages 65 to 67 (System Functional Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 113 (tracing both ways, and orphaned requirements)",
+        "quote": false
+      }
+    ]
+  }
+}

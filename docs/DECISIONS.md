@@ -44,6 +44,19 @@ Page numbers are the ones printed on the page. Every source marked *opened* was 
 | 11 | Critical findings are fixed **before** the review closes | Course | [SEG] 5.2, p. 58: criteria met and **all** action items closed before a review counts as complete | Direct. The guidebook is stricter than the course, and the lesson says so |
 | 12 | Hard stops at the CDR: PDR findings closed, detailed design complete, interfaces complete | Course | [SEG] 5.7, CDR table: p. 79 (all PDR actions closed), p. 78 (detailed design and interface descriptions complete). P. 77 gives a rule of thumb of 75 to 90 percent of drawings, and 100 percent for critical safety items | Direct |
 
+## At the SFR
+
+| # | Decision | Decided by | Reference | Support |
+|---|---|---|---|---|
+| 18 | Every system requirement has an owner by the end | Course | [SEG] Table 5-3, p. 67: the baseline is set by mapping system requirements to lower-level elements | Direct |
+| 19 | The jobs and their owners are part of the functional baseline | Course | [SEG] p. 132: the functional architecture is part of the functional baseline. P. 133: functions and subfunctions are allocated | Direct |
+| 20 | Every requirement has a way to check it | Course | [SEG] 5.5, p. 66: verification methods are identified for all requirements | Direct |
+| 21 | SRR actions are closed before the SFR starts | Course | [SEG] 5.5, p. 66: earlier reviews complete and their action items closed | Direct |
+| 22 | Interface requirements are approved by the end | Course, from the Workbench | [SEG] 5.5, p. 65: the functional baseline describes interface characteristics | Partial. The guidebook does not name the document |
+| 23 | Groups' own requirements can change without a formal change until the PDR | Course | [SEG] 5.6, p. 69: formal control of the allocated baseline starts at the PDR | Direct |
+| 24 | No technology level is named | Course | [SEG] Table 5-3, p. 67 names none | Direct |
+| 25 | Orphans: a group requirement needs a parent or a written reason | Course | [SEG] p. 113: tracing both ways keeps lower-level requirements from being orphaned | Direct |
+
 ## Changes, safety, measurement and audits
 
 | # | Decision | Decided by | Reference | Support |

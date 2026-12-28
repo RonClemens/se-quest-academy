@@ -1,0 +1,24 @@
+{
+  "kind": "exercise",
+  "id": "ko-sfr-sunny-day",
+  "title": "Boss: The sunny day drawing",
+  "mode": "knockout",
+  "setrEvent": "setr-sfr",
+  "scenario": "The team shows a lovely drawing of a normal test, from start to finish. A reviewer asks what happens when the pump spins too fast. There is no drawing for that. The lead says Safety Stop will work it out.",
+  "failureMode": {
+    "name": "Jobs for a bad day were never drawn",
+    "whyItFails": "Nobody can show the list of jobs is complete. The jobs for an emergency may be missing, and those are the ones that protect people.",
+    "fix": "Draw the flow for each bad day too: a failed pump, an overspeed, a power cut. Then check every job has an owner."
+  },
+  "decoys": [
+    "ko-sfr-nobodys-job",
+    "ko-sfr-two-stories"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR failure mode KO-5, new fictional scenario"
+  }
+}

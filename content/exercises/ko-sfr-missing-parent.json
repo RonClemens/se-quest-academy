@@ -1,0 +1,24 @@
+{
+  "kind": "exercise",
+  "id": "ko-sfr-missing-parent",
+  "title": "Boss: The rule from nowhere",
+  "mode": "knockout",
+  "setrEvent": "setr-sfr",
+  "scenario": "The Drive draft says the speed shall change by no more than 50 turns a minute each second. Nobody knows where it came from. Last week the system speed limit was changed, and nobody thought to tell the Drive group.",
+  "failureMode": {
+    "name": "A requirement with no parent",
+    "whyItFails": "The matrix shows no link, so a change at the top never reaches this rule. The group keeps building to an old idea.",
+    "fix": "Find the system requirement it helps to meet and link the two. If there is none, write down why it is needed, or remove it."
+  },
+  "decoys": [
+    "ko-sfr-nobodys-job",
+    "ko-sfr-answer-in-the-question"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR failure mode KO-2, new fictional scenario"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "sfr-plan-the-proof",
+  "title": "Plan the proof now",
+  "group": "SFR",
+  "order": 9,
+  "minutes": 6,
+  "concepts": [
+    "requirements-traceability"
+  ],
+  "body": "For every requirement, ask: **how will we show that it works?** Pick the way now, while changing the words is still easy.\n\n## Four ways to check\n\n| Way | What you do | Pump Test Stand example |\n| Test | Measure it and compare with a limit | Hold a speed, and measure the error |\n| Demonstration | Do it and watch | Change a pump in the time allowed |\n| Inspection | Look at it | Check that the warning label is there |\n| Analysis | Work it out | Work out how often the stand will break down |\n\n## If you cannot pick one, fix the words\n\nA requirement with no way to check it usually has a word like \"easy\", \"fast\" or \"reliable\" in it.\n\n> bad: \"Fault Finding shall find faults well. Check by: TBD.\"\n\n> good: \"Fault Finding shall name the right faulty part in at least 95% of the faults in Table 3. Check by: test.\"\n\n## Why now\n\nThe test team must plan rooms, tools and spare pumps. For the good example, they need pumps with every fault in Table 3. That takes time to arrange.\n\nThese choices are used all the way to the end. At the System Verification Review, also called the Functional Configuration Audit (SVR/FCA), each requirement is checked the way you chose here.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sfr-plan-the-proof"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Eight requirements say \"Check by: TBD\". What does it tell you?",
+        "choices": [
+          "The tests will be quick to run",
+          "The test team is behind on its reports",
+          "Those requirements may be too vague to check"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "If nobody can say how to check it, look at the words first."
+      },
+      {
+        "id": "q2",
+        "prompt": "How would you check \"the warning label is there\"?",
+        "choices": [
+          "Analysis",
+          "Inspection",
+          "A test with sensors"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "You look at it."
+      },
+      {
+        "id": "q3",
+        "prompt": "When are the choices you make here used?",
+        "choices": [
+          "At the SVR/FCA, to check each requirement",
+          "Only at the SFR itself",
+          "Never. They are for the record"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The plan you write now is followed at the end."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR lesson 11 (KO-10) and lesson 13, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, page 66 (a way to verify every requirement)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, Table 5-3, page 67",
+        "quote": false
+      }
+    ]
+  }
+}

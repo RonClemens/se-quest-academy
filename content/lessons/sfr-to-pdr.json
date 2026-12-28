@@ -1,0 +1,84 @@
+{
+  "kind": "lesson",
+  "id": "sfr-to-pdr",
+  "title": "From job to design",
+  "group": "SFR",
+  "order": 13,
+  "minutes": 6,
+  "concepts": [
+    "functional-baseline",
+    "function-allocation"
+  ],
+  "body": "The SFR and the PDR are easy to mix up. Follow one job through both.\n\n## One job, two reviews\n\n| | At the SFR | At the PDR |\n| Asks | Whose job is it? | How will they do it? |\n| Overspeed | Safety Stop shall cut the power within 0.5 seconds | A relay, apart from all software, cuts the power |\n| Can you see the design? | No | Yes, in outline |\n| What it locks | The functional baseline | The allocated baseline |\n\nThe 0.5 seconds did not change. The PDR adds **how**. It does not replace **what**.\n\n## What happens in between\n\n1. Close every SFR finding.\n2. Replace each TBD with a real number, and say where it came from.\n3. Compare ways to do each job.\n4. Give each group's jobs to real hardware and software items.\n5. Write the software requirements for the Software Specification Review (SSR).\n\n## Holding both at once\n\nSome small programs combine the two reviews. That can work. The danger is that everyone looks at the design, because it is more fun, and nobody checks the jobs.\n\n> warn: If a design feature exists and no requirement asks for it, someone found a missing job and told nobody. Write the requirement.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sfr-to-pdr"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does the PDR add to an SFR requirement?",
+        "choices": [
+          "A new number in place of the old one",
+          "How the job will be done",
+          "Permission to skip the test"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The need stays the same. The design is the answer to it."
+      },
+      {
+        "id": "q2",
+        "prompt": "You find a design feature that no requirement asks for. What do you do?",
+        "choices": [
+          "Find out why, and write the missing requirement if it is needed",
+          "Remove the feature at once, since nobody asked for it",
+          "Leave it, since the design is ahead of the paperwork"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It may point to a job nobody wrote down."
+      },
+      {
+        "id": "q3",
+        "prompt": "What is the risk of holding the SFR and the PDR together?",
+        "choices": [
+          "The room is too small for all the people who must come",
+          "The documents get longer, and nobody has time to read",
+          "The design gets all the attention, and the jobs are not checked"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Check the jobs first, then look at the design."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR appendix A.2, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, pages 65 to 67 (System Functional Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.6, pages 67 to 69 (Preliminary Design Review)",
+        "quote": false
+      }
+    ]
+  }
+}

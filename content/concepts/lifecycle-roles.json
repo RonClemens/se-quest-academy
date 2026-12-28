@@ -5,6 +5,8 @@
   "summary": "Nine roles take part in every review: what each one makes, and what it needs from the others, comes from one shared model, so the Workbench and the other training apps all show the same thing.",
   "area": "systems-engineering",
   "setrEvents": [
+    "setr-srr",
+    "setr-sfr",
     "setr-ssr",
     "setr-pdr",
     "setr-cdr",

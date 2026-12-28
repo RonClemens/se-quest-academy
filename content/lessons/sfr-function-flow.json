@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "sfr-function-flow",
+  "title": "Draw the jobs in order",
+  "group": "SFR",
+  "order": 5,
+  "minutes": 7,
+  "concepts": [
+    "function-flow"
+  ],
+  "body": "A list of jobs does not show what happens when. A **functional flow block diagram** (FFBD) does. It is a row of boxes with arrows. Each box is a job.\n\n## One test, start to finish\n\n| Step | Job | Owner |\n| 1 | Hold the pump | Pump Mount |\n| 2 | Load the test plan | Test Control |\n| 3 | Spin the pump | Drive |\n| 4 | Measure speed, pressure and flow | Measurement |\n| 5 | Compare with the limits | Test Control |\n| 6 | Save the results | Records |\n\nSteps 3 and 4 happen at the same time. In a drawing they sit side by side.\n\n## Every handover is a connection\n\nLook at where the owner changes. From step 4 to step 5, Measurement hands numbers to Test Control. Something must cross that line, so there is an **interface** there. Write it down.\n\n## Draw the bad days too\n\n> bad: One neat drawing of a perfect test.\n\n> good: A drawing for a normal test, one for a pump that fails, and one for a pump that spins too fast.\n\nThe overspeed drawing is short: notice it, cut the power, warn the operator. It is also the one that keeps people safe.\n\n> note: The drawing shows order, not time. \"Cut the power within 0.5 seconds\" is a requirement. Write it in the specification.",
+  "guidance": {
+    "topic": "How to describe functions",
+    "options": [
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It says which kind of picture your program uses"
+      },
+      {
+        "name": "NASA Systems Engineering Handbook, SP-2016-6105",
+        "useWhen": "Background help with function flow and N² pictures"
+      },
+      {
+        "name": "SysML activity diagrams",
+        "useWhen": "A program that keeps its functions in a model"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sfr-function-flow"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "In a function flow drawing, what does a change of owner tell you?",
+        "choices": [
+          "There is an interface to write down",
+          "One of the owners must be wrong",
+          "The two jobs should be joined"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Something passes from one group to the other."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which drawing do teams forget most often?",
+        "choices": [
+          "The normal test, start to finish",
+          "The bad day",
+          "The list of group names"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Failures and emergencies need jobs too."
+      },
+      {
+        "id": "q3",
+        "prompt": "Where do you write \"within 0.5 seconds\"?",
+        "choices": [
+          "Nowhere until the test",
+          "Beside the arrow, and only there",
+          "In a requirement"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The drawing shows the order. A limit must be a requirement so it can be checked."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR lesson 6, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, pages 65 to 67 (System Functional Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, pages 132 to 133 (functional architecture)",
+        "quote": false
+      }
+    ]
+  }
+}

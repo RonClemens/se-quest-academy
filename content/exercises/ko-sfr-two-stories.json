@@ -1,0 +1,24 @@
+{
+  "kind": "exercise",
+  "id": "ko-sfr-two-stories",
+  "title": "Boss: Two teams, two stories",
+  "mode": "knockout",
+  "setrEvent": "setr-sfr",
+  "scenario": "Measurement plans to send pressure 100 times a second. Fault Finding needs 1,000 readings a second to catch a leaking seal. Both drafts are neat and complete. Nobody has read them side by side.",
+  "failureMode": {
+    "name": "Two sides of a connection that do not match",
+    "whyItFails": "Each group builds what it wrote. When they are joined, Fault Finding misses the leaks, and one side must be rebuilt.",
+    "fix": "Put both owners in one room. Agree on one number, and write it once in the interface requirements."
+  },
+  "decoys": [
+    "ko-sfr-mismatched-maps",
+    "ko-sfr-missing-parent"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR failure mode KO-3, new fictional scenario"
+  }
+}

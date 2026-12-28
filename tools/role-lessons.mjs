@@ -22,6 +22,10 @@ const LESSONS = {
     ["At the SRR, who brings the system specification?", ["The systems engineer", "The sustainment team", "Nobody"], 0, "The systems engineer also brings the first interface requirements and the traceability matrix."],
     ["Why does test and evaluation come to a review about requirements?", ["To run the first tests", "They don't", "To check that every requirement can be tested"], 2, "A requirement nobody can test is cheapest to fix now."],
     ["Sustainment has nothing due at the SRR. What should you do?", ["Leave them out until production", "Invite them, and ask what they need to repair and support the system", "Ask them to write the specification"], 1, "If nobody writes down that the system must be easy to repair, nobody will design it that way."]] },
+  SFR: { title: "Every role at the SFR", order: 16, checks: [
+    ["At the SFR, which of the systems engineer's documents is approved?", ["The system design description", "The interface requirements", "The interface design description"], 1, "The two design descriptions are only first drafts here."],
+    ["Why do mechanical, electrical and software people all come to the SFR?", ["To show the board their finished drawings", "To pick the suppliers for each of the parts", "To agree which jobs are theirs, and how they connect"], 2, "They are the owners. They must agree before they start to design."],
+    ["A role has nothing due at the SFR. What should you do?", ["Ask what jobs it needs the system to do, and invite it", "Leave it out until it has a document due", "Give it a document to write, so it is on the list"], 0, "Support, repair and storage are jobs too. If nobody asks, nobody owns them."]] },
   SSR: { title: "Every role at the SSR", order: 15, checks: [
     ["At the SSR, who needs the software requirements besides the software team?", ["Nobody until the PDR", "Systems, test and safety, among others", "Only the customer"], 1, "Test plans their checks from them, safety checks the safety levels, and systems checks the allocation."],
     ["Where does this table come from?", ["The shared lifecycle series, so other training apps show the same thing", "It was written by hand for this course", "From the contract"], 0, "It is worked out from the same model the Workbench and the other training apps use."],
@@ -43,7 +47,7 @@ const LESSONS = {
     ["Which report becomes final here, with no draft before it?", ["The software test report", "The software design", "The interface specification"], 0, "It reports what happened in testing, so there is nothing to draft ahead of time."],
     ["Sustainment again has nothing due. Where do they belong?", ["Nowhere until the field", "On the audit team, checking that maintenance was shown on real hardware", "Writing the test report"], 1, "Maintainability must be shown, not only predicted. Sustainment should see it done."]] },
 };
-const GROUP = { SRR: "SRR", SSR: "SSR", PDR: "PDR", CDR: "CDR", TRR: "TRR", SVR_FCA: "SVR" };
+const GROUP = { SRR: "SRR", SFR: "SFR", SSR: "SSR", PDR: "PDR", CDR: "CDR", TRR: "TRR", SVR_FCA: "SVR" };
 const EV = Object.fromEntries(X.gates.map((g) => [g.gate, g.setrEvents[0]]));
 // A recorded course decision beats the model: the catalog says how far along those documents are at a review.
 const DECIDED = new Map(read(path.join(ROOT, "reference", "cdrl", "did-catalog.json")).documents.flatMap((d) => (d.decided ?? []).map((x) => [x.event + "/" + d.id, x.state])));

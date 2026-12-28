@@ -1,0 +1,104 @@
+{
+  "kind": "lesson",
+  "id": "sfr-n2",
+  "title": "See every connection at once",
+  "group": "SFR",
+  "order": 8,
+  "minutes": 7,
+  "concepts": [
+    "n2-diagram"
+  ],
+  "body": "An **N² diagram** (say \"N squared\") is a grid that shows every connection between groups. The groups sit on the diagonal. Each other square is a place where one group could give something to another.\n\n## How to read it\n\n- Read **across** a row to see what a group **gives**.\n- Read **down** a column to see what a group **gets**.\n\n| Gives / Gets | Drive | Measurement | Test Control | Safety Stop |\n| Drive | (Drive) | Real speed | Ready signal | Real speed |\n| Measurement | None | (Measurement) | Speed, pressure, flow | None |\n| Test Control | Speed to hold | Start and stop | (Test Control) | Test limits |\n| Safety Stop | Cut power | None | Stop warning | (Safety Stop) |\n\n## An empty square is a claim\n\n\"None\" says: we checked, and nothing crosses here. A blank square does not say that. It may only mean nobody looked.\n\n> warn: Go through the empty squares with both owners in the room. The missing connections are hiding there.\n\n## Match it to the flow\n\nEvery place where the owner changes in your flow drawing needs a filled square. If Measurement hands numbers to Test Control in the drawing, the grid must show it.\n\nThen match the grid to the interface documents. If they disagree, two teams are already building two different things.",
+  "guidance": {
+    "topic": "How to describe functions",
+    "options": [
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It says which kind of picture your program uses"
+      },
+      {
+        "name": "NASA Systems Engineering Handbook, SP-2016-6105",
+        "useWhen": "Background help with function flow and N² pictures"
+      },
+      {
+        "name": "SysML activity diagrams",
+        "useWhen": "A program that keeps its functions in a model"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sfr-n2"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "How do you see what a group gives to others?",
+        "choices": [
+          "Read down its column",
+          "Read across its row",
+          "Look at the diagonal"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Across is what it gives. Down is what it gets."
+      },
+      {
+        "id": "q2",
+        "prompt": "What does \"None\" in a square mean?",
+        "choices": [
+          "Someone checked, and nothing crosses there",
+          "Nobody has looked at it yet",
+          "The two groups do not get along"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "That is different from a blank square."
+      },
+      {
+        "id": "q3",
+        "prompt": "The flow drawing shows a handover, but the grid square is blank. What now?",
+        "choices": [
+          "Trust the grid and erase the arrow",
+          "Leave it for the PDR to sort out",
+          "Ask both owners, then fix the one that is wrong"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The two pictures must tell the same story."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR lesson 7, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, pages 65 to 67 (System Functional Review)",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81434, Interface Requirements Specification (IRS)",
+        "quote": false
+      },
+      {
+        "citation": "DI-SESS-81248, Interface Control Document (ICD)",
+        "quote": false
+      }
+    ]
+  }
+}

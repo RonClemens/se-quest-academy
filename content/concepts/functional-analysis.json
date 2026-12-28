@@ -1,0 +1,40 @@
+{
+  "kind": "concept",
+  "id": "functional-analysis",
+  "title": "Break the job into smaller jobs",
+  "summary": "Split a big job into smaller ones until each fits one group and can be checked. Then stop. Going further is design.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-sfr"
+  ],
+  "pkm": [
+    {
+      "entity": "Requirement"
+    },
+    {
+      "entity": "LogicalSubsystem"
+    }
+  ],
+  "buildsOn": [
+    "sfr-purpose",
+    "system-requirements"
+  ],
+  "glossary": [
+    {
+      "term": "Functional decomposition",
+      "plain": "Breaking a big job into smaller jobs."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR lesson 4",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, pages 65 to 67 (System Functional Review)",
+        "quote": false
+      }
+    ]
+  }
+}

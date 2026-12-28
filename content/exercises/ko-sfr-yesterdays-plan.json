@@ -1,0 +1,24 @@
+{
+  "kind": "exercise",
+  "id": "ko-sfr-yesterdays-plan",
+  "title": "Boss: Yesterday's plan",
+  "mode": "knockout",
+  "setrEvent": "setr-sfr",
+  "scenario": "A new company took over the Fault Finding work after the SRR. The systems engineering plan still names the old one. The customer asks who checks the new company's work. Three people give three answers.",
+  "failureMode": {
+    "name": "A plan that no longer matches the team",
+    "whyItFails": "The hardest part of the system has no agreed way of working. The customer cannot tell if anyone is in charge of it.",
+    "fix": "Update the plan before the review: who does the work, who checks it, and how. Then have it approved."
+  },
+  "decoys": [
+    "ko-sfr-old-leftovers",
+    "ko-sfr-empty-column"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR failure mode KO-9, new fictional scenario"
+  }
+}

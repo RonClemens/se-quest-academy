@@ -1,0 +1,24 @@
+{
+  "kind": "exercise",
+  "id": "ko-sfr-answer-in-the-question",
+  "title": "Boss: The answer in the question",
+  "mode": "knockout",
+  "setrEvent": "setr-sfr",
+  "scenario": "The Records draft says it shall use one well-known database and a 2 terabyte drive. The writer says it is a good choice and will save time later. No one has asked how much data there will be.",
+  "failureMode": {
+    "name": "A design choice written as a requirement",
+    "whyItFails": "The group is locked in before comparing anything. If the choice turns out badly, they must change a requirement and not just a part.",
+    "fix": "Ask what the database is for. Write that: keep every result for five years, and find any one within 10 seconds."
+  },
+  "decoys": [
+    "ko-sfr-missing-parent",
+    "ko-sfr-no-way-to-check"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR failure mode KO-7, new fictional scenario"
+  }
+}

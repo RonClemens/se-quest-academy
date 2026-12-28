@@ -1,0 +1,69 @@
+{
+  "kind": "setr-event",
+  "id": "setr-sfr",
+  "purpose": "Confirm that every job the system must do has an owner, that the jobs connect, and that each requirement can be proven. Then approve the functional baseline.",
+  "keyQuestions": [
+    "Does every system requirement have an owner?",
+    "Do the jobs cover every story of use, good days and bad?",
+    "Is every connection between groups written down, the same way on both sides?",
+    "Does each group requirement have a parent, or a written reason?",
+    "Is there a way to check every requirement?",
+    "Is the system specification still realistic?"
+  ],
+  "entryCriteria": [
+    "The SRR is closed, and every action from it is done",
+    "The system specification is approved and current",
+    "The jobs for every story of use are drawn in order",
+    "Each group has a first draft of its own requirements",
+    "Every connection between groups is named"
+  ],
+  "exitCriteria": [
+    "Every system requirement has an owner and a way to check it",
+    "Every group requirement has a parent, or a written reason",
+    "The grid, the flow drawings and the interface requirements agree",
+    "New technology has a plan and a backup",
+    "The functional baseline is approved",
+    "Every open finding has an owner and a date"
+  ],
+  "artifacts": [
+    "System/Subsystem Specification (SSS), approved at the SRR and still current",
+    "Interface Requirements Specification (IRS), final",
+    "Function flow drawings and the N² diagram",
+    "Traceability matrix (RTM) with the owner column",
+    "Test plan (TEMP), final",
+    "Item requirements and Interface Control Document (ICD), first drafts",
+    "Systems engineering, schedule and risk plans, updated"
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "Original wording. Topics compared with SETR_Trng/SFR and the DoD guidebook; no TRM or DRIP text copied",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, pages 65 to 67 (System Functional Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, pages 132 to 133 (functional architecture)",
+        "quote": false
+      },
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SFR",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81431, System/Subsystem Specification (SSS)",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81434, Interface Requirements Specification (IRS)",
+        "quote": false
+      },
+      {
+        "citation": "DI-SESS-81248, Interface Control Document (ICD)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -16,6 +16,7 @@
     }
   ],
   "buildsOn": [
+    "function-allocation",
     "requirements-traceability",
     "software-configuration-items"
   ],

@@ -1,0 +1,40 @@
+{
+  "kind": "quest",
+  "id": "everybody-has-a-job",
+  "title": "Everybody has a job",
+  "starter": false,
+  "region": "setr-sfr",
+  "why": "A job with no owner does not get done. Learn to spot it on paper, while it is easy to fix.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn how to give every job an owner.",
+      "ref": "sfr-find-an-owner"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the job that nobody took.",
+      "ref": "ko-sfr-nobodys-job"
+    },
+    {
+      "type": "exercise",
+      "text": "Rate six group requirements.",
+      "ref": "rate-a-group-requirement"
+    },
+    {
+      "type": "arena",
+      "text": "Look for a missing owner in the Workbench.",
+      "ref": "function-allocation"
+    }
+  ],
+  "opensUp": [
+    "sfr-traceability"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New"
+  }
+}

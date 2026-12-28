@@ -1,0 +1,40 @@
+{
+  "kind": "concept",
+  "id": "function-flow",
+  "title": "Draw the jobs in order",
+  "summary": "Put the jobs in a row with arrows. Each place where the owner changes is a connection you must write down.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-sfr"
+  ],
+  "pkm": [
+    {
+      "entity": "Requirement"
+    },
+    {
+      "entity": "Interface"
+    }
+  ],
+  "buildsOn": [
+    "functional-analysis",
+    "concept-of-operations"
+  ],
+  "glossary": [
+    {
+      "term": "FFBD",
+      "plain": "Functional flow block diagram: a drawing of the jobs in the order they happen."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR lesson 6",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, pages 65 to 67 (System Functional Review)",
+        "quote": false
+      }
+    ]
+  }
+}

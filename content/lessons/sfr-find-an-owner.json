@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "sfr-find-an-owner",
+  "title": "Give every job an owner",
+  "group": "SFR",
+  "order": 6,
+  "minutes": 7,
+  "concepts": [
+    "function-allocation"
+  ],
+  "body": "Giving a requirement to a group is called **allocation**. It answers a simple question: if this fails, whose job is it to fix it?\n\n## Three steps\n\n1. Pick the group, or groups, that must act.\n2. Write what that group must do, in its own requirement.\n3. Link the two in the traceability matrix.\n\n## One parent, several children\n\nThe system must hold pump speed within 2%. No single group can do that alone.\n\n| Group | Its share |\n| Drive | 1.6% |\n| Measurement | 0.3% |\n| Kept back | 0.1% |\n\nThe shares add up to 2%. Keeping a little back gives you room when something goes wrong.\n\n## Three ways it breaks\n\n- **Nobody owns it.** Each group thinks another one has it.\n- **Two groups own it.** Both build it, or they argue about the edge.\n- **It is copied, not shared.** Drive gets \"2%\" and Measurement gets \"2%\". Together they can miss by almost 4%.\n\n> warn: \"Everyone owns quality\" means nobody does. If several groups share a job, write down what each one does.\n\n> bad: \"Safe stop: shared by all.\"\n\n> good: \"Safety Stop cuts the power. Drive brings the pump to rest. Test Control tells the operator.\"",
+  "guidance": {
+    "topic": "How to write requirements",
+    "options": [
+      {
+        "name": "ISO/IEC/IEEE 29148, Requirements Engineering",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "MIL-STD-961, Defense and Program-Unique Specifications Format and Content",
+        "useWhen": "A contract that calls for a defense specification format"
+      },
+      {
+        "name": "INCOSE Guide to Writing Requirements",
+        "useWhen": "Background help. A guide, not a requirement"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sfr-find-an-owner"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The system limit is 2%. Two groups are each given 2%. What is wrong?",
+        "choices": [
+          "Nothing. Both match the system limit",
+          "Together they can miss by more than 2%",
+          "The groups should both get 4%"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A shared limit has to be split, not copied."
+      },
+      {
+        "id": "q2",
+        "prompt": "Several groups must act to stop the pump. How do you write it?",
+        "choices": [
+          "Give it to the biggest group",
+          "Write \"shared by all\" in the owner column",
+          "Write what each group does"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Then you can check each piece."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why keep a small share back?",
+        "choices": [
+          "To have room when one group cannot meet its share",
+          "To hide a mistake in the numbers from the board",
+          "To make the numbers in the table look tidy"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It is much easier than asking another group to give some up."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR lesson 5, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, pages 65 to 67 (System Functional Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, pages 132 to 133 (functional architecture)",
+        "quote": false
+      }
+    ]
+  }
+}

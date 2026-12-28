@@ -1,0 +1,24 @@
+{
+  "kind": "exercise",
+  "id": "ko-sfr-no-way-to-check",
+  "title": "Boss: Check by: later",
+  "mode": "knockout",
+  "setrEvent": "setr-sfr",
+  "scenario": "Fault Finding has 14 requirements. Next to every one it says \"Check by: TBD\". The lead says the test team can decide later, once there is something to test.",
+  "failureMode": {
+    "name": "No plan to check the requirements",
+    "whyItFails": "The test team needs pumps with known faults, and those take a long time to find. Some of the 14 may be impossible to check as written.",
+    "fix": "Pick a way to check each one now. If you cannot, rewrite the requirement until you can."
+  },
+  "decoys": [
+    "ko-sfr-answer-in-the-question",
+    "ko-sfr-empty-column"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR failure mode KO-10, new fictional scenario"
+  }
+}

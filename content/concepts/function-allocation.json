@@ -1,0 +1,49 @@
+{
+  "kind": "concept",
+  "id": "function-allocation",
+  "title": "One owner for every job",
+  "summary": "Give each job to a group. If a job is shared, write what each group does. If a limit is shared, split it.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-sfr"
+  ],
+  "pkm": [
+    {
+      "entity": "LogicalSubsystem"
+    },
+    {
+      "entity": "Requirement"
+    }
+  ],
+  "buildsOn": [
+    "functional-analysis"
+  ],
+  "arena": {
+    "app": "se-workbench",
+    "route": "requirements",
+    "starterPack": "fully-populated-example",
+    "instruction": "Open Requirements. Find one with no owner, or one whose owner looks wrong."
+  },
+  "glossary": [
+    {
+      "term": "Allocation",
+      "plain": "Giving a requirement to the group that must meet it."
+    },
+    {
+      "term": "Derived requirement",
+      "plain": "A needed rule with no parent. The reason is written down."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR lesson 5",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, pages 65 to 67 (System Functional Review)",
+        "quote": false
+      }
+    ]
+  }
+}

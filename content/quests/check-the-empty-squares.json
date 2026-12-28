@@ -1,0 +1,40 @@
+{
+  "kind": "quest",
+  "id": "check-the-empty-squares",
+  "title": "Check the empty squares",
+  "starter": false,
+  "region": "setr-sfr",
+  "why": "Most missed connections were never written down. Go and find one.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn to read the N² grid.",
+      "ref": "sfr-n2"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the maps that disagree.",
+      "ref": "ko-sfr-mismatched-maps"
+    },
+    {
+      "type": "exercise",
+      "text": "Face two teams with two stories.",
+      "ref": "ko-sfr-two-stories"
+    },
+    {
+      "type": "arena",
+      "text": "Question an empty square in the Workbench.",
+      "ref": "n2-diagram"
+    }
+  ],
+  "opensUp": [
+    "sfr-plan-the-proof"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New"
+  }
+}

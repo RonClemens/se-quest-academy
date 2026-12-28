@@ -1,0 +1,104 @@
+{
+  "kind": "lesson",
+  "id": "sfr-exit",
+  "title": "Closing the SFR",
+  "group": "SFR",
+  "order": 14,
+  "minutes": 6,
+  "concepts": [
+    "findings-and-exit"
+  ],
+  "body": "## Done when\n\n1. Every system requirement has an owner.\n2. Every group requirement has a parent, or a written reason.\n3. The jobs cover every story of use, good days and bad.\n4. Every connection between groups is in the grid and in the interface requirements.\n5. Every requirement has a way to check it.\n6. No group requirement names a design choice, unless someone outside set it.\n7. New technology has a plan and a backup.\n8. The functional baseline is **approved**.\n9. Every finding has an owner and a date.\n\n## How bad is it?\n\n| Severity | Example | What must happen |\n| Critical | Nobody owns the emergency stop | Fix it before the SFR closes |\n| Major | Two groups disagree about one signal | An agreed plan, closed before the PDR |\n| Minor | A group is called by its old name | Fix it in the next version |\n\n> note: The DoD guidebook is stricter. It says **all** action items should be closed before a review counts as complete. Agree the rule before the review.\n\n## Write a finding someone can close\n\n> bad: \"Heat not covered.\"\n\n> good: \"The 5 to 40 degree limit has no owner. Owner of this finding: systems lead. Due before the PDR documents go out. Closed when Drive, Measurement and Test Control each have a heat requirement.\"",
+  "guidance": {
+    "topic": "How to run technical reviews",
+    "options": [
+      {
+        "name": "NAVSEA Technical Review Manual (TRM)",
+        "useWhen": "Navy ship and combat system work"
+      },
+      {
+        "name": "IEEE 15288.2, Technical Reviews and Audits on Defense Programs",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It tailors the guide the contract names"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sfr-exit"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Nobody owns the emergency stop. How bad is that?",
+        "choices": [
+          "Minor",
+          "Major",
+          "Critical"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "People could be hurt, and no team is working on it."
+      },
+      {
+        "id": "q2",
+        "prompt": "What gets approved when the SFR closes?",
+        "choices": [
+          "The functional baseline",
+          "The product baseline",
+          "The drawings"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "After that, system requirements change only through a formal process."
+      },
+      {
+        "id": "q3",
+        "prompt": "What does a good finding always say?",
+        "choices": [
+          "Who made the mistake, and when it was found",
+          "Who will fix it, by when, and how you know it is done",
+          "How many hours the fix will cost each group"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Without those, nobody can close it."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR lesson 13, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, pages 65 to 67 (System Functional Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.2, page 58 (action items closed before a review is complete)",
+        "quote": false
+      },
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SFR",
+        "quote": false
+      }
+    ]
+  }
+}

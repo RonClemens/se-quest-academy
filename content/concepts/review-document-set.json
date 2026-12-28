@@ -6,6 +6,7 @@
   "area": "systems-engineering",
   "setrEvents": [
     "setr-srr",
+    "setr-sfr",
     "setr-ssr",
     "setr-pdr",
     "setr-cdr"

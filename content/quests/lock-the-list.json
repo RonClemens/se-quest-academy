@@ -27,7 +27,8 @@
     }
   ],
   "opensUp": [
-    "srr-exit"
+    "srr-exit",
+    "sfr-intro"
   ],
   "xp": 40,
   "meta": {

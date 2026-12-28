@@ -1,0 +1,24 @@
+{
+  "kind": "exercise",
+  "id": "ko-sfr-mismatched-maps",
+  "title": "Boss: The maps that disagree",
+  "mode": "knockout",
+  "setrEvent": "setr-sfr",
+  "scenario": "The N² grid shows test limits going from Test Control to Safety Stop. The interface requirements do not mention it. One group plans to send the limits. The other has no plan to receive them.",
+  "failureMode": {
+    "name": "The grid and the interface documents disagree",
+    "whyItFails": "Each group follows a different map. Safety Stop will never know the limit for each pump, and nobody will notice until the parts are joined.",
+    "fix": "Compare the grid with the interface requirements, line by line. Ask both owners which is right, and fix the other one."
+  },
+  "decoys": [
+    "ko-sfr-two-stories",
+    "ko-sfr-sunny-day"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR failure mode KO-8, new fictional scenario"
+  }
+}

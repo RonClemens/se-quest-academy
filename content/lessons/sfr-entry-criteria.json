@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "sfr-entry-criteria",
+  "title": "Are you ready for the SFR?",
+  "group": "SFR",
+  "order": 3,
+  "minutes": 6,
+  "concepts": [
+    "entry-criteria"
+  ],
+  "body": "Check these before you send the invitation.\n\n## The ten things to check\n\n1. The SRR is closed, and every action from it is done.\n2. The system specification is approved and current.\n3. The jobs for every story of use are drawn in order.\n4. Every system requirement has an owner, or a finding that says why not.\n5. Each group has a first draft of its own requirements.\n6. Every connection between groups is named.\n7. Each requirement says how it will be checked.\n8. New technology has been looked at again, group by group.\n9. The systems engineering plan and the schedule match how the team works now.\n10. The configuration management plan is approved and in use.\n\n## Draft is fine here\n\nThe groups' own requirements are drafts. They can still hold a few values marked TBD (to be determined). Each TBD needs an owner and a date before the PDR.\n\nWhat cannot be missing is the **owner**. \"TBD\" in the owner column means the main work of the SFR is not done.\n\n> bad: \"Room temperature limits. Owner: TBD.\"\n\n> good: \"Room temperature limits. Owners: Drive, Measurement, Test Control. Each has its own requirement.\"\n\n> note: Guides differ on what must be ready. Your contract's work statement (PWS) says which guide applies.",
+  "guidance": {
+    "topic": "How to run technical reviews",
+    "options": [
+      {
+        "name": "NAVSEA Technical Review Manual (TRM)",
+        "useWhen": "Navy ship and combat system work"
+      },
+      {
+        "name": "IEEE 15288.2, Technical Reviews and Audits on Defense Programs",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It tailors the guide the contract names"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sfr-entry-criteria"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which gap should stop the SFR from starting?",
+        "choices": [
+          "A group's draft has two TBD values with owners",
+          "A wording fix is waiting in one document",
+          "Ten system requirements have no owner"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Finding an owner for every requirement is the point of the review."
+      },
+      {
+        "id": "q2",
+        "prompt": "What may still be a draft at the SFR?",
+        "choices": [
+          "Each group's own requirements",
+          "The configuration management plan",
+          "The system specification"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The other two were approved earlier."
+      },
+      {
+        "id": "q3",
+        "prompt": "The team changed suppliers after the SRR. What must be updated?",
+        "choices": [
+          "Nothing until the PDR",
+          "The systems engineering plan",
+          "Only the phone list"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The plan must match how the team really works."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR lesson 3 and entry criteria, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, pages 65 to 67 (System Functional Review)",
+        "quote": false
+      },
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SFR",
+        "quote": false
+      }
+    ]
+  }
+}

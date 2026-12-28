@@ -1,0 +1,24 @@
+{
+  "kind": "exercise",
+  "id": "ko-sfr-empty-column",
+  "title": "Boss: The column that never came",
+  "mode": "knockout",
+  "setrEvent": "setr-sfr",
+  "scenario": "The board asks which group must hold the pump speed. The team opens the traceability matrix. It looks just as it did at the SRR. Someone offers to search through old notebooks for the answer.",
+  "failureMode": {
+    "name": "A matrix that was never updated",
+    "whyItFails": "The owners may exist in people's heads, but nobody can check that. The board cannot tell which jobs were forgotten.",
+    "fix": "Add the owner column. Fill in every row, and link each system requirement to the group requirements below it."
+  },
+  "decoys": [
+    "ko-sfr-nobodys-job",
+    "ko-sfr-no-way-to-check"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR failure mode KO-4, new fictional scenario"
+  }
+}

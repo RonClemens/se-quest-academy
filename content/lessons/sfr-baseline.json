@@ -1,0 +1,104 @@
+{
+  "kind": "lesson",
+  "id": "sfr-baseline",
+  "title": "Lock what the system must do",
+  "group": "SFR",
+  "order": 12,
+  "minutes": 6,
+  "concepts": [
+    "functional-baseline"
+  ],
+  "body": "When the SFR closes, the **functional baseline** is approved. From then on, what the system must do changes only through a formal process.\n\n## What is inside\n\n- the approved system specification\n- the jobs, how they connect, and who owns each one\n- how each requirement will be checked\n\n## Three baselines, one after another\n\n| Baseline | It fixes | Set at |\n| Functional | What the whole system must do | The end of the SFR |\n| Allocated | What each item must do | The PDR |\n| Product | How each item is built | Starts at the CDR, checked at the PCA |\n\n## What can still move\n\nThe groups' own requirements are still drafts. They can change until the PDR without a formal change proposal. The program still keeps track, and the matrix must match.\n\n> bad: \"The baseline is locked, so we can't fix the Drive draft.\"\n\n> bad: \"Nothing is locked until the PDR, so I changed the test time.\"\n\n> good: \"The Drive draft is ours to fix. The test time is a system requirement, so I sent in a change.\"\n\n> note: Some people say the functional baseline is set at the SRR. The specification is approved there. Formal control starts at the end of the SFR.",
+  "guidance": {
+    "topic": "How to control baselines and changes",
+    "options": [
+      {
+        "name": "SAE EIA-649-1, Configuration Management Requirements for Defense Contracts",
+        "useWhen": "A contract that sets configuration management rules"
+      },
+      {
+        "name": "MIL-HDBK-61, Configuration Management Guidance",
+        "useWhen": "Background help. A handbook guides, it does not require"
+      },
+      {
+        "name": "Your approved configuration management plan",
+        "useWhen": "Always. It says who approves what on your program"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sfr-baseline"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "When is the functional baseline approved?",
+        "choices": [
+          "When the SRR starts",
+          "When the PDR closes",
+          "When the SFR closes"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The specification is approved at the SRR. Formal control starts at the end of the SFR."
+      },
+      {
+        "id": "q2",
+        "prompt": "After the SFR, someone wants to change a system requirement. What is needed?",
+        "choices": [
+          "A formal change",
+          "A note to the team",
+          "Nothing until the PDR"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It is part of the functional baseline."
+      },
+      {
+        "id": "q3",
+        "prompt": "After the SFR, the Drive group fixes a number in its own draft. What is needed?",
+        "choices": [
+          "A formal change signed by the customer",
+          "Track it and keep the matrix matched",
+          "A new SFR"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The groups' requirements go under formal control at the PDR."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR lesson 10, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, page 65 (functional baseline at the SFR)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.6, page 69 (allocated baseline at the PDR)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 132 (functional architecture is part of the functional baseline)",
+        "quote": false
+      }
+    ]
+  }
+}

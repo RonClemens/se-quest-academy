@@ -1,0 +1,24 @@
+{
+  "kind": "exercise",
+  "id": "ko-sfr-nobodys-job",
+  "title": "Boss: Nobody's job",
+  "mode": "knockout",
+  "setrEvent": "setr-sfr",
+  "scenario": "The Pump Test Stand must work in a room from 5 to 40 degrees. Drive thinks Measurement has it. Measurement thinks Test Control has it. The owner column says TBD, and the lead calls it a small gap.",
+  "failureMode": {
+    "name": "A job with no owner",
+    "whyItFails": "No group will design for heat or cold. The first person to find out will be an operator on a cold morning.",
+    "fix": "Ask which groups are affected by heat. Give each one its own requirement, and fill in the owner column."
+  },
+  "decoys": [
+    "ko-sfr-missing-parent",
+    "ko-sfr-empty-column"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SFR failure mode KO-1, new fictional scenario"
+  }
+}
