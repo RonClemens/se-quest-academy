@@ -1,0 +1,35 @@
+{
+  "kind": "concept",
+  "id": "functional-baseline",
+  "title": "The functional baseline",
+  "summary": "The agreed list of what the whole system must do. After it is approved, changes go through a formal process.",
+  "area": "cm-plm",
+  "setrEvents": [
+    "setr-srr",
+    "setr-sfr"
+  ],
+  "pkm": [
+    {
+      "entity": "Baseline"
+    }
+  ],
+  "buildsOn": [
+    "system-requirements"
+  ],
+  "glossary": [
+    {
+      "term": "Functional baseline",
+      "plain": "The approved requirements for the whole system."
+    },
+    {
+      "term": "Configuration management plan",
+      "plain": "The plan that says how versions and changes are controlled."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR lesson 4 and appendix A.1"
+  }
+}

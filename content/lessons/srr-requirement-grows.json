@@ -1,0 +1,84 @@
+{
+  "kind": "lesson",
+  "id": "srr-requirement-grows",
+  "title": "How one requirement grows up",
+  "group": "SRR",
+  "order": 12,
+  "minutes": 5,
+  "concepts": [
+    "system-requirements",
+    "setr-sequence"
+  ],
+  "body": "The same need shows up at three reviews. It gets more detailed each time.\n\n| Review | How it reads |\n| SRR | The Pump Test Stand shall hold pump speed within 2% of the commanded speed |\n| PDR | The Drive Control Software shall hold pump speed within 1%. The rest of the 2% goes to the hardware |\n| CDR | The speed sensor card reads speed 100 times a second |\n\nThe first line never changed. Each review only adds detail below it.\n\n## Three reviews, three questions\n\n| | SRR | PDR | CDR |\n| Asks | What must it do? | How will we build it? | Is every detail ready to build? |\n| Shows | A closed box | The main parts | Drawings and code design |\n\n## Two things people get wrong\n\n> bad: \"The PDR is just a longer SRR.\"\n\nNo. The PDR checks a design **against** the requirements. If they are weak, there is nothing to check against.\n\n> bad: \"Requirements are only a guess until the CDR.\"\n\nNo. People start building on them right after the SRR.\n\n## The price of changing your mind\n\n| When you change it | What you have to redo |\n| Before the SRR | A line of text |\n| Before the PDR | The text, and how the work was shared out |\n| Before the CDR | All that, and the design |\n| After the CDR | All that, and maybe real parts |",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "srr-requirement-grows"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The PDR version says 1% and the SRR version says 2%. Is that a mistake?",
+        "choices": [
+          "Yes. They must match",
+          "No. The software got a share of the 2%",
+          "Yes. The SRR must be changed"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The system still has to meet 2%. Each part gets a tighter share."
+      },
+      {
+        "id": "q2",
+        "prompt": "When is it cheapest to fix a requirement?",
+        "choices": [
+          "After the CDR",
+          "During testing",
+          "Before the SRR"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "It is only a line of text. Nothing has been built on it yet."
+      },
+      {
+        "id": "q3",
+        "prompt": "What does the PDR need from the SRR?",
+        "choices": [
+          "Clear requirements to judge the design against",
+          "A list of suppliers and their prices",
+          "Finished drawings for every part"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Without them, nobody can say if the design is good enough."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR appendix A.2, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SRR",
+        "quote": false
+      },
+      {
+        "citation": "DAU Adaptive Acquisition Framework, Major Capability Acquisition, System Requirements Review",
+        "quote": false
+      }
+    ]
+  }
+}

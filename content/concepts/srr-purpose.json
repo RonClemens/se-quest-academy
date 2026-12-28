@@ -1,0 +1,32 @@
+{
+  "kind": "concept",
+  "id": "srr-purpose",
+  "title": "What the SRR is for",
+  "summary": "The SRR checks that everyone agrees what the system must do, before anyone decides how to build it.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-srr"
+  ],
+  "pkm": [
+    {
+      "entity": "Milestone"
+    }
+  ],
+  "buildsOn": [],
+  "glossary": [
+    {
+      "term": "SRR",
+      "plain": "System Requirements Review: the check that the system requirements are right and agreed."
+    },
+    {
+      "term": "SFR",
+      "plain": "System Functional Review: the next review, where each part gets its job."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR lesson 1"
+  }
+}

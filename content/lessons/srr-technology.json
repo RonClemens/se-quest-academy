@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "srr-technology",
+  "title": "Is anything here brand new?",
+  "group": "SRR",
+  "order": 11,
+  "minutes": 6,
+  "concepts": [
+    "technology-readiness"
+  ],
+  "body": "Some requirements can be met with parts you can buy today. Others need something nobody has made work yet. Find those early.\n\n## A ladder from idea to proven\n\nPeople use a scale of **technology readiness levels**, or TRL. It runs from 1 to 9.\n\n| Level | In plain words |\n| 1 to 3 | An idea, or a first experiment |\n| 4 | It works in a lab |\n| 5 | It works in conditions a bit like the real ones |\n| 6 | A model or prototype works in conditions like the real ones |\n| 7 to 9 | It works in the real world |\n\n## What level do you need at the SRR?\n\nThere is no single rule. Many programs look for level 4 here. The DoD guidebook recommends level 6 by a later decision called Milestone B. A program can ask for more.\n\n> note: Your contract and plan set the level. Ask before you assume.\n\n## A level is not a plan\n\n> bad: \"The new flow sensor is at level 3. We are hopeful.\"\n\n> good: \"The new flow sensor is at level 3. We will test it in dirty water before the PDR. If it fails, we use the older sensor.\"\n\nA good plan has a test, a date and a **backup**.\n\n## Ask for proof\n\nSomeone who loves a new idea may score it too high. Ask what was tested, where, and who watched.",
+  "guidance": {
+    "topic": "How to judge if technology is ready",
+    "options": [
+      {
+        "name": "DoD Technology Readiness Assessment Guidebook",
+        "useWhen": "Defense programs"
+      },
+      {
+        "name": "GAO Technology Readiness Assessment Guide (GAO-20-48G)",
+        "useWhen": "A second view, and how to spot a weak assessment"
+      },
+      {
+        "name": "NASA Technology Readiness Assessment Best Practices Guide",
+        "useWhen": "Space work, or more worked examples"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "srr-technology"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A key part works in a lab, but nowhere else. About which level is it?",
+        "choices": [
+          "Level 4",
+          "Level 7",
+          "Level 9"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Level 4 is shown in a lab. Real conditions come later."
+      },
+      {
+        "id": "q2",
+        "prompt": "What should come with a technology that is not ready?",
+        "choices": [
+          "A letter from the inventor saying it will work",
+          "A higher score at the next meeting",
+          "A test, a date and a backup"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Hope is not a plan. A backup keeps one slip from stopping everything."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which level does every program need at the SRR?",
+        "choices": [
+          "Level 9. Nothing less is safe",
+          "There is no single rule. Your contract and plan decide",
+          "Level 6. The law says so for each review"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Many programs look for level 4, but check what yours asks for."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR lesson 10, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SRR",
+        "quote": false
+      },
+      {
+        "citation": "DoD Technology Readiness Assessment Guidebook, October 2026",
+        "quote": false
+      }
+    ]
+  }
+}

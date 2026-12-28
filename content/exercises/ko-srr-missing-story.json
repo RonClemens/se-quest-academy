@@ -1,0 +1,24 @@
+{
+  "kind": "exercise",
+  "id": "ko-srr-missing-story",
+  "title": "Boss: The story with a missing chapter",
+  "mode": "knockout",
+  "setrEvent": "setr-srr",
+  "scenario": "The story of use covers a normal test from start to finish. The draft also says the stand shall find its own broken part within 15 minutes. A reviewer asks when that would happen. The team is not sure. It came from an old project.",
+  "failureMode": {
+    "name": "The story of use has a gap",
+    "whyItFails": "Nobody can say if the requirement is really needed. If it is, the days when the stand breaks have not been thought through.",
+    "fix": "Write the story for a day when the stand breaks. Then keep, change or drop the requirement to match it."
+  },
+  "decoys": [
+    "ko-srr-loose-ends",
+    "ko-srr-feel-good-words"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR failure mode KO-3, new fictional scenario"
+  }
+}

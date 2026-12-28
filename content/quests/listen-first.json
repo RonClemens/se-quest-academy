@@ -1,0 +1,39 @@
+{
+  "kind": "quest",
+  "id": "listen-first",
+  "title": "Listen first",
+  "starter": false,
+  "region": "setr-srr",
+  "why": "The best requirement starts with someone telling you what they need. Learn to hear it.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn how a story turns into requirements.",
+      "ref": "srr-concept-of-operations"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the story with a missing chapter.",
+      "ref": "ko-srr-missing-story"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the crew that said no.",
+      "ref": "ko-srr-unhappy-crew"
+    },
+    {
+      "type": "reflect",
+      "text": "Name one person nobody asked on your last project."
+    }
+  ],
+  "opensUp": [
+    "srr-good-requirements"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New"
+  }
+}

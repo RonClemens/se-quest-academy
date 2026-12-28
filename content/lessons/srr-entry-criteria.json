@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "srr-entry-criteria",
+  "title": "Are you ready to start?",
+  "group": "SRR",
+  "order": 3,
+  "minutes": 6,
+  "concepts": [
+    "entry-criteria"
+  ],
+  "body": "A date on the calendar does not make you ready. Check these first.\n\n## The ten things to check\n\n1. The concept of operations is agreed. It says how people will use the system.\n2. The system requirements are drafted, with no design inside them.\n3. Every outside connection has a name and a draft requirement.\n4. Everyone with a need has been asked: users, repairers, testers, safety and security.\n5. At least one full story of use has been walked through, start to finish.\n6. New technology is listed, with how proven each one is.\n7. Each requirement has a likely way to check it.\n8. The systems engineering plan is ready to use.\n9. The documents were sent early enough to read.\n10. The configuration management plan is **already approved**.\n\n## Why item 10 cannot wait\n\nThe configuration management plan says how changes are controlled. In this course it is approved **before the first review**. You need the rules before you have something to protect.\n\n## Draft does not mean half done\n\nA draft holds everything you know today. A value you do not know yet is marked TBD (to be determined). Each TBD needs an owner and a date before the SFR.\n\n> bad: 40 TBDs and no owners. That is an outline, not a draft.\n\n> note: Guides differ on what must be ready. Your contract's work statement (PWS) says which guide applies.",
+  "guidance": {
+    "topic": "How to run technical reviews",
+    "options": [
+      {
+        "name": "NAVSEA Technical Review Manual (TRM)",
+        "useWhen": "Navy ship and combat system work"
+      },
+      {
+        "name": "IEEE 15288.2, Technical Reviews and Audits on Defense Programs",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It tailors the guide the contract names"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "srr-entry-criteria"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The configuration management plan is still being written on review day. What do you do?",
+        "choices": [
+          "Start anyway and finish it at the end",
+          "Get it approved first. It comes before the first review",
+          "Skip it. It is only for production"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The plan sets the rules for changes. The rules come before the thing they protect."
+      },
+      {
+        "id": "q2",
+        "prompt": "When is a TBD acceptable in a draft?",
+        "choices": [
+          "When it has an owner and a date",
+          "Always",
+          "When it is hidden in a footnote"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A TBD with an owner is work in progress. Without one, it is a gap."
+      },
+      {
+        "id": "q3",
+        "prompt": "The date is fixed, but nobody has asked the repair crew what they need. What is that?",
+        "choices": [
+          "Fine. They can read it later",
+          "A formatting issue",
+          "A sign that you are not ready"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "A missing voice means missing requirements. They are cheap to add now and costly later."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR lesson 3, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SRR",
+        "quote": false
+      },
+      {
+        "citation": "DAU Adaptive Acquisition Framework, Major Capability Acquisition, System Requirements Review",
+        "quote": false
+      }
+    ]
+  }
+}

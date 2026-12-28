@@ -1,0 +1,30 @@
+{
+  "kind": "concept",
+  "id": "stakeholder-needs",
+  "title": "Ask everyone who has a need",
+  "summary": "Users, repairers, testers, safety and security each need something different. Ask them all before you write the list.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-srr"
+  ],
+  "pkm": [
+    {
+      "entity": "Requirement"
+    }
+  ],
+  "buildsOn": [
+    "srr-purpose"
+  ],
+  "glossary": [
+    {
+      "term": "Stakeholder",
+      "plain": "Anyone who needs something from the system, or is affected by it."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR lessons 3 and 6"
+  }
+}

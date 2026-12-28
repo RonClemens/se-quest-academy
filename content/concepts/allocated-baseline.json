@@ -20,6 +20,7 @@
     }
   ],
   "buildsOn": [
+    "functional-baseline",
     "pdr-purpose",
     "software-configuration-items"
   ],

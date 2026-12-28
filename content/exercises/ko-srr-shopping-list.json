@@ -1,0 +1,24 @@
+{
+  "kind": "exercise",
+  "id": "ko-srr-shopping-list",
+  "title": "Boss: The shopping list",
+  "mode": "knockout",
+  "setrEvent": "setr-srr",
+  "scenario": "The draft says the Pump Test Stand shall use a certain brand of sensor card, a steel frame and a touch screen from one supplier. The lead says it saves time, because the team already likes those parts.",
+  "failureMode": {
+    "name": "Design choices written as requirements",
+    "whyItFails": "The parts are locked in before anyone compared them. Swapping a card later would need a formal change to the system requirements.",
+    "fix": "For each part, ask why it is there. Write down the result you need, and leave the choice of part to the designers."
+  },
+  "decoys": [
+    "ko-srr-feel-good-words",
+    "ko-srr-science-project"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR failure mode KO-1, new fictional scenario"
+  }
+}

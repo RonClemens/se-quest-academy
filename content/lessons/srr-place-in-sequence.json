@@ -1,0 +1,101 @@
+{
+  "kind": "lesson",
+  "id": "srr-place-in-sequence",
+  "title": "Where the SRR fits",
+  "group": "SRR",
+  "order": 2,
+  "minutes": 5,
+  "concepts": [
+    "srr-purpose",
+    "setr-sequence"
+  ],
+  "body": "Each review uses what the last one settled. The SRR is near the very start.\n\n| Review | Main question | What you can see |\n| ASR | Did we pick the right idea? | A concept |\n| SRR | What must the system do? | A closed box |\n| SFR | What does each part do? | The box opens |\n| PDR | How will we build it? | An early design |\n\nASR is the Alternative Systems Review. SFR is the System Functional Review. Not every program holds an ASR.\n\n## The closed box\n\nAt the SRR, look at the system from the outside. You see what goes in, what comes out, and how well it must work. You do not see the parts inside.\n\n## Why the order matters\n\nAt the SFR, the team shares the requirements out. If a requirement is vague, every part gets a vague share.\n\n> warn: A weak requirement does not go away. It comes back during testing, when nobody can agree if the system passed.\n\n## Can you hold it too early?\n\nYes. If the needs are still changing every week, wait. Moving the date costs less than building on guesses.",
+  "guidance": {
+    "topic": "How to run technical reviews",
+    "options": [
+      {
+        "name": "NAVSEA Technical Review Manual (TRM)",
+        "useWhen": "Navy ship and combat system work"
+      },
+      {
+        "name": "IEEE 15288.2, Technical Reviews and Audits on Defense Programs",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It tailors the guide the contract names"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "srr-place-in-sequence"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What can you see of the system at the SRR?",
+        "choices": [
+          "The main parts and how they connect",
+          "The drawings for each part",
+          "Only the outside: what goes in, what comes out, and how well"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The parts are chosen later. Right now it is a closed box."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which review comes after the SRR and shares out the work?",
+        "choices": [
+          "The SFR",
+          "The ASR",
+          "The TRR"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The System Functional Review opens the box and gives each part its job."
+      },
+      {
+        "id": "q3",
+        "prompt": "A requirement is vague at the SRR and nobody fixes it. When does it hurt most?",
+        "choices": [
+          "It never does. Tests are written from the design",
+          "During testing, when nobody agrees what a pass is",
+          "Right away, because the work stops"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "You cannot test against words that mean different things to different people."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR lesson 2, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SRR",
+        "quote": false
+      },
+      {
+        "citation": "DAU Adaptive Acquisition Framework, Major Capability Acquisition, System Requirements Review",
+        "quote": false
+      }
+    ]
+  }
+}

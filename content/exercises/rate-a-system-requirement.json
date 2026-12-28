@@ -1,0 +1,167 @@
+{
+  "kind": "exercise",
+  "id": "rate-a-system-requirement",
+  "title": "Rate this system requirement",
+  "mode": "rate-items",
+  "setrEvent": "setr-srr",
+  "scenario": "These lines come from the first draft of the Pump Test Stand requirements. The words in brackets say where each one came from. Rate each one on four questions.",
+  "criteria": [
+    {
+      "id": "need",
+      "label": "Comes from a need",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Can be checked",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "what",
+      "label": "Says what, not how",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "ready",
+      "label": "Ready to agree",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "speed",
+      "text": "The Pump Test Stand shall hold pump speed within 2% of the commanded speed during every test. (From: the test story, step 4)",
+      "expert": {
+        "need": "Yes",
+        "check": "Yes",
+        "what": "Yes",
+        "ready": "Yes"
+      },
+      "rationale": "A strong requirement. It gives a number and leaves the method open.",
+      "why": {
+        "need": "It points to a step in the story.",
+        "check": "You can measure speed and compare it.",
+        "what": "It does not say how to control the motor.",
+        "ready": "One idea, clear words and a number."
+      }
+    },
+    {
+      "id": "sensor-card",
+      "text": "The Pump Test Stand shall use a 24-bit sensor card that samples 1,000 times a second. (From: the need to catch leaking seals)",
+      "expert": {
+        "need": "Partial",
+        "check": "Yes",
+        "what": "No",
+        "ready": "No"
+      },
+      "rationale": "It is easy to check, but it is a design choice. Being testable is not enough.",
+      "why": {
+        "need": "The need is real. The card is only one way to meet it.",
+        "check": "You can look at the card and see.",
+        "what": "It names a part inside the box.",
+        "ready": "Agreeing to it would lock in one part."
+      },
+      "rewrite": "The Pump Test Stand shall detect a pressure drop of 2% or more within 1 second. (From: the need to catch leaking seals)"
+    },
+    {
+      "id": "check-pumps",
+      "text": "The Pump Test Stand shall check the pump. (From: the test story, step 5)",
+      "expert": {
+        "need": "Yes",
+        "check": "No",
+        "what": "Partial",
+        "ready": "No"
+      },
+      "rationale": "The idea is right, and it is the whole point of the stand. It just does not say enough.",
+      "why": {
+        "need": "Checking pumps is why the stand exists.",
+        "check": "Check what? Nobody can write a test for this.",
+        "what": "It names no parts, but it hardly says what is wanted.",
+        "ready": "The measurements and the pass limits are missing."
+      },
+      "rewrite": "The Pump Test Stand shall compare measured speed, pressure and flow with the limits in the pump's test sheet, and show pass or fail within 10 seconds of the end of the test. (From: the test story, step 5)"
+    },
+    {
+      "id": "reliable",
+      "text": "The Pump Test Stand shall be reliable. (From: the shop manager)",
+      "expert": {
+        "need": "Partial",
+        "check": "No",
+        "what": "Partial",
+        "ready": "No"
+      },
+      "rationale": "A real wish, but only a wish so far.",
+      "why": {
+        "need": "The shop does need this. How much it needs is not said.",
+        "check": "There is nothing to count.",
+        "what": "It names no parts, but it gives designers no target.",
+        "ready": "It needs a number, a time period and a meaning for \"failure\"."
+      },
+      "rewrite": "The Pump Test Stand shall be ready for use at least 95% of planned work hours, counted over 12 months. (From: the shop manager)"
+    },
+    {
+      "id": "two-sizes",
+      "text": "The Pump Test Stand shall accept the pumps in Table 1 and the pumps in Table 2, using the mounting patterns in the pump interface document. (From: the shop's list of pumps)",
+      "expert": {
+        "need": "Yes",
+        "check": "Yes",
+        "what": "Yes",
+        "ready": "Partial"
+      },
+      "rationale": "Nearly there. The \"and\" gives it away: this is two requirements.",
+      "why": {
+        "need": "The list comes from the shop.",
+        "check": "You can bolt on each pump and see.",
+        "what": "The pumps already exist, so their mounting patterns are a constraint.",
+        "ready": "It could pass for one table and fail for the other. Split it."
+      },
+      "rewrite": "Write two requirements. The Pump Test Stand shall accept the pumps in Table 1, using the mounting patterns in the pump interface document. The Pump Test Stand shall accept the pumps in Table 2, using the same document."
+    },
+    {
+      "id": "workshop-heat",
+      "text": "The Pump Test Stand shall meet all its limits in room temperatures from 5 to 40 degrees Celsius. (From: the workshop description in the concept of operations)",
+      "expert": {
+        "need": "Yes",
+        "check": "Yes",
+        "what": "Yes",
+        "ready": "Yes"
+      },
+      "rationale": "Clear and complete. It also covers the cold mornings people forget.",
+      "why": {
+        "need": "It comes from the place where the stand is used.",
+        "check": "You can test it in a warm room and a cold room.",
+        "what": "It does not mention fans or heaters.",
+        "ready": "One idea, with both ends of the range."
+      }
+    }
+  ],
+  "xp": 60,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR quiz (six requirements, four criteria), rewritten with fictional requirements",
+    "sources": [
+      {
+        "citation": "DI-IPSC-81431, System/Subsystem Specification (SSS)",
+        "quote": false
+      }
+    ]
+  }
+}

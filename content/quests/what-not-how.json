@@ -1,0 +1,40 @@
+{
+  "kind": "quest",
+  "id": "what-not-how",
+  "title": "What, not how",
+  "starter": false,
+  "region": "setr-srr",
+  "why": "Spot a design choice hiding in a requirement. It is the most common SRR mistake.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn to keep the box closed.",
+      "ref": "srr-closed-box"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the shopping list.",
+      "ref": "ko-srr-shopping-list"
+    },
+    {
+      "type": "exercise",
+      "text": "Rate six system requirements.",
+      "ref": "rate-a-system-requirement"
+    },
+    {
+      "type": "arena",
+      "text": "Ask the four questions about real entries in the Workbench.",
+      "ref": "system-requirements"
+    }
+  ],
+  "opensUp": [
+    "srr-interfaces"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New"
+  }
+}

@@ -5,6 +5,7 @@
   "summary": "Entry criteria are the evidence you need before a review is worth holding. They protect you from reviewing something that is not ready.",
   "area": "systems-engineering",
   "setrEvents": [
+    "setr-srr",
     "setr-ssr",
     "setr-pdr",
     "setr-cdr",
@@ -20,7 +21,7 @@
     }
   ],
   "buildsOn": [
-    "ssr-purpose"
+    "srr-purpose"
   ],
   "glossary": [
     {

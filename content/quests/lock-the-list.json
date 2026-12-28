@@ -1,0 +1,39 @@
+{
+  "kind": "quest",
+  "id": "lock-the-list",
+  "title": "Lock the list",
+  "starter": false,
+  "region": "setr-srr",
+  "why": "An agreed list needs rules. Learn to protect it before you need to.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn what the functional baseline is.",
+      "ref": "srr-functional-baseline"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the list with no lock.",
+      "ref": "ko-srr-no-change-rules"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the quiet skip.",
+      "ref": "ko-srr-quiet-waiver"
+    },
+    {
+      "type": "reflect",
+      "text": "Say who may change the requirements on your own project."
+    }
+  ],
+  "opensUp": [
+    "srr-exit"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New"
+  }
+}

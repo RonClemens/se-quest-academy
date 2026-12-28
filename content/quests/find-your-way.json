@@ -16,13 +16,13 @@
     },
     {
       "type": "read",
-      "text": "Learn what the SSR is for.",
-      "ref": "ssr-purpose"
+      "text": "Learn what the first review, the SRR, is for.",
+      "ref": "srr-purpose"
     }
   ],
   "opensUp": [
     "requirements-traceability",
-    "ssr-intro"
+    "srr-intro"
   ],
   "xp": 20,
   "meta": {

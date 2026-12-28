@@ -1,0 +1,24 @@
+{
+  "kind": "exercise",
+  "id": "ko-srr-feel-good-words",
+  "title": "Boss: The feel-good words",
+  "mode": "knockout",
+  "setrEvent": "setr-srr",
+  "scenario": "The draft says the stand shall be reliable, easy to use and fast enough. Everyone in the room nods. The test lead asks what a failed test would look like, and nobody can say.",
+  "failureMode": {
+    "name": "Requirements nobody can check",
+    "whyItFails": "Each reader pictures something different. At the end of the project, nobody can prove the stand passed.",
+    "fix": "Swap each vague word for a number, and say how and when it will be measured."
+  },
+  "decoys": [
+    "ko-srr-shopping-list",
+    "ko-srr-missing-story"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR failure mode KO-2, new fictional scenario"
+  }
+}

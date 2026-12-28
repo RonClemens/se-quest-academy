@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "srr-exit",
+  "title": "Closing the SRR",
+  "group": "SRR",
+  "order": 13,
+  "minutes": 6,
+  "concepts": [
+    "findings-and-exit"
+  ],
+  "body": "The meeting ends when people go home. The review ends when the exit criteria are met.\n\n## Done when\n\n1. Every requirement comes from a need.\n2. Every requirement has a way to check it.\n3. No requirement names a design choice, unless someone outside set it.\n4. Every outside connection has a name, a requirement and a contact on the other side.\n5. New technology has a plan and a backup.\n6. The people who need the system agree with the list.\n7. Every finding has an owner and a date.\n8. A short report says what was decided, and the right person signed it.\n\n## Three ways it can go\n\n| Result | What happens next |\n| Ready | Go on to the SFR |\n| Ready, with findings | Go on, and close each finding by its date |\n| Not ready | Fix the big problems and hold it again |\n\nHolding it again is not a failure. Passing it with your eyes closed is.\n\n## Write a finding someone can close\n\n> bad: \"Interfaces need work.\"\n\n> good: \"The network connection has no requirement. Owner: systems lead. Due two weeks before the SFR. Closed when the network team agrees to the text.\"\n\n## Do not skip a rule in silence\n\nSometimes you go ahead with one item not ready. That can be fine. Write down what is missing, why it is safe to go on, and who said yes.\n\n> warn: A finding list nobody opens again is worse than no list. Look at it every week.",
+  "guidance": {
+    "topic": "How to run technical reviews",
+    "options": [
+      {
+        "name": "NAVSEA Technical Review Manual (TRM)",
+        "useWhen": "Navy ship and combat system work"
+      },
+      {
+        "name": "IEEE 15288.2, Technical Reviews and Audits on Defense Programs",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It tailors the guide the contract names"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "srr-exit"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "One entry item is not ready, but the lead wants to go on. What must happen?",
+        "choices": [
+          "Leave the item off the slides so the meeting stays short",
+          "Stop the project until every item is perfect",
+          "Write down what is missing, why it is safe to go on, and who agreed"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "A choice on the record is a decision. A choice nobody wrote down is a surprise."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which finding can someone close?",
+        "choices": [
+          "\"The network connection has no requirement. Owner: systems lead. Due before the SFR.\"",
+          "\"Interfaces need work. Everyone should look at this soon.\"",
+          "\"See the notes from the meeting for the full list.\""
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It names the gap, a person and a date."
+      },
+      {
+        "id": "q3",
+        "prompt": "The big problems are not fixed. What is the best result?",
+        "choices": [
+          "Pass, and hope",
+          "Not ready. Fix them and hold the review again",
+          "Pass, and skip the SFR"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A second SRR costs days. Building on wrong requirements costs months."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR lesson 13, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SRR",
+        "quote": false
+      },
+      {
+        "citation": "DAU Adaptive Acquisition Framework, Major Capability Acquisition, System Requirements Review",
+        "quote": false
+      }
+    ]
+  }
+}

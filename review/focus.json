@@ -1,4 +1,7 @@
 {
+  "srr-functional-baseline": ["The lesson says many programs approve the functional baseline around the SFR, and some at the SRR. The old course and SoYouWantSETRs both set it at the SRR. Which should we teach?"],
+  "srr-technology": ["The lesson says many programs look for technology readiness level 4 at the SRR, and that no single rule sets it. The old course made level 4 a hard floor. Which matches your practice?"],
+  "srr-documents": ["Is this list right for the SRR? The system and interface specifications are drafts here and final at the SFR, as in the Workbench."],
   "pdr-make-buy-reuse": ["The lesson says many programs want technology readiness level 6 by the PDR, or a strong plan. The old course used level 5. Which should we teach?"],
   "pdr-interface-design": ["The lesson says the interface control document is agreed at the PDR and final at the CDR, as in the Workbench. The old course set it at the PDR. Is the Workbench right?"],
   "pdr-allocated-baseline": ["The lesson says the functional baseline is often set around the SFR. The old course gave two other answers. Does SFR match your practice?"],

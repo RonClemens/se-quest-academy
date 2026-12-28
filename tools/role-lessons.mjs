@@ -18,6 +18,10 @@ const X = read(path.join(ROOT, "data-schema", "crosswalk", "lifecycle-series.jso
 
 // Hand-written per review: the title, order in its group, and a short knowledge check. The table and the gap note are generated.
 const LESSONS = {
+  SRR: { title: "Every role at the SRR", order: 15, checks: [
+    ["At the SRR, who has the most drafts to bring?", ["The systems engineer", "The sustainment team", "Nobody"], 0, "The system specification, the interface requirements and the traceability matrix all start here."],
+    ["Why does test and evaluation come to a review about requirements?", ["To run the first tests", "They don't", "To check that every requirement can be tested"], 2, "A requirement nobody can test is cheapest to fix now."],
+    ["Sustainment has nothing due at the SRR. What should you do?", ["Leave them out until production", "Invite them, and ask what they need to repair and support the system", "Ask them to write the specification"], 1, "If nobody writes down that the system must be easy to repair, nobody will design it that way."]] },
   SSR: { title: "Every role at the SSR", order: 15, checks: [
     ["At the SSR, who needs the software requirements besides the software team?", ["Nobody until the PDR", "Systems, test and safety, among others", "Only the customer"], 1, "Test plans their checks from them, safety checks the safety levels, and systems checks the allocation."],
     ["Where does this table come from?", ["The shared lifecycle series, so other training apps show the same thing", "It was written by hand for this course", "From the contract"], 0, "It is worked out from the same model the Workbench and the other training apps use."],
@@ -39,14 +43,16 @@ const LESSONS = {
     ["Which report becomes final here, with no draft before it?", ["The software test report", "The software design", "The interface specification"], 0, "It reports what happened in testing, so there is nothing to draft ahead of time."],
     ["Sustainment again has nothing due. Where do they belong?", ["Nowhere until the field", "On the audit team, checking that maintenance was shown on real hardware", "Writing the test report"], 1, "Maintainability must be shown, not only predicted. Sustainment should see it done."]] },
 };
-const GROUP = { SSR: "SSR", PDR: "PDR", CDR: "CDR", TRR: "TRR", SVR_FCA: "SVR" };
+const GROUP = { SRR: "SRR", SSR: "SSR", PDR: "PDR", CDR: "CDR", TRR: "TRR", SVR_FCA: "SVR" };
 const EV = Object.fromEntries(X.gates.map((g) => [g.gate, g.setrEvents[0]]));
-const cell = (xs) => xs.length ? xs.map((x) => (x.state ? `${x.title} (${x.state.toLowerCase()})` : x.title)).join("; ") : "Nothing due";
+// A recorded course decision beats the model: the catalog says which documents are approved before a review starts.
+const EARLY = new Set(read(path.join(ROOT, "reference", "cdrl", "did-catalog.json")).documents.flatMap((d) => (d.decided ?? []).filter((x) => x.state === "APPROVED").map((x) => x.event + "/" + d.id)));
+const cell = (xs, gate) => xs.length ? xs.map((x) => EARLY.has(gate + "/" + x.id) ? `${x.title} (approved before the review)` : (x.state ? `${x.title} (${x.state.toLowerCase()})` : x.title)).join("; ") : "Nothing due";
 const plain = (s) => s.replace(/\s+/g, " ").replace(/\|/g, "/").trim();
 
 function lesson(gateId) {
   const g = S.gates.find((x) => x.id === gateId), cfg = LESSONS[gateId], ev = EV[gateId];
-  const rows = S.personas.map((p) => { const v = L.personaAtGate(M, S, gateId, p.id); return `| ${plain(p.title)} | ${plain(cell(v.makes))} | ${plain(cell(v.needs))} |`; });
+  const rows = S.personas.map((p) => { const v = L.personaAtGate(M, S, gateId, p.id); return `| ${plain(p.title)} | ${plain(cell(v.makes, gateId))} | ${plain(cell(v.needs, gateId))} |`; });
   const gaps = L.gaps(M, S).filter((x) => x.gate === gateId).map((x) => S.personas.find((p) => p.id === x.persona).title.toLowerCase());
   const body = [
     `A review is not one team's event. This table shows what each of the nine roles in the lifecycle series makes at this review, and what it needs from the others. It is worked out from the same model the SE Workbench and the other training apps use, so they all show the same thing.`,

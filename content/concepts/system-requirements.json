@@ -1,0 +1,41 @@
+{
+  "kind": "concept",
+  "id": "system-requirements",
+  "title": "Write a requirement that works",
+  "summary": "A good requirement comes from a need, can be checked, says what and not how, and holds one clear idea.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-srr",
+    "setr-sfr"
+  ],
+  "pkm": [
+    {
+      "entity": "Requirement"
+    }
+  ],
+  "buildsOn": [
+    "concept-of-operations"
+  ],
+  "arena": {
+    "app": "se-workbench",
+    "route": "requirements",
+    "starterPack": "fully-populated-example",
+    "instruction": "Open Requirements. Pick three and ask the four questions about each one."
+  },
+  "glossary": [
+    {
+      "term": "Shall",
+      "plain": "The word that marks a requirement."
+    },
+    {
+      "term": "TBD",
+      "plain": "To be determined: a value not known yet. It needs an owner and a date."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR lesson 5"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "srr-intro",
+  "title": "What the SRR is for",
+  "group": "SRR",
+  "order": 1,
+  "minutes": 6,
+  "concepts": [
+    "srr-purpose"
+  ],
+  "body": "The System Requirements Review (SRR) is the first big review in this program. It asks one question: **do we understand what the system must do?**\n\nNobody has designed anything yet. That is on purpose.\n\n## A handshake\n\nPeople who need the system bring their needs. Engineers turn those needs into requirements. At the SRR both sides look at the list and check that they mean the same thing.\n\n> bad: \"We'll fix the requirements during design.\" By then, people have already designed to the wrong ones.\n\n> good: \"Section 4 does not say how fast a test must run. Let's settle that before anyone draws anything.\"\n\n## What, not how\n\nThe SRR settles **what** the system must do. **How** it does it comes later, at the Preliminary Design Review (PDR).\n\n## The example in this course\n\nWe use a made-up system, the **Pump Test Stand**. A repair shop uses it to test pumps that have been fixed. It spins the pump, measures it, and says pass or fail.\n\nIn later courses you will see its parts and its software. Here it is still a closed box. We only know what it must do from the outside.\n\n> note: Spinning a pump too fast can burst it. Someone will be standing nearby. Keep that in mind.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "srr-intro"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does the SRR ask?",
+        "choices": [
+          "Is the design finished?",
+          "Do we understand what the system must do?",
+          "Did the tests pass?"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It checks the requirements. Design and testing come later."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why is there no design to look at yet?",
+        "choices": [
+          "You need to agree what is needed before you choose how to do it",
+          "The design was finished at an earlier review",
+          "Design is too detailed for any review"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "If you design first, the requirements end up describing the design."
+      },
+      {
+        "id": "q3",
+        "prompt": "Who should be in the room?",
+        "choices": [
+          "Only the engineers who will do the design",
+          "Only the customer, because they pay for it",
+          "The people who need the system and the people who will build it"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Each side can spot mistakes the other cannot see."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR lesson 1, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SRR",
+        "quote": false
+      },
+      {
+        "citation": "DAU Adaptive Acquisition Framework, Major Capability Acquisition, System Requirements Review",
+        "quote": false
+      }
+    ]
+  }
+}

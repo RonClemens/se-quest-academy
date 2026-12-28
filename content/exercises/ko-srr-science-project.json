@@ -1,0 +1,24 @@
+{
+  "kind": "exercise",
+  "id": "ko-srr-science-project",
+  "title": "Boss: The science project",
+  "mode": "knockout",
+  "setrEvent": "setr-srr",
+  "scenario": "The stand must measure flow in dirty water. The only sensor that could do it is a first experiment on a bench. The plan says it will be ready in time. There is no test date and no second choice.",
+  "failureMode": {
+    "name": "A key technology with no plan",
+    "whyItFails": "The whole stand depends on something that may never work. The team would find out after the design is built around it.",
+    "fix": "Set a test in real conditions with a date. Pick a backup sensor, and decide ahead of time when to switch to it."
+  },
+  "decoys": [
+    "ko-srr-loose-ends",
+    "ko-srr-orphan-rows"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR failure mode KO-6, new fictional scenario"
+  }
+}

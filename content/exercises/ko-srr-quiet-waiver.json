@@ -1,0 +1,24 @@
+{
+  "kind": "exercise",
+  "id": "ko-srr-quiet-waiver",
+  "title": "Boss: The quiet skip",
+  "mode": "knockout",
+  "setrEvent": "setr-srr",
+  "scenario": "The entry list says at least one story of use must be walked through. It was not done. The slide for that item has been removed. Someone says there is no need to bring it up, since the date cannot move.",
+  "failureMode": {
+    "name": "An entry rule skipped in silence",
+    "whyItFails": "The reviewers think the check was done, so they trust results that have nothing behind them. If it comes out later, the review may have to be held again.",
+    "fix": "Put the item back. Do the check, or record what is missing, why it is safe to go on, and who agreed."
+  },
+  "decoys": [
+    "ko-srr-no-change-rules",
+    "ko-srr-slide-deck"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR failure mode KO-7, new fictional scenario"
+  }
+}

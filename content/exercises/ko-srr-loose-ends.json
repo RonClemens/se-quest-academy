@@ -1,0 +1,24 @@
+{
+  "kind": "exercise",
+  "id": "ko-srr-loose-ends",
+  "title": "Boss: The arrow to nowhere",
+  "mode": "knockout",
+  "setrEvent": "setr-srr",
+  "scenario": "The picture shows the stand with arrows to the pump, the operator, the power supply and the building network. The requirements cover the first three. The network team has not heard of the project.",
+  "failureMode": {
+    "name": "An outside connection with no requirement",
+    "whyItFails": "Each side will guess. The first real try will be when the stand is plugged in, and that is a costly time to disagree.",
+    "fix": "Meet the network team now. Agree what crosses the connection, write the requirement, and name a contact on both sides."
+  },
+  "decoys": [
+    "ko-srr-missing-story",
+    "ko-srr-unhappy-crew"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR failure mode KO-4, new fictional scenario"
+  }
+}

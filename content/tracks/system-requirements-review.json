@@ -1,0 +1,88 @@
+{
+  "kind": "track",
+  "id": "system-requirements-review",
+  "title": "System requirements to SRR",
+  "audience": "Anyone who writes, reviews or uses requirements. The best place to start.",
+  "role": "role-lse",
+  "tiers": [
+    {
+      "name": "Base: know the review",
+      "steps": [
+        "srr-intro",
+        "srr-place-in-sequence",
+        "srr-entry-criteria",
+        "srr-every-role"
+      ]
+    },
+    {
+      "name": "Tier 1: hear the need",
+      "steps": [
+        "srr-concept-of-operations",
+        "listen-first",
+        "srr-good-requirements"
+      ]
+    },
+    {
+      "name": "Tier 2: write it well",
+      "steps": [
+        "srr-closed-box",
+        "rate-a-system-requirement",
+        "what-not-how",
+        "srr-interfaces"
+      ]
+    },
+    {
+      "name": "Tier 3: prove it and protect it",
+      "steps": [
+        "srr-traceability",
+        "srr-technology",
+        "srr-documents",
+        "srr-functional-baseline",
+        "lock-the-list",
+        "srr-requirement-grows"
+      ]
+    },
+    {
+      "name": "Tier 4: face the bosses",
+      "steps": [
+        "ko-srr-shopping-list",
+        "ko-srr-feel-good-words",
+        "ko-srr-missing-story",
+        "ko-srr-loose-ends",
+        "ko-srr-orphan-rows",
+        "ko-srr-science-project",
+        "ko-srr-quiet-waiver",
+        "ko-srr-unhappy-crew",
+        "ko-srr-slide-deck",
+        "ko-srr-no-change-rules"
+      ]
+    },
+    {
+      "name": "Tier 5: finish the review",
+      "steps": [
+        "srr-exit",
+        "srr-summary"
+      ]
+    }
+  ],
+  "capstone": {
+    "title": "Run an SRR from start to finish",
+    "brief": "Use the demo data in the Workbench and act as the review lead.\n\n1. Tell the story of use in six steps. Add one bad day.\n2. Pick five requirements. Ask the four questions about each one.\n3. Rewrite the weakest one.\n4. Draw the system as one box. Name everything that crosses its edge.\n5. Find one requirement with no parent, or one need with no requirement.\n6. Write three findings, each with an owner and a date.\n7. Say if the review can close, and why.\n\nTalk your answers through with a mentor or a teammate.",
+    "arena": {
+      "app": "se-workbench",
+      "route": "requirements",
+      "starterPack": "fully-populated-example",
+      "instruction": "Load the example data, then start at Requirements."
+    }
+  },
+  "report": {
+    "codeEnabled": true,
+    "passMark": 0.8
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, built from the SETR_Trng/SRR lesson order"
+  }
+}

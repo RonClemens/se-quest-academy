@@ -1,0 +1,44 @@
+{
+  "kind": "concept",
+  "id": "system-boundary",
+  "title": "Draw the edge of the system",
+  "summary": "Show the system as one box, and give a name to everything that crosses its edge. A missing arrow is a missing requirement.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-srr",
+    "setr-sfr"
+  ],
+  "pkm": [
+    {
+      "entity": "Interface"
+    },
+    {
+      "entity": "Requirement"
+    }
+  ],
+  "buildsOn": [
+    "srr-purpose"
+  ],
+  "arena": {
+    "app": "se-workbench",
+    "route": "n2",
+    "starterPack": "fully-populated-example",
+    "instruction": "Open the N² Diagram. Find a connection to something outside the system."
+  },
+  "glossary": [
+    {
+      "term": "Context diagram",
+      "plain": "A picture of the system as one box, with an arrow for each outside connection."
+    },
+    {
+      "term": "Constraint",
+      "plain": "A choice someone outside your team already made for you."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR lesson 7"
+  }
+}

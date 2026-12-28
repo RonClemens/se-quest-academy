@@ -1,0 +1,101 @@
+{
+  "kind": "lesson",
+  "id": "srr-concept-of-operations",
+  "title": "Start with the story of use",
+  "group": "SRR",
+  "order": 4,
+  "minutes": 6,
+  "concepts": [
+    "stakeholder-needs",
+    "concept-of-operations"
+  ],
+  "body": "Before you write a requirement, know the story. Who uses the system? What do they do with it? What goes wrong?\n\nThat story is the **concept of operations**, or ConOps for short.\n\n## One story from the pump shop\n\n1. A repaired pump arrives.\n2. The operator bolts it to the stand and picks the right test.\n3. The operator steps behind the guard and presses start.\n4. The stand spins the pump and records what happens.\n5. It shows pass or fail, and prints a report.\n6. The next pump is running within 30 minutes.\n\nEach step hints at a requirement. Step 3 is about safety. Step 6 is about speed of setup.\n\n## Do not tell only the happy story\n\nAsk about the other days too:\n\n- A pump fails halfway through a test.\n- The power goes out.\n- The stand itself needs a repair or a yearly check.\n\n## Ask everyone\n\n| Who | What they might tell you |\n| Operator | \"I wear gloves all day.\" |\n| Repairer | \"I need to reach the filter.\" |\n| Safety | \"Nobody stands near a spinning pump.\" |\n| Tester | \"How will I prove that?\" |\n\n## Use the story as a test\n\n> good: \"Why must setup take 30 minutes or less?\" \"Because of step 6.\"\n\n> bad: \"Where did this requirement come from?\" \"It was in the last project.\"\n\nIf a requirement fits no story, either a story is missing or you do not need the requirement.",
+  "guidance": {
+    "topic": "How to describe the way a system is used",
+    "options": [
+      {
+        "name": "DI-IPSC-81430, Operational Concept Description",
+        "useWhen": "A contract that lists the concept as a deliverable"
+      },
+      {
+        "name": "ISO/IEC/IEEE 29148, Requirements Engineering",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "Your customer's own concept of operations",
+        "useWhen": "Always, when there is one. It comes first"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "srr-concept-of-operations"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does a concept of operations tell you?",
+        "choices": [
+          "How people will use the system",
+          "Which bolts to buy",
+          "Who wrote the software"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It is the story of use. Requirements grow out of it."
+      },
+      {
+        "id": "q2",
+        "prompt": "A requirement fits none of the stories. What should you ask?",
+        "choices": [
+          "Can we make it longer?",
+          "Is a story missing, or is this requirement not needed?",
+          "Who has the nicest slides?"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Both can be true. Either way you learn something."
+      },
+      {
+        "id": "q3",
+        "prompt": "The stories only show days when everything works. What is missing?",
+        "choices": [
+          "Nothing. The bad days belong in the test plan",
+          "The cost of each day",
+          "Days when something fails or needs repair"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Failures and repairs create some of the most important requirements."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR lesson 6, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SRR",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81430, Operational Concept Description (OCD)",
+        "quote": false
+      }
+    ]
+  }
+}

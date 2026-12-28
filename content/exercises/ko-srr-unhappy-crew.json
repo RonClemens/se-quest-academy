@@ -1,0 +1,24 @@
+{
+  "kind": "exercise",
+  "id": "ko-srr-unhappy-crew",
+  "title": "Boss: The crew that said no",
+  "mode": "knockout",
+  "setrEvent": "setr-srr",
+  "scenario": "The operators want each test done in 10 minutes. The safety team says the pump needs 20 minutes to stop and cool down. Both sent notes weeks ago. The draft says 10 minutes, and the safety note is still unanswered.",
+  "failureMode": {
+    "name": "Two groups who disagree, and nobody decided",
+    "whyItFails": "The argument will come back after the list is agreed. Then fixing it takes a formal change, and maybe a new design.",
+    "fix": "Get both groups in one room before the review. Agree on one number, write down why, and have both sides sign off."
+  },
+  "decoys": [
+    "ko-srr-missing-story",
+    "ko-srr-quiet-waiver"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR failure mode KO-8, new fictional scenario"
+  }
+}

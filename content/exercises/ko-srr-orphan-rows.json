@@ -1,0 +1,24 @@
+{
+  "kind": "exercise",
+  "id": "ko-srr-orphan-rows",
+  "title": "Boss: The table with holes",
+  "mode": "knockout",
+  "setrEvent": "setr-srr",
+  "scenario": "The specification has 60 requirements. The traceability matrix has 48 rows, and nine of those say TBD under \"Check by\". The lead says the table is only paperwork and can wait.",
+  "failureMode": {
+    "name": "A traceability matrix with gaps",
+    "whyItFails": "Twelve requirements have no recorded reason to exist, and more have no plan to be checked. Nobody can tell what was forgotten.",
+    "fix": "Add a row for every requirement, with the need it comes from and a likely way to check it. Give each open row an owner and a date."
+  },
+  "decoys": [
+    "ko-srr-slide-deck",
+    "ko-srr-shopping-list"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR failure mode KO-5, new fictional scenario"
+  }
+}

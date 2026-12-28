@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "srr-good-requirements",
+  "title": "Four questions for every requirement",
+  "group": "SRR",
+  "order": 5,
+  "minutes": 7,
+  "concepts": [
+    "system-requirements"
+  ],
+  "body": "Take any requirement. Ask it four questions.\n\n| Question | What a yes looks like |\n| Does it come from a need? | You can point to a story or a person |\n| Can it be checked? | Someone could write a test for it today |\n| Does it say what, not how? | No parts, brands or methods |\n| Is it ready to agree? | One idea, clear words, real numbers |\n\n## Watch for feel-good words\n\nSafe, fast, reliable, easy, enough. They sound good. They mean something different to each reader.\n\n> bad: The Pump Test Stand shall be reliable.\n\n> good: The Pump Test Stand shall be ready for use at least 95% of planned work hours, counted over 12 months.\n\nNow everyone knows what to count.\n\n## One idea at a time\n\n> bad: The Pump Test Stand shall test small pumps and large pumps.\n\nThat is two requirements. It could pass for one and fail for the other. Split it, and say what \"small\" and \"large\" mean.\n\n## Four ways to check\n\n- **Test:** run it and measure.\n- **Demonstration:** show it working.\n- **Inspection:** look at it.\n- **Analysis:** work it out with math or a model.\n\nPick the likely way now. If you cannot pick one, the requirement is probably not clear yet.\n\n> note: \"Shall\" marks a requirement. Words like \"should\" and \"will\" do not, so choose with care.",
+  "guidance": {
+    "topic": "How to write requirements",
+    "options": [
+      {
+        "name": "ISO/IEC/IEEE 29148, Requirements Engineering",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "MIL-STD-961, Defense and Program-Unique Specifications Format and Content",
+        "useWhen": "A contract that calls for a defense specification format"
+      },
+      {
+        "name": "INCOSE Guide to Writing Requirements",
+        "useWhen": "Background help. A guide, not a requirement"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "srr-good-requirements"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "\"The stand shall be easy to use.\" What is the main problem?",
+        "choices": [
+          "It is too short",
+          "It names a brand",
+          "Nobody can check it"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Easy for whom, doing what, in how long? Put a number on it."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which one is ready to agree?",
+        "choices": [
+          "The stand shall show pass or fail within 10 seconds of the end of a test",
+          "The stand shall show results quickly",
+          "The stand shall show results and store them and print them"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "One idea, a clear result and a number you can measure."
+      },
+      {
+        "id": "q3",
+        "prompt": "You cannot think of any way to check a requirement. What does that tell you?",
+        "choices": [
+          "The testers will work it out",
+          "The requirement is probably not clear yet",
+          "It must be an analysis"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "If you cannot say how to check it, you do not yet know what it means."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR lesson 5, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SRR",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81431, System/Subsystem Specification (SSS)",
+        "quote": false
+      }
+    ]
+  }
+}

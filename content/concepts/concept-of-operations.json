@@ -1,0 +1,34 @@
+{
+  "kind": "concept",
+  "id": "concept-of-operations",
+  "title": "The story of use",
+  "summary": "Tell how people will use the system, on good days and bad ones. Requirements grow out of that story.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-srr",
+    "setr-sfr"
+  ],
+  "pkm": [
+    {
+      "entity": "Requirement"
+    },
+    {
+      "entity": "Deliverable"
+    }
+  ],
+  "buildsOn": [
+    "stakeholder-needs"
+  ],
+  "glossary": [
+    {
+      "term": "ConOps",
+      "plain": "Concept of operations: the story of who uses the system, how, and what can go wrong."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR lesson 6"
+  }
+}

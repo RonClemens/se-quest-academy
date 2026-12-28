@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "srr-traceability",
+  "title": "Give every requirement a parent",
+  "group": "SRR",
+  "order": 10,
+  "minutes": 6,
+  "concepts": [
+    "requirements-traceability"
+  ],
+  "body": "A traceability matrix is a big table. Each row is one requirement. It answers two questions: **where did this come from?** and **how will we check it?**\n\n| Requirement | Comes from | Check by | Ready? |\n| Hold pump speed within 2% | Story step 4 | Test | Yes |\n| Next pump running within 30 minutes | Story step 6 | Demonstration | Yes |\n| Protect the operator from a broken pump | Safety team | ? | No |\n| Play a tune at the end | ? | Demonstration | No |\n\nRow 3 has no way to check it. Row 4 has no parent. Nobody asked for a tune.\n\n## Read it both ways\n\n- **Requirement to need:** any row with no parent may be extra work nobody wants.\n- **Need to requirement:** any need with no row has been forgotten.\n\nMost people only check the first way. The forgotten needs hurt more.\n\n## Count the rows\n\n> bad: The specification has 60 requirements. The matrix has 48 rows. \"We'll add the rest later.\"\n\nThose 12 requirements have no parent and no plan. That is a finding.\n\n## Start it now\n\n> good: Add the row on the same day you write the requirement. The reason is still fresh in your mind.\n\nAt later reviews the same table grows. It adds the part that does the job, and then the test result.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "srr-traceability"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A requirement has no parent. What might that mean?",
+        "choices": [
+          "It is the most important one",
+          "It should be printed twice",
+          "Nobody needs it, or the need was never written down"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Find out which. Then fix the need or remove the requirement."
+      },
+      {
+        "id": "q2",
+        "prompt": "The specification has 60 requirements and the matrix has 48 rows. What do you do?",
+        "choices": [
+          "Raise a finding",
+          "Round it up",
+          "Delete 12 requirements"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Twelve requirements have no parent and no way to check them on record."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which way of reading the table finds forgotten needs?",
+        "choices": [
+          "From requirement to need",
+          "From need to requirement",
+          "From top to bottom"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Start with each need and look for a requirement that meets it."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR lesson 9, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SRR",
+        "quote": false
+      }
+    ]
+  }
+}

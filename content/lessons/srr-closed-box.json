@@ -1,0 +1,101 @@
+{
+  "kind": "lesson",
+  "id": "srr-closed-box",
+  "title": "Keep the box closed",
+  "group": "SRR",
+  "order": 6,
+  "minutes": 6,
+  "concepts": [
+    "system-requirements",
+    "system-boundary"
+  ],
+  "body": "At the SRR you describe the system from the outside. The moment you name a part inside, you have started to design.\n\n> bad: The Pump Test Stand shall use a 24-bit sensor card that samples 1,000 times a second.\n\n> good: The Pump Test Stand shall measure pump pressure to within 1% of the true value.\n\nThe first one picks a part. If a better part comes along, you need a formal change just to use it. The second lets the designers choose the best way.\n\n## Ask \"why?\"\n\nWhen you spot a design choice, ask why it is there. The answer is often the real requirement.\n\n1. \"Use this sensor card.\" Why?\n2. \"So we catch small pressure drops.\" Why?\n3. \"Because a small drop means a leaking seal.\"\n\nNow you can write: the stand shall detect a pressure drop of 2% or more.\n\n## When a named part is fine\n\nSometimes the outside world decides for you. The building has one type of power outlet. The customer already owns the network. That is a **constraint**. It is allowed, as long as you write down who set it.\n\n> note: Try this test. Could two teams meet the requirement with two different designs? If yes, the box is still closed.",
+  "guidance": {
+    "topic": "How to write requirements",
+    "options": [
+      {
+        "name": "ISO/IEC/IEEE 29148, Requirements Engineering",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "MIL-STD-961, Defense and Program-Unique Specifications Format and Content",
+        "useWhen": "A contract that calls for a defense specification format"
+      },
+      {
+        "name": "INCOSE Guide to Writing Requirements",
+        "useWhen": "Background help. A guide, not a requirement"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "srr-closed-box"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "\"The stand shall use a steel guard.\" What would you ask first?",
+        "choices": [
+          "Why a guard, and why steel?",
+          "Which shade of steel?",
+          "Who sells it?"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The real need may be: protect the operator if a pump breaks apart."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why is it a problem to name a part in a system requirement?",
+        "choices": [
+          "Part names make the document too long to read",
+          "Only the customer is allowed to name parts",
+          "It locks the design before anyone compared the choices"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "You lose better options, and each change needs a formal step."
+      },
+      {
+        "id": "q3",
+        "prompt": "The building only has one kind of power outlet. How do you treat that?",
+        "choices": [
+          "As a design choice, so take it out",
+          "As a constraint, with a note of who set it",
+          "As a mistake to fix at the PDR"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The outside world made that choice, not your designers."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR lessons 4 and 5, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SRR",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81431, System/Subsystem Specification (SSS)",
+        "quote": false
+      }
+    ]
+  }
+}

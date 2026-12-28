@@ -1,0 +1,24 @@
+{
+  "kind": "exercise",
+  "id": "ko-srr-slide-deck",
+  "title": "Boss: The very long slide deck",
+  "mode": "knockout",
+  "setrEvent": "setr-srr",
+  "scenario": "The contract asks for a system specification two weeks before the review. The night before, the team sends 120 slides that sum it up. The lead says the slides are easier to read anyway.",
+  "failureMode": {
+    "name": "The real document was never sent",
+    "whyItFails": "Reviewers can only judge a summary. The exact words that people will build to have not been read by anyone outside the team.",
+    "fix": "Send the full specification and give people time to read it. Move the review if you must. Keep the slides for the points that need a decision."
+  },
+  "decoys": [
+    "ko-srr-orphan-rows",
+    "ko-srr-feel-good-words"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR failure mode KO-9, new fictional scenario"
+  }
+}

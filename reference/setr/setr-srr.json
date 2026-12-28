@@ -1,0 +1,69 @@
+{
+  "kind": "setr-event",
+  "id": "setr-srr",
+  "purpose": "Confirm that everyone agrees what the system must do, in requirements that are clear, checked against real needs and possible to prove, before anyone designs it.",
+  "keyQuestions": [
+    "Does every requirement come from someone's need?",
+    "Can every requirement be checked, and do we know how?",
+    "Do the requirements say what, and not how?",
+    "Does everything that connects to the system have a name and a requirement?",
+    "Have all the people with a need been asked, and do they agree?",
+    "Does the system depend on anything unproven, and what is the backup?"
+  ],
+  "entryCriteria": [
+    "The configuration management plan is already approved. That happens before the first review",
+    "The people who need the system agree on how it will be used",
+    "The system requirements are drafted, with no design inside them",
+    "Every outside connection has a name and a draft requirement",
+    "New technology is listed, with how proven it is"
+  ],
+  "exitCriteria": [
+    "Every requirement comes from a need and has a way to check it",
+    "The people who need the system agree with the list",
+    "Outside connections have a requirement and a contact on each side",
+    "New technology has a plan and a backup",
+    "The requirements are ready to become the functional baseline",
+    "Every open finding has an owner and a date"
+  ],
+  "artifacts": [
+    "System/Subsystem Specification (SSS), draft",
+    "Interface Requirements Specification (IRS), draft",
+    "Operational Concept Description (OCD)",
+    "Traceability matrix (RTM), first version",
+    "Configuration management plan, approved before the review",
+    "Systems engineering, safety, reliability and risk plans",
+    "Hazard analysis, first draft"
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "Original wording. Topics compared with SoYouWantSETRs SRR and SETR_Trng/SRR; no TRM or DRIP text copied",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SRR",
+        "quote": false
+      },
+      {
+        "citation": "DI-SESS-81757, Design Review Information Package (DRIP), SRR content",
+        "quote": false
+      },
+      {
+        "citation": "DAU Adaptive Acquisition Framework, Major Capability Acquisition, System Requirements Review",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81431, System/Subsystem Specification (SSS)",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81434, Interface Requirements Specification (IRS)",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81430, Operational Concept Description (OCD)",
+        "quote": false
+      }
+    ]
+  }
+}

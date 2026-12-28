@@ -5,6 +5,7 @@
   "summary": "New technology that has only worked on a lab bench is a risk. Know how proven it is, and have a plan if it is late.",
   "area": "data-process-risk",
   "setrEvents": [
+    "setr-srr",
     "setr-pdr"
   ],
   "pkm": [
@@ -13,8 +14,7 @@
     }
   ],
   "buildsOn": [
-    "reused-software-risk",
-    "pdr-purpose"
+    "srr-purpose"
   ],
   "arena": {
     "app": "se-workbench",

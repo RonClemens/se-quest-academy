@@ -1,10 +1,11 @@
 {
   "kind": "concept",
   "id": "setr-sequence",
-  "title": "Where the SSR sits",
-  "summary": "The SSR comes after the functional review (SFR) and before the preliminary design review (PDR). Order matters: requirements first, design second.",
+  "title": "Reviews come in order",
+  "summary": "Requirements first, then functions, then design, then tests. Each review uses what the last one settled.",
   "area": "systems-engineering",
   "setrEvents": [
+    "setr-srr",
     "setr-ssr",
     "setr-pdr",
     "setr-cdr",
@@ -20,13 +21,13 @@
     }
   ],
   "buildsOn": [
-    "ssr-purpose"
+    "srr-purpose"
   ],
   "arena": {
     "app": "se-workbench",
     "route": "cdrlPath",
     "starterPack": "fully-populated-example",
-    "instruction": "Open the chart and find the SSR. See which reviews sit on either side of it."
+    "instruction": "Open the chart and find the review closest to your work. See which reviews sit on either side of it."
   },
   "glossary": [
     {

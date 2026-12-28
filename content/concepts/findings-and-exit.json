@@ -5,6 +5,7 @@
   "summary": "A review ends when the exit criteria are met. Every finding gets a severity, an owner and a closing date.",
   "area": "systems-engineering",
   "setrEvents": [
+    "setr-srr",
     "setr-ssr",
     "setr-pdr",
     "setr-cdr",

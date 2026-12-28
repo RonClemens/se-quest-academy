@@ -1,0 +1,71 @@
+{
+  "kind": "lesson",
+  "id": "srr-summary",
+  "title": "Wrap-up, and on to the SFR",
+  "group": "SRR",
+  "order": 14,
+  "minutes": 4,
+  "concepts": [
+    "srr-purpose",
+    "findings-and-exit"
+  ],
+  "body": "## Five things to keep\n\n1. **Say what, not how.** Keep the box closed.\n2. **Start with the story.** Every requirement comes from someone's need.\n3. **If you cannot check it, you cannot agree to it.**\n4. **Name every connection,** and talk to the people on the other side.\n5. **Have the change rules first.** The configuration management plan is approved before the first review.\n\n## What happens next\n\nNow the box opens. At the System Functional Review (SFR), the team asks: **what does each part of the system do?** Each requirement you agreed today gets a home.\n\n## Which bosses did you meet?\n\n| Common failure | Quick fix |\n| Design hiding in requirements | Ask \"why?\" until you reach the need |\n| Feel-good words | Swap the word for a number |\n| A story nobody told | Ask the people who were not in the room |",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "srr-summary"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does the SFR ask?",
+        "choices": [
+          "Is it ready to build?",
+          "What does each part of the system do?",
+          "Did it pass?"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The SRR settles what the whole system does. The SFR shares that out."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which habit makes the SFR easier?",
+        "choices": [
+          "Clear requirements, each with a parent",
+          "Longer slides",
+          "Leaving the hard needs for later"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The SFR gives each requirement a home. Vague ones cannot be shared out."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR lesson 14, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SRR",
+        "quote": false
+      },
+      {
+        "citation": "DAU Adaptive Acquisition Framework, Major Capability Acquisition, System Requirements Review",
+        "quote": false
+      }
+    ]
+  }
+}

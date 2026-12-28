@@ -88,7 +88,7 @@ A concept can carry an `arena` task: Workbench page, a starter pack (`baseline-a
 
 ## 7. Phases
 
-1. Foundation. Done so far: skeleton, schema, boundary check, CI, minimal engine (XP, levels, starter quests, tracks, badges, daily challenges, streaks, rate-items and knockout exercises), browser and SCORM storage, SCORM 1.2 and 2004 packager, headless-browser smoke test. The SSR, PDR, CDR, TRR and SVR/FCA courses are migrated (`docs/SSR-MIGRATION.md`, `docs/PDR-MIGRATION.md`, `docs/CDR-TRR-SVR-MIGRATION.md`). Still to do: subject-matter review of them, and a trial on the target Moodle.
-2. Content migration: remaining SETR courses (SRR, SFR, PRR/PCA, ISR), SoYouWantSETRs reference data, durable IPPD concepts, first track and capstone.
+1. Foundation. Done so far: skeleton, schema, boundary check, CI, minimal engine (XP, levels, starter quests, tracks, badges, daily challenges, streaks, rate-items and knockout exercises), browser and SCORM storage, SCORM 1.2 and 2004 packager, headless-browser smoke test. The SRR, SSR, PDR, CDR, TRR and SVR/FCA courses are migrated (`docs/SRR-MIGRATION.md`, `docs/SSR-MIGRATION.md`, `docs/PDR-MIGRATION.md`, `docs/CDR-TRR-SVR-MIGRATION.md`). Still to do: subject-matter review of them, and a trial on the target Moodle.
+2. Content migration: remaining SETR courses (SFR, PRR/PCA, ISR), SoYouWantSETRs reference data, durable IPPD concepts, first track and capstone.
 3. Arena integration with the Workbench.
 4. LMS testing, remaining tracks, daily challenges, level card, optional ipb_viz side quest.

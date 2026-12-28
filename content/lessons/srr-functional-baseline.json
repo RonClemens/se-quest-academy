@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "srr-functional-baseline",
+  "title": "The list everyone agrees to",
+  "group": "SRR",
+  "order": 8,
+  "minutes": 6,
+  "concepts": [
+    "functional-baseline"
+  ],
+  "body": "A **baseline** is an agreed version that only changes through a formal process. The first one is the **functional baseline**. It holds what the whole system must do.\n\n## When is it set?\n\nThe SRR gets the requirements ready. Many programs then approve the functional baseline around the SFR, once every requirement has a home. Some approve it at the SRR.\n\n> note: Check your plan and your contract. They say when it is set and who approves it.\n\n## Before and after\n\n| | Before the baseline | After the baseline |\n| Fixing a word | Edit the draft | Ask, using a change proposal |\n| Who decides | The team | The person or board named in the plan |\n| Cost | Low | Higher, because others already built on it |\n\nSo the best time to fix a requirement is now.\n\n## The rules come first\n\n> bad: \"We'll write the change rules after the review.\"\n\n> good: \"The configuration management plan was approved last month. It says who may change what.\"\n\nWithout rules, two people can hold two versions of the same list. Both think theirs is right.\n\n## Watch out for quiet changes\n\n> warn: \"We agreed it on the phone\" is not a change process. If it is not written down, half the team will build the old version.",
+  "guidance": {
+    "topic": "How to control baselines and changes",
+    "options": [
+      {
+        "name": "SAE EIA-649-1, Configuration Management Requirements for Defense Contracts",
+        "useWhen": "A contract that sets configuration management rules"
+      },
+      {
+        "name": "MIL-HDBK-61, Configuration Management Guidance",
+        "useWhen": "Background help. A handbook guides, it does not require"
+      },
+      {
+        "name": "Your approved configuration management plan",
+        "useWhen": "Always. It says who approves what on your program"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "srr-functional-baseline"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does the functional baseline hold?",
+        "choices": [
+          "The finished drawings",
+          "What the whole system must do",
+          "The test results"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It is the agreed set of system requirements."
+      },
+      {
+        "id": "q2",
+        "prompt": "When is the functional baseline approved?",
+        "choices": [
+          "Always on the last day of the SRR",
+          "Always after the first test passes",
+          "It depends on the program. Often around the SFR"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Programs differ. Your plan and contract settle it."
+      },
+      {
+        "id": "q3",
+        "prompt": "The customer asks for a small change by phone after the baseline is set. What do you do?",
+        "choices": [
+          "Write it up and send it through the change process",
+          "Make the change now, since the customer asked for it",
+          "Say no. A baseline can never change"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Small or not, everyone needs to know which version is right."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR lesson 4 and appendix A.1, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SRR",
+        "quote": false
+      },
+      {
+        "citation": "SAE EIA-649, Configuration Management Standard",
+        "quote": false
+      }
+    ]
+  }
+}

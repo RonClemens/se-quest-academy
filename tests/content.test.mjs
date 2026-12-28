@@ -29,7 +29,7 @@ test("right answers are not always in the same place", () => {
 
 test("lessons come in review order, one course after another", () => {
   const groups = bundle.lessons.map(l => l.group);
-  assert.deepEqual(groups.filter((g, i) => g !== groups[i - 1]), ["SSR", "PDR", "CDR", "TRR", "SVR"]);
+  assert.deepEqual(groups.filter((g, i) => g !== groups[i - 1]), ["SRR", "SSR", "PDR", "CDR", "TRR", "SVR"]);
 });
 
 test("LMS completion: a one-course package completes on its own track only", () => {
@@ -67,8 +67,8 @@ test("game boards: every playable item is on exactly one board, and no space is 
   const boards = buildBoards(catalog, bundle.pkmSetrEvents), all = boards.flatMap(boardSteps);
   assert.equal(new Set(all).size, all.length);
   for (const k of ["concept", "lesson", "quest", "exercise"]) for (const d of catalog.list[k]) assert.ok(all.includes(d.id), `${d.id} is on no board`);
-  assert.deepEqual(boards.filter(b => b.stages.length).map(b => b.abbr), ["Base camp", "SSR", "PDR", "CDR", "TRR", "SVR"].map(a => boards.find(b => b.abbr.startsWith(a)).abbr));
-  assert.deepEqual(boards.map(b => b.capstone).filter(Boolean), ["software-requirements", "preliminary-design", "design-to-evidence"]);
+  assert.deepEqual(boards.filter(b => b.stages.length).map(b => b.abbr), ["Base camp", "SRR", "SSR", "PDR", "CDR", "TRR", "SVR"].map(a => boards.find(b => b.abbr.startsWith(a)).abbr));
+  assert.deepEqual(boards.map(b => b.capstone).filter(Boolean), ["system-requirements-review", "software-requirements", "preliminary-design", "design-to-evidence"]);
 });
 
 test("lesson cards: no text is lost, and no card is a wall of text", () => {

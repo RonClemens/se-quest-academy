@@ -1,0 +1,95 @@
+{
+  "kind": "lesson",
+  "id": "srr-documents",
+  "title": "What the papers should look like",
+  "group": "SRR",
+  "order": 9,
+  "minutes": 6,
+  "concepts": [
+    "review-document-set"
+  ],
+  "body": "At the SRR most system documents are drafts. The plans are further along, because the work already follows them.\n\n| Document | DID | At the SRR |\n| System specification (SSS) | DI-IPSC-81431 | Draft. Final at the SFR |\n| Interface requirements (IRS) | DI-IPSC-81434 | Draft. Final at the SFR |\n| Operational concept (OCD) | DI-IPSC-81430 | Agreed by the people who will use the system |\n| Traceability matrix (RVTM) | No standard DID | Draft, one row for every requirement |\n| Configuration management plan | DI-SESS-80858 | Approved **before** the review starts |\n| Safety program plan | DI-SAFT-81626 | Final |\n| Hazard analysis | DI-SAFT-80101 | First draft |\n| Reliability program plan | DI-SESS-81613 | Final |\n| Risk management plan | DI-MGMT-81808 | Final |\n\n> note: Your contract decides which documents you owe, which version of each DID applies, and when. The numbers here leave off the revision letter. Look up the current one.\n\n## Slides are not the document\n\nA slide deck can explain a specification. It cannot replace it.\n\n> bad: 120 slides that sum up the requirements.\n\n> good: The full specification, sent early, and ten slides on the parts that need a decision.\n\n## Send them early\n\nPeople need time to read. If the papers arrive the night before, you get a meeting where everyone reads for the first time.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "srr-documents"
+    }
+  ],
+  "check": {
+    "passMark": 0.8,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The team sends a slide deck in place of the specification. What is wrong?",
+        "choices": [
+          "The font",
+          "The reviewers cannot check the real requirements",
+          "Nothing. Slides are faster"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The review is about the requirements themselves, not a summary of them."
+      },
+      {
+        "id": "q2",
+        "prompt": "How finished is the system specification at the SRR?",
+        "choices": [
+          "A draft that holds every requirement known today",
+          "Final, signed and closed to changes",
+          "An outline with the main headings"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It becomes final at the SFR in this course."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which document must already be approved when the SRR starts?",
+        "choices": [
+          "The system specification",
+          "The hazard analysis",
+          "The configuration management plan"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "It is approved before the first review, so the rules for changes are in place."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "SETR_Trng/SRR lesson 8, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SRR",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81431, System/Subsystem Specification (SSS)",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81434, Interface Requirements Specification (IRS)",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81430, Operational Concept Description (OCD)",
+        "quote": false
+      },
+      {
+        "citation": "DI-SESS-80858, Supplier's Configuration Management Plan",
+        "quote": false
+      }
+    ]
+  }
+}
