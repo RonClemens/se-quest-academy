@@ -1,0 +1,45 @@
+// Joins the DID catalog (reference/cdrl/did-catalog.json) with the vendored SE Workbench CDRL model.
+// The model says at which review a document is a draft, final or updated. It does not say entry or exit, so one rule turns
+// its own state meanings into both (see docs/CDRL-DID.md):
+//   (words: entryExit in engine/cdrl.js)
+//   DRAFT  = sent in for review before the event  -> entry: draft in hand        exit: comments settled
+//   FINAL  = approved at the event                -> entry: ready to approve     exit: approved
+//   UPDATE = kept in step after approval          -> entry: current version      exit: still current
+import { readFileSync } from "node:fs";
+import { maturityByEvent, eventIds } from "../data-schema/vendored/se-workbench/lifecycle.mjs";
+
+const read = p => JSON.parse(readFileSync(new URL("../" + p, import.meta.url), "utf8"));
+/** A model event -> the PKM reviews it covers. SVR_FCA is one stop in the model; PKM calls it the SVR. */
+export const EVENTS = { ASR: "setr-asr", SRR: "setr-srr", SFR: "setr-sfr", SSR: "setr-ssr", PDR: "setr-pdr", CDR: "setr-cdr", TRR: "setr-trr", SVR_FCA: "setr-svr", PRR: "setr-prr", PCA: "setr-pca", ISR: "setr-isr" };
+export const LEVEL = { SYSTEM: "whole system", CONFIGURATION_ITEM: "each item" };
+
+/** { <event>: ["DRAFT", "FINAL"] }: like maturityByEvent, but keeps both states when a document goes from draft to final at one event. */
+export function statesByEvent(model, node) {
+  const out = Object.fromEntries(Object.entries(maturityByEvent(model, node)).map(([e, s]) => [e, [s]]));
+  for (const s of node.maturity_states ?? []) if (out[s.at_event] && !out[s.at_event].includes(s.state)) out[s.at_event].unshift(s.state);
+  delete out.ISR;   // the model's confirmation status says ISR carries no contract documents on purpose
+  return out;
+}
+
+const PACE = s => !/^(every SETR|every subsequent SETR)/i.test(s.at_event);
+export function buildCdrls(model = read("data-schema/vendored/se-workbench/cdrl-model.json"), catalog = read("reference/cdrl/did-catalog.json")) {
+  const known = new Set(eventIds(model)), nodes = new Map(model.nodes.map(n => [n.id, n])), changes = new Map(model.change_request_mechanisms.objects.map(n => [n.id, n])), rows = [];
+  for (const d of catalog.documents) {
+    const n = d.added ? null : nodes.get(d.id), levels = n?.maturity_states_by_level;
+    const src = n ?? (d.added ? null : changes.get(d.id));
+    if (!d.added && !src) throw new Error(`${d.id} is not in the CDRL model`);
+    const { added, decided, sources, ...base } = d;
+    const row = (id, level, node) => {
+      const at = node ? statesByEvent(model, node) : {};
+      for (const x of decided ?? []) at[x.event] = [...new Set([...(at[x.event] ?? []), x.state])];
+      rows.push({ ...base, id, ...(level ? { level } : {}), origin: added ? "added" : "model", at,
+        ...(decided ? { decided: decided.map(x => x.event) } : {}), modelDid: src?.did.match(/^DI-[A-Z]+-\d+[A-Z]?/)?.[0] ?? null,
+        // A pace that is not a review: a milestone, a safety board, or "as needed"
+        other: (node?.maturity_states ?? []).filter(s => !known.has(s.at_event) && PACE(s)).map(s => ({ state: s.state, when: s.at_event })),
+        sources: (sources ?? []).map(s => { const c = catalog.sources.find(x => x.id === s); if (!c) throw new Error(`${d.id}: unknown source ${s}`); return c.citation; }) });
+    };
+    if (levels) for (const [k, states] of Object.entries(levels)) row(`${d.id}-${k}`, LEVEL[k], { maturity_states: states }); else row(d.id, null, n);
+  }
+  const events = eventIds(model).map(id => ({ id, setr: EVENTS[id], abbr: id.replace("_", "/"), name: model.lifecycle_lanes.setr_events.find(e => e.id === id).name, due: rows.filter(r => r.at[id]).length }));
+  return { events, groups: catalog.groups, rows, checkedOn: catalog.checkedOn };
+}

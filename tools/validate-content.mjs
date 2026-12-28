@@ -10,7 +10,7 @@ const schema = JSON.parse(readFileSync("schema/content.schema.json", "utf8"));
 const ajv = new Ajv2020({ allErrors: true, strict: false });
 addFormats(ajv);
 ajv.addSchema(schema);
-const DEF = { concept: "concept", lesson: "lesson", quest: "quest", exercise: "exercise", track: "track", "setr-event": "setrEvent", overlay: "overlay" };
+const DEF = { concept: "concept", lesson: "lesson", quest: "quest", exercise: "exercise", track: "track", "setr-event": "setrEvent", "did-catalog": "didCatalog", overlay: "overlay" };
 // Validate against the one definition the document's `kind` names, so errors are readable.
 function validate(d) {
   const def = DEF[d?.kind];

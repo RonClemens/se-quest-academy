@@ -82,6 +82,11 @@ const runs = {
   },
   async levels() { const t = await start("levels"); await t.p.click("#nav a[href='#/badges']"); await t.on(); for (const s of ["bar", "badges", "names"]) await t.open(s); },
   async reference() { const t = await start("reference"); await t.p.click("#nav a[href='#/reference']"); await t.on(); for (const s of ["order", "pdr"]) await t.open(s); },
+  async documents() {
+    const t = await start("documents", "#/reference"); await t.p.click("#view a[href='#/documents']"); await t.on(); await t.locked("pick"); await t.p.click(".picks a[href='#/documents/PDR']"); await t.open("pick"); await t.open("right");
+    assert.match(await t.p.textContent("#view .card >> nth=0"), /Design input.*SRS.*DI-IPSC-81433A.*Ready to approve.*Approved/s); await t.locked("report"); await t.p.click("#view a.btn[href='#/documents/report']"); await t.open("report");
+    assert.equal(await t.p.locator("#view .matrix tbody tr:not(.grouprow) >> nth=0 >> .mx").count(), 9); await t.locked("copy"); await t.p.click("#view .report button"); await t.open("copy");
+  },
   async progress() {
     const t = await start("progress", "#/settings"); await t.on(); await t.works("where"); await t.locked("erase"); await t.first("return", /points to keep/); await t.take("return"); await t.p.waitForSelector("#view .story"); await t.on(); await beat(t.p, "ko-pdr-vague-connection"); await t.locked("return"); await t.p.reload(); await t.on(); await t.now("return"); await t.open("return"); await t.works("return");
     await t.go("#/settings"); await t.p.click("text=Erase my progress"); await t.locked("erase"); await t.p.click("text=Press again"); await t.open("erase");

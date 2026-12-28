@@ -6,6 +6,7 @@ import {
 import { createGame } from "./game-ui.js";
 import { createDeck } from "./deck.js";
 import { createJudge } from "./judge.js";
+import { createDocuments } from "./documents.js";
 
 const bundle = window.SEQA_CONTENT;
 const config = bundle.config;
@@ -86,7 +87,7 @@ function renderChip() {
 }
 const NAV = [["today", "Today"], ["quests", "Map"], ["tracks", "Tracks"], ["reference", "Reference"], ["badges", "Badges"], ["settings", "Settings"]];
 function renderNav(route) {
-  const section = route[0] === "item" || route[0] === "board" ? "quests" : route[0] === "track" ? "tracks" : route[0];
+  const section = route[0] === "item" || route[0] === "board" ? "quests" : route[0] === "track" ? "tracks" : route[0] === "documents" ? "reference" : route[0];
   document.getElementById("nav").replaceChildren(...NAV.map(([k, label]) => el("a", { href: "#/" + k, "aria-current": k === section ? "page" : null }, label)));
   // On a phone the menu is one row that slides: keep the open page in view.
   const nav = document.getElementById("nav"), on = nav.querySelector("[aria-current]");
@@ -100,6 +101,7 @@ const game = createGame({
 }, bundle.pkmSetrEvents);
 
 const deck = createDeck({ el, T, blocks, catalog, passMark: config.passMark, finish, guidance, sources, itemLink: id => itemLink(id), doneTag: id => doneTag(id), bestAfterNote: id => bestAfterNote(id) });
+const documents = createDocuments({ el, cdrls: bundle.cdrls, toast, framed: !!window.SEQA_REVIEW }   /* the review host blocks print and downloads */ );
 const judge = createJudge({ el, T, finish, doneTag: id => doneTag(id) });
 
 // ---------- views ----------
@@ -178,15 +180,18 @@ function viewBadges() {
     allBadges(catalog, config).map(b => el("li", {}, el("strong", {}, T(b.title)), " ", got.has(b.id) ? el("span", { class: "tag done" }, "Earned") : el("span", { class: "tag" }, "Not yet"), el("div", { class: "muted" }, b.how))))));
 }
 
+const docsLink = id => { const e = bundle.cdrls.events.find(x => x.setr === id && x.due); return e ? el("p", {}, link("#/documents/" + e.id, "See the documents due at this review")) : null; };
 function viewReference() {
   const events = [...bundle.pkmSetrEvents].sort((a, b) => a.sequence - b.sequence);
   return el("div", {}, el("h2", {}, "Review reference"),
     el("p", { class: "muted" }, "A typical order. Your program's plan decides which reviews apply and when."),
+    el("div", { class: "card" }, el("h3", {}, "Documents (CDRLs and DIDs)"), el("p", {}, "See which documents each review needs to start and to finish."),
+      el("div", { class: "row" }, link("#/documents", "Documents for each review", "btn"), link("#/documents/report", "Full report"))),
     events.map(ev => {
       const ref = bundle.setrReference.find(r => r.id === ev.id);
       const section = (title, items) => items?.length ? [el("h3", {}, title), el("ul", {}, items.map(i => el("li", {}, inline(i))))] : [];
       return el("div", { class: "card", id: ev.id }, el("h3", {}, `${ev.abbr}: ${ev.name}`),
-        ref ? [el("p", {}, inline(ref.purpose)), section("Key questions", ref.keyQuestions), section("Ready to start when", ref.entryCriteria), section("Done when", ref.exitCriteria), section("Documents", ref.artifacts), sources(ref)].flat()
+        ref ? [el("p", {}, inline(ref.purpose)), section("Key questions", ref.keyQuestions), section("Ready to start when", ref.entryCriteria), section("Done when", ref.exitCriteria), section("Documents", ref.artifacts), docsLink(ev.id), sources(ref)].flat()
           : el("p", { class: "muted" }, "Not written yet."));
     }));
 }
@@ -246,7 +251,7 @@ function viewItem(id) {
 function render() {
   const route = (location.hash.replace(/^#\//, "") || "today").split("/");
   renderChip(); renderNav(route);
-  const views = { today: viewToday, quests: viewQuests, tracks: viewTracks, reference: viewReference, badges: viewBadges, settings: viewSettings };
+  const views = { today: viewToday, quests: viewQuests, tracks: viewTracks, reference: viewReference, badges: viewBadges, settings: viewSettings, documents: () => documents.view(route[1]) };
   const v = route[0] === "item" ? [catalog.get(route[1]) ? game.tracker(route[1]) : null, viewItem(route[1])] : route[0] === "board" ? game.viewBoard(route[1]) ?? notFound() : route[0] === "track" ? viewTrack(route[1]) : (views[route[0]] ?? notFound)();
   const main = document.getElementById("view");
   game.closePop(false);

@@ -1,0 +1,1510 @@
+{
+  "kind": "did-catalog",
+  "id": "did-catalog",
+  "checkedOn": "2026-12-28",
+  "groups": [
+    {
+      "id": "input",
+      "name": "Design input",
+      "plain": "Says what the design must do."
+    },
+    {
+      "id": "output",
+      "name": "Design output",
+      "plain": "Says what the design is, and how to build it."
+    },
+    {
+      "id": "proof",
+      "name": "Proof",
+      "plain": "Shows the design does what it must."
+    },
+    {
+      "id": "analysis",
+      "name": "Safety and reliability",
+      "plain": "Shows how it could fail or hurt someone, and what we did about it."
+    },
+    {
+      "id": "plan",
+      "name": "Plans",
+      "plain": "Says how the team will do the work."
+    },
+    {
+      "id": "support",
+      "name": "Support",
+      "plain": "Keeps it working after it is fielded."
+    },
+    {
+      "id": "change",
+      "name": "Change requests",
+      "plain": "Changes an approved document. Used when needed, not at a set review."
+    }
+  ],
+  "sources": [
+    {
+      "id": "model",
+      "citation": "SE Workbench CDRL and DID model (maturity at each review, confirmed 2026-08-08)"
+    },
+    {
+      "id": "assist",
+      "citation": "DLA ASSIST-QuickSearch, the official record of each DID (number, revision, title, date and status)"
+    },
+    {
+      "id": "didfinder",
+      "citation": "DIDfinder list of DIDs, used to look for design documents the source model leaves out"
+    }
+  ],
+  "documents": [
+    {
+      "id": "CDD",
+      "abbr": "CDD",
+      "title": "Capability Development Document",
+      "group": "input",
+      "check": "none",
+      "note": "The customer writes this. It is not a contract DID.",
+      "sources": [
+        "model"
+      ]
+    },
+    {
+      "id": "SSS",
+      "abbr": "SSS",
+      "title": "System/Subsystem Specification",
+      "did": "DI-IPSC-81431A",
+      "date": "2021-09-03",
+      "group": "input",
+      "check": "confirmed",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "IRS",
+      "abbr": "IRS",
+      "title": "Interface Requirements Specification",
+      "did": "DI-IPSC-81434A",
+      "date": "2013-07-08",
+      "group": "input",
+      "check": "confirmed",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "SRS",
+      "abbr": "SRS",
+      "title": "Software Requirements Specification",
+      "did": "DI-IPSC-81433A",
+      "date": "2026-07-29",
+      "group": "input",
+      "check": "confirmed",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "HW_DEV_SPEC",
+      "abbr": "SHRS",
+      "title": "Software/Hardware Requirements Specification",
+      "did": "DI-IPSC-82259",
+      "date": "2019-04-03",
+      "group": "input",
+      "check": "confirmed",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "OCD",
+      "abbr": "OCD",
+      "title": "Operational Concept Description",
+      "did": "DI-IPSC-81430A",
+      "date": "2026-07-29",
+      "group": "input",
+      "check": "confirmed",
+      "note": "The source model left this one out on purpose.",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "PERF_SPEC",
+      "abbr": "Performance spec",
+      "title": "Performance Specification Documents",
+      "did": "DI-SDMP-81465A",
+      "date": "2015-04-24",
+      "group": "input",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "IFACE_SPEC",
+      "abbr": "Interface spec",
+      "title": "Interface Specification",
+      "did": "DI-SESS-81632",
+      "date": "2002-03-08",
+      "group": "input",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "SEG_IFACE",
+      "abbr": "Segment interface spec",
+      "title": "System/Segment Interface Control Specification",
+      "did": "DI-SESS-81314A",
+      "date": "2023-01-09",
+      "group": "input",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "SPEC_TREE",
+      "abbr": "Spec tree",
+      "title": "Specification Tree",
+      "did": "DI-SESS-82177",
+      "date": "2022-12-05",
+      "group": "input",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "BASELINE_DOC",
+      "abbr": "Baseline description",
+      "title": "Baseline Description Document",
+      "did": "DI-SESS-81121A",
+      "date": "2026-07-29",
+      "group": "input",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "RM_ALLOCATION",
+      "abbr": "R&M allocation",
+      "title": "Reliability and Maintainability (R&M) Allocation Report",
+      "did": "DI-SESS-81968",
+      "date": "2025-02-27",
+      "group": "input",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "SSDD",
+      "abbr": "SSDD",
+      "title": "System/Subsystem Design Description",
+      "did": "DI-IPSC-81432A",
+      "date": "2026-07-29",
+      "group": "output",
+      "check": "confirmed",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "ICD",
+      "abbr": "ICD",
+      "title": "Interface Control Document",
+      "did": "DI-SESS-81248B",
+      "date": "2024-03-21",
+      "group": "output",
+      "check": "updated",
+      "note": "The old number is no longer in the official list.",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "IDD",
+      "abbr": "IDD",
+      "title": "Interface Design Description",
+      "did": "DI-IPSC-81436A",
+      "date": "2026-07-29",
+      "group": "output",
+      "check": "confirmed",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "SDD",
+      "abbr": "SDD",
+      "title": "Software Design Description",
+      "did": "DI-IPSC-81435B",
+      "date": "2026-07-29",
+      "group": "output",
+      "check": "confirmed",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "DBDD",
+      "abbr": "DBDD",
+      "title": "Database Design Description",
+      "did": "DI-IPSC-81437A",
+      "date": "2026-07-29",
+      "group": "output",
+      "check": "confirmed",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "ENG_DRAWINGS",
+      "abbr": "Drawings",
+      "title": "Product Engineering Design Data and Associated Lists",
+      "did": "DI-SESS-81000F",
+      "date": "2024-02-14",
+      "group": "output",
+      "check": "confirmed",
+      "note": "The drawings and models used to build the product.",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "HW_PROD_SPEC",
+      "abbr": "Product spec",
+      "title": "Program-Unique Specification Documents",
+      "did": "DI-SDMP-81493A",
+      "date": "2015-04-24",
+      "group": "output",
+      "check": "updated",
+      "note": "The source model found no DID for the hardware product spec. This one covers specs written for one program.",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "SPS",
+      "abbr": "SPS",
+      "title": "Software Product Specification",
+      "did": "DI-IPSC-81441A",
+      "date": "2026-07-29",
+      "group": "output",
+      "check": "confirmed",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "SVD",
+      "abbr": "SVD",
+      "title": "Software Version Description",
+      "did": "DI-IPSC-81442A",
+      "date": "2021-09-03",
+      "group": "output",
+      "check": "confirmed",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "HDD",
+      "abbr": "HDD",
+      "title": "Hardware Design Description",
+      "did": "DI-SESS-82544",
+      "date": "2026-05-21",
+      "group": "output",
+      "check": "confirmed",
+      "note": "New in 2026. The hardware partner to the SDD.",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "SHDD",
+      "abbr": "SHDD",
+      "title": "Software/Hardware Design Description",
+      "did": "DI-IPSC-82284",
+      "date": "2024-06-27",
+      "group": "output",
+      "check": "confirmed",
+      "note": "The design partner to the SHRS.",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "SAD",
+      "abbr": "SAD",
+      "title": "Software Architecture Document",
+      "did": "DI-SESS-82043A",
+      "date": "2025-07-28",
+      "group": "output",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "SYS_ARCH",
+      "abbr": "System architecture",
+      "title": "Systems Architecture Deliverable",
+      "did": "DI-SESS-82304",
+      "date": "2024-08-27",
+      "group": "output",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "SAM",
+      "abbr": "SAM",
+      "title": "System Architecture Model",
+      "did": "DI-SESS-82400A",
+      "date": "2026-06-16",
+      "group": "output",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "SWAM",
+      "abbr": "SWAM",
+      "title": "Software Architecture Model",
+      "did": "DI-SESS-82514",
+      "date": "2026-04-24",
+      "group": "output",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "DSM",
+      "abbr": "Digital model",
+      "title": "Digital System Model",
+      "did": "DI-SESS-82364",
+      "date": "2022-02-01",
+      "group": "output",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "TRADE_STUDY",
+      "abbr": "Trade study",
+      "title": "System/Design Trade Study Report",
+      "did": "DI-SESS-82438",
+      "date": "2024-02-22",
+      "group": "output",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "DESIGN_ANALYSIS",
+      "abbr": "Design analysis",
+      "title": "Design Analysis Report",
+      "did": "DI-SESS-82424",
+      "date": "2023-10-30",
+      "group": "output",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "DESIGN_DATA",
+      "abbr": "Design data",
+      "title": "Design Data and Calculations",
+      "did": "DI-SESS-82318B",
+      "date": "2024-06-12",
+      "group": "output",
+      "check": "confirmed",
+      "note": "A second active DID, DI-GDRQ-80650, has the same title.",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "CONCEPT_DATA",
+      "abbr": "Concept data",
+      "title": "Conceptual Engineering Design Data",
+      "did": "DI-SESS-81001F",
+      "date": "2026-09-01",
+      "group": "output",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "DEV_DATA",
+      "abbr": "Development data",
+      "title": "Developmental Design Drawings/Models and Associated Lists",
+      "did": "DI-SESS-81002F",
+      "date": "2023-03-06",
+      "group": "output",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "COMMERCIAL_DATA",
+      "abbr": "Commercial data",
+      "title": "Commercial Engineering Design Data and Associated Lists",
+      "did": "DI-SESS-81003F",
+      "date": "2024-02-14",
+      "group": "output",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "NEW_DRAWINGS",
+      "abbr": "Engineering drawings",
+      "title": "Engineering Drawings",
+      "did": "DI-SESS-82545",
+      "date": "2026-05-21",
+      "group": "output",
+      "check": "confirmed",
+      "note": "New in 2026.",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "TDP",
+      "abbr": "TDP",
+      "title": "Technical Data Package",
+      "did": "DI-SESS-80776B",
+      "date": "2025-03-11",
+      "group": "output",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "SIE_DATA",
+      "abbr": "Inspection equipment data",
+      "title": "Special Inspection Equipment (SIE) Engineering Design Data and Associated Lists",
+      "did": "DI-SESS-81004F",
+      "date": "2024-02-13",
+      "group": "output",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "ST_DATA",
+      "abbr": "Special tooling data",
+      "title": "Special Tooling (ST) Engineering Design Data and Associated Lists",
+      "did": "DI-SESS-81008F",
+      "date": "2024-02-14",
+      "group": "output",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "PARTS_LIST",
+      "abbr": "Parts list",
+      "title": "Parts List",
+      "did": "DI-SESS-81359B",
+      "date": "2006-10-30",
+      "group": "output",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "HE_DESIGN",
+      "abbr": "HEDAD-O",
+      "title": "Human Engineering Design Approach Document - Operator",
+      "did": "DI-HFAC-80746C",
+      "date": "2022-03-30",
+      "group": "output",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "HE_DESIGN_M",
+      "abbr": "HEDAD-M",
+      "title": "Human Engineering Design Approach Document - Maintainer",
+      "did": "DI-HFAC-80747C",
+      "date": "2026-07-09",
+      "group": "output",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "EMICP",
+      "abbr": "EMICP",
+      "title": "Electromagnetic Interference Control Procedures",
+      "did": "DI-EMCS-80199D",
+      "date": "2026-10-13",
+      "group": "output",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "SUM",
+      "abbr": "SUM",
+      "title": "Software User Manual",
+      "did": "DI-IPSC-81443A",
+      "date": "2026-07-29",
+      "group": "output",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "DRIP",
+      "abbr": "DRIP",
+      "title": "Design Review Information Package",
+      "did": "DI-SESS-81757A",
+      "date": "2026-03-09",
+      "group": "output",
+      "check": "confirmed",
+      "note": "The package a team brings to each review.",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "STP",
+      "abbr": "STP",
+      "title": "Software Test Plan",
+      "did": "DI-IPSC-81438A",
+      "date": "2026-07-29",
+      "group": "proof",
+      "check": "confirmed",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "STD",
+      "abbr": "STD",
+      "title": "Software Test Description",
+      "did": "DI-IPSC-81439A",
+      "date": "2026-07-29",
+      "group": "proof",
+      "check": "confirmed",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "STR",
+      "abbr": "STR",
+      "title": "Software Test Report",
+      "did": "DI-IPSC-81440A",
+      "date": "2026-07-29",
+      "group": "proof",
+      "check": "confirmed",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "RVTM",
+      "abbr": "RVTM",
+      "title": "Requirements Verification Traceability Matrix",
+      "group": "proof",
+      "check": "none",
+      "note": "No standard DID exists. Your contract or your plan sets the format.",
+      "sources": [
+        "model"
+      ]
+    },
+    {
+      "id": "TEMP",
+      "abbr": "TEMP",
+      "title": "Test and Evaluation Master Plan",
+      "group": "proof",
+      "check": "none",
+      "note": "The program office writes this. It is not a contract DID.",
+      "sources": [
+        "model"
+      ]
+    },
+    {
+      "id": "FCA_PCA_evidence",
+      "abbr": "Audit record",
+      "title": "Configuration Audit Summary Report and Certification",
+      "did": "DI-SESS-81022E",
+      "date": "2025-03-31",
+      "group": "proof",
+      "check": "updated",
+      "note": "The source model lists no DID for the audit record. This one covers the audit summary.",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "AUDIT_PLAN",
+      "abbr": "Audit plan",
+      "title": "Configuration Audit Plan",
+      "did": "DI-SESS-81646D",
+      "date": "2024-01-19",
+      "group": "proof",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "VERIF_PLAN",
+      "abbr": "Verification plan",
+      "title": "Integrated Verification Plan",
+      "did": "DI-SESS-82537",
+      "date": "2026-04-28",
+      "group": "proof",
+      "check": "confirmed",
+      "note": "New in 2026.",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "VDE_PLAN",
+      "abbr": "VDE plan",
+      "title": "Verification, Demonstration, and Evaluation Plan",
+      "did": "DI-SESS-81188A",
+      "date": "2026-05-14",
+      "group": "proof",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "TEST_PLAN",
+      "abbr": "Test plan",
+      "title": "Test Plan",
+      "did": "DI-NDTI-80566A",
+      "date": "2006-11-14",
+      "group": "proof",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "TEST_PROC",
+      "abbr": "Test procedure",
+      "title": "Test Procedure",
+      "did": "DI-NDTI-80603A",
+      "date": "2006-11-14",
+      "group": "proof",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "TEST_REPORT",
+      "abbr": "Test report",
+      "title": "Test/Inspection Report",
+      "did": "DI-NDTI-80809B",
+      "date": "2024-09-24",
+      "group": "proof",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "FIRST_ARTICLE",
+      "abbr": "First article",
+      "title": "First Article Qualification Test Plan and Procedures",
+      "did": "DI-NDTI-81307A",
+      "date": "2006-11-21",
+      "group": "proof",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "INTEGRATION_PLAN",
+      "abbr": "Integration plan",
+      "title": "System/Software Integration Plan",
+      "did": "DI-SESS-82044A",
+      "date": "2026-10-27",
+      "group": "proof",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "EMI_PROC",
+      "abbr": "EMI test procedure",
+      "title": "Electromagnetic Interference Test Procedures",
+      "did": "DI-EMCS-80201D",
+      "date": "2026-10-13",
+      "group": "proof",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "EMI_REPORT",
+      "abbr": "EMI test report",
+      "title": "Electromagnetic Interference Test Report",
+      "did": "DI-EMCS-80200D",
+      "date": "2026-10-13",
+      "group": "proof",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "E3VP",
+      "abbr": "E3VP",
+      "title": "Electromagnetic Environmental Effects (E3) Verification Procedures",
+      "did": "DI-EMCS-81541B",
+      "date": "2026-04-21",
+      "group": "proof",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "E3VR",
+      "abbr": "E3VR",
+      "title": "Electromagnetic Environmental Effects (E3) Verification Report",
+      "did": "DI-EMCS-81542B",
+      "date": "2026-08-24",
+      "group": "proof",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "RM_TEST_PLAN",
+      "abbr": "R&M test plan",
+      "title": "Reliability and Maintainability Test Plan",
+      "did": "DI-SESS-81585C",
+      "date": "2024-11-21",
+      "group": "proof",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "R_TEST_PROC",
+      "abbr": "Reliability test procedure",
+      "title": "Reliability Test Procedure",
+      "did": "DI-SESS-81629B",
+      "date": "2024-11-21",
+      "group": "proof",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "R_TEST_REPORT",
+      "abbr": "Reliability test report",
+      "title": "Reliability Test Report",
+      "did": "DI-SESS-81628B",
+      "date": "2024-11-21",
+      "group": "proof",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "M_DEMO_PROC",
+      "abbr": "Maintainability demo procedure",
+      "title": "Maintainability and Built in Test Demonstration Procedure",
+      "did": "DI-SESS-81604B",
+      "date": "2024-11-21",
+      "group": "proof",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "M_DEMO_REPORT",
+      "abbr": "Maintainability demo report",
+      "title": "Maintainability and Built in Test Demonstration Report",
+      "did": "DI-SESS-81603B",
+      "date": "2024-11-21",
+      "group": "proof",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "HE_TEST_PLAN",
+      "abbr": "Human engineering test plan",
+      "title": "Human Engineering Test Plan",
+      "did": "DI-HFAC-80743B",
+      "date": "2022-03-30",
+      "group": "proof",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "HE_TEST_REPORT",
+      "abbr": "Human engineering test report",
+      "title": "Human Engineering Test Report",
+      "did": "DI-HFAC-80744B",
+      "date": "2022-04-08",
+      "group": "proof",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "SSHAR",
+      "abbr": "SSHAR",
+      "title": "System Safety Hazard Analysis Report",
+      "did": "DI-SAFT-80101D",
+      "date": "2025-07-15",
+      "group": "analysis",
+      "check": "updated",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "SAR",
+      "abbr": "SAR",
+      "title": "Safety Assessment Report",
+      "did": "DI-SAFT-80102D",
+      "date": "2025-07-15",
+      "group": "analysis",
+      "check": "updated",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "FMECA",
+      "abbr": "FMECA",
+      "title": "Failure Modes, Effects, and Criticality Analysis",
+      "did": "DI-SESS-81495C",
+      "date": "2024-09-30",
+      "group": "analysis",
+      "check": "updated",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "RM_PREDICTIONS",
+      "abbr": "R&M predictions",
+      "title": "Reliability and Maintainability Predictions Report",
+      "did": "DI-SESS-81497B",
+      "date": "2024-08-23",
+      "group": "analysis",
+      "check": "updated",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "FAILURE_SUMMARY_REPORT",
+      "abbr": "Failure summary",
+      "title": "Failure Summary and Analysis Report",
+      "did": "DI-SESS-80255B",
+      "date": "2024-08-15",
+      "group": "analysis",
+      "check": "updated",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "FHA",
+      "abbr": "FHA",
+      "title": "Functional Hazard Analysis",
+      "did": "DI-SAFT-82502",
+      "date": "2025-09-30",
+      "group": "analysis",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "HHAR",
+      "abbr": "HHAR",
+      "title": "Health Hazard Assessment Report",
+      "did": "DI-SAFT-80106C",
+      "date": "2015-06-12",
+      "group": "analysis",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "SLORSR",
+      "abbr": "SLORSR",
+      "title": "Software Level of Rigor Safety Report",
+      "did": "DI-SAFT-82493",
+      "date": "2025-07-15",
+      "group": "analysis",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "RM_DIAGRAMS",
+      "abbr": "R&M diagrams",
+      "title": "Reliability and Maintainability (R&M) Block Diagrams and Mathematical Models Report",
+      "did": "DI-SESS-81496B",
+      "date": "2024-08-21",
+      "group": "analysis",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "CRITICAL_ITEMS",
+      "abbr": "Critical items",
+      "title": "Reliability Critical Items List",
+      "did": "DI-SESS-80685A",
+      "date": "2025-09-02",
+      "group": "analysis",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "E3IAR",
+      "abbr": "E3IAR",
+      "title": "Electromagnetic Environmental Effects (E3) Integration and Analysis Report",
+      "did": "DI-EMCS-81540B",
+      "date": "2026-04-21",
+      "group": "analysis",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "HE_ANALYSIS",
+      "abbr": "HESAR",
+      "title": "Human Engineering Systems Analysis Report",
+      "did": "DI-HFAC-80745C",
+      "date": "2025-06-30",
+      "group": "analysis",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "TASK_ANALYSIS",
+      "abbr": "Task analysis",
+      "title": "Critical Task Analysis Report",
+      "did": "DI-HFAC-81399B",
+      "date": "2022-12-05",
+      "group": "analysis",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "SEP",
+      "abbr": "SEP",
+      "title": "Systems Engineering Plan",
+      "group": "plan",
+      "check": "none",
+      "note": "The program office writes this. It is not a contract DID.",
+      "sources": [
+        "model"
+      ]
+    },
+    {
+      "id": "SEMP",
+      "abbr": "SEMP",
+      "title": "Systems Engineering Management Plan",
+      "did": "DI-SESS-81785B",
+      "date": "2025-01-08",
+      "group": "plan",
+      "check": "updated",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "IMP_IMS",
+      "abbr": "IMP/IMS",
+      "title": "Integrated Program Management Data and Analysis Report",
+      "did": "DI-MGMT-81861D",
+      "date": "2026-03-12",
+      "group": "plan",
+      "check": "updated",
+      "note": "It covers the schedule. The old schedule DID is cancelled.",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "RMP",
+      "abbr": "RMP",
+      "title": "Contractor's Risk Management Plan",
+      "did": "DI-MGMT-81808",
+      "date": "2022-05-13",
+      "group": "plan",
+      "check": "confirmed",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "CMP",
+      "abbr": "CMP",
+      "title": "Supplier's Configuration Management Plan",
+      "did": "DI-SESS-80858D",
+      "date": "2025-05-12",
+      "group": "plan",
+      "check": "updated",
+      "note": "The title changed from Contractor's to Supplier's. A course decision says this plan must be approved by the end of the SSR. The source model says the SRR.",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "SDP",
+      "abbr": "SDP",
+      "title": "Software Development Plan",
+      "did": "DI-IPSC-81427B",
+      "date": "2017-03-13",
+      "group": "plan",
+      "check": "confirmed",
+      "note": "A course decision says this plan is approved by the end of the SSR.",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true,
+      "decided": [
+        {
+          "event": "SSR",
+          "state": "FINAL"
+        }
+      ]
+    },
+    {
+      "id": "SSPP",
+      "abbr": "SSPP",
+      "title": "System Safety Program Plan",
+      "did": "DI-SAFT-81626",
+      "date": "2001-08-01",
+      "group": "plan",
+      "check": "confirmed",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "RPP",
+      "abbr": "R&M plan",
+      "title": "Reliability and Maintainability (R&M) Program Plan",
+      "did": "DI-SESS-81613A",
+      "date": "2026-08-31",
+      "group": "plan",
+      "check": "confirmed",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "HEPP",
+      "abbr": "HEPP",
+      "title": "Human Engineering Program Plan",
+      "did": "DI-HFAC-81742B",
+      "date": "2026-02-09",
+      "group": "plan",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "PMP_PLAN",
+      "abbr": "Parts plan",
+      "title": "Parts, Materials, and Processes (PM&P) Management Plan",
+      "did": "DI-STDZ-81993A",
+      "date": "2026-03-04",
+      "group": "plan",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "BUILD_PLAN",
+      "abbr": "Build plan",
+      "title": "Software Build Plan",
+      "did": "DI-IPSC-82167",
+      "date": "2023-01-12",
+      "group": "plan",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "LCSP",
+      "abbr": "LCSP",
+      "title": "Life Cycle Sustainment Plan",
+      "group": "support",
+      "check": "none",
+      "note": "The program office writes this. It is not a contract DID.",
+      "sources": [
+        "model"
+      ]
+    },
+    {
+      "id": "PROVISIONING",
+      "abbr": "Provisioning data",
+      "title": "Logistics Product Data",
+      "did": "DI-SESS-81758A",
+      "date": "2022-12-27",
+      "group": "support",
+      "check": "updated",
+      "note": "The source model did not settle on a DID. This one covers first spare parts and support data.",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "LORA",
+      "abbr": "LORA",
+      "title": "Level of Repair Analysis Report",
+      "did": "DI-SESS-81901",
+      "date": "2013-03-13",
+      "group": "support",
+      "check": "cancelled",
+      "note": "The official list shows this DID as cancelled, with nothing in its place. Ask your contracts team what to use.",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "CMRS",
+      "abbr": "CMRS",
+      "title": "Calibration and Measurement Requirements Summary",
+      "did": "DI-QCIC-80278C",
+      "date": "2017-01-23",
+      "group": "support",
+      "check": "confirmed",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "LPD_SUMMARIES",
+      "abbr": "Logistics summaries",
+      "title": "Logistics Product Data Summaries",
+      "did": "DI-SESS-81759A",
+      "date": "2022-12-27",
+      "group": "support",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "SIP",
+      "abbr": "SIP",
+      "title": "Software Installation Plan",
+      "did": "DI-IPSC-81428A",
+      "date": "2026-07-29",
+      "group": "support",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "STRP",
+      "abbr": "STrP",
+      "title": "Software Transition Plan",
+      "did": "DI-IPSC-81429A",
+      "date": "2026-07-29",
+      "group": "support",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "ECP",
+      "abbr": "ECP",
+      "title": "Engineering Change Proposal",
+      "did": "DI-SESS-80639E",
+      "date": "2025-03-31",
+      "group": "change",
+      "check": "updated",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "RFV",
+      "abbr": "RFV",
+      "title": "Request for Variance",
+      "did": "DI-SESS-80640E",
+      "date": "2025-03-31",
+      "group": "change",
+      "check": "confirmed",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "NOR",
+      "abbr": "NOR",
+      "title": "Notice of Revision",
+      "did": "DI-SESS-80642E",
+      "date": "2025-03-31",
+      "group": "change",
+      "check": "confirmed",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "SCN",
+      "abbr": "SCN",
+      "title": "Specification Change Notice",
+      "did": "DI-SESS-80643E",
+      "date": "2025-03-31",
+      "group": "change",
+      "check": "confirmed",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "ERR",
+      "abbr": "ERR",
+      "title": "Engineering Release Record",
+      "did": "DI-SESS-80463E",
+      "date": "2025-03-31",
+      "group": "change",
+      "check": "confirmed",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "CSA",
+      "abbr": "CSA",
+      "title": "Configuration Status Accounting (CSA) Information",
+      "did": "DI-SESS-81253E",
+      "date": "2025-03-31",
+      "group": "change",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    },
+    {
+      "id": "CI_DOC",
+      "abbr": "CI recommendation",
+      "title": "Configuration Item (CI) Documentation Recommendation",
+      "did": "DI-SESS-82007B",
+      "date": "2022-12-01",
+      "group": "change",
+      "check": "confirmed",
+      "sources": [
+        "assist",
+        "didfinder"
+      ],
+      "added": true
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "origin": "Built from the SE Workbench CDRL and DID model plus a web check of each DID. Original wording; no DID text copied",
+    "sources": [
+      {
+        "citation": "SE Workbench CDRL and DID model (maturity at each review, confirmed 2026-08-08)",
+        "quote": false
+      },
+      {
+        "citation": "DLA ASSIST-QuickSearch, the official record of each DID (number, revision, title, date and status)",
+        "quote": false
+      },
+      {
+        "citation": "DIDfinder list of DIDs, used to look for design documents the source model leaves out",
+        "quote": false
+      }
+    ]
+  }
+}

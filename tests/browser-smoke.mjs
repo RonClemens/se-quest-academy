@@ -165,7 +165,7 @@ await expectText("main .guidance", /Your contract decides.*MIL-STD-882E.*DO-178C
 // 7b. reference page: every PKM event listed, SSR filled in
 await page.goto(base + "#/reference");
 await expectText("main", /Done when/);
-assert.equal(await page.$$eval("main .card", c => c.length), 12);
+assert.equal(await page.$$eval("main .card[id^=setr-]", c => c.length), 12);
 
 // 7b2. a page opened from far down a list starts at its top
 await page.goto(base + "#/quests"); await page.click("details.all summary");

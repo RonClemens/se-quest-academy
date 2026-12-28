@@ -7,3 +7,4 @@ packages/
 /private/
 *.overlay.json
 !mock-data/overlay/*.overlay.json
+dist-report/

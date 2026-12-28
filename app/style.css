@@ -109,3 +109,12 @@ select { font:inherit; padding:.25rem; }
 .stamp[aria-pressed="true"] { background:var(--s); color:#fff; transform:rotate(-4deg); box-shadow:0 0 0 3px #fff, 0 0 0 5px var(--s); animation:stamp .2s ease-out; } @keyframes stamp { from { transform:scale(1.6) rotate(-4deg); opacity:.3; } }
 @media (max-width: 640px) { .ask { flex-direction:column; align-items:stretch; } .stamp { flex:1; min-width:0; } }
 @media (prefers-reduced-motion: reduce) { .stamp[aria-pressed="true"] { animation:none; } }
+
+/* ---------- documents ---------- */
+.picks { margin:0 0 1rem; } .picks a { min-width:3.4rem; min-height:2.75rem; display:grid; place-items:center; padding:.2rem .7rem; border:2px solid var(--accent); border-radius:.6rem; background:#fff; text-decoration:none; font-weight:700; }
+.picks a[aria-current] { background:var(--accent); color:var(--accent-ink); } .revname { font-size:1.35rem; margin:.5rem 0; } .did { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.doc { display:flex; justify-content:space-between; gap:.5rem 1rem; } .doc > div { min-width:0; } .inout { display:flex; gap:1rem; margin:0; flex:none; } .inout > div { width:8.5rem; } .inout dt { color:var(--muted); font-size:.8rem; } .inout dd { margin:0; font-weight:600; }
+.report table { font-size:.9rem; } .report td, .report th { vertical-align:top; } .report h4 { margin:1.2rem 0 .3rem; } .grouprow th { background:#e8eef5; } .matrix tbody th[scope="row"] { font-weight:400; }
+.mx { text-align:center; font-weight:700; } .matrix th:not(:first-child) { text-align:center; } .c-draft { background:#fbeccf; } .c-final { background:#cfe8d6; } .c-update { color:var(--muted); font-weight:400; }
+@media (max-width: 640px) { .doc { flex-direction:column; } .inout > div { width:auto; flex:1; } .inout { width:100%; } }
+@media print { .top, nav, .toast, .noprint, .rv { display:none !important; } body { background:#fff; } main { max-width:none; padding:0; } .scroll { overflow:visible; } .report { font-size:10pt; } tr { break-inside:avoid; } h3, h4 { break-after:avoid; } .mx, .grouprow th { print-color-adjust:exact; -webkit-print-color-adjust:exact; } }

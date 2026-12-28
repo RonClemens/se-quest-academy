@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, readdirSync, st
 import { join, extname } from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { buildCdrls } from "./cdrl.mjs";
 
 const root = join(fileURLToPath(import.meta.url), "..", "..");
 const read = p => JSON.parse(readFileSync(join(root, p), "utf8"));
@@ -29,6 +30,7 @@ export function loadBundle() {
   return {
     concepts: of("concept"), lessons: of("lesson").sort((a, b) => seq(a) - seq(b) || (a.order ?? 999) - (b.order ?? 999)), quests: of("quest"), exercises: of("exercise"), tracks: of("track"),
     setrReference: of("setr-event"),
+    cdrls: buildCdrls(),
     pkmSetrEvents: pkm.events,
     workbenchTabs: read("data-schema/workbench-tabs.json").tabs,
     config: read("engine/config.json"),

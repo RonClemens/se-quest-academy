@@ -62,6 +62,12 @@
   "steps": [
     {"id": "order", "do": "Open Reference and scroll through.", "see": "All twelve reviews in order. Seven say Not written yet.", "at": "#nav a[href='#/reference']"},
     {"id": "pdr", "do": "Find the PDR.", "see": "Key questions, Ready to start when, Done when, and Documents.", "at": "#setr-pdr"}]},
+ {"id": "documents", "title": "Documents and DIDs", "what": "Which contract documents each review needs, how finished each one must be, and the DID for each.", "open": "#/documents/PDR", "on": "documents", "shot": [["click", "#view a.btn[href='#/documents/report']"]],
+  "steps": [
+    {"id": "pick", "do": "Open Reference, press Documents for each review, then pick a review.", "see": "Design input and design output come first. Each document shows what you need to start and to finish.", "at": ".picks", "open": "#/documents/SRR", "done": {"click": ".picks a"}},
+    {"id": "right", "do": "Read the documents for a review you know well.", "see": "The right documents, at the right stage. If one is wrong, press Problem and say which.", "at": "#view .doc"},
+    {"id": "report", "do": "Press Open the full report.", "see": "One table with every review, a start and finish list for each, and every DID with its title.", "at": "#view a.btn[href='#/documents/report']", "done": {"at": "#view .report"}},
+    {"id": "copy", "do": "Press Copy for a spreadsheet, then paste it into a blank sheet.", "see": "A row for each document, with an entry and an exit column for each review.", "at": "#view .report button", "open": "#/documents/report", "needs": ["report"], "done": {"click": "#view .report button"}}]},
  {"id": "progress", "title": "Saved progress", "what": "Your progress is kept, so you can stop and come back.", "open": "#/settings", "on": "settings", "shot": [],
   "steps": [
     {"id": "where", "do": "Open Settings.", "see": "Where your progress is saved.", "at": "#view .card"},
