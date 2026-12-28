@@ -8,7 +8,7 @@
   "concepts": [
     "configuration-audit"
   ],
-  "body": "The FCA is an **audit**. The team samples real closures and opens the records behind them.\n\n> note: The sampling rule below is this course's own advice. The DoD guides we checked give no sample size. Your audit plan sets it.\n\n## How it runs\n\n1. **Scope:** the item, its specification at a revision, and the evidence index.\n2. **Sample:** every safety-related and critical requirement, every row closed by a changed method or with a failure history, and a random sample of the rest.\n3. **Open:** for each sampled row, open the cited record and check it against four questions (the rating exercise).\n4. **Record:** write up each problem with a severity. Sign the item's audit record, listing open items.\n\n| Item | Requirements | Sampled | Problems found |\n| Overspeed Trip | 22 | 22 (all: safety) | 0 |\n| Sensor Unit | 64 | 24 | 1 (temperature coverage) |\n| Drive Control Software | 48 | 48 (all: safety) | 1 (version) |\n| Data Recording Software | 140 | 40 | 1 (citation) |\n\n> note: Sample everything that can hurt someone. Sampling is for volume, not for rows where a wrong closure costs most.",
+  "body": "The SVR/FCA is an **audit**, not a slide show. **Every** requirement must be verified, with a record that proves it. The team opens records to check that this is true.\n\n> note: Nothing is skipped. Sampling only picks which records the team opens and reads in full. The rule below is this course's own advice. Your audit plan sets it.\n\n## How it runs\n\n1. **Scope:** the item, its specification at a revision, and the evidence index.\n2. **Check every row:** each requirement has a closure and names its record.\n3. **Pick records to open:** every safety-related and critical requirement, every row closed by a changed method or with a failure history, and a random sample of the rest.\n4. **Open:** read each picked record and check it against four questions (the rating exercise).\n5. **Record:** write up each problem with a severity. Sign the item's audit record, listing open items.\n\n| Item | Requirements, all checked | Records opened | Problems found |\n| Overspeed Trip | 22 | 22 (all: safety) | 0 |\n| Sensor Unit | 64 | 24 | 1 (temperature coverage) |\n| Drive Control Software | 48 | 48 (all: safety) | 1 (version) |\n| Data Recording Software | 140 | 40 | 1 (citation) |\n\n> note: Open every record for anything that can hurt someone. Save sampling for the rest.",
   "guidance": {
     "topic": "How to run configuration audits",
     "options": [
@@ -42,11 +42,11 @@
     "questions": [
       {
         "id": "q1",
-        "prompt": "Which rows should always be in the sample?",
+        "prompt": "Which records should the team always open?",
         "choices": [
-          "Safety-related ones",
-          "The easiest ones",
-          "Only random ones"
+          "The safety-related ones",
+          "The easiest ones to find",
+          "A random pick, whatever they cover"
         ],
         "answer": [
           0
@@ -55,11 +55,11 @@
       },
       {
         "id": "q2",
-        "prompt": "What does the audit team do with a sampled row?",
+        "prompt": "What does the audit team do with a picked record?",
         "choices": [
           "Reads the summary slide",
-          "Opens the cited record and checks it",
-          "Asks the designer"
+          "Opens it and checks it proves the requirement",
+          "Asks the designer if it is fine"
         ],
         "answer": [
           1
@@ -88,7 +88,7 @@
     "origin": "SETR_Trng/SVR lesson 6",
     "sources": [
       {
-        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.8, page 82 (every requirement verified and documented)",
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.8, pages 81 to 82 (one event; every requirement verified and documented)",
         "quote": false
       },
       {

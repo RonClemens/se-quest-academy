@@ -74,7 +74,7 @@
       ]
     },
     {
-      "name": "SVR and FCA: does it meet every requirement?",
+      "name": "SVR/FCA: does it meet every requirement?",
       "steps": [
         "svr-intro",
         "svr-place-in-sequence",

@@ -53,7 +53,7 @@ export function createDocuments({ el, cdrls, toast, framed = false }) {
       table(["Document", "When"], rows.filter(r => r.other.length).map(r => el("tr", {}, el("td", {}, `${r.abbr}: ${name(r)}`), el("td", {}, otherTiming(r))))),
       el("h3", {}, "4. Every DID and its title"),
       el("p", {}, `We looked up each DID in ASSIST, the official list, on ${cdrls.checkedOn}. The date is the newest notice on it.`),
-      el("p", {}, `${withDid.length} DIDs: ${withDid.filter(r => r.origin === "model").length} from the source model, and ${withDid.filter(r => r.origin === "added").length} more we found. The extra ones are not tied to a review yet, except the software development plan.`),
+      el("p", {}, `${withDid.length} DIDs: ${withDid.filter(r => r.origin === "model").length} from the source model, and ${withDid.filter(r => r.origin === "added").length} more we found. The extra ones are not tied to a review yet, except where a course decision sets one.`),
       el("p", {}, "A DID can change at any time. Look it up again before you put it in a contract."),
       table(["DID", "Title", "Date", "Web check", "Notes"], byGroup(one, (g, l) => [groupRow(g, 5),
         l.map(r => el("tr", {}, el("td", {}, did(r)), el("td", {}, `${r.title} (${r.abbr})`), el("td", {}, r.date ?? ""), el("td", {}, CHECK[r.check]), el("td", {}, [r.note, r.origin === "added" ? "Not in the source model." : null].filter(Boolean).join(" "))))]), "dids"),

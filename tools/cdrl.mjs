@@ -1,6 +1,7 @@
 // Joins the DID catalog (reference/cdrl/did-catalog.json) with the vendored SE Workbench CDRL model.
 // The model says at which review a document is a draft, final or updated. It does not say entry or exit, so one rule turns
 // its own state meanings into both (see docs/CDRL-DID.md):
+//   A course decision in the catalog (`decided`) adds to the model's state. APPROVED and UPDATE replace it: the document was approved earlier than the model says.
 //   (words: entryExit in engine/cdrl.js)
 //   DRAFT  = sent in for review before the event  -> entry: draft in hand        exit: comments settled
 //   FINAL  = approved at the event                -> entry: ready to approve     exit: approved
@@ -32,7 +33,7 @@ export function buildCdrls(model = read("data-schema/vendored/se-workbench/cdrl-
     const { added, decided, sources, ...base } = d;
     const row = (id, level, node) => {
       const at = node ? statesByEvent(model, node) : {};
-      for (const x of decided ?? []) at[x.event] = x.state === "APPROVED" ? [x.state] : [...new Set([...(at[x.event] ?? []), x.state])];
+      for (const x of decided ?? []) at[x.event] = ["APPROVED", "UPDATE"].includes(x.state) ? [x.state] : [...new Set([...(at[x.event] ?? []), x.state])];
       rows.push({ ...base, id, ...(level ? { level } : {}), origin: added ? "added" : "model", at,
         ...(decided ? { decided: decided.map(x => x.event) } : {}), ...(src?.did_version_update ? { version: { change: src.did_version_update.change, from: src.did_version_update.from.match(/^DI-[A-Z]+-\d+[A-Z]?/)?.[0] ?? null } } : {}),
         // A pace that is not a review: a milestone, a safety board, or "as needed"

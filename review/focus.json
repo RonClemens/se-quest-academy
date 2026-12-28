@@ -1,4 +1,5 @@
 {
-  "srr-documents": ["The DoD SE Guidebook (5.4, page 63) asks for an approved system specification and interface control documents at the SRR. The course follows the Workbench: drafts at the SRR, final at the SFR. Which should we teach?"],
-  "svr-fca": ["The guides we checked give no sample size for the FCA. Is our sampling rule what you would do?"]
+  "srr-documents": [
+    "The DoD SE Guidebook (5.4, page 63) asks for outside connections to be in interface control documents at the SRR. The course follows the Workbench: first draft at the SFR. Should the first draft move to the SRR?"
+  ]
 }

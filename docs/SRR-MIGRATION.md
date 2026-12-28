@@ -24,6 +24,7 @@ The SRR is now the first course, so some shared parts moved to start there: the 
 
 - The configuration management plan is **approved before the first review** (2026-12-28). The source asked only for a draft at the SRR. The role table shows it as "approved before the review", taken from the catalog's `decided` entry.
 - The functional baseline is **approved at SFR exit** (2026-12-28).
+- The system specification is **approved to exit the SRR** (2026-12-28). The Workbench has it final at the SFR.
 - There is **no formal technology readiness minimum** at the SRR (2026-12-28).
 - Everything is event-driven. The source's fixed counts of days for sending documents were left out. The lesson says "early enough to read".
 
@@ -55,6 +56,6 @@ References for each decision, with pages, are in `docs/DECISIONS.md`.
 
 ## Still to check
 
-1. The DoD guidebook asks for an approved system specification and interface control documents at the SRR. The course follows the Workbench. It is a question in the review panel.
+1. The DoD guidebook asks for outside connections in interface control documents at the SRR. The course follows the Workbench: first draft at the SFR. It is a question in the review panel.
 2. The alternatives lists for requirements, concepts and technology readiness were written from general knowledge. Only the two DoD guidebooks were opened.
 3. **TRM references** name the SRR part of Appendix B. Nobody opened the TRM during this work.

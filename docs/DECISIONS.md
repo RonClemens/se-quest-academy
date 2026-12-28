@@ -17,13 +17,14 @@ Page numbers are the ones printed on the page. Every source marked *opened* was 
 | 2 | The allocated baseline is set at the **PDR** | Owner, 2026-12-28 | [SEG] 5.6, p. 69: the PDR establishes it, and formal control starts there. Repeated in 6.1.6. Workbench model: `ALLOCATED` at `PDR` | Direct |
 | 3 | The product baseline starts at the **CDR** and is checked at the **PCA** | Course | [SEG] 5.7, p. 76 (initial product baseline at the CDR, verified at the PCA) and 5.10, p. 86 | Direct |
 
-**Why some people say the functional baseline is set at the SRR.** The guidebook's SRR table (5.4, Table 5-2, p. 63) asks for an *approved* system performance specification at the SRR. That is easy to mistake for the baseline. The same guidebook puts government control of the functional baseline at the SFR.
+**Why some people say the functional baseline is set at the SRR.** The guidebook's SRR table (5.4, Table 5-2, p. 63) asks for an *approved* system performance specification at the SRR, and so does this course. That is easy to mistake for the baseline. The same guidebook puts government control of the functional baseline at the SFR.
 
 ## Documents
 
 | # | Decision | Decided by | Reference | Support |
 |---|---|---|---|---|
 | 4 | The CM plan is baselined **before the first review** | Owner, 2026-12-28 | [SEG] 5.4, Table 5-2, p. 64: government and contractor CM strategies are complete and adequate at the SRR | Partial. The guidebook does not say "approved before" |
+| 4a | The system specification is **approved to exit the SRR**, and controlled as the functional baseline from SFR exit | Owner, 2026-12-28 | [SEG] 5.4, Table 5-2, p. 63: the system performance specification is approved. 5.5, p. 65: control starts at the SFR | Direct. The Workbench model has it final at the SFR, so `reference/cdrl/did-catalog.json` records this as a course decision |
 | 5 | The software development plan is approved to **exit the SSR** | Owner, 2026-12-25 | [SEG] 5.6, PDR table, p. 73: the plan is baselined by the PDR. The SSR comes before the PDR, so this is a little earlier | Partial. The guidebook has no SSR |
 | 6 | The SRS is **final at the PDR** | Owner, 2026-12-25 | [SEG] 5.6, PDR table, p. 72: software and interface requirements specifications are complete and baselined | Direct |
 | 7 | The software test plan is a draft at the PDR | Course, from the Workbench | [1521B] Appendix D, p. 33: the PDR is held after the test plan is available. Cancelled 1995, history only | Partial. The "outline at the SSR" step is our choice |
@@ -50,15 +51,15 @@ Page numbers are the ones printed on the page. Every source marked *opened* was 
 | 13 | Class I needs government approval first. Class II takes a lighter path | Course | [61B] 6.1.4, p. 37. It sends readers to the DD Form 1692 instructions and GEIA-HB-649 for the detailed tests | Direct for approval. The short list of tests is ours, and those two were not opened |
 | 14 | DO-178C and MIL-STD-882E are taught as **separate methods** | Owner, 2026-12-25 | [882E] 4.4, Tables IV to VI: software control category and severity set the level of rigor | Direct for 882E. DO-178C is sold, not free, and was not opened |
 | 15 | At least **4 to 1** is a common accuracy ratio | Course | [45662A] 5.2: calibration uncertainty no more than 25 percent of the tolerance. Cancelled 1995. ANSI/NCSL Z540.3 now limits false accepts to 2 percent, with 4 to 1 as the fallback (from public summaries, standard not opened) | Partial. The source is about calibrating instruments. We use the same rule for test measurements |
-| 16 | The FCA sample: every safety or critical row, every changed or failed row, and some of the rest | Course | No sample size was found in [SEG] 5.8 or [61B] 8.2.2.2, p. 44. [SEG] p. 82 does ask that **all** system requirements are verified and documented | **Our choice** |
+| 16 | The **SVR and the FCA are one review** with two names | Owner, 2026-12-28 | [SEG] 5.8, pp. 81 to 82: one section and one set of criteria for both, and the names are sometimes used for the same thing at system level. PKM lists FCA as another name for `setr-svr` | Direct at system level. The guidebook also uses FCA for one system element, and the lesson says so |
+| 17 | Every requirement is verified. The team **opens** every safety or critical record, every changed or failed one, and some of the rest | Course | [SEG] p. 82: all system requirements verified and documented. No sample size was found there or in [61B] 8.2.2.2, p. 44 | Direct for "every requirement". Which records to open is **our choice** |
 
 ## Where the guidebook and the course differ
 
-These are open. The course follows the Workbench model for now, and the lesson tells the learner.
+This one is open. The course follows the Workbench model for now, and the lesson tells the learner.
 
 | Topic | Course (Workbench) | [SEG] 5.4, Table 5-2, p. 63 |
 |---|---|---|
-| System specification at the SRR | Draft, final at the SFR | Approved, with stakeholder agreement |
 | Outside interfaces at the SRR | Named, with draft requirements. First interface control document draft at the SFR | Documented in interface control documents |
 
 ## Sources

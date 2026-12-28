@@ -30,6 +30,7 @@ The owner confirmed the rule on 2026-12-28. Everything stays event-driven: no ca
 ## Open points
 
 - Settled 2026-12-28: the CM plan is baselined heading into the first SETR event. The model has no entry field, so it keeps SRR with a note, and the catalog marks it `APPROVED` at the SRR.
+- Settled 2026-12-28: the system specification is approved at the end of the SRR. The model has it final at the SFR, so the catalog marks it `FINAL` at the SRR and `UPDATE` at the SFR.
 - The LORA report DID, DI-SESS-81901, is cancelled in ASSIST with no replacement.
 - Added documents (`added: true`) have no review unless `decided` gives one. The owner chose to leave them that way for now.
 - The SE Workbench model was brought up to date on 2026-12-28. Each DID there has a `did_version_update` note. `ipb_viz` still has the older copy.

@@ -29,7 +29,7 @@ Items 1, 2 and 4 were checked against public sources on 2026-12-28. See `docs/DE
 1. **Hard stops.** CDR: PDR findings closed, detailed design complete, interfaces final. TRR and SVR: the course gives severities, not hard stops.
 2. **The 4 to 1 accuracy ratio** is taught as "a common rule", with guard bands as the fallback. Your program's test plan may set a different rule.
 3. **Finding severities** and when each must close (CDR, TRR, SVR) are this course's own scheme, as in the source modules.
-4. **FCA sampling rule:** all safety-related rows, all rows with a changed method or failure history, and a random sample of the rest. This is a suggested practice, not a cited one.
+4. **Settled 2026-12-28:** the SVR and the FCA are one review with two names. **Sampling rule for opening records:** all safety-related rows, all rows with a changed method or failure history, and a random sample of the rest. This is a suggested practice, not a cited one.
 5. **Software version description** first drafted at the TRR (Workbench model) and final at the PRR. The source SETR_Trng modules agree.
 6. **The traceability matrix has no maturity stages** in the Workbench model (it is program-tailored). The SVR course treats it as closed at the SVR.
 

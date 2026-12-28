@@ -15,6 +15,7 @@ test("every document in the model is listed, and only added ones are not in it",
 test("each draft and final in the model's own summary shows at the same review", () => {
   for (const [event, list] of Object.entries(model.station_summary_by_setr_event)) for (const s of list) {
     if (event === "SRR" && s.startsWith("CMP(")) continue;   // a course decision: approved before the first review
+    if (event === "SFR" && s.startsWith("SSS(")) continue;   // a course decision: approved at the SRR, so only kept current here
     if (event === "SRR" && s === "SSPP(draft)") continue;   // the model sets this draft 3 months after contract award, not at the SRR
     const [, id, level, state] = s.match(/^(\w+?)(?:\[(\w+)\])?\((\w+)\)$/), r = row(id + (level ? (level === "SYS" ? "-SYSTEM" : "-CONFIGURATION_ITEM") : ""));
     assert.ok(r?.at[event]?.includes(state.toUpperCase()), `${event} ${s}`);
@@ -35,6 +36,8 @@ test("entry and exit words", () => {
   assert.deepEqual(entryExit(row("SRS").at.SSR), { entry: "Draft sent in", exit: "Comments settled" });
   assert.deepEqual(entryExit(row("SRS").at.PDR), { entry: "Ready to approve", exit: "Approved" });
   assert.deepEqual(entryExit(row("RPP").at.SRR), { entry: "Draft sent in", exit: "Approved" });
+  assert.deepEqual(entryExit(row("SSS").at.SRR), { entry: "Draft sent in", exit: "Approved" });
+  assert.deepEqual(entryExit(row("SSS").at.SFR), { entry: "Current version", exit: "Still current" });
   assert.deepEqual(entryExit(row("CMP").at.SRR), { entry: "Already approved", exit: "Still current" });
   assert.equal(entryExit(undefined), null);
 });

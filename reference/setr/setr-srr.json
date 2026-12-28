@@ -13,20 +13,20 @@
   "entryCriteria": [
     "The configuration management plan is already approved. That happens before the first review",
     "The people who need the system agree on how it will be used",
-    "The system requirements are drafted, with no design inside them",
+    "The system specification is a full draft, with no design inside it",
     "Every outside connection has a name and a draft requirement",
     "New technology is listed, with how proven it is"
   ],
   "exitCriteria": [
     "Every requirement comes from a need and has a way to check it",
-    "The people who need the system agree with the list",
+    "The people who need the system agree with the list, and the system specification is approved",
     "Outside connections have a requirement and a contact on each side",
     "New technology has a plan and a backup",
     "The requirements are ready to become the functional baseline",
     "Every open finding has an owner and a date"
   ],
   "artifacts": [
-    "System/Subsystem Specification (SSS), draft",
+    "System/Subsystem Specification (SSS), approved before the review closes",
     "Interface Requirements Specification (IRS), draft",
     "Operational Concept Description (OCD)",
     "Traceability matrix (RTM), first version",

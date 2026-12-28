@@ -82,9 +82,9 @@ await tab(p, "Feedback"); await p.click('.rv-edit:has(.rv-thumb) button:has-text
 await p.click('[aria-label="Remove screenshot 1"]'); await p.click(".rv-save"); await p.waitForSelector(".rv-save", { state: "detached" }); assert.deepEqual(await shotsOf(), ["pic2"]); assert.deepEqual(await p.evaluate(() => window.mock.gone), ["pic3", "pic1"]);
 await tab(p, "Feedback"); const del = p.locator('.rv-edit:has(.rv-thumb) button').last(); await del.click(); await del.click(); await p.waitForSelector(".rv-edit .rv-thumb", { state: "detached" }); assert.deepEqual(await p.evaluate(() => window.mock.gone), ["pic3", "pic1", "pic2"]); await tab(p, "Content"); await p.goto(base + "#/item/pdr-allocated-baseline");
 // The question for the owner
-await p.goto(base + "#/item/svr-fca"); 
-await tab(p, "Guide"); await has(p, ".rv-body", /no sample size for the FCA/); await p.click('.rv button:has-text("Answer")'); await p.fill("#rv-note", "Yes, that rule"); await p.click('.rv button:has-text("Save")');
-await p.waitForSelector("#rv-note", { state: "detached" }); assert.match(Object.values((await cols(p)).edits).find(x => x.note === "Yes, that rule").question, /sampling rule/); await p.goto(base + "#/item/pdr-allocated-baseline"); await has(p, "#view h2", /allocated baseline/);
+await p.goto(base + "#/item/srr-documents"); 
+await tab(p, "Guide"); await has(p, ".rv-body", /first draft move to the SRR/); await p.click('.rv button:has-text("Answer")'); await p.fill("#rv-note", "Yes, move it"); await p.click('.rv button:has-text("Save")');
+await p.waitForSelector("#rv-note", { state: "detached" }); assert.match(Object.values((await cols(p)).edits).find(x => x.note === "Yes, move it").question, /interface control documents/); await p.goto(base + "#/item/pdr-allocated-baseline"); await has(p, "#view h2", /allocated baseline/);
 // Test results
 await tab(p, "Test"); await p.click(".rv label:has-text('The facts are right')"); await p.click('.rv button:has-text("Looks right")'); await p.waitForSelector('.rv button[aria-pressed="true"]');
 let r = (await cols(p)).reviews["pdr-allocated-baseline"]; assert.equal(r.verdict, "ok"); assert.equal(r.checks.facts, true);

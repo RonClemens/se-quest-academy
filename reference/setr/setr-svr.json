@@ -1,7 +1,7 @@
 {
   "kind": "setr-event",
   "id": "setr-svr",
-  "purpose": "Confirm the built system meets every requirement, with evidence, and audit each configuration item's verified performance against its specification (the Functional Configuration Audit).",
+  "purpose": "Confirm the built system meets every requirement, with evidence, item by item and then as a whole. Also called the Functional Configuration Audit (FCA).",
   "keyQuestions": [
     "Does every requirement have a closure that cites a record someone can open?",
     "Does the evidence cover the whole requirement, on the configuration that will be built?",

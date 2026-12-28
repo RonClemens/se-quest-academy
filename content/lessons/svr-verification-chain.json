@@ -8,7 +8,7 @@
   "concepts": [
     "verification-evidence"
   ],
-  "body": "A closure can be trusted only if every link holds, from the requirement to the closure.\n\n| Link | Holds when | Where it breaks |\n| Requirement to method | The planned method is used, or a change is approved | Analysis used because the test was hard |\n| Method to event | The event exercises the whole requirement | One condition of several tested |\n| Event to evidence | It ran on the configuration that will be built | Ran on an old build or a reworked unit |\n| Evidence to closure | The record is cited, and failures are settled | No citation; retest until pass; out-of-limit called a pass |\n\n> note: Earlier reviews built the first links. The SVR and FCA add the evidence, and check all of them.",
+  "body": "A closure can be trusted only if every link holds, from the requirement to the closure.\n\n| Link | Holds when | Where it breaks |\n| Requirement to method | The planned method is used, or a change is approved | Analysis used because the test was hard |\n| Method to event | The event exercises the whole requirement | One condition of several tested |\n| Event to evidence | It ran on the configuration that will be built | Ran on an old build or a reworked unit |\n| Evidence to closure | The record is cited, and failures are settled | No citation; retest until pass; out-of-limit called a pass |\n\n> note: Earlier reviews built the first links. The SVR/FCA adds the evidence, and checks all of them.",
   "steps": [
     {
       "type": "read",

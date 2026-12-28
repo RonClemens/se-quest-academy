@@ -2,7 +2,7 @@
   "kind": "concept",
   "id": "configuration-audit",
   "title": "Audit what it does, then what it is",
-  "summary": "The Functional Configuration Audit checks each item's verified performance against its specification by opening the evidence. The Physical Configuration Audit later checks a built item against its drawings, and sets the product baseline.",
+  "summary": "The Functional Configuration Audit, another name for the System Verification Review, checks that each item does what its specification says by opening the evidence. The Physical Configuration Audit later checks a built item against its drawings.",
   "area": "cm-plm",
   "setrEvents": [
     "setr-svr",
@@ -29,7 +29,7 @@
   "glossary": [
     {
       "term": "FCA",
-      "plain": "Functional Configuration Audit: does the item do what its specification says?"
+      "plain": "Functional Configuration Audit: does it do what its specification says? In this course, another name for the System Verification Review (SVR)."
     },
     {
       "term": "PCA",

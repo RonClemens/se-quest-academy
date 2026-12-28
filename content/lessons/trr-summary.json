@@ -8,7 +8,7 @@
   "concepts": [
     "test-readiness"
   ],
-  "body": "1. **Formal runs are evidence.** The TRR makes sure they count.\n2. **Five legs together:** procedures, article, equipment, facility and safety, people and data.\n3. **Every step can be run, measured and traced,** and has been dry-run.\n4. **Test what you will ship:** article matches the drawings, software version known.\n5. **Test with what the field will use,** or show it matches.\n\n## Next\n\nFormal tests run. Failures go through the review board. Fixes are made, retested and reported. The SVR and FCA then ask: does it meet every requirement?",
+  "body": "1. **Formal runs are evidence.** The TRR makes sure they count.\n2. **Five legs together:** procedures, article, equipment, facility and safety, people and data.\n3. **Every step can be run, measured and traced,** and has been dry-run.\n4. **Test what you will ship:** article matches the drawings, software version known.\n5. **Test with what the field will use,** or show it matches.\n\n## Next\n\nFormal tests run. Failures go through the review board. Fixes are made, retested and reported. The SVR/FCA then ask: does it meet every requirement?",
   "steps": [
     {
       "type": "read",
@@ -27,7 +27,7 @@
         "id": "q1",
         "prompt": "What comes after the TRR?",
         "choices": [
-          "Formal testing, then the SVR and FCA",
+          "Formal testing, then the SVR/FCA",
           "The CDR",
           "Requirements"
         ],

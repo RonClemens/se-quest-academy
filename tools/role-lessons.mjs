@@ -19,7 +19,7 @@ const X = read(path.join(ROOT, "data-schema", "crosswalk", "lifecycle-series.jso
 // Hand-written per review: the title, order in its group, and a short knowledge check. The table and the gap note are generated.
 const LESSONS = {
   SRR: { title: "Every role at the SRR", order: 15, checks: [
-    ["At the SRR, who has the most drafts to bring?", ["The systems engineer", "The sustainment team", "Nobody"], 0, "The system specification, the interface requirements and the traceability matrix all start here."],
+    ["At the SRR, who brings the system specification?", ["The systems engineer", "The sustainment team", "Nobody"], 0, "The systems engineer also brings the first interface requirements and the traceability matrix."],
     ["Why does test and evaluation come to a review about requirements?", ["To run the first tests", "They don't", "To check that every requirement can be tested"], 2, "A requirement nobody can test is cheapest to fix now."],
     ["Sustainment has nothing due at the SRR. What should you do?", ["Leave them out until production", "Invite them, and ask what they need to repair and support the system", "Ask them to write the specification"], 1, "If nobody writes down that the system must be easy to repair, nobody will design it that way."]] },
   SSR: { title: "Every role at the SSR", order: 15, checks: [
@@ -38,16 +38,18 @@ const LESSONS = {
     ["At the TRR, which document does test and evaluation finalize?", ["The test descriptions (procedures)", "The drawings", "The failure summary"], 0, "The procedures must be final before formal testing starts."],
     ["Sustainment has no document due at the TRR. What does that mean?", ["They can skip it", "Their part is the test equipment: is it what the field will use?", "The model is wrong and should be ignored"], 1, "The gap in the model makes the service check the only place sustainment shows up. Invite them."],
     ["Which document gets its first draft at the TRR?", ["The software version description", "The system requirements", "The test plan"], 0, "The first time a specific software build is tied to evidence is the first formal test."]] },
-  SVR_FCA: { title: "Every role at the SVR and FCA", order: 12, checks: [
-    ["What do most roles finalize at the SVR and FCA?", ["The drawings", "The audit record for their part", "The test plan"], 1, "Each owner signs the audit record that shows their part meets its requirements."],
+  SVR_FCA: { title: "Every role at the SVR/FCA", order: 12, checks: [
+    ["What do most roles finalize at the SVR/FCA?", ["The drawings", "The audit record for their part", "The test plan"], 1, "Each owner signs the audit record that shows their part meets its requirements."],
     ["Which report becomes final here, with no draft before it?", ["The software test report", "The software design", "The interface specification"], 0, "It reports what happened in testing, so there is nothing to draft ahead of time."],
     ["Sustainment again has nothing due. Where do they belong?", ["Nowhere until the field", "On the audit team, checking that maintenance was shown on real hardware", "Writing the test report"], 1, "Maintainability must be shown, not only predicted. Sustainment should see it done."]] },
 };
 const GROUP = { SRR: "SRR", SSR: "SSR", PDR: "PDR", CDR: "CDR", TRR: "TRR", SVR_FCA: "SVR" };
 const EV = Object.fromEntries(X.gates.map((g) => [g.gate, g.setrEvents[0]]));
-// A recorded course decision beats the model: the catalog says which documents are approved before a review starts.
-const EARLY = new Set(read(path.join(ROOT, "reference", "cdrl", "did-catalog.json")).documents.flatMap((d) => (d.decided ?? []).filter((x) => x.state === "APPROVED").map((x) => x.event + "/" + d.id)));
-const cell = (xs, gate) => xs.length ? xs.map((x) => EARLY.has(gate + "/" + x.id) ? `${x.title} (approved before the review)` : (x.state ? `${x.title} (${x.state.toLowerCase()})` : x.title)).join("; ") : "Nothing due";
+// A recorded course decision beats the model: the catalog says how far along those documents are at a review.
+const DECIDED = new Map(read(path.join(ROOT, "reference", "cdrl", "did-catalog.json")).documents.flatMap((d) => (d.decided ?? []).map((x) => [x.event + "/" + d.id, x.state])));
+const WORD = { APPROVED: "approved before the review" };
+const stateOf = (x, gate) => { const s = DECIDED.get(gate + "/" + x.id) ?? x.state; return s ? WORD[s] ?? s.toLowerCase() : null; };
+const cell = (xs, gate) => xs.length ? xs.map((x) => { const s = stateOf(x, gate); return s ? `${x.title} (${s})` : x.title; }).join("; ") : "Nothing due";
 const plain = (s) => s.replace(/\s+/g, " ").replace(/\|/g, "/").trim();
 
 function lesson(gateId) {

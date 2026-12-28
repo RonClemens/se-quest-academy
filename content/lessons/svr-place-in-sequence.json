@@ -1,14 +1,14 @@
 {
   "kind": "lesson",
   "id": "svr-place-in-sequence",
-  "title": "Where the SVR and FCA sit",
+  "title": "Where the SVR/FCA sits",
   "group": "SVR",
   "order": 2,
   "minutes": 5,
   "concepts": [
     "setr-sequence"
   ],
-  "body": "The SVR and FCA come after formal testing and before the Production Readiness Review (PRR).\n\n| Review | Column added to the matrix | What it holds |\n| SRR and SFR | Requirement, parent, method | What it must do and how it will be checked |\n| PDR | Design element | Which part of the design meets it |\n| CDR | Detail | Where in the drawings and code |\n| TRR | Test procedure | Which step checks it |\n| SVR and FCA | Evidence | The record that closes it |\n| PRR and PCA | As built | The production item that carries it |\n\n## Between the TRR and the SVR\n\nFormal tests run and are watched. Failures go through the review board. Fixes are made and retested. Analyses, demonstrations and inspections are finished. Reports are written and approved.\n\n> note: The shared review list in PKM keeps the SVR, the PRR and the PCA as separate events. Some programs hold the FCA on its own. Your plan decides.",
+  "body": "The SVR/FCA comes after formal testing and before the Production Readiness Review (PRR).\n\n| Review | Column added to the matrix | What it holds |\n| SRR and SFR | Requirement, parent, method | What it must do and how it will be checked |\n| PDR | Design element | Which part of the design meets it |\n| CDR | Detail | Where in the drawings and code |\n| TRR | Test procedure | Which step checks it |\n| SVR/FCA | Evidence | The record that closes it |\n| PRR and PCA | As built | The production item that carries it |\n\n## Between the TRR and the SVR\n\nFormal tests run and are watched. Failures go through the review board. Fixes are made and retested. Analyses, demonstrations and inspections are finished. Reports are written and approved.\n\n> note: The PRR and the PCA are separate reviews. The FCA is not: it is another name for the SVR.",
   "steps": [
     {
       "type": "read",

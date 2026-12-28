@@ -1,7 +1,7 @@
 {
   "kind": "lesson",
   "id": "svr-intro",
-  "title": "What the SVR and FCA are for",
+  "title": "What the SVR/FCA is for",
   "group": "SVR",
   "order": 1,
   "minutes": 6,
@@ -9,7 +9,7 @@
     "verification-evidence",
     "configuration-audit"
   ],
-  "body": "The System Verification Review (SVR) asks: **does the built system meet every requirement, with evidence?**\n\nIt is usually held with the **Functional Configuration Audit (FCA)**, which asks the same of each part, one at a time.\n\n| | FCA | SVR |\n| Scope | One configuration item at a time | The whole system |\n| Asks | Does this item's verified performance meet its specification? | Does the system meet every requirement? Is it ready for production? |\n| Looks at | The evidence behind each requirement, opened and checked | Audit results, system evidence, open items, risks |\n| Produces | A signed audit record per item | A decision to move toward production |\n\n## Function first, then build\n\nThe FCA checks what an item **does**. The Physical Configuration Audit, at the next review, checks what it **is** against its drawings.\n\n> warn: \"98% verified\" tells the board nothing about whether each closure can be trusted. This course is about that.",
+  "body": "The System Verification Review (SVR) asks: **does the built system meet every requirement, with evidence?**\n\nIt is also called the **Functional Configuration Audit (FCA)**. In this course they are **one review with two names**, written SVR/FCA.\n\n## What happens in it\n\n| | Item by item | The whole system |\n| Asks | Does this item do what its specification says? | Does the system meet every requirement? Is it ready for production? |\n| Looks at | The evidence behind each requirement | Results for every item, system evidence, open items, risks |\n| Produces | A signed audit record for each item | A decision to move toward production |\n\n> note: Some guides use \"FCA\" only for the item-by-item part, and may hold it earlier. The DoD guidebook covers both as one event. Your plan decides.\n\n## Function first, then build\n\nThe SVR/FCA checks what an item **does**. The Physical Configuration Audit, at the next review, checks what it **is** against its drawings.\n\n> warn: \"98% verified\" tells the board nothing about whether each closure can be trusted. This course is about that.",
   "guidance": {
     "topic": "How to run technical reviews",
     "options": [
@@ -43,29 +43,29 @@
     "questions": [
       {
         "id": "q1",
-        "prompt": "What does the FCA check?",
+        "prompt": "What is the difference between the SVR and the FCA in this course?",
         "choices": [
-          "An item's verified performance against its specification",
-          "The drawings against the built item",
-          "The budget"
+          "None. They are one review with two names",
+          "The FCA checks the drawings",
+          "The SVR comes years later"
         ],
         "answer": [
           0
         ],
-        "why": "The physical audit checks the drawings later."
+        "why": "Both names mean the check that the system does what its requirements say. The drawings are checked at the physical audit."
       },
       {
         "id": "q2",
-        "prompt": "What is the scope of the SVR?",
+        "prompt": "What does the SVR/FCA cover?",
         "choices": [
-          "One part",
-          "The whole system",
-          "Only software"
+          "One item, picked by the team",
+          "Every item, and then the whole system",
+          "Only the software"
         ],
         "answer": [
           1
         ],
-        "why": "The FCA goes part by part; the SVR looks at the whole."
+        "why": "Each item gets an audit record. Then the board looks at the whole system."
       },
       {
         "id": "q3",
@@ -89,7 +89,7 @@
     "origin": "SETR_Trng/SVR lesson 1, rewritten in plain language with a fictional example",
     "sources": [
       {
-        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, entrance and exit criteria",
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.8, page 81 (SVR/FCA as one event)",
         "quote": false
       }
     ]
