@@ -14,24 +14,28 @@ test("every document in the model is listed, and only added ones are not in it",
 });
 test("each draft and final in the model's own summary shows at the same review", () => {
   for (const [event, list] of Object.entries(model.station_summary_by_setr_event)) for (const s of list) {
+    if (event === "SRR" && s.startsWith("CMP(")) continue;   // a course decision: approved before the first review
     if (event === "SRR" && s === "SSPP(draft)") continue;   // the model sets this draft 3 months after contract award, not at the SRR
     const [, id, level, state] = s.match(/^(\w+?)(?:\[(\w+)\])?\((\w+)\)$/), r = row(id + (level ? (level === "SYS" ? "-SYSTEM" : "-CONFIGURATION_ITEM") : ""));
     assert.ok(r?.at[event]?.includes(state.toUpperCase()), `${event} ${s}`);
   }
   for (const id of ["ASR", "ISR"]) assert.equal(c.events.find(e => e.id === id).due, 0, `${id} carries no documents`);
 });
-test("a DID marked newer really differs from the model, and one marked active does not", () => {
-  const base = d => d.replace(/[A-Z]$/, "");
-  for (const r of c.rows.filter(r => r.did && r.origin === "model" && r.check !== "cancelled")) {
-    const m = r.modelDid, differs = !m || base(m) !== base(r.did) || (/[A-Z]$/.test(m) && m !== r.did);
-    assert.equal(r.check === "updated", differs, `${r.id}: model ${m}, list ${r.did}`);
+test("each DID agrees with the model, and so does its version note", () => {
+  const src = new Map([...model.nodes, ...model.change_request_mechanisms.objects].map(n => [n.id, n]));
+  for (const r of c.rows.filter(r => r.did && r.origin === "model")) {
+    const n = src.get(r.id), v = n.did_version_update; assert.ok(v, `${r.id} has no version note`);
+    if (r.id !== "FCA_PCA_evidence") assert.equal(n.did, r.did, r.id);   // the model keeps the audit record as "not a DID"
+    const want = v.change === "CANCELLED" ? "cancelled" : /CHANGED|NUMBER/.test(v.change) || r.id === "FCA_PCA_evidence" ? "updated" : "confirmed";
+    assert.equal(r.check, want, `${r.id}: ${v.change}`);
   }
   const one = c.rows.filter(r => r.did).map(r => r.did); assert.equal(new Set(one).size, one.length, "each DID is listed once");
 });
 test("entry and exit words", () => {
   assert.deepEqual(entryExit(row("SRS").at.SSR), { entry: "Draft sent in", exit: "Comments settled" });
   assert.deepEqual(entryExit(row("SRS").at.PDR), { entry: "Ready to approve", exit: "Approved" });
-  assert.deepEqual(entryExit(row("CMP").at.SRR), { entry: "Draft sent in", exit: "Approved" });
+  assert.deepEqual(entryExit(row("RPP").at.SRR), { entry: "Draft sent in", exit: "Approved" });
+  assert.deepEqual(entryExit(row("CMP").at.SRR), { entry: "Already approved", exit: "Still current" });
   assert.equal(entryExit(undefined), null);
 });
 test("every review has a PKM id, and the spreadsheet has one width", () => {

@@ -1023,7 +1023,8 @@
                       "enum": [
                         "DRAFT",
                         "FINAL",
-                        "UPDATE"
+                        "UPDATE",
+                        "APPROVED"
                       ]
                     }
                   }

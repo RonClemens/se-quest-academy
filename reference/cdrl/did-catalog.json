@@ -294,7 +294,7 @@
       "date": "2015-04-24",
       "group": "output",
       "check": "updated",
-      "note": "The source model found no DID for the hardware product spec. This one covers specs written for one program.",
+      "note": "This DID covers specs written for one program. Check that it fits yours.",
       "sources": [
         "assist"
       ]
@@ -716,7 +716,7 @@
       "date": "2025-03-31",
       "group": "proof",
       "check": "updated",
-      "note": "The source model lists no DID for the audit record. This one covers the audit summary.",
+      "note": "This DID covers the audit summary. The audit record itself has no DID.",
       "sources": [
         "assist"
       ]
@@ -1216,9 +1216,15 @@
       "date": "2025-05-12",
       "group": "plan",
       "check": "updated",
-      "note": "The title changed from Contractor's to Supplier's. A course decision says this plan must be approved by the end of the SSR. The source model says the SRR.",
+      "note": "Approved before the first review. The DID title changed from Contractor's to Supplier's.",
       "sources": [
         "assist"
+      ],
+      "decided": [
+        {
+          "event": "SRR",
+          "state": "APPROVED"
+        }
       ]
     },
     {
@@ -1327,7 +1333,7 @@
       "date": "2022-12-27",
       "group": "support",
       "check": "updated",
-      "note": "The source model did not settle on a DID. This one covers first spare parts and support data.",
+      "note": "This DID covers first spare parts and support data. Check that it fits your program.",
       "sources": [
         "assist"
       ]
@@ -1490,7 +1496,7 @@
   ],
   "meta": {
     "classification": "public",
-    "contentVersion": "0.1.0",
+    "contentVersion": "0.2.0",
     "origin": "Built from the SE Workbench CDRL and DID model plus a web check of each DID. Original wording; no DID text copied",
     "sources": [
       {

@@ -196,7 +196,7 @@
     },
     {
       "id": "SEMP",
-      "did": "DI-SESS-81785A",
+      "did": "DI-SESS-81785B",
       "title": "Systems Engineering Management Plan",
       "domains": [
         "SE"
@@ -240,11 +240,20 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "REVISION_CHANGED",
+        "from": "DI-SESS-81785A",
+        "to": "DI-SESS-81785B",
+        "record_date": "2025-01-08",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "Updated from DI-SESS-81785A to DI-SESS-81785B."
+      }
     },
     {
       "id": "IMP_IMS",
-      "did": "DI-MGMT-81650 [VERIFY]",
+      "did": "DI-MGMT-81861D",
       "title": "Integrated Master Plan / Integrated Master Schedule",
       "domains": [
         "PM_CM"
@@ -288,11 +297,20 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "NUMBER_CHANGED",
+        "from": "DI-MGMT-81650 [VERIFY]",
+        "to": "DI-MGMT-81861D",
+        "record_date": "2026-03-12",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "Updated from DI-MGMT-81650 to DI-MGMT-81861D. DI-MGMT-81650 is cancelled and superseded by DI-MGMT-81861 (IPMDAR), which covers the schedule."
+      }
     },
     {
       "id": "RMP",
-      "did": "DI-MGMT-81808 [VERIFY]",
+      "did": "DI-MGMT-81808",
       "title": "Risk/Issue/Opportunity Management Plan",
       "domains": [
         "PM_CM"
@@ -335,7 +353,16 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "NO_CHANGE",
+        "from": "DI-MGMT-81808 [VERIFY]",
+        "to": "DI-MGMT-81808",
+        "record_date": "2022-05-13",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "DI-MGMT-81808: checked, no change."
+      }
     },
     {
       "id": "CDD",
@@ -369,7 +396,7 @@
     },
     {
       "id": "SSS",
-      "did": "DI-IPSC-81431",
+      "did": "DI-IPSC-81431A",
       "title": "System/Subsystem Specification",
       "domains": [
         "SE"
@@ -424,11 +451,20 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "REVISION_ADDED",
+        "from": "DI-IPSC-81431",
+        "to": "DI-IPSC-81431A",
+        "record_date": "2021-09-03",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "Updated from DI-IPSC-81431 to DI-IPSC-81431A (current revision)."
+      }
     },
     {
       "id": "IRS",
-      "did": "DI-IPSC-81434",
+      "did": "DI-IPSC-81434A",
       "title": "Interface Requirements Specification",
       "domains": [
         "SE",
@@ -478,11 +514,20 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "REVISION_ADDED",
+        "from": "DI-IPSC-81434",
+        "to": "DI-IPSC-81434A",
+        "record_date": "2013-07-08",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "Updated from DI-IPSC-81434 to DI-IPSC-81434A (current revision)."
+      }
     },
     {
       "id": "ICD",
-      "did": "DI-CMAN-81248 [VERIFY]",
+      "did": "DI-SESS-81248B",
       "title": "Interface Control Document",
       "domains": [
         "SE",
@@ -533,11 +578,20 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "NUMBER_CHANGED",
+        "from": "DI-CMAN-81248 [VERIFY]",
+        "to": "DI-SESS-81248B",
+        "record_date": "2024-03-21",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "Updated from DI-CMAN-81248 to DI-SESS-81248B. The DI-CMAN number is no longer in ASSIST. The DID moved to the DI-SESS series."
+      }
     },
     {
       "id": "SRS",
-      "did": "DI-IPSC-81433",
+      "did": "DI-IPSC-81433A",
       "title": "Software Requirements Specification",
       "domains": [
         "SW"
@@ -588,11 +642,20 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "REVISION_ADDED",
+        "from": "DI-IPSC-81433",
+        "to": "DI-IPSC-81433A",
+        "record_date": "2026-07-29",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "Updated from DI-IPSC-81433 to DI-IPSC-81433A (current revision)."
+      }
     },
     {
       "id": "SSDD",
-      "did": "DI-IPSC-81432",
+      "did": "DI-IPSC-81432A",
       "title": "System/Subsystem Design Description",
       "domains": [
         "SE"
@@ -653,11 +716,20 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "REVISION_ADDED",
+        "from": "DI-IPSC-81432",
+        "to": "DI-IPSC-81432A",
+        "record_date": "2026-07-29",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "Updated from DI-IPSC-81432 to DI-IPSC-81432A (current revision)."
+      }
     },
     {
       "id": "IDD",
-      "did": "DI-IPSC-81436",
+      "did": "DI-IPSC-81436A",
       "title": "Interface Design Description",
       "domains": [
         "SE",
@@ -719,11 +791,20 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "REVISION_ADDED",
+        "from": "DI-IPSC-81436",
+        "to": "DI-IPSC-81436A",
+        "record_date": "2026-07-29",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "Updated from DI-IPSC-81436 to DI-IPSC-81436A (current revision)."
+      }
     },
     {
       "id": "SDD",
-      "did": "DI-IPSC-81435",
+      "did": "DI-IPSC-81435B",
       "title": "Software Design Description",
       "domains": [
         "SW"
@@ -782,11 +863,20 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "REVISION_ADDED",
+        "from": "DI-IPSC-81435",
+        "to": "DI-IPSC-81435B",
+        "record_date": "2026-07-29",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "Updated from DI-IPSC-81435 to DI-IPSC-81435B (current revision)."
+      }
     },
     {
       "id": "DBDD",
-      "did": "DI-IPSC-81437",
+      "did": "DI-IPSC-81437A",
       "title": "Database Design Description",
       "domains": [
         "SW"
@@ -833,11 +923,20 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "REVISION_ADDED",
+        "from": "DI-IPSC-81437",
+        "to": "DI-IPSC-81437A",
+        "record_date": "2026-07-29",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "Updated from DI-IPSC-81437 to DI-IPSC-81437A (current revision)."
+      }
     },
     {
       "id": "ENG_DRAWINGS",
-      "did": "DI-SESS-81000 series / MIL-STD-31000 TDP [VERIFY per level]",
+      "did": "DI-SESS-81000F",
       "title": "Engineering Drawings / Technical Data Package",
       "domains": [
         "HW"
@@ -893,11 +992,20 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "REVISION_ADDED",
+        "from": "DI-SESS-81000 series / MIL-STD-31000 TDP [VERIFY per level]",
+        "to": "DI-SESS-81000F",
+        "record_date": "2024-02-14",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "Updated from DI-SESS-81000 to DI-SESS-81000F (current revision). DI-SESS-81000F is the product-level DID. DI-SESS-81001F (conceptual) and DI-SESS-81002F (developmental) cover earlier levels."
+      }
     },
     {
       "id": "SVD",
-      "did": "DI-IPSC-81442",
+      "did": "DI-IPSC-81442A",
       "title": "Software Version Description",
       "domains": [
         "SW"
@@ -946,11 +1054,20 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "REVISION_ADDED",
+        "from": "DI-IPSC-81442",
+        "to": "DI-IPSC-81442A",
+        "record_date": "2021-09-03",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "Updated from DI-IPSC-81442 to DI-IPSC-81442A (current revision)."
+      }
     },
     {
       "id": "SPS",
-      "did": "DI-IPSC-81441",
+      "did": "DI-IPSC-81441A",
       "title": "Software Product Specification",
       "domains": [
         "SW"
@@ -1000,11 +1117,20 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "REVISION_ADDED",
+        "from": "DI-IPSC-81441",
+        "to": "DI-IPSC-81441A",
+        "record_date": "2026-07-29",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "Updated from DI-IPSC-81441 to DI-IPSC-81441A (current revision)."
+      }
     },
     {
       "id": "STP",
-      "did": "DI-IPSC-81438",
+      "did": "DI-IPSC-81438A",
       "title": "Software Test Plan",
       "domains": [
         "TE"
@@ -1057,11 +1183,20 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "REVISION_ADDED",
+        "from": "DI-IPSC-81438",
+        "to": "DI-IPSC-81438A",
+        "record_date": "2026-07-29",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "Updated from DI-IPSC-81438 to DI-IPSC-81438A (current revision)."
+      }
     },
     {
       "id": "STD",
-      "did": "DI-IPSC-81439",
+      "did": "DI-IPSC-81439A",
       "title": "Software Test Description",
       "domains": [
         "TE"
@@ -1106,11 +1241,20 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "REVISION_ADDED",
+        "from": "DI-IPSC-81439",
+        "to": "DI-IPSC-81439A",
+        "record_date": "2026-07-29",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "Updated from DI-IPSC-81439 to DI-IPSC-81439A (current revision)."
+      }
     },
     {
       "id": "STR",
-      "did": "DI-IPSC-81440",
+      "did": "DI-IPSC-81440A",
       "title": "Software Test Report",
       "domains": [
         "TE"
@@ -1151,7 +1295,16 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "REVISION_ADDED",
+        "from": "DI-IPSC-81440",
+        "to": "DI-IPSC-81440A",
+        "record_date": "2026-07-29",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "Updated from DI-IPSC-81440 to DI-IPSC-81440A (current revision)."
+      }
     },
     {
       "id": "RVTM",
@@ -1351,11 +1504,20 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "NO_CHANGE",
+        "from": "DI-SAFT-81626",
+        "to": "DI-SAFT-81626",
+        "record_date": "2001-08-01",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "DI-SAFT-81626: checked, no change."
+      }
     },
     {
       "id": "SAR",
-      "did": "DI-SAFT-80102C",
+      "did": "DI-SAFT-80102D",
       "title": "Safety Assessment Report",
       "domains": [
         "SAFETY_RELIABILITY"
@@ -1413,11 +1575,20 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "REVISION_CHANGED",
+        "from": "DI-SAFT-80102C",
+        "to": "DI-SAFT-80102D",
+        "record_date": "2025-07-15",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "Updated from DI-SAFT-80102C to DI-SAFT-80102D."
+      }
     },
     {
       "id": "SSHAR",
-      "did": "DI-SAFT-80101C",
+      "did": "DI-SAFT-80101D",
       "title": "System Safety Hazard Analysis Report (covers PHA/SSHA/SHA/O&SHA phases)",
       "domains": [
         "SAFETY_RELIABILITY"
@@ -1473,7 +1644,16 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "REVISION_CHANGED",
+        "from": "DI-SAFT-80101C",
+        "to": "DI-SAFT-80101D",
+        "record_date": "2025-07-15",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "Updated from DI-SAFT-80101C to DI-SAFT-80101D."
+      }
     },
     {
       "id": "RPP",
@@ -1513,11 +1693,20 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "NO_CHANGE",
+        "from": "DI-SESS-81613A",
+        "to": "DI-SESS-81613A",
+        "record_date": "2026-08-31",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "DI-SESS-81613A: checked, no change."
+      }
     },
     {
       "id": "FMECA",
-      "did": "DI-SESS-81495A",
+      "did": "DI-SESS-81495C",
       "title": "Failure Modes, Effects & Criticality Analysis",
       "domains": [
         "SAFETY_RELIABILITY"
@@ -1571,11 +1760,20 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "REVISION_CHANGED",
+        "from": "DI-SESS-81495A",
+        "to": "DI-SESS-81495C",
+        "record_date": "2024-09-30",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "Updated from DI-SESS-81495A to DI-SESS-81495C."
+      }
     },
     {
       "id": "RM_PREDICTIONS",
-      "did": "DI-SESS-81497A",
+      "did": "DI-SESS-81497B",
       "title": "Reliability & Maintainability Predictions",
       "domains": [
         "SAFETY_RELIABILITY"
@@ -1629,11 +1827,20 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "REVISION_CHANGED",
+        "from": "DI-SESS-81497A",
+        "to": "DI-SESS-81497B",
+        "record_date": "2024-08-23",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "Updated from DI-SESS-81497A to DI-SESS-81497B."
+      }
     },
     {
       "id": "FAILURE_SUMMARY_REPORT",
-      "did": "DI-SESS-80255A",
+      "did": "DI-SESS-80255B",
       "title": "Failure Summary and Analysis Report",
       "domains": [
         "SAFETY_RELIABILITY"
@@ -1685,7 +1892,16 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "REVISION_CHANGED",
+        "from": "DI-SESS-80255A",
+        "to": "DI-SESS-80255B",
+        "record_date": "2024-08-15",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "Updated from DI-SESS-80255A to DI-SESS-80255B."
+      }
     },
     {
       "id": "LCSP",
@@ -1744,7 +1960,7 @@
     },
     {
       "id": "PROVISIONING",
-      "did": "DI-SESS/DI-ALSS series [VERIFY]",
+      "did": "DI-SESS-81758A",
       "title": "Provisioning Technical Documentation",
       "domains": [
         "ILS"
@@ -1797,11 +2013,20 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "NUMBER_ADDED",
+        "from": "DI-SESS/DI-ALSS series [VERIFY]",
+        "to": "DI-SESS-81758A",
+        "record_date": "2022-12-27",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "Now DI-SESS-81758A. No single number was settled before. DI-SESS-81758A, Logistics Product Data, covers initial provisioning. Confirm against your program."
+      }
     },
     {
       "id": "CMP",
-      "did": "DI-CMAN-80858B (current confirmed) - some programs have migrated CM-series DIDs to DI-SESS numbers [VERIFY latest]",
+      "did": "DI-SESS-80858D",
       "title": "Contractor's Configuration Management Plan",
       "domains": [
         "PM_CM"
@@ -1815,11 +2040,13 @@
       "maturity_states": [
         {
           "state": "DRAFT",
-          "at_event": "SRR"
+          "at_event": "SRR",
+          "note": "Comes before the first SETR event."
         },
         {
           "state": "FINAL",
-          "at_event": "SRR"
+          "at_event": "SRR",
+          "note": "Baselined heading into the first SETR event (SRR here), per Ron 2026-12-28. Not at its exit."
         }
       ],
       "decomposition_level": "SYSTEM",
@@ -1841,7 +2068,16 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "NUMBER_CHANGED",
+        "from": "DI-CMAN-80858B (current confirmed) - some programs have migrated CM-series DIDs to DI-SESS numbers [VERIFY latest]",
+        "to": "DI-SESS-80858D",
+        "record_date": "2025-05-12",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "Updated from DI-CMAN-80858B to DI-SESS-80858D. The DID moved to the DI-SESS series and its title is now 'Supplier's Configuration Management Plan'."
+      }
     },
     {
       "id": "FCA_PCA_evidence",
@@ -1914,7 +2150,16 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "NO_CHANGE",
+        "from": "N/A - audit record, not a single DID",
+        "to": "N/A - audit record, not a single DID",
+        "record_date": "2025-03-31",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "No DID number: checked, no change. Still a context marker, not a CDRL station. DI-SESS-81022E, Configuration Audit Summary Report and Certification, covers the summary report."
+      }
     },
     {
       "id": "HW_DEV_SPEC",
@@ -1976,11 +2221,20 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "NO_CHANGE",
+        "from": "DI-IPSC-82259",
+        "to": "DI-IPSC-82259",
+        "record_date": "2019-04-03",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "DI-IPSC-82259: checked, no change."
+      }
     },
     {
       "id": "HW_PROD_SPEC",
-      "did": "No confirmed generic DID number found this session - see HW_DEV_SPEC note. [VERIFY against your program's CDRL/AMSDL]",
+      "did": "DI-SDMP-81493A",
       "title": "Prime/Critical Item Product Specification (MIL-STD-961E Type C)",
       "domains": [
         "HW"
@@ -2032,7 +2286,16 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "NUMBER_ADDED",
+        "from": "No confirmed generic DID number found this session - see HW_DEV_SPEC note. [VERIFY against your program's CDRL/AMSDL]",
+        "to": "DI-SDMP-81493A",
+        "record_date": "2015-04-24",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "Now DI-SDMP-81493A. No number was found before. DI-SDMP-81493A, Program-Unique Specification Documents, covers it. Confirm against your program."
+      }
     },
     {
       "id": "LORA",
@@ -2090,7 +2353,16 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "CANCELLED",
+        "from": "DI-SESS-81901",
+        "to": "DI-SESS-81901",
+        "record_date": "2013-03-13",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "DI-SESS-81901: cancelled. ASSIST lists this DID as cancelled with no superseding document. Ask the contracts team what to cite."
+      }
     },
     {
       "id": "CMRS",
@@ -2138,7 +2410,16 @@
         "consulted": [],
         "informed": []
       },
-      "aliases": []
+      "aliases": [],
+      "did_version_update": {
+        "change": "NO_CHANGE",
+        "from": "DI-QCIC-80278C",
+        "to": "DI-QCIC-80278C",
+        "record_date": "2017-01-23",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "DI-QCIC-80278C: checked, no change."
+      }
     }
   ],
   "station_summary_by_setr_event": {
@@ -2230,14 +2511,12 @@
     "setr_framework": "Navy SETR (ASR/SRR/SFR/PDR/CDR/TRR/SVR-FCA/PRR/PCA/ISR) - confirmed.",
     "software_hardware_lines": "Merged - IPSC (software) and SESS (system/hardware) artifacts stay on single Design Input / Design Output lines rather than parallel sub-lines.",
     "non_cdrl_artifacts": "TEMP, LCSP, CDD, SEP, and the FCA/PCA audit record render as light context markers (not full stations) since they aren't true DID/CDRL deliverables.",
-    "did_number_verification": "Completed via web search 2026-08-08. See 'verified': true / 'verify_note' fields on individual nodes for corrections and confirmations. Remaining items still marked [VERIFY] were not found with a single authoritative current number and should be checked against your program's actual CDRL/AMSDL before publishing."
+    "did_number_verification": "Completed via web search 2026-08-08. See 'verified': true / 'verify_note' fields on individual nodes for corrections and confirmations. Remaining items still marked [VERIFY] were not found with a single authoritative current number and should be checked against your program's actual CDRL/AMSDL before publishing. Checked again against DLA ASSIST-QuickSearch on 2026-12-28; see did_version_update on each node."
   },
   "still_needs_verification": [
-    "IMP_IMS (DI-MGMT-81650) - not independently confirmed this session.",
-    "RMP (DI-MGMT-81808) - not independently confirmed this session.",
-    "ENG_DRAWINGS/TDP DID - varies by TDP level (MIL-STD-31000); confirm which Level (1-3) applies to your program.",
-    "PROVISIONING DID series - ALSS/SESS numbering varies by service; NAVAIR uses DI-ALSS-81529 family, confirm applicability.",
-    "CMP - confirm whether your program office still cites the legacy DI-CMAN-80858B or has migrated to a DI-SESS equivalent."
+    "ENG_DRAWINGS/TDP DID - varies by TDP level (MIL-STD-31000); confirm which level applies to your program.",
+    "PROVISIONING (DI-SESS-81758A) and HW_PROD_SPEC (DI-SDMP-81493A) - active in ASSIST, but confirm each fits your program's CDRL.",
+    "LORA - DI-SESS-81901 is cancelled in ASSIST with no superseding document; confirm what to cite."
   ],
   "corrections_from_initial_draft": [
     "SAR was misattributed to DI-SAFT-80101B (that number is actually the System Safety Hazard Analysis Report/SSHAR); correct SAR number is DI-SAFT-80102C. Added SSHAR as its own node since it's a real, distinct upstream artifact.",
@@ -2246,7 +2525,8 @@
     "CMP corrected to DI-CMAN-80858B (was citing a non-existent DI-CMAN-81021).",
     "ECP corrected to current DI-SESS-80639D (was citing superseded DI-CMAN-80639C).",
     "RVTM confirmed to have no standard DID - flagged as program-tailored rather than a fixed DI number.",
-    "SSR (Software Specification Review) was missing entirely from the initial SETR event list - not deliberately excluded, just not checked for. Confirmed via NAVAIRINST 4355.19 series as a real software-intensive SETR supplement sitting between SFR and PDR. Added as an event; moved SRS's baseline point from PDR to SSR accordingly. Note this event is NAVAIR-specific and not named in NAVSEA's generic SETR handbook - confirm applicability against your program's SEP."
+    "SSR (Software Specification Review) was missing entirely from the initial SETR event list - not deliberately excluded, just not checked for. Confirmed via NAVAIRINST 4355.19 series as a real software-intensive SETR supplement sitting between SFR and PDR. Added as an event; moved SRS's baseline point from PDR to SSR accordingly. Note this event is NAVAIR-specific and not named in NAVSEA's generic SETR handbook - confirm applicability against your program's SEP.",
+    "2026-12-28: every DID number was checked one by one against DLA ASSIST-QuickSearch. Each node and change-request object with a DID now carries did_version_update, which says what the number was, what it is now, and when it was checked. Approved by Ron. Maturity timing was not changed."
   ],
   "maturity_state_legend": {
     "description": "Every CDRL node carries a maturity_states array capturing the DRAFT/FINAL cadence (and, where the DID requires periodic resubmission, an UPDATE state) required by DoD 5010.12-M / the DID's own submission requirements. This is the actual per-station marker data the chart renders - distinct from the separate live per-program status overlay (draft/submitted/approved) discussed for the 'CDRL Path' tracking feature.",
@@ -2336,7 +2616,7 @@
       "superseded_by_node_id": "RM_PREDICTIONS",
       "superseded_by_title": "Reliability & Maintainability (R&M) Predictions",
       "source": "DoD 'Guidance for the Tailoring of R&M Engineering Data' (cto.mil)",
-      "notes": "Ron referred to this by the acronyms 'RPR' and 'MPD' during the DID interview - both resolve to this same cancellation/consolidation event. Should render as a visible badge/tooltip on the RM_PREDICTIONS node in the webapp (e.g., 'Consolidates: DI-MNTY-81602 (CANCELED)'), not just a buried text note, so the history stays discoverable in the UI."
+      "notes": "Ron referred to this by the acronyms 'RPR' and 'MPD' during the DID interview - both resolve to this same cancellation/consolidation event. Should render as a visible badge/tooltip on the RM_PREDICTIONS node in the webapp (e.g., 'Consolidates: DI-MNTY-81602 (CANCELED)'), not just a buried text note, so the history stays discoverable in the UI. As of 2026-12-28 the current revision is DI-SESS-81497B."
     }
   ],
   "ui_requirements": [
@@ -2356,38 +2636,83 @@
     "objects": [
       {
         "id": "ECP",
-        "did": "DI-SESS-80639D",
+        "did": "DI-SESS-80639E",
         "title": "Engineering Change Proposal",
         "dd_form": "DD 1692/1693",
-        "purpose": "Proposes a permanent change to an approved baseline (Class I or Class II)."
+        "purpose": "Proposes a permanent change to an approved baseline (Class I or Class II).",
+        "did_version_update": {
+          "change": "REVISION_CHANGED",
+          "from": "DI-SESS-80639D",
+          "to": "DI-SESS-80639E",
+          "record_date": "2025-03-31",
+          "checked_on": "2026-12-28",
+          "source": "DLA ASSIST-QuickSearch",
+          "note": "Updated from DI-SESS-80639D to DI-SESS-80639E."
+        }
       },
       {
         "id": "RFV",
-        "did": "DI-SESS-80640",
+        "did": "DI-SESS-80640E",
         "title": "Request for Variance",
         "dd_form": "DD 1694",
-        "purpose": "Requests a temporary departure from an approved baseline requirement."
+        "purpose": "Requests a temporary departure from an approved baseline requirement.",
+        "did_version_update": {
+          "change": "REVISION_ADDED",
+          "from": "DI-SESS-80640",
+          "to": "DI-SESS-80640E",
+          "record_date": "2025-03-31",
+          "checked_on": "2026-12-28",
+          "source": "DLA ASSIST-QuickSearch",
+          "note": "Updated from DI-SESS-80640 to DI-SESS-80640E (current revision)."
+        }
       },
       {
         "id": "NOR",
-        "did": "DI-SESS-80642",
+        "did": "DI-SESS-80642E",
         "title": "Notice of Revision",
         "dd_form": "DD 1695",
-        "purpose": "Documents a revision to a specification tied to an approved ECP."
+        "purpose": "Documents a revision to a specification tied to an approved ECP.",
+        "did_version_update": {
+          "change": "REVISION_ADDED",
+          "from": "DI-SESS-80642",
+          "to": "DI-SESS-80642E",
+          "record_date": "2025-03-31",
+          "checked_on": "2026-12-28",
+          "source": "DLA ASSIST-QuickSearch",
+          "note": "Updated from DI-SESS-80642 to DI-SESS-80642E (current revision)."
+        }
       },
       {
         "id": "SCN",
-        "did": "DI-SESS-80643",
+        "did": "DI-SESS-80643E",
         "title": "Specification Change Notice",
         "dd_form": "DD 1696",
-        "purpose": "Documents a permanent change to a specification (as opposed to RFV's temporary departure)."
+        "purpose": "Documents a permanent change to a specification (as opposed to RFV's temporary departure).",
+        "did_version_update": {
+          "change": "REVISION_ADDED",
+          "from": "DI-SESS-80643",
+          "to": "DI-SESS-80643E",
+          "record_date": "2025-03-31",
+          "checked_on": "2026-12-28",
+          "source": "DLA ASSIST-QuickSearch",
+          "note": "Updated from DI-SESS-80643 to DI-SESS-80643E (current revision)."
+        }
       },
       {
         "id": "ERR",
-        "did": "DI-SESS-80463",
+        "did": "DI-SESS-80463E",
         "title": "Engineering Release Record",
         "dd_form": "DD 2617",
-        "purpose": "Records formal release of engineering data/drawings."
+        "purpose": "Records formal release of engineering data/drawings.",
+        "did_version_update": {
+          "change": "REVISION_ADDED",
+          "from": "DI-SESS-80463",
+          "to": "DI-SESS-80463E",
+          "record_date": "2025-03-31",
+          "checked_on": "2026-12-28",
+          "source": "DLA ASSIST-QuickSearch",
+          "note": "Updated from DI-SESS-80463 to DI-SESS-80463E (current revision)."
+        }
       }
     ],
     "recommended_chart_rendering": "A small badge/icon on any node whose UPDATE maturity_state references a change-request mechanism (currently phrased as 'via ECP' throughout the model), rather than a drawn edge or a station of its own. Clicking the badge could show which mechanism applies and at which SETR events, without cluttering the main influence graph."

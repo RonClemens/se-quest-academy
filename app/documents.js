@@ -9,7 +9,8 @@ export function createDocuments({ el, cdrls, toast, framed = false }) {
   const byGroup = (list, card) => groups.map(g => [g, list.filter(r => r.group === g.id)]).filter(([, l]) => l.length).map(([g, l]) => card(g, l));
   const rule = () => el("ul", {}, el("li", {}, el("strong", {}, "Draft: "), "send the draft in before the review starts. Settle the comments before it ends."),
     el("li", {}, el("strong", {}, "Final: "), "bring it ready to approve. It must be approved before the review ends."),
-    el("li", {}, el("strong", {}, "Update: "), "it was approved earlier. Keep it matching the design."));
+    el("li", {}, el("strong", {}, "Update: "), "it was approved earlier. Keep it matching the design."),
+    el("li", {}, el("strong", {}, "Approved before: "), "it must be approved before the review starts. The configuration management plan works this way."));
   const tabs = on => el("div", { class: "row picks", role: "group", "aria-label": "Pick a review" }, due.map(e => el("a", { href: "#/documents/" + e.id, "aria-current": e.id === on ? "page" : null }, e.abbr)));
 
   function review(id) {
@@ -35,13 +36,13 @@ export function createDocuments({ el, cdrls, toast, framed = false }) {
 
   /** The report body. Headings, tables and notes only, so it prints well and can stand alone. */
   function reportBody() {
-    const one = rows.filter((r, i) => rows.findIndex(x => x.title === r.title) === i), withDid = one.filter(r => r.did), placed = rows.filter(r => Object.keys(r.at).length), changed = rows.filter(r => r.check === "updated"), gone = rows.filter(r => r.check === "cancelled");
+    const one = rows.filter((r, i) => rows.findIndex(x => x.title === r.title) === i), withDid = one.filter(r => r.did), changed = one.filter(r => r.version && r.version.change !== "NO_CHANGE"), placed = rows.filter(r => Object.keys(r.at).length), gone = rows.filter(r => r.check === "cancelled");
     const groupRow = (g, span) => el("tr", { class: "grouprow" }, el("th", { colspan: span, scope: "colgroup" }, g.name));
     return [
       el("h3", {}, "How to read it"), rule(),
-      el("p", {}, "The source model says at which review a document is a draft, final or updated. It does not say start or finish. The rule above turns its meanings into both."),
+      el("p", {}, "Everything here follows the reviews, not calendar dates."),
       el("p", {}, "Your contract decides which documents apply. Use this as a starting point."),
-      el("h3", {}, "1. When each document is due"), el("p", { class: "muted" }, "D = Draft, F = Final, U = Update. D/F = sent in as a draft and approved at the same review. ASR and ISR have no documents due."),
+      el("h3", {}, "1. When each document is due"), el("p", { class: "muted" }, "D = Draft, F = Final, U = Update, A = Approved before the review starts. D/F = sent in as a draft and approved at the same review. ASR and ISR have no documents due."),
       table(["Document", ...due.map(e => e.abbr)], byGroup(placed, (g, l) => [groupRow(g, due.length + 1), l.map(r => el("tr", {}, el("th", { scope: "row" }, r.abbr + (r.level ? ` (${r.level})` : "")), due.map(e => el("td", { class: "mx c-" + (r.at[e.id]?.at(-1) ?? "no").toLowerCase() }, cellCode(r.at[e.id])))))]), "matrix"),
       el("h3", {}, "2. What each review needs to start and finish"),
       due.map(e => { const here = rows.filter(r => r.at[e.id]), isUpdate = r => r.at[e.id].every(s => s === "UPDATE"), kept = here.filter(isUpdate);
@@ -52,12 +53,12 @@ export function createDocuments({ el, cdrls, toast, framed = false }) {
       table(["Document", "When"], rows.filter(r => r.other.length).map(r => el("tr", {}, el("td", {}, `${r.abbr}: ${name(r)}`), el("td", {}, otherTiming(r))))),
       el("h3", {}, "4. Every DID and its title"),
       el("p", {}, `We looked up each DID in ASSIST, the official list, on ${cdrls.checkedOn}. The date is the newest notice on it.`),
-      el("p", {}, `${withDid.length} DIDs: ${withDid.filter(r => r.origin === "model").length} from the source model, and ${withDid.filter(r => r.origin === "added").length} more we found. The extra ones have no review dates yet, except the software development plan.`),
+      el("p", {}, `${withDid.length} DIDs: ${withDid.filter(r => r.origin === "model").length} from the source model, and ${withDid.filter(r => r.origin === "added").length} more we found. The extra ones are not tied to a review yet, except the software development plan.`),
       el("p", {}, "A DID can change at any time. Look it up again before you put it in a contract."),
       table(["DID", "Title", "Date", "Web check", "Notes"], byGroup(one, (g, l) => [groupRow(g, 5),
         l.map(r => el("tr", {}, el("td", {}, did(r)), el("td", {}, `${r.title} (${r.abbr})`), el("td", {}, r.date ?? ""), el("td", {}, CHECK[r.check]), el("td", {}, [r.note, r.origin === "added" ? "Not in the source model." : null].filter(Boolean).join(" "))))]), "dids"),
-      el("h3", {}, "5. What changed from the source model"),
-      table(["Document", "Source model", "Web check"], changed.map(r => el("tr", {}, el("td", {}, r.title), el("td", {}, r.modelDid ?? "No number"), el("td", {}, r.did)))),
+      el("h3", {}, "5. DID version updates"),
+      table(["Document", "Was", "Now"], changed.map(r => el("tr", {}, el("td", {}, r.title), el("td", {}, r.version.from ?? "No number"), el("td", {}, r.check === "cancelled" ? "Cancelled" : r.did)))),
       gone.length ? [el("h4", {}, "Cancelled"), el("ul", {}, gone.map(r => el("li", {}, el("strong", {}, `${r.title}, ${r.did}: `), r.note)))] : null,
       el("h3", {}, "Where this comes from"), el("ul", {}, [...new Set(rows.flatMap(r => r.sources))].map(s => el("li", {}, s)))];
   }

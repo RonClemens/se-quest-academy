@@ -5,6 +5,7 @@
 //   DRAFT  = sent in for review before the event  -> entry: draft in hand        exit: comments settled
 //   FINAL  = approved at the event                -> entry: ready to approve     exit: approved
 //   UPDATE = kept in step after approval          -> entry: current version      exit: still current
+//   APPROVED = a course decision, not a model state: approved before the review starts -> entry: already approved   exit: still current
 import { readFileSync } from "node:fs";
 import { maturityByEvent, eventIds } from "../data-schema/vendored/se-workbench/lifecycle.mjs";
 
@@ -31,9 +32,9 @@ export function buildCdrls(model = read("data-schema/vendored/se-workbench/cdrl-
     const { added, decided, sources, ...base } = d;
     const row = (id, level, node) => {
       const at = node ? statesByEvent(model, node) : {};
-      for (const x of decided ?? []) at[x.event] = [...new Set([...(at[x.event] ?? []), x.state])];
+      for (const x of decided ?? []) at[x.event] = x.state === "APPROVED" ? [x.state] : [...new Set([...(at[x.event] ?? []), x.state])];
       rows.push({ ...base, id, ...(level ? { level } : {}), origin: added ? "added" : "model", at,
-        ...(decided ? { decided: decided.map(x => x.event) } : {}), modelDid: src?.did.match(/^DI-[A-Z]+-\d+[A-Z]?/)?.[0] ?? null,
+        ...(decided ? { decided: decided.map(x => x.event) } : {}), ...(src?.did_version_update ? { version: { change: src.did_version_update.change, from: src.did_version_update.from.match(/^DI-[A-Z]+-\d+[A-Z]?/)?.[0] ?? null } } : {}),
         // A pace that is not a review: a milestone, a safety board, or "as needed"
         other: (node?.maturity_states ?? []).filter(s => !known.has(s.at_event) && PACE(s)).map(s => ({ state: s.state, when: s.at_event })),
         sources: (sources ?? []).map(s => { const c = catalog.sources.find(x => x.id === s); if (!c) throw new Error(`${d.id}: unknown source ${s}`); return c.citation; }) });

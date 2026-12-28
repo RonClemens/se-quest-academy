@@ -1,5 +1,5 @@
 // The entry and exit words for a document at a review. tools/cdrl.mjs explains the rule.
-const WORDS = { DRAFT: ["Draft sent in", "Comments settled"], FINAL: ["Ready to approve", "Approved"], UPDATE: ["Current version", "Still current"] };
+const WORDS = { DRAFT: ["Draft sent in", "Comments settled"], FINAL: ["Ready to approve", "Approved"], UPDATE: ["Current version", "Still current"], APPROVED: ["Already approved", "Still current"] };
 /** states: the document's states at one review, oldest first, e.g. ["DRAFT", "FINAL"]. */
 export const entryExit = states => states?.length ? { entry: WORDS[states[0]][0], exit: WORDS[states.at(-1)][1] } : null;
 /** One letter per cell for the wide table. */
@@ -16,6 +16,6 @@ export function cdrlTable(cdrls) {
 export const cdrlCsv = cdrls => cdrlTable(cdrls).map(r => r.map(quote).join(",")).join("\r\n") + "\r\n";
 /** Tabs between cells: what a spreadsheet expects from the clipboard. */
 export const cdrlTsv = cdrls => cdrlTable(cdrls).map(r => r.join("\t")).join("\n");
-export const CHECK = { confirmed: "Active", updated: "Newer one found", cancelled: "Cancelled", none: "No DID exists" };
+export const CHECK = { confirmed: "Active", updated: "Active, updated", cancelled: "Cancelled", none: "No DID exists" };
 const STATE = { DRAFT: "Draft", FINAL: "Final", UPDATE: "Update" };
 export const otherTiming = r => r.other.map(o => `${STATE[o.state]}: ${o.when}`).join("; ");

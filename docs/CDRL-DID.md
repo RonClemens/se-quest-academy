@@ -8,6 +8,7 @@
 
 | Fact | Source |
 |---|---|
+| What a contract document is | PKM, the Process Knowledge Model: the `CDRLItem` entity |
 | Which documents, and draft, final or update at each review | The vendored SE Workbench CDRL model (`data-schema/vendored/se-workbench/cdrl-model.json`), never edited here |
 | DID number, revision, title, date, active or cancelled | ASSIST-QuickSearch, looked up one by one on the date in `checkedOn` |
 | Design input or design output, and the other types | `reference/cdrl/did-catalog.json`. The model sorts by discipline, so this grouping is ours and needs review |
@@ -22,16 +23,17 @@ The model says a document is a draft, final or updated **at** a review. It does 
 | Draft ("submitted for government review ahead of" the event) | Draft sent in | Comments settled |
 | Final (approved or baselined at the event) | Ready to approve | Approved |
 | Update (kept in step after final) | Current version | Still current |
+| Approved before (a course decision, `APPROVED`) | Already approved | Still current |
 
-The rule is ours and needs review.
+The owner confirmed the rule on 2026-12-28. Everything stays event-driven: no calendar dates.
 
 ## Open points
 
-- The model has the CM plan final at the SRR. A course decision has it approved to exit the SSR. The page shows the model's date and a note.
+- Settled 2026-12-28: the CM plan is baselined heading into the first SETR event. The model has no entry field, so it keeps SRR with a note, and the catalog marks it `APPROVED` at the SRR.
 - The LORA report DID, DI-SESS-81901, is cancelled in ASSIST with no replacement.
-- Added documents (`added: true`) have no review unless `decided` gives one.
-- The source model in the SE Workbench still has the older DIDs. Fix them there, then vendor it again.
+- Added documents (`added: true`) have no review unless `decided` gives one. The owner chose to leave them that way for now.
+- The SE Workbench model was brought up to date on 2026-12-28. Each DID there has a `did_version_update` note. `ipb_viz` still has the older copy.
 
 ## To check the DIDs again
 
-Look up each number in ASSIST-QuickSearch, change `did`, `date`, `title` and `check` in the catalog, and set `checkedOn`. `tests/cdrl.test.mjs` fails if `check` does not fit the difference from the model.
+Look up each number in ASSIST-QuickSearch. Update the SE Workbench model first, with its version note, and vendor it again. Then change `did`, `date`, `title` and `check` in the catalog, and set `checkedOn`. `tests/cdrl.test.mjs` fails if the two disagree.
