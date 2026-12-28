@@ -88,11 +88,15 @@
     "origin": "SETR_Trng/SRR lesson 10, rewritten in plain language with a fictional example",
     "sources": [
       {
-        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SRR",
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.4, Table 5-2, page 64 (technology assessed, with a plan)",
         "quote": false
       },
       {
-        "citation": "DoD Technology Readiness Assessment Guidebook, October 2026",
+        "citation": "DoD Technology Readiness Assessment Guidebook, October 2026, section A.2, page 49 (level 6 for Milestone B)",
+        "quote": false
+      },
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SRR",
         "quote": false
       }
     ]

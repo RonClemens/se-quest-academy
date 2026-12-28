@@ -30,6 +30,12 @@
     "classification": "public",
     "contentVersion": "0.1.0",
     "pkmEntityModelVersion": "0.25.0",
-    "origin": "SETR_Trng/SRR lesson 4 and appendix A.1"
+    "origin": "SETR_Trng/SRR lesson 4 and appendix A.1",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, page 65 (functional baseline at the SFR)",
+        "quote": false
+      }
+    ]
   }
 }

@@ -88,6 +88,10 @@
     "origin": "SETR_Trng/SRR lesson 3, rewritten in plain language with a fictional example",
     "sources": [
       {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.4, Table 5-2, pages 63 to 64",
+        "quote": false
+      },
+      {
         "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SRR",
         "quote": false
       },

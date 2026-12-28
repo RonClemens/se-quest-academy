@@ -48,6 +48,12 @@
     "classification": "public",
     "contentVersion": "0.2.0",
     "pkmEntityModelVersion": "0.25.0",
-    "origin": "SETR_Trng/PDR lesson 4"
+    "origin": "SETR_Trng/PDR lesson 4",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.6, page 69 (allocated baseline at the PDR)",
+        "quote": false
+      }
+    ]
   }
 }

@@ -88,7 +88,7 @@
     "origin": "SETR_Trng/PDR appendix A.1, rewritten in plain language with a fictional example",
     "sources": [
       {
-        "citation": "MIL-HDBK-61, Configuration Management Guidance",
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 6.1.4, page 37 (Class I and Class II)",
         "quote": false
       },
       {

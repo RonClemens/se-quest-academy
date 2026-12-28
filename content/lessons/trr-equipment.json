@@ -85,6 +85,16 @@
     "classification": "public",
     "contentVersion": "0.1.0",
     "pkmEntityModelVersion": "0.25.0",
-    "origin": "SETR_Trng/TRR lesson 7"
+    "origin": "SETR_Trng/TRR lesson 7",
+    "sources": [
+      {
+        "citation": "MIL-STD-45662A, section 5.2 (the 25 percent rule behind 4 to 1; cancelled in 1995, history only)",
+        "quote": false
+      },
+      {
+        "citation": "ANSI/NCSL Z540.3, Requirements for the Calibration of Measuring and Test Equipment",
+        "quote": false
+      }
+    ]
   }
 }

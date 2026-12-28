@@ -8,7 +8,7 @@
   "concepts": [
     "functional-baseline"
   ],
-  "body": "A **baseline** is an agreed version that only changes through a formal process. The first one is the **functional baseline**. It holds what the whole system must do.\n\n## When is it set?\n\nIt is approved at the **end of the SFR**, not at the SRR.\n\n- **SRR:** the requirements are agreed and ready.\n- **SFR:** each requirement gets a home. When the review closes, the baseline is approved.\n\nWhy wait? Finding a home for each requirement often shows a gap. It is easier to fix before the list is locked.\n\n> note: You may hear people say it is set at the SRR. Check your contract and plan, and ask when the list is formally approved.\n\n## Before and after\n\n| | Before the baseline | After the baseline |\n| Fixing a word | Edit the draft | Ask, using a change proposal |\n| Who decides | The team | The person or board named in the plan |\n| Cost | Low | Higher, because others already built on it |\n\nSo the best time to fix a requirement is now.\n\n## The rules come first\n\n> bad: \"We'll write the change rules after the review.\"\n\n> good: \"The configuration management plan was approved last month. It says who may change what.\"\n\nWithout rules, two people can hold two versions of the same list. Both think theirs is right.\n\n## Watch out for quiet changes\n\n> warn: \"We agreed it on the phone\" is not a change process. If it is not written down, half the team will build the old version.",
+  "body": "A **baseline** is an agreed version that only changes through a formal process. The first one is the **functional baseline**. It holds what the whole system must do.\n\n## When is it set?\n\nIt is approved at the **end of the SFR**, not at the SRR.\n\n- **SRR:** the requirements are agreed and ready.\n- **SFR:** each requirement gets a home. When the review closes, the baseline is approved.\n\nWhy wait? Finding a home for each requirement often shows a gap. It is easier to fix before the list is locked.\n\n> note: You may hear people say it is set at the SRR. The DoD guidebook asks for an approved system specification at the SRR, which is easy to mix up with the baseline. It puts control of the baseline at the SFR.\n\n## Before and after\n\n| | Before the baseline | After the baseline |\n| Fixing a word | Edit the draft | Ask, using a change proposal |\n| Who decides | The team | The person or board named in the plan |\n| Cost | Low | Higher, because others already built on it |\n\nSo the best time to fix a requirement is now.\n\n## The rules come first\n\n> bad: \"We'll write the change rules after the review.\"\n\n> good: \"The configuration management plan was approved last month. It says who may change what.\"\n\nWithout rules, two people can hold two versions of the same list. Both think theirs is right.\n\n## Watch out for quiet changes\n\n> warn: \"We agreed it on the phone\" is not a change process. If it is not written down, half the team will build the old version.",
   "guidance": {
     "topic": "How to control baselines and changes",
     "options": [
@@ -87,6 +87,10 @@
     "pkmEntityModelVersion": "0.25.0",
     "origin": "SETR_Trng/SRR lesson 4 and appendix A.1, rewritten in plain language with a fictional example",
     "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, page 65 (functional baseline at the SFR)",
+        "quote": false
+      },
       {
         "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SRR",
         "quote": false

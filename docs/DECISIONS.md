@@ -1,0 +1,76 @@
+# Decision log, with references
+
+Use this page to explain a course decision to someone else. Each row says what was decided, by whom, and exactly where the support is.
+
+**Support**
+- **Direct:** the source says it.
+- **Partial:** the source fits, but does not say all of it.
+- **Our choice:** no source found. It is a course decision, and we say so.
+
+Page numbers are the ones printed on the page. Every source marked *opened* was read on 2026-12-28. The wording here is ours. Guidance is not a contract: the Performance Work Statement decides.
+
+## Baselines
+
+| # | Decision | Decided by | Reference | Support |
+|---|---|---|---|---|
+| 1 | The functional baseline is approved at **SFR exit** | Owner, 2026-12-28 | [SEG] 5.5, p. 65: under configuration control when the SFR is complete. Repeated in 6.1.6. Workbench model: `FUNCTIONAL` at `SFR` | Direct |
+| 2 | The allocated baseline is set at the **PDR** | Owner, 2026-12-28 | [SEG] 5.6, p. 69: the PDR establishes it, and formal control starts there. Repeated in 6.1.6. Workbench model: `ALLOCATED` at `PDR` | Direct |
+| 3 | The product baseline starts at the **CDR** and is checked at the **PCA** | Course | [SEG] 5.7, p. 76 (initial product baseline at the CDR, verified at the PCA) and 5.10, p. 86 | Direct |
+
+**Why some people say the functional baseline is set at the SRR.** The guidebook's SRR table (5.4, Table 5-2, p. 63) asks for an *approved* system performance specification at the SRR. That is easy to mistake for the baseline. The same guidebook puts government control of the functional baseline at the SFR.
+
+## Documents
+
+| # | Decision | Decided by | Reference | Support |
+|---|---|---|---|---|
+| 4 | The CM plan is baselined **before the first review** | Owner, 2026-12-28 | [SEG] 5.4, Table 5-2, p. 64: government and contractor CM strategies are complete and adequate at the SRR | Partial. The guidebook does not say "approved before" |
+| 5 | The software development plan is approved to **exit the SSR** | Owner, 2026-12-25 | [SEG] 5.6, PDR table, p. 73: the plan is baselined by the PDR. The SSR comes before the PDR, so this is a little earlier | Partial. The guidebook has no SSR |
+| 6 | The SRS is **final at the PDR** | Owner, 2026-12-25 | [SEG] 5.6, PDR table, p. 72: software and interface requirements specifications are complete and baselined | Direct |
+| 7 | The software test plan is a draft at the PDR | Course, from the Workbench | [1521B] Appendix D, p. 33: the PDR is held after the test plan is available. Cancelled 1995, history only | Partial. The "outline at the SSR" step is our choice |
+| 8 | The interface control document is agreed at the PDR, with small details until the CDR | Course, from the Workbench | [SEG] 5.6, p. 69: inside and outside interfaces are documented by the PDR. 5.7, p. 78: interface descriptions complete at the CDR | Direct for "documented by the PDR". Partial for "small details until the CDR" |
+
+## Technology readiness
+
+| # | Decision | Decided by | Reference | Support |
+|---|---|---|---|---|
+| 9 | **No formal minimum** level at the SRR | Owner, 2026-12-28 | [SEG] 5.4, Table 5-2, p. 64: key technology is identified, its readiness assessed, and a plan made to mature it. No level is named | Direct |
+| 10 | Level **6** by the PDR, or a strong plan to get there | Course | [SEG] 5.6, p. 69: the allocated baseline uses technology shown in a relevant environment. [TRA] p. 7 and A.2, p. 49: that is level 6 for a system or subsystem, recommended for Milestone B | Partial. The guidebook gives the condition, not the number. "Or a strong plan" is our choice |
+
+## Closing a review
+
+| # | Decision | Decided by | Reference | Support |
+|---|---|---|---|---|
+| 11 | Critical findings are fixed **before** the review closes | Course | [SEG] 5.2, p. 58: criteria met and **all** action items closed before a review counts as complete | Direct. The guidebook is stricter than the course, and the lesson says so |
+| 12 | Hard stops at the CDR: PDR findings closed, detailed design complete, interfaces complete | Course | [SEG] 5.7, CDR table: p. 79 (all PDR actions closed), p. 78 (detailed design and interface descriptions complete). P. 77 gives a rule of thumb of 75 to 90 percent of drawings, and 100 percent for critical safety items | Direct |
+
+## Changes, safety, measurement and audits
+
+| # | Decision | Decided by | Reference | Support |
+|---|---|---|---|---|
+| 13 | Class I needs government approval first. Class II takes a lighter path | Course | [61B] 6.1.4, p. 37. It sends readers to the DD Form 1692 instructions and GEIA-HB-649 for the detailed tests | Direct for approval. The short list of tests is ours, and those two were not opened |
+| 14 | DO-178C and MIL-STD-882E are taught as **separate methods** | Owner, 2026-12-25 | [882E] 4.4, Tables IV to VI: software control category and severity set the level of rigor | Direct for 882E. DO-178C is sold, not free, and was not opened |
+| 15 | At least **4 to 1** is a common accuracy ratio | Course | [45662A] 5.2: calibration uncertainty no more than 25 percent of the tolerance. Cancelled 1995. ANSI/NCSL Z540.3 now limits false accepts to 2 percent, with 4 to 1 as the fallback (from public summaries, standard not opened) | Partial. The source is about calibrating instruments. We use the same rule for test measurements |
+| 16 | The FCA sample: every safety or critical row, every changed or failed row, and some of the rest | Course | No sample size was found in [SEG] 5.8 or [61B] 8.2.2.2, p. 44. [SEG] p. 82 does ask that **all** system requirements are verified and documented | **Our choice** |
+
+## Where the guidebook and the course differ
+
+These are open. The course follows the Workbench model for now, and the lesson tells the learner.
+
+| Topic | Course (Workbench) | [SEG] 5.4, Table 5-2, p. 63 |
+|---|---|---|
+| System specification at the SRR | Draft, final at the SFR | Approved, with stakeholder agreement |
+| Outside interfaces at the SRR | Named, with draft requirements. First interface control document draft at the SFR | Documented in interface control documents |
+
+## Sources
+
+| Short name | Source | Status |
+|---|---|---|
+| [SEG] | [Systems Engineering Guidebook, September 2026](https://www.cto.mil/wp-content/uploads/2026/09/SE-Guidebook-2026.pdf), Office of Systems Engineering and Architecture. Public release | Opened |
+| [TRA] | [Technology Readiness Assessment Guidebook, October 2026](https://www.cto.mil/wp-content/uploads/2026/12/TRA-Guidebook-2026.pdf) | Opened |
+| [61B] | [MIL-HDBK-61B, Change 1](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=202239), Configuration Management Guidance, 15 August 2025. Active. Guidance only | Opened |
+| [882E] | [MIL-STD-882E, Change 1](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=36027), System Safety, 27 September 2023. Active | Opened |
+| [1521B] | [MIL-STD-1521B](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=36945), Technical Reviews and Audits, 4 June 1985. **Cancelled 10 April 1995** | Opened, a poor scan |
+| [45662A] | [MIL-STD-45662A](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=43107), Calibration Systems Requirements, 1 August 1988. **Cancelled 27 February 1995** | Opened |
+| Workbench model | `data-schema/vendored/se-workbench/cdrl-model.json` | In this repo |
+
+DID numbers have their own log: `docs/CDRL-DID.md`. The NAVSEA Technical Review Manual is cited in many lessons, but nobody has opened it during this work, so it is not used as support here.

@@ -8,7 +8,7 @@
   "concepts": [
     "findings-and-exit"
   ],
-  "body": "The CDR is finished when the board agrees the design can be released to build.\n\n## Exit criteria\n\n1. Drawings and code designs are ready to release.\n2. Every interface is final.\n3. Every requirement traces to a design detail and a check.\n4. Analyses use the detailed design and show positive margins.\n5. Risks and open items have owners and dates.\n\n## Finding severity at the CDR\n\n| Severity | Meaning | Must close |\n| Critical | The design cannot be built, would not fit, or is unsafe | Before release to build |\n| Major | Rework or a missed requirement is likely | Before the TRR |\n| Minor | Clarity or records | During the build |",
+  "body": "The CDR is finished when the board agrees the design can be released to build.\n\n## Exit criteria\n\n1. Drawings and code designs are ready to release.\n2. Every interface is final.\n3. Every requirement traces to a design detail and a check.\n4. Analyses use the detailed design and show positive margins.\n5. Risks and open items have owners and dates.\n\n> note: The DoD guidebook gives a rule of thumb: 75 to 90 percent of drawings complete at the CDR, and 100 percent for critical safety items. This course asks for all of them.\n\n## Finding severity at the CDR\n\n| Severity | Meaning | Must close |\n| Critical | The design cannot be built, would not fit, or is unsafe | Before release to build |\n| Major | Rework or a missed requirement is likely | Before the TRR |\n| Minor | Clarity or records | During the build |",
   "steps": [
     {
       "type": "read",
@@ -70,6 +70,10 @@
     "pkmEntityModelVersion": "0.25.0",
     "origin": "SETR_Trng/CDR lesson 13",
     "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.7, pages 77 to 79 (design and interfaces complete, PDR actions closed)",
+        "quote": false
+      },
       {
         "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, entrance and exit criteria",
         "quote": false

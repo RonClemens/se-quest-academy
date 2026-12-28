@@ -8,7 +8,7 @@
   "concepts": [
     "review-document-set"
   ],
-  "body": "At the SRR most system documents are drafts. The plans are further along, because the work already follows them.\n\n| Document | DID | At the SRR |\n| System specification (SSS) | DI-IPSC-81431 | Draft. Final at the SFR |\n| Interface requirements (IRS) | DI-IPSC-81434 | Draft. Final at the SFR |\n| Operational concept (OCD) | DI-IPSC-81430 | Agreed by the people who will use the system |\n| Traceability matrix (RVTM) | No standard DID | Draft, one row for every requirement |\n| Configuration management plan | DI-SESS-80858 | Approved **before** the review starts |\n| Safety program plan | DI-SAFT-81626 | Final |\n| Hazard analysis | DI-SAFT-80101 | First draft |\n| Reliability program plan | DI-SESS-81613 | Final |\n| Risk management plan | DI-MGMT-81808 | Final |\n\n> note: Your contract decides which documents you owe, which version of each DID applies, and when. The numbers here leave off the revision letter. Look up the current one.\n\n## Slides are not the document\n\nA slide deck can explain a specification. It cannot replace it.\n\n> bad: 120 slides that sum up the requirements.\n\n> good: The full specification, sent early, and ten slides on the parts that need a decision.\n\n## Send them early\n\nPeople need time to read. If the papers arrive the night before, you get a meeting where everyone reads for the first time.",
+  "body": "At the SRR most system documents are drafts. The plans are further along, because the work already follows them.\n\n| Document | DID | At the SRR |\n| System specification (SSS) | DI-IPSC-81431 | Draft. Final at the SFR |\n| Interface requirements (IRS) | DI-IPSC-81434 | Draft. Final at the SFR |\n| Operational concept (OCD) | DI-IPSC-81430 | Agreed by the people who will use the system |\n| Traceability matrix (RVTM) | No standard DID | Draft, one row for every requirement |\n| Configuration management plan | DI-SESS-80858 | Approved **before** the review starts |\n| Safety program plan | DI-SAFT-81626 | Final |\n| Hazard analysis | DI-SAFT-80101 | First draft |\n| Reliability program plan | DI-SESS-81613 | Final |\n| Risk management plan | DI-MGMT-81808 | Final |\n\n> note: The DoD guidebook asks for more at the SRR: an approved system specification, and outside connections written in interface control documents. Your contract decides.\n\n> note: Your contract decides which documents you owe, which version of each DID applies, and when. The numbers here leave off the revision letter. Look up the current one.\n\n## Slides are not the document\n\nA slide deck can explain a specification. It cannot replace it.\n\n> bad: 120 slides that sum up the requirements.\n\n> good: The full specification, sent early, and ten slides on the parts that need a decision.\n\n## Send them early\n\nPeople need time to read. If the papers arrive the night before, you get a meeting where everyone reads for the first time.",
   "steps": [
     {
       "type": "read",
@@ -70,6 +70,10 @@
     "pkmEntityModelVersion": "0.25.0",
     "origin": "SETR_Trng/SRR lesson 8, rewritten in plain language with a fictional example",
     "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.4, Table 5-2, page 63 (what is ready at the SRR)",
+        "quote": false
+      },
       {
         "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SRR",
         "quote": false

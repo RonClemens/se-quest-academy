@@ -2,6 +2,8 @@
 
 Quest-based SE training. Public repo: **never commit program-specific (PDKM) content, real names, CUI, or verbatim government text that a person has not reviewed.** Read `docs/ARCHITECTURE.md` first.
 
+- **Cite every decision.** Any choice about what a course teaches gets a row in `docs/DECISIONS.md` with the document, section and page, and how well it supports the choice. Check public primary sources before asking the owner. If no source is found, say "our choice". Put the same citation in the lesson's `meta.sources`.
+
 - Before pushing: `npm run check` (validate content, unit tests, boundary check). For any UI change also run `NODE_PATH=/opt/node22/lib/node_modules node tests/browser-smoke.mjs` after `npm run build`. A passing unit test is not enough for UI work; the smoke test found a real bug the unit tests missed.
 - New content id: add the document, then `node tools/validate-content.mjs --update-slots`. Never reorder or reuse ids in `content/_slots.json`.
 - New boss: pick its two `decoys` by hand from the same review. Neither one's name or fix may also fit the story.

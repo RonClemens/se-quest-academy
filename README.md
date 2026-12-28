@@ -20,7 +20,7 @@ A quest-based systems engineering training program. DRAFT: the engine and six co
 
 Layout: `engine/` (pure logic, no DOM), `app/` (the page), `tools/` (build, validate, boundary check, SCORM packager), `tests/`.
 
-See `docs/ARCHITECTURE.md`, and `docs/PKM-PDKM-FINDINGS.md` for what the Workbench read turned up.
+See `docs/DECISIONS.md` for the reference behind each course decision. See `docs/ARCHITECTURE.md`, and `docs/PKM-PDKM-FINDINGS.md` for what the Workbench read turned up.
 
 ## Build, test, package
 

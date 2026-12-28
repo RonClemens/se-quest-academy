@@ -29,10 +29,12 @@ The SRR is now the first course, so some shared parts moved to start there: the 
 
 ## Where the source and the course differ
 
+References for each decision, with pages, are in `docs/DECISIONS.md`.
+
 | Topic | `SETR_Trng` said | Course says | Why |
 |---|---|---|---|
 | Functional baseline | Set at the SRR | Approved at SFR exit | Owner decision, 2026-12-28. The Workbench model and DAU agree |
-| Allocated baseline | Set at the SFR | Not taught here. The PDR course sets it around the PDR | Same as the PDR course |
+| Allocated baseline | Set at the SFR | Not taught here. The PDR course sets it at the PDR | Owner decision, 2026-12-28 |
 | Technology readiness | Level 4 is a hard floor | No formal minimum at the SRR. Level 6 is recommended by Milestone B | The DoD guidebook (October 2026) names no level for the SRR, and the owner knows of none (2026-12-28) |
 | Interface control document | Draft at the SRR | First draft at the SFR | Workbench |
 | Concept of operations | Signed before the review | Agreed before the review | Who signs depends on the program |
@@ -53,7 +55,6 @@ The SRR is now the first course, so some shared parts moved to start there: the 
 
 ## Still to check
 
-1. The document list in `srr-documents`. It is a question in the review panel.
-2. The alternatives lists for requirements, concepts and technology readiness were written from general knowledge. Only the DoD technology guidebook was opened.
-3. The DoD Systems Engineering Guidebook was seen only as a search summary, because its site is blocked here. The summary puts control of the functional baseline at the SFR.
-4. **TRM references** name the SRR part of Appendix B. Nobody opened the TRM during this work.
+1. The DoD guidebook asks for an approved system specification and interface control documents at the SRR. The course follows the Workbench. It is a question in the review panel.
+2. The alternatives lists for requirements, concepts and technology readiness were written from general knowledge. Only the two DoD guidebooks were opened.
+3. **TRM references** name the SRR part of Appendix B. Nobody opened the TRM during this work.

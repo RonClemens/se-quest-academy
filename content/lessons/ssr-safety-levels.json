@@ -88,11 +88,11 @@
     "origin": "SETR_Trng/SSR appendix A.1. Reworked: DO-178C and MIL-STD-882E are kept apart, rewritten in plain language with a fictional example",
     "sources": [
       {
-        "citation": "RTCA DO-178C, Software Considerations in Airborne Systems and Equipment Certification",
+        "citation": "MIL-STD-882E, Change 1, System Safety, section 4.4, Tables IV to VI (level of rigor)",
         "quote": false
       },
       {
-        "citation": "MIL-STD-882E, System Safety",
+        "citation": "RTCA DO-178C, Software Considerations in Airborne Systems and Equipment Certification",
         "quote": false
       }
     ]

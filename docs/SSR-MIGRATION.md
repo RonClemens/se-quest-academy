@@ -39,7 +39,7 @@ Checked against public index sites, not the official DoD ASSIST database. The co
 
 ## Still to check
 
-1. **Software test plan timing.** The source has an outline at the SSR. The Workbench has the first draft at the PDR. The course says outline at the SSR, draft at the PDR.
+1. **Software test plan timing.** The source has an outline at the SSR. The Workbench has the first draft at the PDR. The course says outline at the SSR, draft at the PDR. See `docs/DECISIONS.md`, row 7.
 2. **The alternatives list.** The guides and the "when it often applies" notes were written from general knowledge, not checked against each document.
 3. **Left out because it was not checked:** the source's DO-178C objective count and effort multiplier, and its mapping of software to TRL 6 and 7.
 4. **Documents left out.** The source's TRA, SEMS and IMS entries are not in the document lesson.

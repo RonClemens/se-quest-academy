@@ -31,7 +31,7 @@ The rules are the same as for the SSR course: own wording, references only, no p
 | Interface design description | New at the PDR | Final at the PDR | Workbench |
 | Interface control document | Baselined at the PDR | Agreed at the PDR, final at the CDR | Workbench |
 | Failure analysis and reliability predictions | Part of the PDR package | Draft at the PDR, final at the CDR | Workbench |
-| Open critical findings at exit | Closed | Resolved before closing, with a note that some guides allow an approved plan | Practice varies |
+| Open critical findings at exit | Closed | Resolved before closing, with a note that the DoD guidebook wants all action items closed | See `docs/DECISIONS.md` |
 
 ## DID numbers, checked on the web (2026-12-25)
 
@@ -52,7 +52,7 @@ The Workbench lists the interface control document as `DI-CMAN-81248 [VERIFY]`. 
 
 ## Still to check
 
-1. **Technology readiness.** The lesson says many programs want level 6 by the PDR, or a strong plan. The source used level 5 as its floor. Neither was checked against a policy.
+1. **Technology readiness.** The lesson says many programs want level 6 by the PDR, or a strong plan. The source used level 5 as its floor. **Checked 2026-12-28:** the DoD guidebook supports level 6. See `docs/DECISIONS.md`.
 2. **Class I and Class II.** The lesson gives a short version of the tests. The contract and its configuration management standard have the full list.
 3. **The alternatives lists** were written from general knowledge, not checked against each document. That includes the note that MIL-STD-1629A is cancelled.
 4. **TRM references** name the PDR part of Appendix B. Nobody opened the TRM during this work.

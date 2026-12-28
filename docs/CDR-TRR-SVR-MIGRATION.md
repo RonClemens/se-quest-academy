@@ -24,6 +24,8 @@ Status: **not yet reviewed by a subject-matter expert.** An AI session wrote bot
 
 ## Please check these
 
+Items 1, 2 and 4 were checked against public sources on 2026-12-28. See `docs/DECISIONS.md`.
+
 1. **Hard stops.** CDR: PDR findings closed, detailed design complete, interfaces final. TRR and SVR: the course gives severities, not hard stops.
 2. **The 4 to 1 accuracy ratio** is taught as "a common rule", with guard bands as the fallback. Your program's test plan may set a different rule.
 3. **Finding severities** and when each must close (CDR, TRR, SVR) are this course's own scheme, as in the source modules.

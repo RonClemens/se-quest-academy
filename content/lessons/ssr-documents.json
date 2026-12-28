@@ -92,6 +92,14 @@
     "origin": "SETR_Trng/SSR lesson 8, rewritten in plain language with a fictional example",
     "sources": [
       {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.6, pages 72 to 73 (software requirements and development plan baselined by the PDR)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-STD-1521B, Appendix D, page 33 (test plan available at the PDR; cancelled in 1995, history only)",
+        "quote": false
+      },
+      {
         "citation": "DI-IPSC-81433, Software Requirements Specification (SRS)",
         "quote": false
       },

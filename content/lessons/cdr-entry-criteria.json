@@ -88,6 +88,10 @@
     "origin": "SETR_Trng/CDR lesson 3",
     "sources": [
       {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.7, pages 77 to 79 (design and interfaces complete, PDR actions closed)",
+        "quote": false
+      },
+      {
         "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, entrance and exit criteria",
         "quote": false
       }
