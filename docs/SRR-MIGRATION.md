@@ -23,15 +23,17 @@ The SRR is now the first course, so some shared parts moved to start there: the 
 ## Owner decisions applied
 
 - The configuration management plan is **approved before the first review** (2026-12-28). The source asked only for a draft at the SRR. The role table shows it as "approved before the review", taken from the catalog's `decided` entry.
+- The functional baseline is **approved at SFR exit** (2026-12-28).
+- There is **no formal technology readiness minimum** at the SRR (2026-12-28).
 - Everything is event-driven. The source's fixed counts of days for sending documents were left out. The lesson says "early enough to read".
 
 ## Where the source and the course differ
 
 | Topic | `SETR_Trng` said | Course says | Why |
 |---|---|---|---|
-| Functional baseline | Set at the SRR | Often approved around the SFR, sometimes at the SRR | Workbench (system specification final at the SFR), DAU, and the PDR lesson. **Owner to confirm** |
+| Functional baseline | Set at the SRR | Approved at SFR exit | Owner decision, 2026-12-28. The Workbench model and DAU agree |
 | Allocated baseline | Set at the SFR | Not taught here. The PDR course sets it around the PDR | Same as the PDR course |
-| Technology readiness | Level 4 is a hard floor | Many programs look for 4. No single rule. Level 6 is recommended by Milestone B | The DoD guidebook (October 2026) names no level for the SRR. **Owner to confirm** |
+| Technology readiness | Level 4 is a hard floor | No formal minimum at the SRR. Level 6 is recommended by Milestone B | The DoD guidebook (October 2026) names no level for the SRR, and the owner knows of none (2026-12-28) |
 | Interface control document | Draft at the SRR | First draft at the SFR | Workbench |
 | Concept of operations | Signed before the review | Agreed before the review | Who signs depends on the program |
 | Cost of late changes | "10 to 100 times" | What has to be redone at each stage, with no multiplier | No source was given for the number |
@@ -51,7 +53,7 @@ The SRR is now the first course, so some shared parts moved to start there: the 
 
 ## Still to check
 
-1. The two rows marked **Owner to confirm** above. Both are also questions in the review panel.
+1. The document list in `srr-documents`. It is a question in the review panel.
 2. The alternatives lists for requirements, concepts and technology readiness were written from general knowledge. Only the DoD technology guidebook was opened.
 3. The DoD Systems Engineering Guidebook was seen only as a search summary, because its site is blocked here. The summary puts control of the functional baseline at the SFR.
 4. **TRM references** name the SRR part of Appendix B. Nobody opened the TRM during this work.

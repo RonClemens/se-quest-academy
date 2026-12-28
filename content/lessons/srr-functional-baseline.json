@@ -8,7 +8,7 @@
   "concepts": [
     "functional-baseline"
   ],
-  "body": "A **baseline** is an agreed version that only changes through a formal process. The first one is the **functional baseline**. It holds what the whole system must do.\n\n## When is it set?\n\nThe SRR gets the requirements ready. Many programs then approve the functional baseline around the SFR, once every requirement has a home. Some approve it at the SRR.\n\n> note: Check your plan and your contract. They say when it is set and who approves it.\n\n## Before and after\n\n| | Before the baseline | After the baseline |\n| Fixing a word | Edit the draft | Ask, using a change proposal |\n| Who decides | The team | The person or board named in the plan |\n| Cost | Low | Higher, because others already built on it |\n\nSo the best time to fix a requirement is now.\n\n## The rules come first\n\n> bad: \"We'll write the change rules after the review.\"\n\n> good: \"The configuration management plan was approved last month. It says who may change what.\"\n\nWithout rules, two people can hold two versions of the same list. Both think theirs is right.\n\n## Watch out for quiet changes\n\n> warn: \"We agreed it on the phone\" is not a change process. If it is not written down, half the team will build the old version.",
+  "body": "A **baseline** is an agreed version that only changes through a formal process. The first one is the **functional baseline**. It holds what the whole system must do.\n\n## When is it set?\n\nIt is approved at the **end of the SFR**, not at the SRR.\n\n- **SRR:** the requirements are agreed and ready.\n- **SFR:** each requirement gets a home. When the review closes, the baseline is approved.\n\nWhy wait? Finding a home for each requirement often shows a gap. It is easier to fix before the list is locked.\n\n> note: You may hear people say it is set at the SRR. Check your contract and plan, and ask when the list is formally approved.\n\n## Before and after\n\n| | Before the baseline | After the baseline |\n| Fixing a word | Edit the draft | Ask, using a change proposal |\n| Who decides | The team | The person or board named in the plan |\n| Cost | Low | Higher, because others already built on it |\n\nSo the best time to fix a requirement is now.\n\n## The rules come first\n\n> bad: \"We'll write the change rules after the review.\"\n\n> good: \"The configuration management plan was approved last month. It says who may change what.\"\n\nWithout rules, two people can hold two versions of the same list. Both think theirs is right.\n\n## Watch out for quiet changes\n\n> warn: \"We agreed it on the phone\" is not a change process. If it is not written down, half the team will build the old version.",
   "guidance": {
     "topic": "How to control baselines and changes",
     "options": [
@@ -57,14 +57,14 @@
         "id": "q2",
         "prompt": "When is the functional baseline approved?",
         "choices": [
-          "Always on the last day of the SRR",
-          "Always after the first test passes",
-          "It depends on the program. Often around the SFR"
+          "At the start of the SRR",
+          "At the end of the PDR",
+          "At the end of the SFR"
         ],
         "answer": [
           2
         ],
-        "why": "Programs differ. Your plan and contract settle it."
+        "why": "The SRR gets the requirements ready. The baseline is approved when the SFR closes."
       },
       {
         "id": "q3",

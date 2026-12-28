@@ -2,7 +2,7 @@
   "kind": "concept",
   "id": "functional-baseline",
   "title": "The functional baseline",
-  "summary": "The agreed list of what the whole system must do. After it is approved, changes go through a formal process.",
+  "summary": "The agreed list of what the whole system must do. It is approved at the end of the SFR. After that, changes go through a formal process.",
   "area": "cm-plm",
   "setrEvents": [
     "setr-srr",
