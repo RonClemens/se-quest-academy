@@ -1364,11 +1364,11 @@
       "id": "LORA",
       "abbr": "LORA",
       "title": "Level of Repair Analysis Report",
-      "did": "DI-SESS-81901",
-      "date": "2013-03-13",
+      "did": "DI-PSSS-81872A",
+      "date": "2024-09-11",
       "group": "support",
-      "check": "cancelled",
-      "note": "The official list shows this DID as cancelled, with nothing in its place. Ask your contracts team what to use.",
+      "check": "updated",
+      "note": "The old number, DI-SESS-81901, is cancelled.",
       "sources": [
         "assist"
       ]

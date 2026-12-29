@@ -2305,13 +2305,13 @@
     },
     {
       "id": "LORA",
-      "did": "DI-SESS-81901",
+      "did": "DI-PSSS-81872A",
       "title": "Level of Repair Analysis (LORA) Report",
       "domains": [
         "ILS"
       ],
       "decomposition_level": "CONFIGURATION_ITEM",
-      "notes": "Companion input-data DID: DI-SESS-81873 (LORA Input Data), used when the government furnishes LORA data for contractor analysis rather than the contractor delivering the full report. SETR event placement not yet interviewed.",
+      "notes": "Companion input-data DID: DI-PSSS-81873A (LORA Input Data), used when the government furnishes LORA data for contractor analysis rather than the contractor delivering the full report. SETR event placement not yet interviewed.",
       "team_facing_note": "Determines whether a failed component gets repaired at the organizational, intermediate, or depot level \u2014 a decision with real cost and logistics footprint. Like CMRS, it doesn't update on its own schedule; if it changes, it's because a related design document changed first.",
       "confirmed_via_did_interview": true,
       "maturity_states": [
@@ -2361,13 +2361,13 @@
       },
       "aliases": [],
       "did_version_update": {
-        "change": "CANCELLED",
+        "change": "NUMBER_CHANGED",
         "from": "DI-SESS-81901",
-        "to": "DI-SESS-81901",
-        "record_date": "2013-03-13",
-        "checked_on": "2026-12-28",
+        "to": "DI-PSSS-81872A",
+        "record_date": "2024-09-11",
+        "checked_on": "2026-12-29",
         "source": "DLA ASSIST-QuickSearch",
-        "note": "DI-SESS-81901: cancelled. ASSIST lists this DID as cancelled with no superseding document. Ask the contracts team what to cite."
+        "note": "Updated from DI-SESS-81901 to DI-PSSS-81872A. DI-SESS-81901 is cancelled. DI-PSSS-81872A is active, and its Notice 2 (2024-09-11) validates it."
       }
     },
     {
@@ -2521,8 +2521,7 @@
   },
   "still_needs_verification": [
     "ENG_DRAWINGS/TDP DID - varies by TDP level (MIL-STD-31000); confirm which level applies to your program.",
-    "PROVISIONING (DI-SESS-81758A) and HW_PROD_SPEC (DI-SDMP-81493A) - active in ASSIST, but confirm each fits your program's CDRL.",
-    "LORA - DI-SESS-81901 is cancelled in ASSIST with no superseding document; confirm what to cite."
+    "PROVISIONING (DI-SESS-81758A) and HW_PROD_SPEC (DI-SDMP-81493A) - active in ASSIST, but confirm each fits your program's CDRL."
   ],
   "corrections_from_initial_draft": [
     "SAR was misattributed to DI-SAFT-80101B (that number is actually the System Safety Hazard Analysis Report/SSHAR); correct SAR number is DI-SAFT-80102C. Added SSHAR as its own node since it's a real, distinct upstream artifact.",
