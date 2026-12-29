@@ -3,7 +3,7 @@
   "id": "sfr-baseline",
   "title": "Lock what the system must do",
   "group": "SFR",
-  "order": 12,
+  "order": 14,
   "minutes": 6,
   "concepts": [
     "functional-baseline"

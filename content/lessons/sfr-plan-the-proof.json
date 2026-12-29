@@ -3,7 +3,7 @@
   "id": "sfr-plan-the-proof",
   "title": "Plan the proof now",
   "group": "SFR",
-  "order": 9,
+  "order": 11,
   "minutes": 6,
   "concepts": [
     "requirements-traceability"

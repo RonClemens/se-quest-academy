@@ -14,6 +14,7 @@ Status: **not yet reviewed by a subject-matter expert.** An AI session wrote it.
 | Lesson 12, six requirements rated on four questions | `rate-a-group-requirement` |
 | Entry and exit criteria | `reference/setr/setr-sfr.json` and two lessons |
 | None (shared lifecycle series) | `sfr-every-role`, **generated** by `tools/role-lessons.mjs`. Do not edit it by hand |
+| None | **New, 2026-12-29:** `sfr-which-icds`, `sfr-icd-examples` and the judge's table `rate-a-connection`. They look ahead to the items chosen by the PDR |
 | None | **New:** `sfr-plan-the-proof`, 48 knowledge check questions, 3 quests, 5 idea cards, the track tiers and the capstone |
 
 The rules are the same as for the other courses: own wording, references only, no program detail, and the made-up **Pump Test Stand**. At the SFR its jobs are shared among seven groups: Pump Mount, Drive, Measurement, Test Control, Fault Finding, Safety Stop and Records. They are homes for functions. The hardware and software items named in the SSR and PDR courses come later. All numbers are invented.

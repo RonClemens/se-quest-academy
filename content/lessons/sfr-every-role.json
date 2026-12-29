@@ -3,7 +3,7 @@
   "id": "sfr-every-role",
   "title": "Every role at the SFR",
   "group": "SFR",
-  "order": 16,
+  "order": 18,
   "minutes": 6,
   "concepts": [
     "lifecycle-roles"

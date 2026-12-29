@@ -3,7 +3,7 @@
   "id": "sfr-summary",
   "title": "Wrap-up, and on to the software and the design",
   "group": "SFR",
-  "order": 15,
+  "order": 17,
   "minutes": 4,
   "concepts": [
     "sfr-purpose"

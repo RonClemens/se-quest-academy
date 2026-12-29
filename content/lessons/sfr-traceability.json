@@ -3,7 +3,7 @@
   "id": "sfr-traceability",
   "title": "Fill in the owner column",
   "group": "SFR",
-  "order": 10,
+  "order": 12,
   "minutes": 6,
   "concepts": [
     "requirements-traceability"

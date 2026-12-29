@@ -1,0 +1,121 @@
+{
+  "kind": "lesson",
+  "id": "sfr-icd-examples",
+  "title": "Connections that matter, and why",
+  "group": "SFR",
+  "order": 10,
+  "minutes": 8,
+  "concepts": [
+    "icd-boundaries"
+  ],
+  "body": "A good ICD answers four questions. **What** crosses? **How much? How fast?** And **what if it goes wrong?**\n\nHere are the ones that matter most on the Pump Test Stand.\n\n## Parts and power\n\n| Connection | Agree on | If you don't |\n| Stand to the pump | Bolt pattern, shaft size, how straight it must sit | The shaft shakes and wears out |\n| Building power to the stand | Voltage, most current, ground wire | A breaker trips, or someone gets a shock |\n| Drive's speed sensor to Measurement | Signal range, pins, shielded cable | Motor noise looks like real speed |\n| Safety Stop to Drive's power | Which signal means \"stop\", and how fast | A broken wire leaves the motor running |\n\n## Software that controls\n\nA **control** message can make something move. Test Control tells Drive how fast to spin.\n\n| Agree on | If you don't |\n| Units | One side means turns per second. The other hears turns per minute. It is 60 times off |\n| Highest and lowest speed | A typing mistake spins the pump too fast |\n| What to do if messages stop | Drive keeps the last speed forever |\n| Who is in charge | Two senders fight. Safety Stop must always win |\n\n## Software that watches\n\nA **monitor** message only tells you something. Measurement sends the speed to Test Control.\n\n| Agree on | If you don't |\n| How often, and the time of each reading | An old number looks like a new one |\n| A mark for \"do not trust this\" | A dead sensor reads zero, and the motor looks stopped |\n| A steady \"I'm still here\" signal | Silence looks like good news |\n| A list of fault codes | \"Error 7\" means nothing at 2 in the morning |\n\n## When watching becomes control\n\n> warn: Test Control sees a high speed reading and slows the motor. Now that reading **moves something**. Treat it with the same care as a command.\n\n## Plan for the broken wire\n\n> bad: \"Send a signal to stop.\" If the wire breaks, no signal arrives, and the motor keeps running.\n\n> good: \"Drive runs only while the signal is on. If it is lost for 0.1 seconds, Drive cuts the power.\"\n\n> note: Stopping is the safe choice for this stand. For another system, it may not be. Ask the safety team. All the numbers here are made up.",
+  "guidance": {
+    "topic": "How to control connections",
+    "options": [
+      {
+        "name": "Your configuration management plan",
+        "useWhen": "Always. It says who approves a change"
+      },
+      {
+        "name": "MIL-HDBK-61B, Configuration Management Guidance, section 5.8",
+        "useWhen": "Defense work. Guidance only"
+      },
+      {
+        "name": "Your contract's document list",
+        "useWhen": "Always. It says which ICDs you owe, and when"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sfr-icd-examples"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Test Control sends a speed of 30. Drive spins far too slowly. What did the ICD most likely leave out?",
+        "choices": [
+          "The color of the cable",
+          "The name of the supplier",
+          "The units"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Turns per second and turns per minute are 60 times apart."
+      },
+      {
+        "id": "q2",
+        "prompt": "A sensor dies and sends zero. How can the ICD help?",
+        "choices": [
+          "It adds a mark that means \"do not trust this\"",
+          "It tells people to buy a better sensor",
+          "It asks for the reading to be sent only once"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Then a dead sensor cannot be mistaken for a stopped motor."
+      },
+      {
+        "id": "q3",
+        "prompt": "When does a monitor message need the same care as a command?",
+        "choices": [
+          "When it is sent more than once a second",
+          "When software acts on it to change something",
+          "When it has more than one unit"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The reading now decides what moves."
+      },
+      {
+        "id": "q4",
+        "prompt": "The stop wire breaks. What should happen?",
+        "choices": [
+          "Drive waits for a new wire",
+          "Drive keeps its last speed",
+          "Drive cuts the power"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "On this stand, losing the signal must mean stop."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and an owner decision, with a fictional example",
+    "sources": [
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 5.8, pages 34 to 35 (interface management)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.6, pages 69 and 75 (interfaces at the Preliminary Design Review)",
+        "quote": false
+      },
+      {
+        "citation": "DI-SESS-81248, Interface Control Document (ICD)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-STD-882E, System Safety, section 4.3, pages 9 to 15 (find hazards and lower the risk)",
+        "quote": false
+      }
+    ]
+  }
+}

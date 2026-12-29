@@ -22,7 +22,7 @@ const LESSONS = {
     ["At the SRR, who brings the system specification?", ["The systems engineer", "The sustainment team", "Nobody"], 0, "The systems engineer also brings the first interface requirements and the traceability matrix."],
     ["Why does test and evaluation come to a review about requirements?", ["To run the first tests", "They don't", "To check that every requirement can be tested"], 2, "A requirement nobody can test is cheapest to fix now."],
     ["Sustainment has nothing due at the SRR. What should you do?", ["Leave them out until production", "Invite them, and ask what they need to repair and support the system", "Ask them to write the specification"], 1, "If nobody writes down that the system must be easy to repair, nobody will design it that way."]] },
-  SFR: { title: "Every role at the SFR", order: 16, checks: [
+  SFR: { title: "Every role at the SFR", order: 18, checks: [
     ["At the SFR, which of the systems engineer's documents is approved?", ["The system design description", "The interface requirements", "The interface design description"], 1, "The two design descriptions are only first drafts here."],
     ["Why do mechanical, electrical and software people all come to the SFR?", ["To show the board their finished drawings", "To pick the suppliers for each of the parts", "To agree which jobs are theirs, and how they connect"], 2, "They are the owners. They must agree before they start to design."],
     ["A role has nothing due at the SFR. What should you do?", ["Ask what jobs it needs the system to do, and invite it", "Leave it out until it has a document due", "Give it a document to write, so it is on the list"], 0, "Support, repair and storage are jobs too. If nobody asks, nobody owns them."]] },

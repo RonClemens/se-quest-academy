@@ -25,7 +25,7 @@
   "glossary": [
     {
       "term": "ICD",
-      "plain": "Interface Control Document: what must cross the interface, agreed by both sides."
+      "plain": "Interface Control Document: the facts about a connection that both sides agree on."
     },
     {
       "term": "IDD",

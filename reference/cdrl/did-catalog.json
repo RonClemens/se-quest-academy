@@ -248,10 +248,52 @@
         {
           "event": "SRR",
           "state": "DRAFT"
+        },
+        {
+          "event": "PDR",
+          "state": "FINAL"
+        },
+        {
+          "event": "CDR",
+          "state": "UPDATE"
         }
       ],
       "sources": [
         "assist"
+      ],
+      "split": [
+        {
+          "id": "OUTSIDE",
+          "level": "outside connections",
+          "decided": [
+            {
+              "event": "SRR",
+              "state": "DRAFT"
+            },
+            {
+              "event": "PDR",
+              "state": "FINAL"
+            },
+            {
+              "event": "CDR",
+              "state": "UPDATE"
+            }
+          ]
+        },
+        {
+          "id": "INSIDE",
+          "level": "inside connections",
+          "decided": [
+            {
+              "event": "PDR",
+              "state": "FINAL"
+            },
+            {
+              "event": "CDR",
+              "state": "UPDATE"
+            }
+          ]
+        }
       ]
     },
     {

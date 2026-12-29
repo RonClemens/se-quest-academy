@@ -1,0 +1,125 @@
+{
+  "kind": "lesson",
+  "id": "sfr-which-icds",
+  "title": "Which connections need an ICD?",
+  "group": "SFR",
+  "order": 9,
+  "minutes": 7,
+  "concepts": [
+    "icd-boundaries"
+  ],
+  "body": "The grid shows every connection. Not every one needs its own interface control document (ICD). An ICD takes work to write, and more work to keep right.\n\n## Two words that sound alike\n\n| Word | It tells you | Example |\n| Subsystem | What **job** a group of parts does | Safety Stop stops the pump safely |\n| Configuration item (CI) | What you approve and change as **one thing** | The stop board. The stop software |\n\nSafety Stop is one subsystem with two items in it. Drive is bought whole from one supplier, so it is one subsystem **and** one item. Both are normal.\n\n> warn: One item can also serve two subsystems. Then a change for one can break the other.\n\n## Look at both ends\n\nAsk two questions. What is at each end? Who can change it?\n\n| The two ends | What to write |\n| One end is outside your system | Always an ICD |\n| Two items with **different** owners | An ICD |\n| Two items with the **same** owner | A shared section in their design papers |\n| Both ends inside **one** item | Nothing extra. The item's own design covers it |\n\nAn **owner** is the company or team that can change the item.\n\n> note: This test is our advice. A defense handbook asks a similar question: do both sides come from the same contractor, or not?\n\n## It grows up, review by review\n\n| Review | To the outside | On the inside |\n| SRR | First draft | Not yet |\n| SFR | Brought up to date | First draft: which subsystems connect |\n| PDR | **Approved** | **Approved**: which items connect |\n| CDR | Full details | Full details |\n\nIt is the same document all the way. You choose the items between the SFR and the PDR. So go back at the PDR and ask who is at each end. After that, the change board handles changes.\n\n## How many do you need?\n\nWrite one for each **pair of owners**. Give each connection its own section.\n\n> bad: 40 connections, 40 documents, and no one can find anything.\n\n> good: Drive and Safety Stop share one ICD. It has a section for the stop signal and one for the plug.\n\n> warn: If the owner changes, look again. Say you planned to make a part, and now you buy it. A shared section may need to become an ICD.",
+  "guidance": {
+    "topic": "How to control connections",
+    "options": [
+      {
+        "name": "Your configuration management plan",
+        "useWhen": "Always. It says who approves a change"
+      },
+      {
+        "name": "MIL-HDBK-61B, Configuration Management Guidance, section 5.8",
+        "useWhen": "Defense work. Guidance only"
+      },
+      {
+        "name": "Your contract's document list",
+        "useWhen": "Always. It says which ICDs you owe, and when"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sfr-which-icds"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Two items connect. One team makes them both. What do you write?",
+        "choices": [
+          "A new ICD, just for the two of them",
+          "A shared section in their design papers",
+          "Nothing, because the team already knows"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "One owner can keep both sides in step. It still has to be written down."
+      },
+      {
+        "id": "q2",
+        "prompt": "Drive is bought whole from one supplier. Who looks after the motor and gearbox inside it?",
+        "choices": [
+          "The supplier, in its own design",
+          "Your team, with an ICD",
+          "The customer, at the PDR"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Both ends are inside one item. You control its outside edge."
+      },
+      {
+        "id": "q3",
+        "prompt": "When is an ICD approved in this course?",
+        "choices": [
+          "At the SRR",
+          "At the CDR",
+          "At the PDR"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The full details follow by the CDR. Changes go to the change board."
+      },
+      {
+        "id": "q4",
+        "prompt": "What does \"configuration item\" tell you?",
+        "choices": [
+          "What job a group of parts does",
+          "What you approve and change as one thing",
+          "How deep inside the system a part sits"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "An item can be big or small. A whole subsystem can be one item."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and an owner decision, with a fictional example",
+    "sources": [
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 5.3, pages 25 to 26 (what a configuration item is, and how to choose them)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 5.8, pages 34 to 35 (interface management)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.4, page 63 (outside interfaces at the System Requirements Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.6, pages 69 and 75 (interfaces at the Preliminary Design Review)",
+        "quote": false
+      },
+      {
+        "citation": "DI-SESS-81248, Interface Control Document (ICD)",
+        "quote": false
+      }
+    ]
+  }
+}

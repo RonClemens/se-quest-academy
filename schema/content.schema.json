@@ -1030,6 +1030,53 @@
                   }
                 },
                 "description": "Maturity set by a recorded course decision, not by the model."
+              },
+              "split": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "level",
+                    "decided"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Z]+$"
+                    },
+                    "level": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "decided": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "event",
+                          "state"
+                        ],
+                        "properties": {
+                          "event": {
+                            "type": "string"
+                          },
+                          "state": {
+                            "enum": [
+                              "DRAFT",
+                              "FINAL",
+                              "UPDATE",
+                              "APPROVED"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "description": "List the document once for each kind, when the kinds are first drafted at different reviews. Each has its own course decisions."
               }
             },
             "if": {

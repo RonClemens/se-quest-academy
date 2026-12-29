@@ -8,7 +8,7 @@ const read = p => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url)
 const model = read("data-schema/vendored/se-workbench/cdrl-model.json"), pkm = read("data-schema/vendored/pkm/setr-events.json"), c = buildCdrls(), row = id => c.rows.find(r => r.id === id);
 
 test("every document in the model is listed, and only added ones are not in it", () => {
-  const ids = new Set(c.rows.map(r => r.id.replace(/-(SYSTEM|CONFIGURATION_ITEM)$/, "")));
+  const ids = new Set(c.rows.map(r => r.id.replace(/-(SYSTEM|CONFIGURATION_ITEM|OUTSIDE|INSIDE)$/, "")));
   for (const n of [...model.nodes, ...model.change_request_mechanisms.objects]) assert.ok(ids.has(n.id), n.id);
   for (const r of c.rows.filter(r => r.origin === "added")) { assert.ok(!model.nodes.some(n => n.id === r.id), r.id); assert.deepEqual(Object.keys(r.at), r.decided ?? [], `${r.id} has a review the model does not give`); }
 });
@@ -17,7 +17,8 @@ test("each draft and final in the model's own summary shows at the same review",
     if (event === "SRR" && s.startsWith("CMP(")) continue;   // a course decision: approved before the first review
     if (event === "SFR" && s.startsWith("SSS(")) continue;   // a course decision: approved at the SRR, so only kept current here
     if (event === "SRR" && s === "SSPP(draft)") continue;   // the model sets this draft 3 months after contract award, not at the SRR
-    const [, id, level, state] = s.match(/^(\w+?)(?:\[(\w+)\])?\((\w+)\)$/), r = row(id + (level ? (level === "SYS" ? "-SYSTEM" : "-CONFIGURATION_ITEM") : ""));
+    const [, id, level, state] = s.match(/^(\w+?)(?:\[(\w+)\])?\((\w+)\)$/), r = row(id + (level ? (level === "SYS" ? "-SYSTEM" : "-CONFIGURATION_ITEM") : id === "ICD" ? "-INSIDE" : ""));
+    if (event === "CDR" && s.startsWith("ICD(")) continue;   // a course decision: approved at the PDR, so the CDR only fills in the details
     assert.ok(r?.at[event]?.includes(state.toUpperCase()), `${event} ${s}`);
   }
   for (const id of ["ASR", "ISR"]) assert.equal(c.events.find(e => e.id === id).due, 0, `${id} carries no documents`);
@@ -25,12 +26,12 @@ test("each draft and final in the model's own summary shows at the same review",
 test("each DID agrees with the model, and so does its version note", () => {
   const src = new Map([...model.nodes, ...model.change_request_mechanisms.objects].map(n => [n.id, n]));
   for (const r of c.rows.filter(r => r.did && r.origin === "model")) {
-    const n = src.get(r.id), v = n.did_version_update; assert.ok(v, `${r.id} has no version note`);
+    const n = src.get(r.id.replace(/-(OUTSIDE|INSIDE)$/, "")), v = n.did_version_update; assert.ok(v, `${r.id} has no version note`);
     if (r.id !== "FCA_PCA_evidence") assert.equal(n.did, r.did, r.id);   // the model keeps the audit record as "not a DID"
     const want = v.change === "CANCELLED" ? "cancelled" : /CHANGED|NUMBER/.test(v.change) || r.id === "FCA_PCA_evidence" ? "updated" : "confirmed";
     assert.equal(r.check, want, `${r.id}: ${v.change}`);
   }
-  const one = c.rows.filter(r => r.did).map(r => r.did); assert.equal(new Set(one).size, one.length, "each DID is listed once");
+  const one = c.rows.filter(r => r.did && r.id !== "ICD-INSIDE").map(r => r.did); assert.equal(new Set(one).size, one.length, "each DID is listed once");
 });
 test("entry and exit words", () => {
   assert.deepEqual(entryExit(row("SRS").at.SSR), { entry: "Draft sent in", exit: "Comments settled" });
@@ -40,6 +41,11 @@ test("entry and exit words", () => {
   assert.deepEqual(entryExit(row("SSS").at.SFR), { entry: "Current version", exit: "Still current" });
   assert.deepEqual(entryExit(row("CMP").at.SRR), { entry: "Already approved", exit: "Still current" });
   assert.equal(entryExit(undefined), null);
+});
+test("the interface control document starts at the SRR for the outside, and at the SFR for the inside", () => {
+  const out = row("ICD-OUTSIDE").at, inside = row("ICD-INSIDE").at;
+  assert.deepEqual([out.SRR, inside.SRR, out.SFR, inside.SFR], [["DRAFT"], undefined, ["DRAFT"], ["DRAFT"]]);
+  for (const at of [out, inside]) assert.deepEqual([at.PDR, at.CDR], [["FINAL"], ["UPDATE"]]);
 });
 test("every review has a PKM id, and the spreadsheet has one width", () => {
   for (const e of c.events) assert.ok(pkm.events.some(x => x.id === e.setr), e.id);

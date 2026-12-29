@@ -1,0 +1,174 @@
+{
+  "kind": "exercise",
+  "id": "rate-a-connection",
+  "title": "Does this need an ICD?",
+  "mode": "rate-items",
+  "setrEvent": "setr-sfr",
+  "scenario": "Judge each connection on the Pump Test Stand. Drive is one item, bought whole from a supplier. Your own three teams make the rest: Safety Stop, Measurement and Test Control. An owner is the company or team that can change an item.",
+  "criteria": [
+    {
+      "id": "items",
+      "label": "Joins two separate items",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "id": "owners",
+      "label": "Different owners",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "id": "write",
+      "label": "What to write",
+      "options": [
+        "ICD",
+        "Shared section",
+        "Own design"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "pump",
+      "text": "The stand bolts to the customer's pump and turns its shaft.",
+      "expert": {
+        "items": "Yes",
+        "owners": "Yes",
+        "write": "ICD"
+      },
+      "rationale": "The pump is outside your system. That is always an ICD.",
+      "why": {
+        "items": "The stand and the pump.",
+        "owners": "You can change the stand. Only the pump's maker can change the pump.",
+        "write": "Bolt pattern, shaft size, and how straight it must sit."
+      }
+    },
+    {
+      "id": "gearbox",
+      "text": "Inside Drive, the motor turns a gearbox. The supplier buys the gearbox from another company.",
+      "expert": {
+        "items": "No",
+        "owners": "No",
+        "write": "Own design"
+      },
+      "rationale": "Do not follow every supplier down the chain. You bought one item, so control its outside edge.",
+      "why": {
+        "items": "Both are inside Drive, which is one item.",
+        "owners": "For you, the Drive supplier owns it all. The gearbox maker answers to them.",
+        "write": "The supplier's own drawings cover it."
+      }
+    },
+    {
+      "id": "cut-power",
+      "text": "The stop board sends a signal that cuts Drive's power.",
+      "expert": {
+        "items": "Yes",
+        "owners": "Yes",
+        "write": "ICD"
+      },
+      "rationale": "The most important ICD on the stand. If the two sides disagree, the motor may not stop.",
+      "why": {
+        "items": "The stop board and Drive.",
+        "owners": "The Safety Stop team makes one. A supplier makes the other.",
+        "write": "Which signal means stop, how fast, and what a broken wire means."
+      }
+    },
+    {
+      "id": "guard",
+      "text": "The stop software reads the guard switch through the stop board.",
+      "expert": {
+        "items": "Yes",
+        "owners": "No",
+        "write": "Shared section"
+      },
+      "rationale": "One team can keep both sides in step. It is about safety, so they must still write it down and test it.",
+      "why": {
+        "items": "A board and its software are two items here.",
+        "owners": "The Safety Stop team makes both.",
+        "write": "A section that both designs point to."
+      }
+    },
+    {
+      "id": "speed",
+      "text": "Test Control's software tells Drive how fast to spin.",
+      "expert": {
+        "items": "Yes",
+        "owners": "Yes",
+        "write": "ICD"
+      },
+      "rationale": "A control message. It makes something move.",
+      "why": {
+        "items": "The Test Control software and Drive.",
+        "owners": "Your software team makes one. A supplier makes the other.",
+        "write": "Units, limits, and what to do if messages stop."
+      }
+    },
+    {
+      "id": "screen",
+      "text": "Inside the Test Control software, the test runner sends numbers to the screen.",
+      "expert": {
+        "items": "No",
+        "owners": "No",
+        "write": "Own design"
+      },
+      "rationale": "Not every handover is a big one.",
+      "why": {
+        "items": "Both are parts of one software item.",
+        "owners": "The same team writes both.",
+        "write": "The software design covers it."
+      }
+    },
+    {
+      "id": "reading",
+      "text": "Measurement sends the speed to Test Control 100 times a second.",
+      "expert": {
+        "items": "Yes",
+        "owners": "Yes",
+        "write": "ICD"
+      },
+      "rationale": "A monitor message. But Test Control slows the motor when the number is too high, so treat it like a command.",
+      "why": {
+        "items": "The Measurement software and the Test Control software.",
+        "owners": "Two teams write them, even though they work for one company.",
+        "write": "Units, how often, the time of each reading, and a mark for a bad one."
+      }
+    },
+    {
+      "id": "card",
+      "text": "The sensor card passes raw numbers to the Measurement software.",
+      "expert": {
+        "items": "Yes",
+        "owners": "No",
+        "write": "Shared section"
+      },
+      "rationale": "The same pattern as the guard switch: a board and its code, made by one team.",
+      "why": {
+        "items": "The card and the software are two items.",
+        "owners": "The Measurement team makes both.",
+        "write": "A shared section with the range, the units and the timing."
+      }
+    }
+  ],
+  "xp": 60,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional items",
+    "sources": [
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 5.8, pages 34 to 35 (interface management)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 5.3, pages 25 to 26 (what a configuration item is, and how to choose them)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "kind": "concept",
+  "id": "icd-boundaries",
+  "title": "Put the ICD where owners meet",
+  "summary": "Look at both ends of a connection. If different people can change each end, agree on the facts in an ICD.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-sfr",
+    "setr-pdr"
+  ],
+  "pkm": [
+    {
+      "entity": "Interface"
+    },
+    {
+      "entity": "CI"
+    },
+    {
+      "entity": "LogicalSubsystem"
+    }
+  ],
+  "buildsOn": [
+    "n2-diagram"
+  ],
+  "arena": {
+    "app": "se-workbench",
+    "route": "n2",
+    "starterPack": "fully-populated-example",
+    "instruction": "Open the N² Diagram. Pick three filled squares. Who can change each end? Say which ones need an ICD."
+  },
+  "glossary": [
+    {
+      "term": "Subsystem",
+      "plain": "A group of parts that does one job for the system."
+    },
+    {
+      "term": "Control message",
+      "plain": "A message that can make something move or change."
+    },
+    {
+      "term": "Monitor message",
+      "plain": "A message that only tells you how something is doing."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 5.8, pages 34 to 35 (interface management)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 5.3, pages 25 to 26 (what a configuration item is, and how to choose them)",
+        "quote": false
+      }
+    ]
+  }
+}

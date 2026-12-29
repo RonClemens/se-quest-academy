@@ -3,7 +3,7 @@
   "id": "sfr-exit",
   "title": "Closing the SFR",
   "group": "SFR",
-  "order": 14,
+  "order": 16,
   "minutes": 6,
   "concepts": [
     "findings-and-exit"

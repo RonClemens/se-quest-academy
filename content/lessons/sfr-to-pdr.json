@@ -3,7 +3,7 @@
   "id": "sfr-to-pdr",
   "title": "From job to design",
   "group": "SFR",
-  "order": 13,
+  "order": 15,
   "minutes": 6,
   "concepts": [
     "functional-baseline",

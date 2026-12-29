@@ -37,6 +37,9 @@
       "steps": [
         "sfr-n2",
         "check-the-empty-squares",
+        "sfr-which-icds",
+        "sfr-icd-examples",
+        "rate-a-connection",
         "sfr-plan-the-proof",
         "sfr-documents",
         "sfr-baseline",
