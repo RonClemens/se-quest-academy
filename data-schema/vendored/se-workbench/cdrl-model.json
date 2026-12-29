@@ -412,7 +412,9 @@
         "LCSP",
         "RM_PREDICTIONS",
         "FMECA",
-        "TEMP"
+        "TEMP",
+        "RM_ALLOCATION",
+        "CPCP"
       ],
       "influenced_by": [
         "CDD"
@@ -692,7 +694,9 @@
         "SAR",
         "SSHAR",
         "LCSP",
-        "ENG_DRAWINGS"
+        "ENG_DRAWINGS",
+        "RM_DIAGRAMS",
+        "HE_DESIGN_M"
       ],
       "render_style": "full_station",
       "maturity_states": [
@@ -840,7 +844,9 @@
       "influences": [
         "DBDD",
         "STD",
-        "SPS"
+        "SPS",
+        "SIP",
+        "STRP"
       ],
       "render_style": "full_station",
       "maturity_states": [
@@ -952,7 +958,11 @@
       "baselined_at": "CDR (FINAL), PCA (AS_BUILT/Product Baseline)",
       "influenced_by": [
         "SSDD",
-        "HW_DEV_SPEC"
+        "HW_DEV_SPEC",
+        "CRITICAL_ITEMS",
+        "DMSMS_PLAN",
+        "CPCP",
+        "HE_DESIGN_M"
       ],
       "derived_from": [
         {
@@ -968,7 +978,8 @@
         "PROVISIONING",
         "LORA",
         "CMRS",
-        "HW_PROD_SPEC"
+        "HW_PROD_SPEC",
+        "TECH_MANUALS"
       ],
       "render_style": "full_station",
       "maturity_states": [
@@ -1688,7 +1699,9 @@
       "decomposition_level_note": "First-pass tag - review together, several of these (FMECA, ICD, drawings) legitimately recur at multiple levels and this single-value tag oversimplifies that.",
       "influences": [
         "FMECA",
-        "RM_PREDICTIONS"
+        "RM_PREDICTIONS",
+        "RM_ALLOCATION",
+        "RM_TEST_PLAN"
       ],
       "influenced_by": [],
       "derived_from": [],
@@ -1742,7 +1755,9 @@
       "influences": [
         "SAR",
         "LCSP",
-        "LORA"
+        "LORA",
+        "CRITICAL_ITEMS",
+        "RCM_FMEA"
       ],
       "verified": true,
       "verify_note": "Corrected from placeholder DI-RELI-80255 (which is actually the Failure Summary and Analysis Report, DI-SESS-80255A - a related downstream report, not the FMECA itself).",
@@ -1788,7 +1803,9 @@
       "baselined_at": "CDR",
       "influenced_by": [
         "SSS",
-        "SSDD"
+        "SSDD",
+        "RM_ALLOCATION",
+        "RM_DIAGRAMS"
       ],
       "derived_from": [
         {
@@ -1916,37 +1933,31 @@
       "domains": [
         "ILS"
       ],
-      "team_facing_note": "Pulls together findings from Safety & Reliability's FMECA, SAR, and R&M Predictions analyses into an actionable sustainment approach \u2014 if any of those change, expect this plan to need revisiting.",
-      "drafted_at": "PDR",
-      "baselined_at": "each Milestone",
+      "team_facing_note": "Drafted at the SRR, approved at the PDR, then kept up to date. It pulls together findings from the FMECA, SAR and R&M Predictions into an actionable sustainment approach, so if any of those change, expect this plan to need revisiting.",
+      "drafted_at": "SRR",
+      "baselined_at": "PDR",
       "influenced_by": [
         "FMECA",
         "SSDD",
         "LORA"
       ],
-      "derived_from": [
-        {
-          "parent": "FMECA",
-          "min_parent_maturity_to_start": "DRAFT"
-        },
-        {
-          "parent": "SSDD",
-          "min_parent_maturity_to_start": "DRAFT"
-        },
-        {
-          "parent": "LORA",
-          "min_parent_maturity_to_start": "DRAFT"
-        }
-      ],
+      "derived_from": [],
       "render_style": "context_marker",
       "maturity_states": [
         {
           "state": "DRAFT",
-          "at_event": "PDR"
+          "at_event": "SRR",
+          "note": "Sustainment requirements are reviewed against it at SRR."
         },
         {
           "state": "FINAL",
-          "at_event": "each Milestone",
+          "at_event": "PDR",
+          "note": "Approved at PDR (was \"each Milestone\")."
+        },
+        {
+          "state": "UPDATE",
+          "at_event": "every subsequent SETR event",
+          "note": "Also updated for each milestone.",
           "recurring": true
         }
       ],
@@ -1978,7 +1989,9 @@
         "FMECA",
         "ENG_DRAWINGS",
         "LCSP",
-        "LORA"
+        "LORA",
+        "CRITICAL_ITEMS",
+        "DMSMS_PLAN"
       ],
       "derived_from": [
         {
@@ -2011,7 +2024,9 @@
       ],
       "decomposition_level": "CONFIGURATION_ITEM",
       "decomposition_level_note": "First-pass tag - review together, several of these (FMECA, ICD, drawings) legitimately recur at multiple levels and this single-value tag oversimplifies that.",
-      "influences": [],
+      "influences": [
+        "LPD_SUMMARIES"
+      ],
       "relationship_assessment": "First-pass, Claude-assessed based on standard SE Vee-model logic (requirements flow-down, design flow-down, analysis-feeds-design). Not yet reviewed node-by-node with Ron - treat as a draft to challenge, not settled fact.",
       "raci": {
         "responsible": null,
@@ -2208,7 +2223,8 @@
       ],
       "influenced_by": [
         "SSS",
-        "IRS"
+        "IRS",
+        "RM_ALLOCATION"
       ],
       "derived_from": [
         {
@@ -2312,12 +2328,16 @@
       ],
       "decomposition_level": "CONFIGURATION_ITEM",
       "notes": "Companion input-data DID: DI-PSSS-81873A (LORA Input Data), used when the government furnishes LORA data for contractor analysis rather than the contractor delivering the full report. SETR event placement not yet interviewed.",
-      "team_facing_note": "Determines whether a failed component gets repaired at the organizational, intermediate, or depot level \u2014 a decision with real cost and logistics footprint. Like CMRS, it doesn't update on its own schedule; if it changes, it's because a related design document changed first.",
+      "team_facing_note": "Determines whether a failed component gets repaired at the organizational, intermediate, or depot level \u2014 a decision with real cost and logistics footprint. Approved at the CDR. After that it has no update schedule of its own, like CMRS; if it changes, it's because a related design document changed first.",
       "confirmed_via_did_interview": true,
       "maturity_states": [
         {
           "state": "DRAFT",
           "at_event": "PDR"
+        },
+        {
+          "state": "FINAL",
+          "at_event": "CDR"
         },
         {
           "state": "UPDATE",
@@ -2379,12 +2399,16 @@
       ],
       "decomposition_level": "CONFIGURATION_ITEM",
       "notes": "Ties to MIL-STD-1839 - details TMDE and calibration standards required to support the system. SETR event placement not yet interviewed.",
-      "team_facing_note": "Defines what calibration and test equipment (TMDE) will be needed to support and maintain the system, tied to MIL-STD-1839. Doesn't update on its own schedule \u2014 changes here follow changes to the related design documents.",
+      "team_facing_note": "Defines what calibration and test equipment (TMDE) will be needed to support and maintain the system, tied to MIL-STD-1839. Approved at the CDR. After that it has no update schedule of its own \u2014 changes here follow changes to the related design documents.",
       "confirmed_via_did_interview": true,
       "maturity_states": [
         {
           "state": "DRAFT",
           "at_event": "PDR"
+        },
+        {
+          "state": "FINAL",
+          "at_event": "CDR"
         },
         {
           "state": "UPDATE",
@@ -2426,9 +2450,902 @@
         "source": "DLA ASSIST-QuickSearch",
         "note": "DI-QCIC-80278C: checked, no change."
       }
+    },
+    {
+      "id": "RM_ALLOCATION",
+      "did": "DI-SESS-81968",
+      "title": "Reliability and Maintainability (R&M) Allocation Report",
+      "domains": [
+        "SAFETY_RELIABILITY"
+      ],
+      "team_facing_note": "Shares out the system reliability and maintainability targets to each item. Approved with the allocated baseline at the PDR.",
+      "drafted_at": "SFR",
+      "baselined_at": "PDR",
+      "render_style": "full_station",
+      "maturity_states": [
+        {
+          "state": "DRAFT",
+          "at_event": "SFR"
+        },
+        {
+          "state": "FINAL",
+          "at_event": "PDR"
+        }
+      ],
+      "decomposition_level": "SYSTEM",
+      "influences": [
+        "RM_PREDICTIONS",
+        "HW_DEV_SPEC",
+        "RM_DIAGRAMS",
+        "RM_TEST_PLAN"
+      ],
+      "influenced_by": [
+        "SSS",
+        "RPP"
+      ],
+      "derived_from": [
+        {
+          "parent": "SSS",
+          "min_parent_maturity_to_start": "DRAFT"
+        },
+        {
+          "parent": "RPP",
+          "min_parent_maturity_to_start": "DRAFT"
+        }
+      ],
+      "relationship_assessment": "First-pass, Claude-assessed based on standard SE Vee-model logic. Not yet reviewed node-by-node with Ron - treat as a draft to challenge, not settled fact.",
+      "raci": {
+        "responsible": null,
+        "accountable": null,
+        "consulted": [],
+        "informed": []
+      },
+      "aliases": [],
+      "did_version_update": {
+        "change": "NO_CHANGE",
+        "from": "DI-SESS-81968",
+        "to": "DI-SESS-81968",
+        "record_date": "2025-02-27",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "DI-SESS-81968: active."
+      }
+    },
+    {
+      "id": "RM_DIAGRAMS",
+      "did": "DI-SESS-81496B",
+      "title": "Reliability and Maintainability (R&M) Block Diagrams and Mathematical Models Report",
+      "domains": [
+        "SAFETY_RELIABILITY"
+      ],
+      "team_facing_note": "Shows how item reliability adds up to system reliability. The predictions use it, so the two move together.",
+      "drafted_at": "PDR",
+      "baselined_at": "CDR",
+      "render_style": "full_station",
+      "maturity_states": [
+        {
+          "state": "DRAFT",
+          "at_event": "PDR"
+        },
+        {
+          "state": "FINAL",
+          "at_event": "CDR"
+        }
+      ],
+      "decomposition_level": "SYSTEM",
+      "influences": [
+        "RM_PREDICTIONS"
+      ],
+      "influenced_by": [
+        "SSDD",
+        "RM_ALLOCATION"
+      ],
+      "derived_from": [
+        {
+          "parent": "SSDD",
+          "min_parent_maturity_to_start": "DRAFT"
+        },
+        {
+          "parent": "RM_ALLOCATION",
+          "min_parent_maturity_to_start": "DRAFT"
+        }
+      ],
+      "relationship_assessment": "First-pass, Claude-assessed based on standard SE Vee-model logic. Not yet reviewed node-by-node with Ron - treat as a draft to challenge, not settled fact.",
+      "raci": {
+        "responsible": null,
+        "accountable": null,
+        "consulted": [],
+        "informed": []
+      },
+      "aliases": [],
+      "did_version_update": {
+        "change": "NO_CHANGE",
+        "from": "DI-SESS-81496B",
+        "to": "DI-SESS-81496B",
+        "record_date": "2024-08-21",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "DI-SESS-81496B: active."
+      }
+    },
+    {
+      "id": "CRITICAL_ITEMS",
+      "did": "DI-SESS-80685A",
+      "title": "Reliability Critical Items List",
+      "domains": [
+        "SAFETY_RELIABILITY"
+      ],
+      "team_facing_note": "Lists the items whose failure matters most. It follows the FMECA.",
+      "drafted_at": "PDR",
+      "baselined_at": "CDR",
+      "render_style": "full_station",
+      "maturity_states": [
+        {
+          "state": "DRAFT",
+          "at_event": "PDR"
+        },
+        {
+          "state": "FINAL",
+          "at_event": "CDR"
+        }
+      ],
+      "decomposition_level": "CONFIGURATION_ITEM",
+      "influences": [
+        "ENG_DRAWINGS",
+        "PROVISIONING"
+      ],
+      "influenced_by": [
+        "FMECA"
+      ],
+      "derived_from": [
+        {
+          "parent": "FMECA",
+          "min_parent_maturity_to_start": "DRAFT"
+        }
+      ],
+      "relationship_assessment": "First-pass, Claude-assessed based on standard SE Vee-model logic. Not yet reviewed node-by-node with Ron - treat as a draft to challenge, not settled fact.",
+      "raci": {
+        "responsible": null,
+        "accountable": null,
+        "consulted": [],
+        "informed": []
+      },
+      "aliases": [],
+      "did_version_update": {
+        "change": "NO_CHANGE",
+        "from": "DI-SESS-80685A",
+        "to": "DI-SESS-80685A",
+        "record_date": "2025-09-02",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "DI-SESS-80685A: active."
+      }
+    },
+    {
+      "id": "RM_TEST_PLAN",
+      "did": "DI-SESS-81585C",
+      "title": "Reliability and Maintainability Test Plan",
+      "domains": [
+        "SAFETY_RELIABILITY"
+      ],
+      "team_facing_note": "Says how the reliability and maintainability targets will be proven.",
+      "drafted_at": "PDR",
+      "baselined_at": "CDR",
+      "render_style": "full_station",
+      "maturity_states": [
+        {
+          "state": "DRAFT",
+          "at_event": "PDR"
+        },
+        {
+          "state": "FINAL",
+          "at_event": "CDR"
+        }
+      ],
+      "decomposition_level": "SYSTEM",
+      "influences": [
+        "R_TEST_PROC",
+        "M_DEMO_PROC"
+      ],
+      "influenced_by": [
+        "RPP",
+        "RM_ALLOCATION"
+      ],
+      "derived_from": [
+        {
+          "parent": "RPP",
+          "min_parent_maturity_to_start": "DRAFT"
+        },
+        {
+          "parent": "RM_ALLOCATION",
+          "min_parent_maturity_to_start": "DRAFT"
+        }
+      ],
+      "relationship_assessment": "First-pass, Claude-assessed based on standard SE Vee-model logic. Not yet reviewed node-by-node with Ron - treat as a draft to challenge, not settled fact.",
+      "raci": {
+        "responsible": null,
+        "accountable": null,
+        "consulted": [],
+        "informed": []
+      },
+      "aliases": [],
+      "did_version_update": {
+        "change": "NO_CHANGE",
+        "from": "DI-SESS-81585C",
+        "to": "DI-SESS-81585C",
+        "record_date": "2024-11-21",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "DI-SESS-81585C: active."
+      }
+    },
+    {
+      "id": "R_TEST_PROC",
+      "did": "DI-SESS-81629B",
+      "title": "Reliability Test Procedure",
+      "domains": [
+        "SAFETY_RELIABILITY"
+      ],
+      "team_facing_note": "Must be approved before the reliability test starts.",
+      "drafted_at": "CDR",
+      "baselined_at": "TRR",
+      "render_style": "full_station",
+      "maturity_states": [
+        {
+          "state": "DRAFT",
+          "at_event": "CDR"
+        },
+        {
+          "state": "FINAL",
+          "at_event": "TRR"
+        }
+      ],
+      "decomposition_level": "SYSTEM",
+      "influences": [
+        "R_TEST_REPORT"
+      ],
+      "influenced_by": [
+        "RM_TEST_PLAN"
+      ],
+      "derived_from": [
+        {
+          "parent": "RM_TEST_PLAN",
+          "min_parent_maturity_to_start": "DRAFT"
+        }
+      ],
+      "relationship_assessment": "First-pass, Claude-assessed based on standard SE Vee-model logic. Not yet reviewed node-by-node with Ron - treat as a draft to challenge, not settled fact.",
+      "raci": {
+        "responsible": null,
+        "accountable": null,
+        "consulted": [],
+        "informed": []
+      },
+      "aliases": [],
+      "did_version_update": {
+        "change": "NO_CHANGE",
+        "from": "DI-SESS-81629B",
+        "to": "DI-SESS-81629B",
+        "record_date": "2024-11-21",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "DI-SESS-81629B: active."
+      }
+    },
+    {
+      "id": "R_TEST_REPORT",
+      "did": "DI-SESS-81628B",
+      "title": "Reliability Test Report",
+      "domains": [
+        "SAFETY_RELIABILITY"
+      ],
+      "team_facing_note": "Shows whether the reliability target was met.",
+      "baselined_at": "SVR_FCA",
+      "render_style": "full_station",
+      "maturity_states": [
+        {
+          "state": "FINAL",
+          "at_event": "SVR_FCA"
+        }
+      ],
+      "decomposition_level": "SYSTEM",
+      "influences": [],
+      "influenced_by": [
+        "R_TEST_PROC"
+      ],
+      "derived_from": [
+        {
+          "parent": "R_TEST_PROC",
+          "min_parent_maturity_to_start": "DRAFT"
+        }
+      ],
+      "relationship_assessment": "First-pass, Claude-assessed based on standard SE Vee-model logic. Not yet reviewed node-by-node with Ron - treat as a draft to challenge, not settled fact.",
+      "raci": {
+        "responsible": null,
+        "accountable": null,
+        "consulted": [],
+        "informed": []
+      },
+      "aliases": [],
+      "did_version_update": {
+        "change": "NO_CHANGE",
+        "from": "DI-SESS-81628B",
+        "to": "DI-SESS-81628B",
+        "record_date": "2024-11-21",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "DI-SESS-81628B: active."
+      }
+    },
+    {
+      "id": "M_DEMO_PROC",
+      "did": "DI-SESS-81604B",
+      "title": "Maintainability and Built in Test Demonstration Procedure",
+      "domains": [
+        "SAFETY_RELIABILITY"
+      ],
+      "team_facing_note": "Must be approved before the maintainability demonstration starts.",
+      "drafted_at": "CDR",
+      "baselined_at": "TRR",
+      "render_style": "full_station",
+      "maturity_states": [
+        {
+          "state": "DRAFT",
+          "at_event": "CDR"
+        },
+        {
+          "state": "FINAL",
+          "at_event": "TRR"
+        }
+      ],
+      "decomposition_level": "SYSTEM",
+      "influences": [
+        "M_DEMO_REPORT"
+      ],
+      "influenced_by": [
+        "RM_TEST_PLAN"
+      ],
+      "derived_from": [
+        {
+          "parent": "RM_TEST_PLAN",
+          "min_parent_maturity_to_start": "DRAFT"
+        }
+      ],
+      "relationship_assessment": "First-pass, Claude-assessed based on standard SE Vee-model logic. Not yet reviewed node-by-node with Ron - treat as a draft to challenge, not settled fact.",
+      "raci": {
+        "responsible": null,
+        "accountable": null,
+        "consulted": [],
+        "informed": []
+      },
+      "aliases": [],
+      "did_version_update": {
+        "change": "NO_CHANGE",
+        "from": "DI-SESS-81604B",
+        "to": "DI-SESS-81604B",
+        "record_date": "2024-11-21",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "DI-SESS-81604B: active."
+      }
+    },
+    {
+      "id": "M_DEMO_REPORT",
+      "did": "DI-SESS-81603B",
+      "title": "Maintainability and Built in Test Demonstration Report",
+      "domains": [
+        "SAFETY_RELIABILITY"
+      ],
+      "team_facing_note": "Shows whether maintainers can find and fix faults in the time allowed.",
+      "baselined_at": "SVR_FCA",
+      "render_style": "full_station",
+      "maturity_states": [
+        {
+          "state": "FINAL",
+          "at_event": "SVR_FCA"
+        }
+      ],
+      "decomposition_level": "SYSTEM",
+      "influences": [],
+      "influenced_by": [
+        "M_DEMO_PROC"
+      ],
+      "derived_from": [
+        {
+          "parent": "M_DEMO_PROC",
+          "min_parent_maturity_to_start": "DRAFT"
+        }
+      ],
+      "relationship_assessment": "First-pass, Claude-assessed based on standard SE Vee-model logic. Not yet reviewed node-by-node with Ron - treat as a draft to challenge, not settled fact.",
+      "raci": {
+        "responsible": null,
+        "accountable": null,
+        "consulted": [],
+        "informed": []
+      },
+      "aliases": [],
+      "did_version_update": {
+        "change": "NO_CHANGE",
+        "from": "DI-SESS-81603B",
+        "to": "DI-SESS-81603B",
+        "record_date": "2024-11-21",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "DI-SESS-81603B: active."
+      }
+    },
+    {
+      "id": "DMSMS_PLAN",
+      "did": "DI-MGMT-81948B",
+      "title": "Diminishing Manufacturing Sources and Material Shortages (DMSMS) Management Plan",
+      "domains": [
+        "ILS"
+      ],
+      "team_facing_note": "Says how the program will watch for parts that stop being made, and what it will do about them. In place by the PDR, so it can shape the design.",
+      "drafted_at": "SFR",
+      "baselined_at": "PDR",
+      "render_style": "full_station",
+      "maturity_states": [
+        {
+          "state": "DRAFT",
+          "at_event": "SFR"
+        },
+        {
+          "state": "FINAL",
+          "at_event": "PDR"
+        }
+      ],
+      "decomposition_level": "SYSTEM",
+      "influences": [
+        "ENG_DRAWINGS",
+        "PROVISIONING"
+      ],
+      "influenced_by": [
+        "SEMP"
+      ],
+      "derived_from": [
+        {
+          "parent": "SEMP",
+          "min_parent_maturity_to_start": "DRAFT"
+        }
+      ],
+      "relationship_assessment": "First-pass, Claude-assessed based on standard SE Vee-model logic. Not yet reviewed node-by-node with Ron - treat as a draft to challenge, not settled fact.",
+      "raci": {
+        "responsible": null,
+        "accountable": null,
+        "consulted": [],
+        "informed": []
+      },
+      "aliases": [],
+      "did_version_update": {
+        "change": "NO_CHANGE",
+        "from": "DI-MGMT-81948B",
+        "to": "DI-MGMT-81948B",
+        "record_date": "2026-02-25",
+        "checked_on": "2026-12-29",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "DI-MGMT-81948B: active."
+      }
+    },
+    {
+      "id": "CPCP",
+      "did": "DI-MFFP-81403B",
+      "title": "Corrosion Prevention and Control Plan (CPCP)",
+      "domains": [
+        "HW"
+      ],
+      "team_facing_note": "Two DIDs are active. DI-MFFP-81403B is the general one. DI-MFFP-82428 is for Army ground systems. The contract says which applies.",
+      "drafted_at": "SFR",
+      "baselined_at": "PDR",
+      "render_style": "full_station",
+      "maturity_states": [
+        {
+          "state": "DRAFT",
+          "at_event": "SFR"
+        },
+        {
+          "state": "FINAL",
+          "at_event": "PDR"
+        }
+      ],
+      "decomposition_level": "SYSTEM",
+      "influences": [
+        "ENG_DRAWINGS",
+        "TECH_MANUALS"
+      ],
+      "influenced_by": [
+        "SSS"
+      ],
+      "derived_from": [
+        {
+          "parent": "SSS",
+          "min_parent_maturity_to_start": "DRAFT"
+        }
+      ],
+      "relationship_assessment": "First-pass, Claude-assessed based on standard SE Vee-model logic. Not yet reviewed node-by-node with Ron - treat as a draft to challenge, not settled fact.",
+      "raci": {
+        "responsible": null,
+        "accountable": null,
+        "consulted": [],
+        "informed": []
+      },
+      "aliases": [],
+      "did_version_update": {
+        "change": "NO_CHANGE",
+        "from": "DI-MFFP-81403B",
+        "to": "DI-MFFP-81403B",
+        "record_date": "2025-01-09",
+        "checked_on": "2026-12-29",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "DI-MFFP-81403B: active."
+      },
+      "did_alternatives": [
+        {
+          "did": "DI-MFFP-82428",
+          "title": "Army Ground Systems Corrosion Prevention and Control Plan",
+          "use_when": "Army ground systems",
+          "record_date": "2023-11-02",
+          "checked_on": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "RCM_FMEA",
+      "did": "DI-PSSS-80980B",
+      "title": "Reliability-Centered Maintenance (RCM) Failure Modes and Effects Analysis (FMEA) Report",
+      "domains": [
+        "ILS"
+      ],
+      "team_facing_note": "Finds which failures scheduled maintenance can prevent. Programs often combine it with the FMECA or the maintenance plan; it is kept separate here.",
+      "drafted_at": "PDR",
+      "baselined_at": "CDR",
+      "render_style": "full_station",
+      "maturity_states": [
+        {
+          "state": "DRAFT",
+          "at_event": "PDR"
+        },
+        {
+          "state": "FINAL",
+          "at_event": "CDR"
+        }
+      ],
+      "decomposition_level": "CONFIGURATION_ITEM",
+      "influences": [
+        "RCM_PLAN"
+      ],
+      "influenced_by": [
+        "FMECA"
+      ],
+      "derived_from": [
+        {
+          "parent": "FMECA",
+          "min_parent_maturity_to_start": "DRAFT"
+        }
+      ],
+      "relationship_assessment": "First-pass, Claude-assessed based on standard SE Vee-model logic. Not yet reviewed node-by-node with Ron - treat as a draft to challenge, not settled fact.",
+      "raci": {
+        "responsible": null,
+        "accountable": null,
+        "consulted": [],
+        "informed": []
+      },
+      "aliases": [],
+      "did_version_update": {
+        "change": "NO_CHANGE",
+        "from": "DI-PSSS-80980B",
+        "to": "DI-PSSS-80980B",
+        "record_date": "2026-03-18",
+        "checked_on": "2026-12-29",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "DI-PSSS-80980B: active."
+      }
+    },
+    {
+      "id": "RCM_PLAN",
+      "did": "DI-PSSS-81823C",
+      "title": "Reliability-Centered Maintenance (RCM) Class Maintenance Plan (CMP)",
+      "domains": [
+        "ILS"
+      ],
+      "team_facing_note": "Sets the scheduled maintenance tasks. Its DID title also shortens to CMP, which here always means the Configuration Management Plan. Programs often combine the RCM documents; they are kept separate here.",
+      "drafted_at": "CDR",
+      "baselined_at": "PCA",
+      "render_style": "full_station",
+      "maturity_states": [
+        {
+          "state": "DRAFT",
+          "at_event": "CDR"
+        },
+        {
+          "state": "FINAL",
+          "at_event": "PCA"
+        }
+      ],
+      "decomposition_level": "SYSTEM",
+      "influences": [
+        "TECH_MANUALS"
+      ],
+      "influenced_by": [
+        "RCM_FMEA"
+      ],
+      "derived_from": [
+        {
+          "parent": "RCM_FMEA",
+          "min_parent_maturity_to_start": "DRAFT"
+        }
+      ],
+      "relationship_assessment": "First-pass, Claude-assessed based on standard SE Vee-model logic. Not yet reviewed node-by-node with Ron - treat as a draft to challenge, not settled fact.",
+      "raci": {
+        "responsible": null,
+        "accountable": null,
+        "consulted": [],
+        "informed": []
+      },
+      "aliases": [],
+      "did_version_update": {
+        "change": "NO_CHANGE",
+        "from": "DI-PSSS-81823C",
+        "to": "DI-PSSS-81823C",
+        "record_date": "2026-03-09",
+        "checked_on": "2026-12-29",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "DI-PSSS-81823C: active."
+      }
+    },
+    {
+      "id": "TECH_MANUALS",
+      "did": "N/A - several DIDs, set by the contract",
+      "title": "Technical Manuals",
+      "domains": [
+        "ILS"
+      ],
+      "team_facing_note": "No single DID covers these. The contract picks from the technical manual (DI-TMSS) series. Drafts are needed in testing, so maintainers can try them out.",
+      "drafted_at": "TRR",
+      "baselined_at": "PCA",
+      "render_style": "full_station",
+      "maturity_states": [
+        {
+          "state": "DRAFT",
+          "at_event": "TRR"
+        },
+        {
+          "state": "FINAL",
+          "at_event": "PCA"
+        }
+      ],
+      "decomposition_level": "SYSTEM",
+      "influences": [],
+      "influenced_by": [
+        "ENG_DRAWINGS",
+        "RCM_PLAN",
+        "CPCP",
+        "HE_DESIGN_M"
+      ],
+      "derived_from": [
+        {
+          "parent": "ENG_DRAWINGS",
+          "min_parent_maturity_to_start": "DRAFT"
+        },
+        {
+          "parent": "RCM_PLAN",
+          "min_parent_maturity_to_start": "DRAFT"
+        }
+      ],
+      "relationship_assessment": "First-pass, Claude-assessed based on standard SE Vee-model logic. Not yet reviewed node-by-node with Ron - treat as a draft to challenge, not settled fact.",
+      "raci": {
+        "responsible": null,
+        "accountable": null,
+        "consulted": [],
+        "informed": []
+      },
+      "aliases": []
+    },
+    {
+      "id": "HE_DESIGN_M",
+      "did": "DI-HFAC-80747C",
+      "title": "Human Engineering Design Approach Document - Maintainer",
+      "domains": [
+        "HW"
+      ],
+      "team_facing_note": "Shows how the design lets maintainers reach, see and handle what they must fix.",
+      "drafted_at": "PDR",
+      "baselined_at": "CDR",
+      "render_style": "full_station",
+      "maturity_states": [
+        {
+          "state": "DRAFT",
+          "at_event": "PDR"
+        },
+        {
+          "state": "FINAL",
+          "at_event": "CDR"
+        }
+      ],
+      "decomposition_level": "SYSTEM",
+      "influences": [
+        "ENG_DRAWINGS",
+        "TECH_MANUALS"
+      ],
+      "influenced_by": [
+        "SSDD"
+      ],
+      "derived_from": [
+        {
+          "parent": "SSDD",
+          "min_parent_maturity_to_start": "DRAFT"
+        }
+      ],
+      "relationship_assessment": "First-pass, Claude-assessed based on standard SE Vee-model logic. Not yet reviewed node-by-node with Ron - treat as a draft to challenge, not settled fact.",
+      "raci": {
+        "responsible": null,
+        "accountable": null,
+        "consulted": [],
+        "informed": []
+      },
+      "aliases": [],
+      "did_version_update": {
+        "change": "NO_CHANGE",
+        "from": "DI-HFAC-80747C",
+        "to": "DI-HFAC-80747C",
+        "record_date": "2026-07-09",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "DI-HFAC-80747C: active."
+      }
+    },
+    {
+      "id": "LPD_SUMMARIES",
+      "did": "DI-SESS-81759A",
+      "title": "Logistics Product Data Summaries",
+      "domains": [
+        "ILS"
+      ],
+      "team_facing_note": "Summary reports drawn from the logistics product data. It moves with the provisioning data.",
+      "drafted_at": "CDR",
+      "baselined_at": "PCA",
+      "render_style": "full_station",
+      "maturity_states": [
+        {
+          "state": "DRAFT",
+          "at_event": "CDR"
+        },
+        {
+          "state": "FINAL",
+          "at_event": "PCA"
+        }
+      ],
+      "decomposition_level": "SYSTEM",
+      "influences": [],
+      "influenced_by": [
+        "PROVISIONING"
+      ],
+      "derived_from": [
+        {
+          "parent": "PROVISIONING",
+          "min_parent_maturity_to_start": "DRAFT"
+        }
+      ],
+      "relationship_assessment": "First-pass, Claude-assessed based on standard SE Vee-model logic. Not yet reviewed node-by-node with Ron - treat as a draft to challenge, not settled fact.",
+      "raci": {
+        "responsible": null,
+        "accountable": null,
+        "consulted": [],
+        "informed": []
+      },
+      "aliases": [],
+      "did_version_update": {
+        "change": "NO_CHANGE",
+        "from": "DI-SESS-81759A",
+        "to": "DI-SESS-81759A",
+        "record_date": "2022-12-27",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "DI-SESS-81759A: active."
+      }
+    },
+    {
+      "id": "SIP",
+      "did": "DI-IPSC-81428A",
+      "title": "Software Installation Plan",
+      "domains": [
+        "SW"
+      ],
+      "team_facing_note": "Says how the software gets installed at each site.",
+      "drafted_at": "CDR",
+      "baselined_at": "SVR_FCA",
+      "render_style": "full_station",
+      "maturity_states": [
+        {
+          "state": "DRAFT",
+          "at_event": "CDR"
+        },
+        {
+          "state": "FINAL",
+          "at_event": "SVR_FCA"
+        }
+      ],
+      "decomposition_level": "CONFIGURATION_ITEM",
+      "influences": [],
+      "influenced_by": [
+        "SDD"
+      ],
+      "derived_from": [
+        {
+          "parent": "SDD",
+          "min_parent_maturity_to_start": "DRAFT"
+        }
+      ],
+      "relationship_assessment": "First-pass, Claude-assessed based on standard SE Vee-model logic. Not yet reviewed node-by-node with Ron - treat as a draft to challenge, not settled fact.",
+      "raci": {
+        "responsible": null,
+        "accountable": null,
+        "consulted": [],
+        "informed": []
+      },
+      "aliases": [],
+      "did_version_update": {
+        "change": "NO_CHANGE",
+        "from": "DI-IPSC-81428A",
+        "to": "DI-IPSC-81428A",
+        "record_date": "2026-07-29",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "DI-IPSC-81428A: active."
+      }
+    },
+    {
+      "id": "STRP",
+      "did": "DI-IPSC-81429A",
+      "title": "Software Transition Plan",
+      "domains": [
+        "SW"
+      ],
+      "team_facing_note": "Says what the group that will support the software needs: people, tools and equipment.",
+      "drafted_at": "CDR",
+      "baselined_at": "SVR_FCA",
+      "render_style": "full_station",
+      "maturity_states": [
+        {
+          "state": "DRAFT",
+          "at_event": "CDR"
+        },
+        {
+          "state": "FINAL",
+          "at_event": "SVR_FCA"
+        }
+      ],
+      "decomposition_level": "CONFIGURATION_ITEM",
+      "influences": [],
+      "influenced_by": [
+        "SDD"
+      ],
+      "derived_from": [
+        {
+          "parent": "SDD",
+          "min_parent_maturity_to_start": "DRAFT"
+        }
+      ],
+      "relationship_assessment": "First-pass, Claude-assessed based on standard SE Vee-model logic. Not yet reviewed node-by-node with Ron - treat as a draft to challenge, not settled fact.",
+      "raci": {
+        "responsible": null,
+        "accountable": null,
+        "consulted": [],
+        "informed": []
+      },
+      "aliases": [],
+      "did_version_update": {
+        "change": "NO_CHANGE",
+        "from": "DI-IPSC-81429A",
+        "to": "DI-IPSC-81429A",
+        "record_date": "2026-07-29",
+        "checked_on": "2026-12-28",
+        "source": "DLA ASSIST-QuickSearch",
+        "note": "DI-IPSC-81429A: active."
+      }
     }
   ],
   "station_summary_by_setr_event": {
+    "ASR": [],
     "SRR": [
       "SEMP(final)",
       "IMP_IMS(final)",
@@ -2442,6 +3359,7 @@
       "SSHAR(draft)",
       "RPP(draft)",
       "RPP(final)",
+      "LCSP(draft)",
       "CMP(draft)",
       "CMP(final)"
     ],
@@ -2453,7 +3371,10 @@
       "IDD(draft)",
       "RVTM[SYS](final)",
       "TEMP(final)",
-      "HW_DEV_SPEC(draft)"
+      "HW_DEV_SPEC(draft)",
+      "RM_ALLOCATION(draft)",
+      "DMSMS_PLAN(draft)",
+      "CPCP(draft)"
     ],
     "SSR": [
       "SRS(draft)"
@@ -2471,10 +3392,18 @@
       "SAR(draft)",
       "FMECA(draft)",
       "RM_PREDICTIONS(draft)",
-      "LCSP(draft)",
+      "LCSP(final)",
       "HW_DEV_SPEC(final)",
       "LORA(draft)",
-      "CMRS(draft)"
+      "CMRS(draft)",
+      "RM_ALLOCATION(final)",
+      "RM_DIAGRAMS(draft)",
+      "CRITICAL_ITEMS(draft)",
+      "RM_TEST_PLAN(draft)",
+      "DMSMS_PLAN(final)",
+      "CPCP(final)",
+      "RCM_FMEA(draft)",
+      "HE_DESIGN_M(draft)"
     ],
     "CDR": [
       "SDD(final)",
@@ -2489,17 +3418,37 @@
       "FMECA(final)",
       "RM_PREDICTIONS(final)",
       "PROVISIONING(draft)",
-      "HW_PROD_SPEC(draft)"
+      "HW_PROD_SPEC(draft)",
+      "LORA(final)",
+      "CMRS(final)",
+      "RM_DIAGRAMS(final)",
+      "CRITICAL_ITEMS(final)",
+      "RM_TEST_PLAN(final)",
+      "R_TEST_PROC(draft)",
+      "M_DEMO_PROC(draft)",
+      "RCM_FMEA(final)",
+      "RCM_PLAN(draft)",
+      "HE_DESIGN_M(final)",
+      "LPD_SUMMARIES(draft)",
+      "SIP(draft)",
+      "STRP(draft)"
     ],
     "TRR": [
       "SVD(draft)",
       "STD(final)",
-      "FAILURE_SUMMARY_REPORT(draft)"
+      "FAILURE_SUMMARY_REPORT(draft)",
+      "R_TEST_PROC(final)",
+      "M_DEMO_PROC(final)",
+      "TECH_MANUALS(draft)"
     ],
     "SVR_FCA": [
       "STR(final)",
       "FAILURE_SUMMARY_REPORT(final)",
-      "FCA_PCA_evidence(final)"
+      "FCA_PCA_evidence(final)",
+      "R_TEST_REPORT(final)",
+      "M_DEMO_REPORT(final)",
+      "SIP(final)",
+      "STRP(final)"
     ],
     "PRR": [
       "SVD(final)",
@@ -2510,8 +3459,12 @@
     "PCA": [
       "SPS(final)",
       "PROVISIONING(final)",
-      "FCA_PCA_evidence(final)"
-    ]
+      "FCA_PCA_evidence(final)",
+      "RCM_PLAN(final)",
+      "TECH_MANUALS(final)",
+      "LPD_SUMMARIES(final)"
+    ],
+    "ISR": []
   },
   "confirmed_decisions": {
     "setr_framework": "Navy SETR (ASR/SRR/SFR/PDR/CDR/TRR/SVR-FCA/PRR/PCA/ISR) - confirmed.",
@@ -2521,7 +3474,9 @@
   },
   "still_needs_verification": [
     "ENG_DRAWINGS/TDP DID - varies by TDP level (MIL-STD-31000); confirm which level applies to your program.",
-    "PROVISIONING (DI-SESS-81758A) and HW_PROD_SPEC (DI-SDMP-81493A) - active in ASSIST, but confirm each fits your program's CDRL."
+    "PROVISIONING (DI-SESS-81758A) and HW_PROD_SPEC (DI-SDMP-81493A) - active in ASSIST, but confirm each fits your program's CDRL.",
+    "CPCP - two active DIDs are listed (DI-MFFP-81403B general, DI-MFFP-82428 Army ground systems); the contract decides which applies.",
+    "TECH_MANUALS - no single DID; the contract picks from the DI-TMSS series."
   ],
   "corrections_from_initial_draft": [
     "SAR was misattributed to DI-SAFT-80101B (that number is actually the System Safety Hazard Analysis Report/SSHAR); correct SAR number is DI-SAFT-80102C. Added SSHAR as its own node since it's a real, distinct upstream artifact.",

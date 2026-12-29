@@ -8,7 +8,7 @@
   "concepts": [
     "test-readiness"
   ],
-  "body": "## Test safety\n\n- A hazard analysis of the **tests themselves**: fault injection, over-speed runs, high power, moving parts.\n- Controls written into the steps where the hazard is: current limits, guards, interlocks, stop conditions.\n- **Anyone can call a stop.** The test director decides when to resume.\n\n## Failure reporting\n\nEvery failure in a formal run is recorded, analysed by a review board, and settled before the test is credited. The failure summary report is first drafted at the TRR from development and dry-run failures, and becomes final after testing.\n\n> warn: In the shared document model, sustainment has nothing due at the TRR. Their part is the test equipment check. Put a sustainment lead on the board.\n\n> note: Guides differ on failure reporting. Your contract's reliability plan says which process applies.",
+  "body": "## Test safety\n\n- A hazard analysis of the **tests themselves**: fault injection, over-speed runs, high power, moving parts.\n- Controls written into the steps where the hazard is: current limits, guards, interlocks, stop conditions.\n- **Anyone can call a stop.** The test director decides when to resume.\n\n## Failure reporting\n\nEvery failure in a formal run is recorded, analysed by a review board, and settled before the test is credited. The failure summary report is first drafted at the TRR from development and dry-run failures, and becomes final after testing.\n\n> warn: Sustainment brings the draft technical manuals to the TRR. They also check that the test equipment matches what the field will use. Put a sustainment lead on the board.\n\n> note: Guides differ on failure reporting. Your contract's reliability plan says which process applies.",
   "guidance": {
     "topic": "How to run failure reporting",
     "options": [
@@ -64,11 +64,11 @@
       },
       {
         "id": "q3",
-        "prompt": "Sustainment has no document due at the TRR. What should you do?",
+        "prompt": "Sustainment brings draft technical manuals to the TRR. What else should they do?",
         "choices": [
-          "Leave them out",
-          "Give them the test report",
-          "Invite them to check the test equipment"
+          "Leave after handing them over",
+          "Write the test report",
+          "Check the test equipment"
         ],
         "answer": [
           2

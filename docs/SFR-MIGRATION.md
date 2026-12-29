@@ -51,4 +51,4 @@ Checked in ASSIST on 2026-12-28. See `docs/SRR-MIGRATION.md` and `docs/CDRL-DID.
 
 1. **TRM references** name the SFR part of Appendix B. Nobody opened the TRM during this work.
 2. The alternatives list for function pictures was written from general knowledge. The NASA handbook was not opened.
-3. The model gives safety nothing to make at the SFR. The role lesson says to invite them anyway.
+3. The model gave safety nothing to make at the SFR. **Changed 2026-12-29:** the reliability allocation draft is now due there (`docs/DECISIONS.md`, 8k).

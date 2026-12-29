@@ -41,7 +41,7 @@ export function createDocuments({ el, cdrls, toast, framed = false }) {
     return [
       el("h3", {}, "How to read it"), rule(),
       el("p", {}, "Everything here follows the reviews, not calendar dates."),
-      el("p", {}, "Your contract decides which documents apply. Use this as a starting point."),
+      el("p", {}, "Your contract decides which documents apply, and when. Use this as a starting point. The SE Workbench can record what your contract changes."),
       el("h3", {}, "1. When each document is due"), el("p", { class: "muted" }, "D = Draft, F = Final, U = Update, A = Approved before the review starts. D/F = sent in as a draft and approved at the same review. ASR and ISR have no documents due."),
       table(["Document", ...due.map(e => e.abbr)], byGroup(placed, (g, l) => [groupRow(g, due.length + 1), l.map(r => el("tr", {}, el("th", { scope: "row" }, r.abbr + (r.level ? ` (${r.level})` : "")), due.map(e => el("td", { class: "mx c-" + (r.at[e.id]?.at(-1) ?? "no").toLowerCase() }, cellCode(r.at[e.id])))))]), "matrix"),
       el("h3", {}, "2. What each review needs to start and finish"),

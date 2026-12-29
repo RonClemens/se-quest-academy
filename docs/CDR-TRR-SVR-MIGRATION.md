@@ -37,6 +37,6 @@ Items 1, 2 and 4 were checked against public sources on 2026-12-28. See `docs/DE
 
 - **Gate and event ids differ.** The series has `SVR_FCA` and `PRR_PCA`; PKM has `setr-svr` (FCA as an alias), `setr-prr` and a separate, non-default `setr-pca`, plus `setr-asr` and `setr-sir`, which the series has no gate for. Mapped in `data-schema/crosswalk/lifecycle-series.json`.
 - **Role gaps.** PKM's seven default roles have nothing for test and evaluation or sustainment, and only nearest matches for mechanical, electrical and harness (IPT lead) and quality (CM lead). Candidates to raise in `udm-exchange`.
-- **Sustainment has no documents at the TRR or the SVR** in the Workbench model. The courses teach the service check instead (field test equipment at the TRR, maintainability shown at the SVR). A candidate to raise in the Workbench.
+- **Sustainment has no documents at the TRR or the SVR** in the Workbench model. The courses teach the service check instead (field test equipment at the TRR, maintainability shown at the SVR). A candidate to raise in the Workbench. **Changed 2026-12-29:** draft technical manuals are now due at the TRR (`docs/DECISIONS.md`, 8k).
 - **PKM version.** `data-schema/PKM_VERSIONS.json` says PKM 0.24.0, while the vendored SETR list and the content say 0.25.0. Left as it is for the owner to settle.
 - **SETR_Trng fixed.** The SSR module there gave the software test plan the test report's DID; it now uses the Workbench's numbers (thanks to item 1 of `docs/SSR-MIGRATION.md`).

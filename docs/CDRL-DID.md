@@ -13,6 +13,7 @@
 | DID number, revision, title, date, active or cancelled | ASSIST-QuickSearch, looked up one by one on the date in `checkedOn` |
 | Design input or design output, and the other types | `reference/cdrl/did-catalog.json`. The model sorts by discipline, so this grouping is ours and needs review |
 | `decided` | A recorded course decision the model does not hold |
+| What one contract changes | Not kept here. The SE Workbench saves contract tailoring with the program's own data |
 
 ## Entry and exit
 
@@ -32,7 +33,8 @@ The owner confirmed the rule on 2026-12-28. Everything stays event-driven: no ca
 - Settled 2026-12-28: the CM plan is baselined heading into the first SETR event. The model has no entry field, so it keeps SRR with a note, and the catalog marks it `APPROVED` at the SRR.
 - Settled 2026-12-28: the system specification is approved at the end of the SRR. The model has it final at the SFR, so the catalog marks it `FINAL` at the SRR and `UPDATE` at the SFR.
 - Settled 2026-12-29: the LORA report uses DI-PSSS-81872A (the owner's decision). [ASSIST](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=279089) shows it active, last validated 2024-09-11. The old number, DI-SESS-81901, is cancelled.
-- The first DID search did not cover the DI-PSSS (product support) series. It holds more support documents, such as reliability-centered maintenance reports. None have been added yet.
+- Settled 2026-12-29: 17 support and reliability documents now have reviews in the model (`docs/DECISIONS.md`, rows 8f to 8k). Two active DIDs cover the corrosion plan, so both are listed. The Army ground one is `added`, because the model keeps it as an alternative.
+- The DI-PSSS (product support) series has more documents that are not listed.
 - Added documents (`added: true`) have no review unless `decided` gives one. The owner chose to leave them that way for now.
 - The SE Workbench model was brought up to date on 2026-12-28. Each DID there has a `did_version_update` note. `ipb_viz` still has the older copy.
 

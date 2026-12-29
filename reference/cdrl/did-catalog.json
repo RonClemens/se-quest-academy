@@ -220,8 +220,7 @@
       "sources": [
         "assist",
         "didfinder"
-      ],
-      "added": true
+      ]
     },
     {
       "id": "SSDD",
@@ -626,8 +625,7 @@
       "sources": [
         "assist",
         "didfinder"
-      ],
-      "added": true
+      ]
     },
     {
       "id": "EMICP",
@@ -923,8 +921,7 @@
       "sources": [
         "assist",
         "didfinder"
-      ],
-      "added": true
+      ]
     },
     {
       "id": "R_TEST_PROC",
@@ -937,8 +934,7 @@
       "sources": [
         "assist",
         "didfinder"
-      ],
-      "added": true
+      ]
     },
     {
       "id": "R_TEST_REPORT",
@@ -951,8 +947,7 @@
       "sources": [
         "assist",
         "didfinder"
-      ],
-      "added": true
+      ]
     },
     {
       "id": "M_DEMO_PROC",
@@ -965,8 +960,7 @@
       "sources": [
         "assist",
         "didfinder"
-      ],
-      "added": true
+      ]
     },
     {
       "id": "M_DEMO_REPORT",
@@ -979,8 +973,7 @@
       "sources": [
         "assist",
         "didfinder"
-      ],
-      "added": true
+      ]
     },
     {
       "id": "HE_TEST_PLAN",
@@ -1123,8 +1116,7 @@
       "sources": [
         "assist",
         "didfinder"
-      ],
-      "added": true
+      ]
     },
     {
       "id": "CRITICAL_ITEMS",
@@ -1137,8 +1129,7 @@
       "sources": [
         "assist",
         "didfinder"
-      ],
-      "added": true
+      ]
     },
     {
       "id": "E3IAR",
@@ -1323,6 +1314,56 @@
       "added": true
     },
     {
+      "id": "DMSMS_PLAN",
+      "abbr": "Parts obsolescence plan",
+      "title": "Diminishing Manufacturing Sources and Material Shortages (DMSMS) Management Plan",
+      "did": "DI-MGMT-81948B",
+      "date": "2026-02-25",
+      "group": "plan",
+      "check": "confirmed",
+      "note": "The plan for parts that stop being made.",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "CPCP",
+      "abbr": "Corrosion plan",
+      "title": "Corrosion Prevention and Control Plan (CPCP)",
+      "did": "DI-MFFP-81403B",
+      "date": "2025-01-09",
+      "group": "plan",
+      "check": "confirmed",
+      "note": "The general DID. Army ground systems have their own, listed next. Your contract says which one applies.",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "CPCP_ARMY",
+      "abbr": "Corrosion plan, Army ground",
+      "title": "Army Ground Systems Corrosion Prevention and Control Plan",
+      "did": "DI-MFFP-82428",
+      "date": "2023-11-02",
+      "group": "plan",
+      "check": "confirmed",
+      "note": "Use this one or the general corrosion plan, not both. Your contract says which.",
+      "sources": [
+        "assist"
+      ],
+      "added": true,
+      "decided": [
+        {
+          "event": "SFR",
+          "state": "DRAFT"
+        },
+        {
+          "event": "PDR",
+          "state": "FINAL"
+        }
+      ]
+    },
+    {
       "id": "BUILD_PLAN",
       "abbr": "Build plan",
       "title": "Software Build Plan",
@@ -1342,7 +1383,7 @@
       "title": "Life Cycle Sustainment Plan",
       "group": "support",
       "check": "none",
-      "note": "The program office writes this. It is not a contract DID.",
+      "note": "The program office writes this. It is not a contract DID. Approved at the PDR, then kept up to date.",
       "sources": [
         "model"
       ]
@@ -1386,6 +1427,43 @@
       ]
     },
     {
+      "id": "RCM_FMEA",
+      "abbr": "Maintenance failure analysis",
+      "title": "Reliability-Centered Maintenance (RCM) Failure Modes and Effects Analysis (FMEA) Report",
+      "did": "DI-PSSS-80980B",
+      "date": "2026-03-18",
+      "group": "support",
+      "check": "confirmed",
+      "note": "Programs often combine the reliability-centered maintenance documents with others. They are listed on their own here.",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "RCM_PLAN",
+      "abbr": "Scheduled maintenance plan",
+      "title": "Reliability-Centered Maintenance (RCM) Class Maintenance Plan (CMP)",
+      "did": "DI-PSSS-81823C",
+      "date": "2026-03-09",
+      "group": "support",
+      "check": "confirmed",
+      "note": "Programs often combine the reliability-centered maintenance documents with others. They are listed on their own here. This is not the configuration management plan, which is also called a CMP.",
+      "sources": [
+        "assist"
+      ]
+    },
+    {
+      "id": "TECH_MANUALS",
+      "abbr": "Technical manuals",
+      "title": "Technical Manuals",
+      "group": "support",
+      "check": "none",
+      "note": "No single DID covers these. Your contract picks them.",
+      "sources": [
+        "model"
+      ]
+    },
+    {
       "id": "LPD_SUMMARIES",
       "abbr": "Logistics summaries",
       "title": "Logistics Product Data Summaries",
@@ -1396,8 +1474,7 @@
       "sources": [
         "assist",
         "didfinder"
-      ],
-      "added": true
+      ]
     },
     {
       "id": "SIP",
@@ -1410,8 +1487,7 @@
       "sources": [
         "assist",
         "didfinder"
-      ],
-      "added": true
+      ]
     },
     {
       "id": "STRP",
@@ -1424,8 +1500,7 @@
       "sources": [
         "assist",
         "didfinder"
-      ],
-      "added": true
+      ]
     },
     {
       "id": "ECP",
@@ -1707,6 +1782,16 @@
       "title": "Software/Hardware Design Description (SHDD)"
     },
     {
+      "did": "DI-MFFP-81403",
+      "record": "205885",
+      "title": "Corrosion Prevention and Control Plan (CPCP)"
+    },
+    {
+      "did": "DI-MFFP-82428",
+      "record": "285325",
+      "title": "Army Ground Systems Corrosion Prevention and Control Plan"
+    },
+    {
       "did": "DI-MGMT-81650",
       "record": "217578",
       "title": "Integrated Master Schedule (IMS)",
@@ -1721,6 +1806,11 @@
       "did": "DI-MGMT-81861",
       "record": "278901",
       "title": "Integrated Program Management Data and Analysis Report (IPMDAR)"
+    },
+    {
+      "did": "DI-MGMT-81948",
+      "record": "280072",
+      "title": "Diminishing Manufacturing Sources and Material Shortages (DMSMS) Management Plan"
     },
     {
       "did": "DI-MNTY-81602",
@@ -1748,6 +1838,16 @@
       "did": "DI-NDTI-81307",
       "record": "205441",
       "title": "First Article Qualification Test Plan and Procedures"
+    },
+    {
+      "did": "DI-PSSS-80980",
+      "record": "205245",
+      "title": "Reliability-Centered Maintenance (RCM) Failure Modes and Effects Analysis (FMEA) Report"
+    },
+    {
+      "did": "DI-PSSS-81823",
+      "record": "277274",
+      "title": "Reliability-Centered Maintenance (RCM) Class Maintenance Plan (CMP)"
     },
     {
       "did": "DI-PSSS-81872",

@@ -34,6 +34,12 @@ Page numbers are the ones printed on the page. Every source marked *opened* was 
 | 8c | A subsystem is a job. A configuration item is what you approve and change as one thing, at any level | Owner, 2026-12-29 | [61B] 5.3.1, p. 25: an item can be as big as an aircraft or as small as a test meter. 5.3.1.4, p. 26: reasons to name one | Direct for the item. The subsystem wording is ours |
 | 8d | One ICD for each pair of owners, with a section for each connection | Owner, 2026-12-29 | No source found for the number | **Our choice** |
 | 8e | ICDs and interface design descriptions stay up to date **through the PCA**, and the audit checks the real connections against them | Owner, 2026-12-29 | [SEG] 5.10, pp. 86 to 87: the as-built system is compared with its technical documents, and changes are in the current design documents | Partial. The guidebook does not name these two documents |
+| 8f | The life cycle sustainment plan is a **draft at the SRR**, **approved at the PDR**, then updated | Owner accepted, 2026-12-29 | [SEG] 5.4, p. 63: used at the SRR. 5.6, p. 73: approved by the PDR | Direct |
+| 8g | The parts obsolescence (DMSMS) plan is a draft at the SFR and **approved at the PDR** | Owner accepted, 2026-12-29 | [SEG] 5.6, p. 72: in place by the PDR | Direct for the PDR. The SFR draft is our choice |
+| 8h | The corrosion plan is a draft at the SFR and approved at the PDR. **Both active DIDs are listed** | Owner accepted, 2026-12-29 | [SEG] pp. 161 to 162: corrosion planning is required | Partial. No review is named. The contract picks the DID |
+| 8i | Reliability and maintainability test reports are final at the SVR/FCA. Their procedures are final at the TRR | Owner accepted, 2026-12-29 | [SEG] 5.8, p. 83: reliability and maintainability meet the contract by then | Partial. The procedures are **our choice** |
+| 8j | Reliability-centered maintenance documents stay **separate**, though programs often combine them. Analysis: draft PDR, final CDR. Plan: draft CDR, final PCA | Owner accepted, 2026-12-29 | No source found | **Our choice** |
+| 8k | Other support and reliability documents: see the table in the Workbench log (`docs/cdrl-path/DECISIONS.md`, entries 91 and 92) | Owner accepted, 2026-12-29 | No source names a review | **Our choice** |
 
 ## Technology readiness
 
