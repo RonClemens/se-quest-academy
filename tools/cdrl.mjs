@@ -24,9 +24,18 @@ export function statesByEvent(model, node) {
 }
 
 const PACE = s => !/^(every SETR|every subsequent SETR)/i.test(s.at_event);
+/** What each document is written from, what is written from it, and how many are in the end. Only "built from" links count, not "informs". */
+export function family(nodes) {
+  const from = new Map(nodes.map(n => [n.id, (n.derived_from ?? []).map(d => d.parent)])), feeds = id => nodes.filter(n => from.get(n.id).includes(id)).map(n => n.id);
+  const reach = id => { const found = new Set(), next = [id]; while (next.length) for (const k of feeds(next.pop())) if (k !== id && !found.has(k)) { found.add(k); next.push(k); } return found.size; };
+  return id => from.has(id) ? { from: from.get(id), feeds: feeds(id), reach: reach(id) } : null;
+}
+
 export function buildCdrls(model = read("data-schema/vendored/se-workbench/cdrl-model.json"), catalog = read("reference/cdrl/did-catalog.json")) {
   const known = new Set(eventIds(model)), nodes = new Map(model.nodes.map(n => [n.id, n])), changes = new Map(model.change_request_mechanisms.objects.map(n => [n.id, n])), rows = [];
+  const purposes = read("data-schema/vendored/se-workbench/cdrl-purposes.json").cdrls, kin = family(model.nodes), abbrOf = id => catalog.documents.find(d => d.id === id)?.abbr ?? id;
   for (const d of catalog.documents) {
+    const k = d.added ? null : kin(d.id), about = k ? { purpose: purposes[d.id].purpose, whyHere: purposes[d.id].why_here, from: k.from.map(abbrOf), feeds: k.feeds.map(abbrOf), reach: k.reach } : {};
     const n = d.added ? null : nodes.get(d.id), levels = n?.maturity_states_by_level;
     const src = n ?? (d.added ? null : changes.get(d.id));
     if (!d.added && !src) throw new Error(`${d.id} is not in the CDRL model`);
@@ -35,7 +44,7 @@ export function buildCdrls(model = read("data-schema/vendored/se-workbench/cdrl-
       const at = node ? statesByEvent(model, node) : {}, order = eventIds(model);
       if (from) for (const e of order.slice(0, order.indexOf(from))) delete at[e];
       for (const x of decided ?? []) at[x.event] = ["APPROVED", "UPDATE"].includes(x.state) ? [x.state] : [...new Set([...(at[x.event] ?? []), x.state])];
-      rows.push({ ...base, id, ...(level ? { level } : {}), origin: added ? "added" : "model", at,
+      rows.push({ ...base, ...about, id, ...(level ? { level } : {}), origin: added ? "added" : "model", at,
         ...(decided ? { decided: decided.map(x => x.event) } : {}), ...(src?.did_version_update ? { version: { change: src.did_version_update.change, from: src.did_version_update.from.match(/^DI-[A-Z]+-\d+[A-Z]?/)?.[0] ?? null } } : {}),
         // A pace that is not a review: a milestone, a safety board, or "as needed"
         other: (node?.maturity_states ?? []).filter(s => !known.has(s.at_event) && PACE(s)).map(s => ({ state: s.state, when: s.at_event })),

@@ -1,6 +1,6 @@
 // Vendors the lifecycle series (methodology layer) from the SE Workbench into data-schema/vendored/se-workbench/,
 // pinned to a commit, verbatim, with sha256s (Architecture Guidance: vendor a pinned snapshot, never hand-edit it).
-// The same three files, at the same commit, are vendored by ipb_viz and read by SETR_Trng, so every app in the
+// The first three files are also vendored by ipb_viz and read by SETR_Trng, so every app in the
 // lifecycle series shows the same roles, documents and maturities.
 //   node tools/vendor-lifecycle.mjs [<workbench checkout>]   refresh from the checkout's HEAD (default ../mk--710-ssr-syseng-story)
 //   node tools/vendor-lifecycle.mjs --check                  the vendored files match VENDOR.json (and the source commit, if the checkout is there)
@@ -11,7 +11,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), OUT = path.join(ROOT, "data-schema", "vendored", "se-workbench");
-const FILES = { "series.json": "methodology/lifecycle-series/series.json", "lifecycle.mjs": "methodology/lifecycle-series/lifecycle.mjs", "cdrl-model.json": "docs/cdrl-path/cdrl-did-data-model.json" };
+const FILES = { "series.json": "methodology/lifecycle-series/series.json", "lifecycle.mjs": "methodology/lifecycle-series/lifecycle.mjs", "cdrl-model.json": "docs/cdrl-path/cdrl-did-data-model.json", "cdrl-purposes.json": "docs/cdrl-path/cdrl-purposes.json" };
 const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
 const args = process.argv.slice(2), check = args.includes("--check"), src = path.resolve(ROOT, args.find((a) => !a.startsWith("--")) || "../mk--710-ssr-syseng-story");
 

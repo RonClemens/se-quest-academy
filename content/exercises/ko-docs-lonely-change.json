@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-docs-lonely-change",
+  "title": "Boss: The lonely change",
+  "mode": "knockout",
+  "region": "documentation",
+  "scenario": "The stop time in the system specification went from 0.5 to 0.3 seconds. The change was approved and filed. At the test, the approved steps still say 0.5. So does the software.",
+  "failureMode": {
+    "name": "A change in one paper that never reached the others",
+    "whyItFails": "The team built and tested to the old number. The test passes, and it proves the wrong thing.",
+    "fix": "Find every paper written from the one that changed. Update them in the same change."
+  },
+  "decoys": [
+    "ko-docs-write-later",
+    "ko-docs-guessing-child"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.6, pages 116 to 118 (keeping a product and its documents matched)",
+        "quote": false
+      }
+    ]
+  }
+}

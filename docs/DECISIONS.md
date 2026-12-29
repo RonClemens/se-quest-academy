@@ -24,7 +24,7 @@ Page numbers are the ones printed on the page. Every source marked *opened* was 
 | # | Decision | Decided by | Reference | Support |
 |---|---|---|---|---|
 | 4 | The CM plan is baselined **before the first review** | Owner, 2026-12-28 | [SEG] 5.4, Table 5-2, p. 64: government and contractor CM strategies are complete and adequate at the SRR | Partial. The guidebook does not say "approved before" |
-| 4a | The system specification is **approved to exit the SRR**, and controlled as the functional baseline from SFR exit | Owner, 2026-12-28 | [SEG] 5.4, Table 5-2, p. 63: the system performance specification is approved. 5.5, p. 65: control starts at the SFR | Direct. The Workbench model has it final at the SFR, so `reference/cdrl/did-catalog.json` records this as a course decision |
+| 4a | The system specification is **approved to exit the SRR**, and controlled as the functional baseline from SFR exit | Owner, 2026-12-28 | [SEG] 5.4, Table 5-2, p. 63: the system performance specification is approved. 5.5, p. 65: control starts at the SFR | Direct. The Workbench model agrees since v1.49.0 |
 | 5 | The software development plan is approved to **exit the SSR** | Owner, 2026-12-25 | [SEG] 5.6, PDR table, p. 73: the plan is baselined by the PDR. The SSR comes before the PDR, so this is a little earlier | Partial. The guidebook has no SSR |
 | 6 | The SRS is **final at the PDR** | Owner, 2026-12-25 | [SEG] 5.6, PDR table, p. 72: software and interface requirements specifications are complete and baselined | Direct |
 | 7 | The software test plan is a draft at the PDR | Course, from the Workbench | [1521B] Appendix D, p. 33: the PDR is held after the test plan is available. Cancelled 1995, history only | Partial. The "outline at the SSR" step is our choice |
@@ -40,6 +40,25 @@ Page numbers are the ones printed on the page. Every source marked *opened* was 
 | 8i | Reliability and maintainability test reports are final at the SVR/FCA. Their procedures are final at the TRR | Owner accepted, 2026-12-29 | [SEG] 5.8, p. 83: reliability and maintainability meet the contract by then | Partial. The procedures are **our choice** |
 | 8j | Reliability-centered maintenance documents stay **separate**, though programs often combine them. Analysis: draft PDR, final CDR. Plan: draft CDR, final PCA | Owner accepted, 2026-12-29 | No source found | **Our choice** |
 | 8k | Other support and reliability documents: see the table in the Workbench log (`docs/cdrl-path/DECISIONS.md`, entries 91 and 92) | Owner accepted, 2026-12-29 | No source names a review | **Our choice** |
+
+## Engineering the Documentation
+
+A course across all the reviews, asked for by the owner on 2026-12-29: the order and importance of each document, and its purpose as the reason for its place.
+
+| # | Decision | Decided by | Reference | Support |
+|---|---|---|---|---|
+| 44 | A document's **purpose** decides which review needs it | Owner, 2026-12-29 | [SEG] 5.4 to 5.10: each review lists the information it needs. No page puts it as a rule | Partial. The rule in these words is ours |
+| 45 | What each of the 53 documents is for, and why it sits where it does | Course | Workbench `docs/cdrl-path/cdrl-purposes.json`, copied word for word. The timing has its own sources in the Workbench log and rows 4 to 8k | **Our choice** of words. A first draft for the owner to review |
+| 46 | Change the design and its papers together | Course | [SEG] 6.1.6, p. 117: changes go into all affected items and documentation, and the product stays consistent with its documents | Direct |
+| 47 | Start from the parent's **draft**. Approve parents first, or plan for an update | Course, from the Workbench | Workbench model: every link starts at `DRAFT`. [SEG] p. 113: requirements trace both ways | **Our choice** for the timing |
+| 48 | "42 of the other 52 documents come from the system specification" | Course | Counted from the Workbench links that say "derived from", through every step. A test keeps the number right | Partial. The links are a first draft, and the lesson says so |
+| 49 | The customer's plan (SEP) comes before the team's plan (SEMP) | Course | [SEG] p. 53: the SEMP is consistent with the SEP | Direct |
+| 50 | The failure analysis starts at the PDR and is finished at the CDR | Course, from the Workbench | [SEG] p. 72: the functional failure analysis is complete at the PDR. P. 78: the failure analysis is complete at the CDR | Direct |
+| 51 | Failure analysis feeds support decisions | Course | [SEG] p. 189: it shapes the design for support and the support package | Direct |
+| 52 | The course has its own board, "Papers", before the reviews | Course | None | **Our choice** |
+| 53 | The five rules, and the ladder picture | Course | Rows 44 to 47, and row 8 for connections | **Our choice** of words |
+
+Two reasons are weaker than the rest. **TEMP:** its true clock is the program milestones, and the SFR is a stand-in. **SPS:** its draft is due at the CDR, before the software exists. The Workbench model already marks that date as unsure.
 
 ## Technology readiness
 

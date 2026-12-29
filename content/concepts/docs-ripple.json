@@ -1,0 +1,58 @@
+{
+  "kind": "concept",
+  "id": "docs-ripple",
+  "title": "One change moves many papers",
+  "summary": "A change in one document can reach every document written from it. Find them all before you approve it.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-srr",
+    "setr-sfr",
+    "setr-ssr",
+    "setr-pdr",
+    "setr-cdr",
+    "setr-trr",
+    "setr-svr",
+    "setr-prr",
+    "setr-pca"
+  ],
+  "pkm": [
+    {
+      "entity": "CDRLItem"
+    },
+    {
+      "entity": "Deliverable"
+    }
+  ],
+  "buildsOn": [
+    "docs-parents-first",
+    "change-control"
+  ],
+  "arena": {
+    "app": "se-workbench",
+    "route": "cdrlPath",
+    "starterPack": "fully-populated-example",
+    "instruction": "Open CDRL Path, then N² Diagrams, then CDRL to CDRL. Read across the SSS row. Each dot is a document to check."
+  },
+  "glossary": [
+    {
+      "term": "Ripple",
+      "plain": "A change that spreads to the documents down the line."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Engineering the Documentation course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.6, pages 116 to 118 (keeping a product and its documents matched)",
+        "quote": false
+      },
+      {
+        "citation": "SE Workbench CDRL model: links, timing and purposes. A first draft, not yet reviewed one by one",
+        "quote": false
+      }
+    ]
+  }
+}

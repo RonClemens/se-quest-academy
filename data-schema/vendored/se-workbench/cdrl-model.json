@@ -401,9 +401,9 @@
       "domains": [
         "SE"
       ],
-      "team_facing_note": "Reaching Final at SFR establishes the program's Functional Baseline. This is one of the most heavily-referenced documents in the whole program \u2014 changes here, via ECP, ripple into nearly every other discipline's work.",
+      "team_facing_note": "Approved to close SRR, then controlled as the program's Functional Baseline when SFR closes. This is one of the most heavily-referenced documents in the whole program \u2014 changes here, via ECP, ripple into nearly every other discipline's work.",
       "drafted_at": "SRR",
-      "baselined_at": "SFR (Functional Baseline)",
+      "baselined_at": "SRR (approved); SFR (Functional Baseline)",
       "influences": [
         "SSDD",
         "SRS",
@@ -433,8 +433,13 @@
         },
         {
           "state": "FINAL",
+          "at_event": "SRR",
+          "note": "Approved to close SRR. Per Ron 2026-12-28 (was SFR)."
+        },
+        {
+          "state": "UPDATE",
           "at_event": "SFR",
-          "note": "Establishes Functional Baseline"
+          "note": "Controlled as the Functional Baseline from the close of SFR."
         },
         {
           "state": "UPDATE",
@@ -3350,7 +3355,7 @@
       "SEMP(final)",
       "IMP_IMS(final)",
       "RMP(final)",
-      "SSS(draft)",
+      "SSS(draft, then final)",
       "IRS(draft)",
       "ICD(draft)",
       "RVTM[SYS](draft)",
@@ -3364,7 +3369,7 @@
       "CMP(final)"
     ],
     "SFR": [
-      "SSS(final)",
+      "SSS(update, Functional Baseline)",
       "IRS(final)",
       "ICD(draft)",
       "SSDD(draft)",

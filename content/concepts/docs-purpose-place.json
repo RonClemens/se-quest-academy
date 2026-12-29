@@ -1,0 +1,57 @@
+{
+  "kind": "concept",
+  "id": "docs-purpose-place",
+  "title": "A document's purpose sets its place",
+  "summary": "Ask what a document is for. The answer tells you which review needs it.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-srr",
+    "setr-sfr",
+    "setr-ssr",
+    "setr-pdr",
+    "setr-cdr",
+    "setr-trr",
+    "setr-svr",
+    "setr-prr",
+    "setr-pca"
+  ],
+  "pkm": [
+    {
+      "entity": "CDRLItem"
+    },
+    {
+      "entity": "Deliverable"
+    }
+  ],
+  "buildsOn": [
+    "docs-two-rails"
+  ],
+  "arena": {
+    "app": "se-workbench",
+    "route": "cdrlPath",
+    "starterPack": "fully-populated-example",
+    "instruction": "Open CDRL Path and pick any document. Cover the timing. Read what it is for, guess its review, then check."
+  },
+  "glossary": [
+    {
+      "term": "Purpose",
+      "plain": "The question a document answers."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Engineering the Documentation course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, sections 5.4 to 5.10, pages 62 to 87 (what each review needs)",
+        "quote": false
+      },
+      {
+        "citation": "SE Workbench CDRL model: links, timing and purposes. A first draft, not yet reviewed one by one",
+        "quote": false
+      }
+    ]
+  }
+}

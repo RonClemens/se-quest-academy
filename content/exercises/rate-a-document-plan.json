@@ -1,0 +1,128 @@
+{
+  "kind": "exercise",
+  "id": "rate-a-document-plan",
+  "title": "Is this paper in the right place?",
+  "mode": "rate-items",
+  "region": "documentation",
+  "scenario": "You run the paper plan for the Pump Test Stand. Judge each request. Think about what the paper is for, and what it is written from.",
+  "criteria": [
+    {
+      "id": "place",
+      "label": "Is it at the right review?",
+      "options": [
+        "Too early",
+        "Right",
+        "Too late"
+      ]
+    },
+    {
+      "id": "ready",
+      "label": "Is its parent far enough along?",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "sss",
+      "text": "Approve the system specification at the SRR. The capability need is signed.",
+      "expert": {
+        "place": "Right",
+        "ready": "Yes"
+      },
+      "rationale": "The SRR asks if these are the right requirements.",
+      "why": {
+        "place": "Most other papers wait for this one.",
+        "ready": "The need it comes from is settled."
+      }
+    },
+    {
+      "id": "std",
+      "text": "Approve the software test steps at the PDR. The software design is an outline.",
+      "expert": {
+        "place": "Too early",
+        "ready": "No"
+      },
+      "rationale": "The steps need a finished design. The TRR is the review that needs them.",
+      "why": {
+        "place": "The TRR asks if you are ready to test. The PDR does not.",
+        "ready": "An outline cannot tell you what to press or what to expect."
+      }
+    },
+    {
+      "id": "icd",
+      "text": "Approve the connection papers at the CDR. The interface requirements were approved at the SFR.",
+      "expert": {
+        "place": "Too late",
+        "ready": "Yes"
+      },
+      "rationale": "By the CDR, both teams have designed their own side.",
+      "why": {
+        "place": "Teams split up after the PDR, so they need the facts by then.",
+        "ready": "What must cross was settled at the SFR."
+      }
+    },
+    {
+      "id": "fmeca",
+      "text": "Bring a draft failure analysis to the PDR. The system design is in good draft.",
+      "expert": {
+        "place": "Right",
+        "ready": "Yes"
+      },
+      "rationale": "A draft now can still change the design. The final comes at the CDR.",
+      "why": {
+        "place": "Changes are cheap at the PDR.",
+        "ready": "There is a design to study."
+      }
+    },
+    {
+      "id": "rvtm",
+      "text": "Start the trace matrix at the TRR. The system specification was approved at the SRR.",
+      "expert": {
+        "place": "Too late",
+        "ready": "Yes"
+      },
+      "rationale": "It should start with the first requirements.",
+      "why": {
+        "place": "Every requirement needs an owner and a planned check long before testing.",
+        "ready": "The requirements have been there since the SRR."
+      }
+    },
+    {
+      "id": "sdd",
+      "text": "Bring a draft software design to the PDR. The software requirements are still blank.",
+      "expert": {
+        "place": "Right",
+        "ready": "No"
+      },
+      "rationale": "The place is right. But a design with no requirements is a guess.",
+      "why": {
+        "place": "A draft design belongs at the PDR, and the final at the CDR.",
+        "ready": "There is nothing to design to yet."
+      }
+    }
+  ],
+  "xp": 60,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional items",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, sections 5.4 to 5.10, pages 62 to 87 (what each review needs)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 113 (tracing requirements both ways)",
+        "quote": false
+      },
+      {
+        "citation": "SE Workbench CDRL model: links, timing and purposes. A first draft, not yet reviewed one by one",
+        "quote": false
+      }
+    ]
+  }
+}

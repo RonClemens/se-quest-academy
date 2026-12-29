@@ -13,17 +13,21 @@ function inOrder(concepts) {
 
 /** The board for how a team works, which belongs to no single review. */
 export const TEAM = { id: "program", abbr: "Team", name: "Working as one team" };
+/** The board for how the contract documents (CDRLs) grow up with the design. It runs across every review. */
+export const DOCS = { id: "documentation", abbr: "Papers", name: "Engineering the Documentation" };
+/** Boards that belong to no single review, in map order. They come before the reviews. */
+export const COURSES = [TEAM, DOCS];
 
-/** The map region a lesson, quest or exercise belongs to: its review, or the team board when it names none. */
-export const regionOf = (i, events) => i.setrEvent ?? (i.kind === "quest" ? i.region : i.kind === "exercise" || i.group === TEAM.abbr ? TEAM.id : events.find(e => e.abbr === i.group)?.id);
+/** The map region a lesson, quest or exercise belongs to: its review, or a course board. An exercise that names neither is on the team board. */
+export const regionOf = (i, events) => i.setrEvent ?? i.region ?? COURSES.find(c => c.abbr === i.group)?.id ?? (i.kind === "exercise" ? TEAM.id : events.find(e => e.abbr === i.group)?.id);
 
 /**
- * One board per region of the map, in map order: base camp, the team board, then every review in the usual order.
+ * One board per region of the map, in map order: base camp, the course boards, then every review in the usual order.
  * A review with no content yet has no stages. Returns [{ id, abbr, name, stages: [{ name, steps }], capstone }].
  */
 export function buildBoards(catalog, events) {
   const eventOf = i => regionOf(i, events);
-  const reviews = [TEAM, ...[...events].sort((a, b) => a.sequence - b.sequence)].map(ev => {
+  const reviews = [...COURSES, ...[...events].sort((a, b) => a.sequence - b.sequence)].map(ev => {
     const stages = [], tracks = [];
     for (const t of catalog.list.track) for (const tier of t.tiers) {
       const steps = tier.steps.filter(s => eventOf(catalog.get(s)) === ev.id);

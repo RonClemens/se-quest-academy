@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "docs-parents",
+  "title": "Every document has parents",
+  "group": "Papers",
+  "order": 3,
+  "minutes": 6,
+  "concepts": [
+    "docs-parents-first"
+  ],
+  "body": "No document starts from a blank page. Each one is written **from** something. We call that its parent.\n\n## A small family\n\n| Parent | Child |\n| Capability need (CDD) | System specification (SSS) |\n| System specification (SSS) | Software requirements (SRS) |\n| Software requirements (SRS) | Software design (SDD) |\n| Software design (SDD) | Test steps (STD) |\n\nRead down the list. A need turns into a test, one paper at a time.\n\n## When can the child start?\n\nAs soon as the parent has a good **draft**. You don't need to wait for the final.\n\n> good: The system specification is in draft. The interface team starts its own draft, and notes what might still move.\n\n> bad: The interface team waits for the final. Now both are late.\n\n> bad: The interface team starts with no parent at all. It guesses.\n\n## When can the child finish?\n\nAfter its parents. If the parent can still change, so can the child.\n\n> warn: Sometimes a parent is approved **later** than its child. That can be fine, but plan on updating the child.\n\n## Two kinds of link\n\n- **Written from:** the child cannot exist without the parent. It is a filled dot in the N² diagram.\n- **Informs:** good to know, but not the source. It is an open dot.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "docs-parents"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The parent document has a solid draft. Can the child start?",
+        "choices": [
+          "Yes, from the draft",
+          "No, wait for the final",
+          "Yes, but do not look at the parent"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Start from the draft, and note what may still move."
+      },
+      {
+        "id": "q2",
+        "prompt": "A child was approved before its parent. What should you plan for?",
+        "choices": [
+          "Nothing. It is approved",
+          "A new parent",
+          "An update to the child"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "When the parent settles, the child may need to follow."
+      },
+      {
+        "id": "q3",
+        "prompt": "What does \"written from\" mean?",
+        "choices": [
+          "The two have the same author",
+          "The child gets its content from the parent",
+          "The two are due at the same review"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Take away the parent and the child has no source."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Engineering the Documentation course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 113 (tracing requirements both ways)",
+        "quote": false
+      },
+      {
+        "citation": "SE Workbench CDRL model: links, timing and purposes. A first draft, not yet reviewed one by one",
+        "quote": false
+      }
+    ]
+  }
+}

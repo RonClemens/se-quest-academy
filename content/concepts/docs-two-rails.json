@@ -1,0 +1,59 @@
+{
+  "kind": "concept",
+  "id": "docs-two-rails",
+  "title": "The papers grow up with the design",
+  "summary": "Each design step answers a question. A document keeps the answer, so the next step can build on it.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-srr",
+    "setr-sfr",
+    "setr-ssr",
+    "setr-pdr",
+    "setr-cdr",
+    "setr-trr",
+    "setr-svr",
+    "setr-prr",
+    "setr-pca"
+  ],
+  "pkm": [
+    {
+      "entity": "CDRLItem"
+    },
+    {
+      "entity": "Deliverable"
+    }
+  ],
+  "buildsOn": [],
+  "arena": {
+    "app": "se-workbench",
+    "route": "cdrlPath",
+    "starterPack": "fully-populated-example",
+    "instruction": "Open CDRL Path and choose Matrix. Pick one review. Say what question it asks, then find the document that holds the answer."
+  },
+  "glossary": [
+    {
+      "term": "CDRL",
+      "plain": "A document the contract asks for."
+    },
+    {
+      "term": "Baseline",
+      "plain": "An agreed version that only changes through a formal process."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Engineering the Documentation course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.6, pages 116 to 118 (keeping a product and its documents matched)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, sections 5.4 to 5.10, pages 62 to 87 (what each review needs)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "kind": "concept",
+  "id": "docs-proof-chain",
+  "title": "The proof is a chain of papers",
+  "summary": "A requirement leads to a plan, then steps, then a result. The trace matrix ties them together.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-srr",
+    "setr-sfr",
+    "setr-ssr",
+    "setr-pdr",
+    "setr-cdr",
+    "setr-trr",
+    "setr-svr",
+    "setr-prr",
+    "setr-pca"
+  ],
+  "pkm": [
+    {
+      "entity": "CDRLItem"
+    },
+    {
+      "entity": "Deliverable"
+    }
+  ],
+  "buildsOn": [
+    "docs-parents-first"
+  ],
+  "arena": {
+    "app": "se-workbench",
+    "route": "cdrlPath",
+    "starterPack": "fully-populated-example",
+    "instruction": "Open CDRL Path, then N² Diagrams. At CDRL to CDRL, follow the row of dots from STP to STD to STR to RVTM."
+  },
+  "glossary": [
+    {
+      "term": "Trace matrix",
+      "plain": "A table that ties each requirement to its owner and its proof."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Engineering the Documentation course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, page 66 (a way to check every requirement)",
+        "quote": false
+      },
+      {
+        "citation": "SE Workbench CDRL model: links, timing and purposes. A first draft, not yet reviewed one by one",
+        "quote": false
+      }
+    ]
+  }
+}

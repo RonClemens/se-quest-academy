@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "docs-purpose",
+  "title": "What is it for?",
+  "group": "Papers",
+  "order": 2,
+  "minutes": 6,
+  "concepts": [
+    "docs-purpose-place"
+  ],
+  "body": "You don't need to memorize a list of due dates. Ask one question: **what is this document for?** The answer tells you where it belongs.\n\n## Follow the question\n\nEach review asks one big question. A document belongs where its answer is needed.\n\n| The review asks | So it needs |\n| Are these the right requirements? (SRR) | The system specification |\n| Is it ready to build? (CDR) | The drawings |\n| Are we ready to test? (TRR) | The test steps |\n| Does it match its papers? (PCA) | The final papers, and a real unit |\n\n## Too early, or too late\n\n> bad: Test steps approved at the PDR. The design is not finished, so half the steps will be wrong.\n\n> bad: Test steps approved after the test. Nobody can say what was really done.\n\n> good: Test steps drafted at the CDR and approved at the TRR, just before the test.\n\n## Draft, final, update\n\n- A **draft** goes to the review where people can still change the big choices.\n- The **final** goes to the review that depends on it.\n- **Updates** follow when the design changes.\n\n## Try it\n\nThe software version description lists exactly what is in one version of the software.\n\nWho needs that first? The testers do. So the draft comes at the TRR. Who needs it next? The shop does. So it is approved at the PRR.\n\n> note: Can't find a good reason for a date? Then question the date.",
+  "guidance": {
+    "topic": "Which documents you owe",
+    "options": [
+      {
+        "name": "Your contract's document list (CDRLs)",
+        "useWhen": "Always. It says which documents you owe, and when"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook",
+        "useWhen": "Defense work. Guidance on what each review should see"
+      },
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It says which reviews you hold"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "docs-purpose"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A document lists the exact steps of a test. Where should it be approved?",
+        "choices": [
+          "At the SRR, so it is out of the way",
+          "At the PCA, with the final papers",
+          "At the TRR, just before the test"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The TRR asks if the team is ready to test."
+      },
+      {
+        "id": "q2",
+        "prompt": "You do not know when a document is due. What do you ask first?",
+        "choices": [
+          "What is it for?",
+          "Who has free time?",
+          "How long is it?"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Its purpose tells you which review needs it."
+      },
+      {
+        "id": "q3",
+        "prompt": "A document has a due date, and nobody can say why. What do you do?",
+        "choices": [
+          "Keep it, because it is in the plan",
+          "Question the date",
+          "Drop the document"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The date may be wrong, or the reason may be missing. Your contract has the last word."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Engineering the Documentation course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, sections 5.4 to 5.10, pages 62 to 87 (what each review needs)",
+        "quote": false
+      },
+      {
+        "citation": "SE Workbench CDRL model: links, timing and purposes. A first draft, not yet reviewed one by one",
+        "quote": false
+      }
+    ]
+  }
+}

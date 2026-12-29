@@ -76,17 +76,7 @@
       "sources": [
         "assist"
       ],
-      "note": "A course decision: approved by the end of the SRR. It goes under formal control at the end of the SFR, as the functional baseline. The source model has it final at the SFR.",
-      "decided": [
-        {
-          "event": "SRR",
-          "state": "FINAL"
-        },
-        {
-          "event": "SFR",
-          "state": "UPDATE"
-        }
-      ]
+      "note": "Approved by the end of the SRR. It goes under formal control at the end of the SFR, as the functional baseline."
     },
     {
       "id": "IRS",

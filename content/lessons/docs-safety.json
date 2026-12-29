@@ -1,0 +1,101 @@
+{
+  "kind": "lesson",
+  "id": "docs-safety",
+  "title": "Papers that ask what if",
+  "group": "Papers",
+  "order": 10,
+  "minutes": 6,
+  "concepts": [
+    "docs-parents-first",
+    "failure-analysis"
+  ],
+  "body": "Some papers don't describe the design. They **push back** on it. They ask how it could fail, and who could get hurt.\n\n## Two questions\n\n| Question | It starts with | It ends with |\n| Who could get hurt? | The safety plan | The hazard analysis, then the safety assessment |\n| What could break? | The reliability plan | The predictions, then the failure analysis |\n\nThe failure analysis feeds the safety assessment, so the two meet at the CDR.\n\n## Why draft them so early?\n\nA study is only useful while the design can still change.\n\n> bad: The failure analysis is done after the drawings. It finds a weak seal. The seal is already ordered.\n\n> good: A first version at the PDR finds the weak seal. The team moves it, on paper, in one afternoon.\n\n> note: These papers feed **back**. A hazard found at the CDR may add a line to the system specification, which was approved at the SRR. That goes through the change process.\n\n## Seven papers that push back\n\n| Document | What it is for | Why here |\n| **Hazard analysis** (SSHAR) | Lists what could hurt someone, and what stops it. | The first list helps write safe requirements at the SRR. The full one needs the finished design, at the CDR. |\n| **Failure analysis** (FMECA) | Asks how each part could fail, and how bad that would be. | It starts with the PDR design, while changes are cheap. It is finished on the detailed design at the CDR. |\n| **Safety assessment** (SAR) | Sums up the risk that is left, for the person who must accept it. | It pulls together the hazard and failure studies, so it is approved with them at the CDR, before testing. |\n| **Critical items list** (Critical items) | Names the parts whose failure matters most. | It comes out of the failure study. The CDR needs it, so those parts get extra care in the drawings. |\n| **Reliability targets** (R&M allocation) | Gives each item its share of the reliability and repair-time targets. | A target is a requirement. It is approved at the PDR, with the item's other requirements. |\n| **Reliability models** (R&M diagrams) | Shows how the reliability of the parts adds up to the whole. | The predictions are worked out from these models, so the two move together. |\n| **Reliability predictions** (R&M predictions) | Estimates how often things will fail, and how long repairs will take. | It needs a design to study. By the CDR it shows if the design should meet its targets. |",
+  "guidance": {
+    "topic": "How to study hazards and failures",
+    "options": [
+      {
+        "name": "MIL-STD-882E, System Safety",
+        "useWhen": "Defense work, when the contract names it"
+      },
+      {
+        "name": "Your system safety program plan",
+        "useWhen": "Always. It says how your team does it"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "docs-safety"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Why does the failure analysis start at the PDR?",
+        "choices": [
+          "Changes are still cheap",
+          "The parts have already failed",
+          "The shop asks for it"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It is finished at the CDR, on the detailed design."
+      },
+      {
+        "id": "q2",
+        "prompt": "The hazard analysis finds a new danger. The system specification is already approved. What now?",
+        "choices": [
+          "Ignore it",
+          "Fix it through the change process",
+          "Start the specification again"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Approved papers can change. They just need the formal path."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which paper sums up the risk that is left?",
+        "choices": [
+          "The risk plan",
+          "The parts list",
+          "The safety assessment"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "A person with the authority must accept that risk."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Engineering the Documentation course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, pages 72 and 78 (failure analysis at the Preliminary and Critical Design Reviews)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-STD-882E, Change 1, System Safety, section 4.3 (the safety steps)",
+        "quote": false
+      },
+      {
+        "citation": "SE Workbench CDRL model: links, timing and purposes. A first draft, not yet reviewed one by one",
+        "quote": false
+      }
+    ]
+  }
+}

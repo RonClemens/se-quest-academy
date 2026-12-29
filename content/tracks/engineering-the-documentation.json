@@ -1,0 +1,94 @@
+{
+  "kind": "track",
+  "id": "engineering-the-documentation",
+  "title": "Engineering the Documentation",
+  "audience": "Anyone who writes, reviews or waits for a contract document. It shows how the papers grow up with the design.",
+  "role": "role-lse",
+  "tiers": [
+    {
+      "name": "Module 1: why we write",
+      "steps": [
+        "docs-intro",
+        "docs-purpose",
+        "docs-parents",
+        "docs-order"
+      ]
+    },
+    {
+      "name": "Module 2: say what you want",
+      "steps": [
+        "docs-plans",
+        "docs-top",
+        "docs-connections",
+        "trace-the-family"
+      ]
+    },
+    {
+      "name": "Module 3: build it and prove it",
+      "steps": [
+        "docs-build",
+        "docs-proof",
+        "rate-a-document-plan"
+      ]
+    },
+    {
+      "name": "Module 4: keep it safe and running",
+      "steps": [
+        "docs-safety",
+        "docs-support"
+      ]
+    },
+    {
+      "name": "Module 5: when things change",
+      "steps": [
+        "docs-change",
+        "chase-the-ripple"
+      ]
+    },
+    {
+      "name": "Module 6: face the bosses",
+      "steps": [
+        "ko-docs-write-later",
+        "ko-docs-guessing-child",
+        "ko-docs-too-early",
+        "ko-docs-lonely-change",
+        "ko-docs-missing-proof",
+        "docs-summary"
+      ]
+    }
+  ],
+  "capstone": {
+    "title": "Tell the story of one requirement",
+    "brief": "Use the demo data in the Workbench, or a project you know.\n\n1. Pick one requirement from the system specification.\n2. Find the need it came from.\n3. In CDRL Path, open the N² Diagrams. List every paper written from the system specification that would mention your requirement.\n4. Put them in order, review by review. For each one, say what it is for and why it belongs there.\n5. Now change the number in your requirement. Mark each paper that must change.\n6. Find one paper whose place you would question. Say why.\n7. Tell the story to a teammate in two minutes.",
+    "arena": {
+      "app": "se-workbench",
+      "route": "cdrlPath",
+      "starterPack": "fully-populated-example",
+      "instruction": "Open CDRL Path, then choose N² Diagrams and CDRL to CDRL."
+    }
+  },
+  "report": {
+    "codeEnabled": true,
+    "passMark": 0.8
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.6, pages 116 to 118 (keeping a product and its documents matched)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, sections 5.4 to 5.10, pages 62 to 87 (what each review needs)",
+        "quote": false
+      },
+      {
+        "citation": "SE Workbench CDRL model: links, timing and purposes. A first draft, not yet reviewed one by one",
+        "quote": false
+      }
+    ]
+  }
+}

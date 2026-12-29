@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-docs-guessing-child",
+  "title": "Boss: The guessing game",
+  "mode": "knockout",
+  "region": "documentation",
+  "scenario": "The software design is neat and nearly complete. Someone asks which requirements it was written from. The team says the requirements are late, so it used its best ideas.",
+  "failureMode": {
+    "name": "A child with no parent",
+    "whyItFails": "The design answers a question nobody has asked yet. When the requirements arrive, the two will not match.",
+    "fix": "Get a solid draft of the requirements first. Then check each piece of the design against it."
+  },
+  "decoys": [
+    "ko-docs-write-later",
+    "ko-docs-missing-proof"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 113 (tracing requirements both ways)",
+        "quote": false
+      }
+    ]
+  }
+}

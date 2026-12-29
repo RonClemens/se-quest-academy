@@ -1,0 +1,89 @@
+{
+  "kind": "lesson",
+  "id": "docs-summary",
+  "title": "The five rules",
+  "group": "Papers",
+  "order": 13,
+  "minutes": 5,
+  "concepts": [
+    "docs-two-rails",
+    "docs-purpose-place",
+    "docs-ripple"
+  ],
+  "body": "You have climbed the whole ladder. Here are the five rules to take with you.\n\n## Five rules to keep\n\n1. **Purpose sets the place.** A document is due when a review needs its answer.\n2. **Start from the parent's draft.** Don't wait for the final. Don't start from nothing.\n3. **Approve parents first.** If you can't, plan for an update.\n4. **Agree on connections before you split up.**\n5. **Change the design and its papers together.**\n\n## One story, start to finish\n\n- A need becomes a **requirement**.\n- A requirement becomes a **design**.\n- A design becomes a **drawing**.\n- A drawing becomes a **unit**.\n- A test shows the unit meets the **requirement**.\n\nEach arrow is a document. The last one takes you back to the first.\n\n## Say it in one line\n\n> good: \"We don't write it up. We build on it.\"\n\n## Take it to work\n\nThe SE Workbench can print a brochure of this story. Open CDRL Path and press **Export Brochure**. It lists what each document is for, and why it belongs at its review.\n\n> note: The rules are our advice, built from public guidebooks. Your contract decides what you owe.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "docs-summary"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which rule helps you find a document's review?",
+        "choices": [
+          "Approve parents first",
+          "Purpose sets the place",
+          "Change them together"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Ask what it is for. Then ask which review needs that."
+      },
+      {
+        "id": "q2",
+        "prompt": "What closes the loop at the end?",
+        "choices": [
+          "The last meeting",
+          "A new drawing",
+          "A test that ties back to the requirement"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The story ends where it began."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which sentence fits this course?",
+        "choices": [
+          "We build on our papers",
+          "We write it up at the end",
+          "Papers are for the customer"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Each paper gives the next step its start."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Engineering the Documentation course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.6, pages 116 to 118 (keeping a product and its documents matched)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, sections 5.4 to 5.10, pages 62 to 87 (what each review needs)",
+        "quote": false
+      },
+      {
+        "citation": "SE Workbench CDRL model: links, timing and purposes. A first draft, not yet reviewed one by one",
+        "quote": false
+      }
+    ]
+  }
+}

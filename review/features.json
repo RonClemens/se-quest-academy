@@ -4,9 +4,9 @@
     {"id": "open", "do": "Open Today from the menu.", "see": "Your turn, three daily challenges, your track and the starter quests.", "at": "#nav a[href='#/today']"},
     {"id": "challenge", "do": "Open one of the three challenges.", "see": "That lesson, boss or concept opens at the top of the page.", "at": "#view .card:nth-of-type(2) li a", "then": "item", "done": {"click": "#view .card:nth-of-type(2) li a"}},
     {"id": "streak", "do": "Go back to Today and find your streak.", "see": "Days in a row, and your best run.", "at": "#view .card:nth-of-type(2) p.muted"}]},
- {"id": "quests", "title": "World map", "what": "The whole course as a map. Every stop on the road is a review with its own game board.", "open": "#/quests", "on": "quests", "shot": [],
+ {"id": "quests", "title": "World map", "what": "The whole course as a map. Most stops on the road are reviews. Two are not: Team, and Papers. Each has its own game board.", "open": "#/quests", "on": "quests", "shot": [],
   "steps": [
-    {"id": "map", "do": "Open Map from the menu.", "see": "A road with a stop for each review. Stops in the clouds are coming later.", "at": "#nav a[href='#/quests']"},
+    {"id": "map", "do": "Open Map from the menu.", "see": "A road with a stop for Team, one for Papers, and one for each review. Stops in the clouds are coming later.", "at": "#nav a[href='#/quests']"},
     {"id": "piece", "do": "Pick a playing piece.", "see": "Your piece changes on the map.", "at": ".pieces", "done": {"click": ".pieces button"}},
     {"id": "enter", "do": "Tap the PDR.", "see": "The PDR board opens.", "at": ".region[href='#/board/setr-pdr']", "then": "board", "done": {"click": ".region[href='#/board/setr-pdr']"}},
     {"id": "list", "do": "Go back to the map and open Everything as a list.", "see": "Every lesson, quest and boss as plain links.", "at": "details.all summary", "done": {"click": "details.all summary"}}]},
@@ -62,10 +62,11 @@
   "steps": [
     {"id": "order", "do": "Open Reference and scroll through.", "see": "All twelve reviews in order. Seven say Not written yet.", "at": "#nav a[href='#/reference']"},
     {"id": "pdr", "do": "Find the PDR.", "see": "Key questions, Ready to start when, Done when, and Documents.", "at": "#setr-pdr"}]},
- {"id": "documents", "title": "Documents and DIDs", "what": "Which contract documents each review needs, how finished each one must be, and the DID for each.", "open": "#/documents/PDR", "on": "documents", "shot": [["click", "#view a.btn[href='#/documents/report']"]],
+ {"id": "documents", "title": "Documents and DIDs", "what": "Which contract documents each review needs, what each one is for, how finished it must be, and its DID.", "open": "#/documents/PDR", "on": "documents", "shot": [["click", "#view a.btn[href='#/documents/report']"]],
   "steps": [
     {"id": "pick", "do": "Open Reference, press Documents for each review, then pick a review.", "see": "Design input and design output come first. Each document shows what you need to start and to finish.", "at": ".picks", "open": "#/documents/SRR", "done": {"click": ".picks a"}},
     {"id": "right", "do": "Read the documents for a review you know well.", "see": "The right documents, at the right stage. If one is wrong, press Problem and say which.", "at": "#view .doc"},
+    {"id": "why", "do": "Press Why here? What is it tied to? under a document you know well.", "see": "What it is for, why it belongs at its review, what it is written from and what it is used to write. If a reason is weak or wrong, press Problem and say why.", "at": "#view .whyhere summary", "done": {"click": "#view .whyhere summary"}},
     {"id": "did", "do": "Press a DID number.", "see": "Its official page opens in a new tab. The PDF is at the bottom of that page. DID numbers in lessons and in Where this comes from work the same way.", "at": "#view a.did-open", "open": "#/documents/PDR", "done": {"click": "#view a.did-open"}},
     {"id": "report", "do": "Press Open the full report.", "see": "One table with every review, a start and finish list for each, and every DID with its title.", "at": "#view a.btn[href='#/documents/report']", "done": {"at": "#view .report"}},
     {"id": "copy", "do": "Press Copy for a spreadsheet, then paste it into a blank sheet.", "see": "A row for each document, with an entry and an exit column for each review.", "at": "#view .report button", "open": "#/documents/report", "needs": ["report"], "done": {"click": "#view .report button"}}]},

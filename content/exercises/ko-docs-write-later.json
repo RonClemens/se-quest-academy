@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-docs-write-later",
+  "title": "Boss: We'll write it up later",
+  "mode": "knockout",
+  "region": "documentation",
+  "scenario": "The stand is built and running. Now the team starts on its design papers. Three choices have no reason behind them. The two people who made them have left.",
+  "failureMode": {
+    "name": "The papers came after the design",
+    "whyItFails": "The papers cannot guide choices that were already made. The reasons are gone, and the next team has to guess.",
+    "fix": "Write each paper while its choice is being made, and use it for the next step."
+  },
+  "decoys": [
+    "ko-docs-lonely-change",
+    "ko-docs-too-early"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.6, pages 116 to 118 (keeping a product and its documents matched)",
+        "quote": false
+      }
+    ]
+  }
+}

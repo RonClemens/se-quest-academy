@@ -1,0 +1,105 @@
+{
+  "kind": "lesson",
+  "id": "docs-order",
+  "title": "The whole story in order",
+  "group": "Papers",
+  "order": 4,
+  "minutes": 7,
+  "concepts": [
+    "docs-purpose-place",
+    "review-document-set"
+  ],
+  "body": "Here is the whole climb. At each rung, the design answers a question and the papers keep the answer. Turn over each card.\n\n| Review | The design asks | The main papers |\n| Before the reviews | What does the user need? | The capability need (CDD) and the engineering plan (SEP) |\n| SRR | What must the system do? | The system specification (SSS) and the plans |\n| SFR | Which part does each job? | Interface requirements (IRS) and the trace matrix (RVTM). **Functional baseline** |\n| SSR | What must the software do? | A draft of the software requirements (SRS) |\n| PDR | Can this design work? | Item requirements, the design (SSDD) and the connections (ICD, IDD). **Allocated baseline** |\n| CDR | Is it ready to build? | Drawings, software design (SDD) and the failure analysis (FMECA). **First product baseline** |\n| TRR | Are we ready to test? | The test steps (STD) |\n| SVR/FCA | Does it do what we promised? | The test reports (STR) and the filled-in trace matrix |\n| PRR | Can we build it again? | The product specification and the software version description (SVD) |\n| PCA | Does it match its papers? | The corrected papers, manuals and spares data. **Final product baseline** |\n\n## Three locks along the way\n\nA **baseline** locks a set of papers, so the next step stands on firm ground.\n\n1. The **functional** baseline locks what the system must do.\n2. The **allocated** baseline locks what each part must do.\n3. The **product** baseline locks how to build it.\n\n> note: The order follows events, not calendar dates. If a review moves, its papers move with it.\n\n## Two quiet reviews\n\nMost CDRLs have nothing due at the ASR or the ISR. At the ASR, the system is still an idea. At the ISR, the papers already exist, and the team keeps them right.",
+  "guidance": {
+    "topic": "Which documents you owe",
+    "options": [
+      {
+        "name": "Your contract's document list (CDRLs)",
+        "useWhen": "Always. It says which documents you owe, and when"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook",
+        "useWhen": "Defense work. Guidance on what each review should see"
+      },
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It says which reviews you hold"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "docs-order"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which lock comes first?",
+        "choices": [
+          "The product baseline",
+          "The functional baseline",
+          "The allocated baseline"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "First agree on what the system must do."
+      },
+      {
+        "id": "q2",
+        "prompt": "At which review do the drawings get approved?",
+        "choices": [
+          "CDR",
+          "SRR",
+          "TRR"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The CDR asks if it is ready to build."
+      },
+      {
+        "id": "q3",
+        "prompt": "A review moves to a later month. What happens to its papers?",
+        "choices": [
+          "They keep their old dates",
+          "They are no longer needed",
+          "They move with the review"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The order follows events, not the calendar."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Engineering the Documentation course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, sections 5.4 to 5.10, pages 62 to 87 (what each review needs)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, sections 5.5 to 5.7, pages 65 to 76 (when each baseline is set)",
+        "quote": false
+      },
+      {
+        "citation": "SE Workbench CDRL model: links, timing and purposes. A first draft, not yet reviewed one by one",
+        "quote": false
+      }
+    ]
+  }
+}

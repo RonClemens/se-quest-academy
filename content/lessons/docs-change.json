@@ -1,0 +1,101 @@
+{
+  "kind": "lesson",
+  "id": "docs-change",
+  "title": "One change, many papers",
+  "group": "Papers",
+  "order": 12,
+  "minutes": 7,
+  "concepts": [
+    "docs-ripple",
+    "change-control"
+  ],
+  "body": "The customer asks for a faster stop: 0.3 seconds, not 0.5. It is one number in one line. How many papers change?\n\n## Follow the ripple\n\n| Paper | What to check |\n| System specification | The number itself |\n| Software requirements | How fast the stop command is sent |\n| Software design | The loop that watches for the command |\n| Drawings | A faster valve, with new bolts |\n| Test steps | The new limit, and faster gear |\n| Failure analysis | A harder stop can crack the coupling |\n| Spare parts and manuals | The new valve |\n\nSeven kinds of paper, for one number.\n\n## How far can it go?\n\nThis is how many of the 53 documents come from each one:\n\n| Change this | Papers to check |\n| System specification | 42 |\n| Interface requirements | 31 |\n| System design description | 27 |\n| Software requirements | 12 |\n| Software design | 10 |\n\nYou don't rewrite them all. You **check** them all. Most will need no change.\n\n## Three steps, every time\n\n1. **Find** every document written from the one that changes.\n2. **Ask** each owner: does yours change too?\n3. **Change them together**, or write down why not.\n\n> bad: \"We updated the spec. The others will catch up.\"\n\n> good: \"Change 9 has five papers in it. All five are approved on the same day.\"\n\n> warn: The later you change, the more papers exist. That is why late changes cost so much.",
+  "guidance": {
+    "topic": "How to control changes",
+    "options": [
+      {
+        "name": "Your configuration management plan",
+        "useWhen": "Always. It says who approves a change"
+      },
+      {
+        "name": "MIL-HDBK-61B, Configuration Management Guidance",
+        "useWhen": "Defense work. Guidance only"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "docs-change"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A number in the system specification changes. What do you do first?",
+        "choices": [
+          "Find every document written from it",
+          "Tell the shop to start",
+          "Change only that line"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "You can't judge the cost until you know what it touches."
+      },
+      {
+        "id": "q2",
+        "prompt": "42 documents come from the system specification. Must you rewrite all 42?",
+        "choices": [
+          "Yes, every time",
+          "No, check them all and change what needs it",
+          "No, pick the shortest"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Many will need no change. But someone has to look."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why do late changes cost more?",
+        "choices": [
+          "People are tired",
+          "The reviews are longer",
+          "More papers exist, and they all need checking"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Parts may be bought and tests may be run, too."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Engineering the Documentation course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.6, pages 116 to 118 (keeping a product and its documents matched)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 6 (controlling changes)",
+        "quote": false
+      },
+      {
+        "citation": "SE Workbench CDRL model: links, timing and purposes. A first draft, not yet reviewed one by one",
+        "quote": false
+      }
+    ]
+  }
+}

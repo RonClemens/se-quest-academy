@@ -1,0 +1,87 @@
+{
+  "kind": "lesson",
+  "id": "docs-build",
+  "title": "From words to a real thing",
+  "group": "Papers",
+  "order": 8,
+  "minutes": 6,
+  "concepts": [
+    "docs-parents-first"
+  ],
+  "body": "Now the design turns into something you can hold. Hardware and software take two paths, but the papers work the same way.\n\n## Two paths, side by side\n\n| Step | Hardware | Software |\n| What it must do | Item requirements (SHRS) | Software requirements (SRS) |\n| How it is made | Drawings | Software design (SDD) |\n| What a good one is | Product specification | Software product specification (SPS) |\n\nRequirements come first, then the design, then the finished item.\n\n## Papers for the builder\n\nThe person in the shop was not in your meetings. They have only the drawing.\n\n> bad: A drawing with \"see Sam\" next to the bolt size.\n\n> good: A drawing with the bolt, the torque and the check.\n\n## Eight papers that make it real\n\n| Document | What it is for | Why here |\n| **Software design** (SDD) | Shows how the software is built inside. | The CDR asks if it is ready to code. The design is approved there. |\n| **Database design** (DBDD) | Shows how the stored data is laid out. | It is part of the software design, so it moves with it: draft at the PDR, approved at the CDR. |\n| **Drawings and parts lists** (Drawings) | Shows exactly how to make and put together each part. | The CDR asks if the shop can build from the papers. The drawings are that answer. |\n| **Product specification** (Product spec) | Says what each finished unit must be like to be accepted. | The PRR asks if we can build it again. The shop needs this to know when a unit is good. |\n| **Software version description** (SVD) | Says exactly what is in this version of the software. | Testers must know which version they tested, so the draft comes at the TRR. The build version is approved at the PRR. |\n| **Software product specification** (SPS) | Holds the finished software, and how to build it again. | The draft lays out what will be handed over. It is approved at the PCA, when the real software is checked against it. |\n| **Software installation plan** (SIP) | Says how the software gets put in at each site. | It is drafted with the design. It must be settled before the software leaves the lab. |\n| **Software transition plan** (STrP) | Says what the support team needs to take over the software. | The new team needs time to get people and tools, so it is settled before the hand-over. |\n\n## Why wait until the PCA?\n\nThe last check puts a real unit next to its papers. If they differ, one of them is wrong. Only then are the software and support papers locked.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "docs-build"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What are the drawings to hardware, in the software path?",
+        "choices": [
+          "The test report",
+          "The software design",
+          "The risk plan"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Both say how the thing is made."
+      },
+      {
+        "id": "q2",
+        "prompt": "The shop calls to ask which bolt to use. What went wrong?",
+        "choices": [
+          "The drawing did not hold the answer",
+          "The shop did not guess",
+          "The bolt was ordered too soon"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The builder has only the papers."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why is the software product specification approved at the PCA?",
+        "choices": [
+          "It is written there from start to finish",
+          "It is needed to write the requirements",
+          "The real software is checked against it there"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The draft shows the plan. The real thing proves it."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Engineering the Documentation course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, sections 5.4 to 5.10, pages 62 to 87 (what each review needs)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.10, pages 86 to 87 (the real unit against its documents)",
+        "quote": false
+      },
+      {
+        "citation": "SE Workbench CDRL model: links, timing and purposes. A first draft, not yet reviewed one by one",
+        "quote": false
+      }
+    ]
+  }
+}

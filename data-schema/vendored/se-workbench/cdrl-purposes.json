@@ -1,0 +1,270 @@
+{
+  "note": "What each CDRL is for, and why that puts it at its review. First draft, in our own words, not yet checked one by one. why_here explains the standard timing in cdrl-did-data-model.json: change the two together.",
+  "cdrls": {
+    "SEP": {
+      "name": "Systems engineering plan",
+      "purpose": "Says how the customer wants the engineering run.",
+      "why_here": "It comes before the reviews, because the contractor's own plan must follow it."
+    },
+    "SEMP": {
+      "name": "Engineering management plan",
+      "purpose": "Says how the team will run the engineering work.",
+      "why_here": "The team follows it from the first day, so it is approved at the first review and kept current."
+    },
+    "IMP_IMS": {
+      "name": "Master plan and schedule",
+      "purpose": "Lists the big steps in order, and what finishes each one.",
+      "why_here": "Nobody can say what is late without it. It is approved first, then updated at every review."
+    },
+    "RMP": {
+      "name": "Risk plan",
+      "purpose": "Says how the team will find, rank and handle risks.",
+      "why_here": "Risks are cheapest to fix early, so the rules must be ready at the first review."
+    },
+    "CDD": {
+      "name": "Capability need",
+      "purpose": "Says what the user needs, and why.",
+      "why_here": "It comes first of all. Every requirement must trace back to a need."
+    },
+    "SSS": {
+      "name": "System specification",
+      "purpose": "Says what the whole system must do, in words you can check.",
+      "why_here": "The SRR asks if these are the right requirements. It is approved there, so the SFR can share them out."
+    },
+    "IRS": {
+      "name": "Interface requirements",
+      "purpose": "Says what must pass across each connection.",
+      "why_here": "Connections show up when jobs are shared out. That happens at the SFR, so it is approved there."
+    },
+    "ICD": {
+      "name": "Interface control document",
+      "purpose": "Records the exact facts both sides of a connection agree to.",
+      "why_here": "Outside connections are known first, so they are drafted at the SRR. All are approved at the PDR, before teams design apart."
+    },
+    "SRS": {
+      "name": "Software requirements",
+      "purpose": "Says what the software must do.",
+      "why_here": "The SSR checks the draft. It is approved at the PDR, along with the rest of the item requirements."
+    },
+    "SSDD": {
+      "name": "System design description",
+      "purpose": "Shows the chosen design: the parts, and the job each one does.",
+      "why_here": "The PDR asks if this design can work. It is approved there, before the detailed design starts."
+    },
+    "IDD": {
+      "name": "Interface design description",
+      "purpose": "Shows how each connection is built, such as the message layout.",
+      "why_here": "It answers the interface requirements. Both sides need it settled at the PDR to design their own part."
+    },
+    "SDD": {
+      "name": "Software design",
+      "purpose": "Shows how the software is built inside.",
+      "why_here": "The CDR asks if it is ready to code. The design is approved there."
+    },
+    "DBDD": {
+      "name": "Database design",
+      "purpose": "Shows how the stored data is laid out.",
+      "why_here": "It is part of the software design, so it moves with it: draft at the PDR, approved at the CDR."
+    },
+    "ENG_DRAWINGS": {
+      "name": "Drawings and parts lists",
+      "purpose": "Shows exactly how to make and put together each part.",
+      "why_here": "The CDR asks if the shop can build from the papers. The drawings are that answer."
+    },
+    "SVD": {
+      "name": "Software version description",
+      "purpose": "Says exactly what is in this version of the software.",
+      "why_here": "Testers must know which version they tested, so the draft comes at the TRR. The build version is approved at the PRR."
+    },
+    "SPS": {
+      "name": "Software product specification",
+      "purpose": "Holds the finished software, and how to build it again.",
+      "why_here": "The draft lays out what will be handed over. It is approved at the PCA, when the real software is checked against it."
+    },
+    "STP": {
+      "name": "Software test plan",
+      "purpose": "Says which software tests will run, where, and with what gear.",
+      "why_here": "Test gear takes time to get. Approving the plan at the CDR leaves time before testing."
+    },
+    "STD": {
+      "name": "Software test steps",
+      "purpose": "Gives the exact steps of each test, and what result to expect.",
+      "why_here": "The TRR asks if the team is ready to test. No approved steps means not ready."
+    },
+    "STR": {
+      "name": "Software test report",
+      "purpose": "Says what the software tests found.",
+      "why_here": "It can only be written after the tests. The SVR needs it as proof."
+    },
+    "RVTM": {
+      "name": "Requirements trace matrix",
+      "purpose": "Ties each requirement to its parent, its owner and its proof.",
+      "why_here": "It starts with the first requirements. The system rows are approved once each one has an owner, at the SFR."
+    },
+    "TEMP": {
+      "name": "Test master plan",
+      "purpose": "Says what must be proven, and which big tests will prove it.",
+      "why_here": "You can plan the proof once you know the jobs. Its true clock is the program milestones; the SFR is the closest review."
+    },
+    "SSPP": {
+      "name": "System safety plan",
+      "purpose": "Says how the team will find hazards and make them safe.",
+      "why_here": "Safety work starts before the design does. The plan has to be there first."
+    },
+    "SAR": {
+      "name": "Safety assessment",
+      "purpose": "Sums up the risk that is left, for the person who must accept it.",
+      "why_here": "It pulls together the hazard and failure studies, so it is approved with them at the CDR, before testing."
+    },
+    "SSHAR": {
+      "name": "Hazard analysis",
+      "purpose": "Lists what could hurt someone, and what stops it.",
+      "why_here": "The first list helps write safe requirements at the SRR. The full one needs the finished design, at the CDR."
+    },
+    "RPP": {
+      "name": "Reliability and maintenance plan",
+      "purpose": "Says how the team will make the system last, and make it easy to fix.",
+      "why_here": "It sets up all the later reliability work, so it is approved at the first review."
+    },
+    "FMECA": {
+      "name": "Failure analysis",
+      "purpose": "Asks how each part could fail, and how bad that would be.",
+      "why_here": "It starts with the PDR design, while changes are cheap. It is finished on the detailed design at the CDR."
+    },
+    "RM_PREDICTIONS": {
+      "name": "Reliability predictions",
+      "purpose": "Estimates how often things will fail, and how long repairs will take.",
+      "why_here": "It needs a design to study. By the CDR it shows if the design should meet its targets."
+    },
+    "FAILURE_SUMMARY_REPORT": {
+      "name": "Failure summary",
+      "purpose": "Sums up the real failures, their causes and the fixes.",
+      "why_here": "It starts when testing starts. The SVR needs to see that the causes were fixed."
+    },
+    "LCSP": {
+      "name": "Sustainment plan",
+      "purpose": "Says how the system will be kept working for its whole life.",
+      "why_here": "Support needs shape the design, so it starts at the SRR. It is approved at the PDR, while the design can still change."
+    },
+    "PROVISIONING": {
+      "name": "Spare parts data",
+      "purpose": "Lists the spare parts to buy, and how many.",
+      "why_here": "It needs the final drawings and the failure study. It is approved when the audit shows the parts lists are right."
+    },
+    "CMP": {
+      "name": "Configuration management plan",
+      "purpose": "Says who may change an approved document, and how.",
+      "why_here": "It is approved going into the first review, because the first approved documents need change rules."
+    },
+    "FCA_PCA_evidence": {
+      "name": "Audit record",
+      "purpose": "Shows what the auditors checked, and what they found.",
+      "why_here": "There are two audits. The FCA asks if it works as required. The PCA asks if the real one matches its papers."
+    },
+    "HW_DEV_SPEC": {
+      "name": "Item requirements",
+      "purpose": "Says what one item must do, before anyone designs it.",
+      "why_here": "Items get their jobs at the SFR, so the draft is due there. Approval at the PDR lets each team start its detailed design."
+    },
+    "HW_PROD_SPEC": {
+      "name": "Product specification",
+      "purpose": "Says what each finished unit must be like to be accepted.",
+      "why_here": "The PRR asks if we can build it again. The shop needs this to know when a unit is good."
+    },
+    "LORA": {
+      "name": "Repair level analysis",
+      "purpose": "Decides where each part gets fixed, or if it is thrown away.",
+      "why_here": "It uses the failure study and the design. Spares and tools depend on it, so it is approved at the CDR."
+    },
+    "CMRS": {
+      "name": "Calibration needs",
+      "purpose": "Lists what must be measured, and how exactly, to keep the system right.",
+      "why_here": "You learn what to measure from the design. The gear must then be bought, so it is approved at the CDR."
+    },
+    "RM_ALLOCATION": {
+      "name": "Reliability targets",
+      "purpose": "Gives each item its share of the reliability and repair-time targets.",
+      "why_here": "A target is a requirement. It is approved at the PDR, with the item's other requirements."
+    },
+    "RM_DIAGRAMS": {
+      "name": "Reliability models",
+      "purpose": "Shows how the reliability of the parts adds up to the whole.",
+      "why_here": "The predictions are worked out from these models, so the two move together."
+    },
+    "CRITICAL_ITEMS": {
+      "name": "Critical items list",
+      "purpose": "Names the parts whose failure matters most.",
+      "why_here": "It comes out of the failure study. The CDR needs it, so those parts get extra care in the drawings."
+    },
+    "RM_TEST_PLAN": {
+      "name": "Reliability test plan",
+      "purpose": "Says how the team will prove the reliability and repair targets.",
+      "why_here": "The steps are written from this plan, so it is approved one review before them."
+    },
+    "R_TEST_PROC": {
+      "name": "Reliability test steps",
+      "purpose": "Gives the steps for the reliability test.",
+      "why_here": "It must be approved before that test starts, and the TRR is the last check."
+    },
+    "R_TEST_REPORT": {
+      "name": "Reliability test report",
+      "purpose": "Shows if the system lasted as long as it must.",
+      "why_here": "It comes after the test, and it is proof for the SVR."
+    },
+    "M_DEMO_PROC": {
+      "name": "Repair demo steps",
+      "purpose": "Gives the steps to show that faults can be found and fixed in time.",
+      "why_here": "It must be approved before the demo starts, and the TRR is the last check."
+    },
+    "M_DEMO_REPORT": {
+      "name": "Repair demo report",
+      "purpose": "Shows if real people fixed it in the time allowed.",
+      "why_here": "It comes after the demo, and it is proof for the SVR."
+    },
+    "DMSMS_PLAN": {
+      "name": "Parts obsolescence plan",
+      "purpose": "Says how the team will spot parts that may stop being made.",
+      "why_here": "It must be ready before the parts are chosen. The PDR comes just before that."
+    },
+    "CPCP": {
+      "name": "Corrosion plan",
+      "purpose": "Says how the design will keep out rust and rot.",
+      "why_here": "It guides the choice of metals and coatings, so it is approved before the detailed design."
+    },
+    "RCM_FMEA": {
+      "name": "Maintenance failure analysis",
+      "purpose": "Finds the failures that regular upkeep can prevent.",
+      "why_here": "It builds on the main failure study, so it is finished with it at the CDR."
+    },
+    "RCM_PLAN": {
+      "name": "Scheduled upkeep plan",
+      "purpose": "Lists the regular upkeep jobs, and when to do them.",
+      "why_here": "It is written from the maintenance failure analysis. It is approved once the final unit is known."
+    },
+    "TECH_MANUALS": {
+      "name": "Technical manuals",
+      "purpose": "Tells the crew how to run the system and fix it.",
+      "why_here": "Testers try out the drafts at the TRR. They are approved at the PCA, when they match the real unit."
+    },
+    "HE_DESIGN_M": {
+      "name": "Maintainer design approach",
+      "purpose": "Shows that a person can reach, see and fix each part.",
+      "why_here": "After the drawings are approved, moving a panel costs a lot. So this is settled by the CDR."
+    },
+    "LPD_SUMMARIES": {
+      "name": "Support data summaries",
+      "purpose": "Gives the support data in short reports people can use.",
+      "why_here": "It is drawn from the spare parts data, so it is finished with it."
+    },
+    "SIP": {
+      "name": "Software installation plan",
+      "purpose": "Says how the software gets put in at each site.",
+      "why_here": "It is drafted with the design. It must be settled before the software leaves the lab."
+    },
+    "STRP": {
+      "name": "Software transition plan",
+      "purpose": "Says what the support team needs to take over the software.",
+      "why_here": "The new team needs time to get people and tools, so it is settled before the hand-over."
+    }
+  }
+}

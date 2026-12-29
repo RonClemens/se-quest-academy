@@ -1,0 +1,87 @@
+{
+  "kind": "lesson",
+  "id": "docs-plans",
+  "title": "Plans come first",
+  "group": "Papers",
+  "order": 5,
+  "minutes": 6,
+  "concepts": [
+    "docs-purpose-place"
+  ],
+  "body": "Before anyone designs a part, the team agrees on **how** it will work. That is why the plans are the first papers to be approved.\n\n## The customer's plan, then yours\n\nThe customer writes a systems engineering plan (SEP). Your team answers with its own management plan (SEMP). The two must agree. Your plan then guides the smaller ones, like the schedule and the risk plan.\n\n> bad: \"We'll write the safety plan once we see the design.\"\n\n> good: \"The safety plan says what to look for. Now we can design with it in mind.\"\n\n## Meet the first eight\n\n| Document | What it is for | Why here |\n| **Systems engineering plan** (SEP) | Says how the customer wants the engineering run. | It comes before the reviews, because the contractor's own plan must follow it. |\n| **Capability need** (CDD) | Says what the user needs, and why. | It comes first of all. Every requirement must trace back to a need. |\n| **Engineering management plan** (SEMP) | Says how the team will run the engineering work. | The team follows it from the first day, so it is approved at the first review and kept current. |\n| **Master plan and schedule** (IMP/IMS) | Lists the big steps in order, and what finishes each one. | Nobody can say what is late without it. It is approved first, then updated at every review. |\n| **Risk plan** (RMP) | Says how the team will find, rank and handle risks. | Risks are cheapest to fix early, so the rules must be ready at the first review. |\n| **System safety plan** (SSPP) | Says how the team will find hazards and make them safe. | Safety work starts before the design does. The plan has to be there first. |\n| **Reliability and maintenance plan** (R&M plan) | Says how the team will make the system last, and make it easy to fix. | It sets up all the later reliability work, so it is approved at the first review. |\n| **Configuration management plan** (CMP) | Says who may change an approved document, and how. | It is approved going into the first review, because the first approved documents need change rules. |\n\n## They guide everything\n\nSome plans touch **every** document. So they are missing from most of the lines in the N² diagram. Drawing them all would hide the rest.\n\n> warn: A plan is not finished when it is approved. Update it at each review, or the team will stop reading it.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "docs-plans"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Why is the configuration management plan approved going into the first review?",
+        "choices": [
+          "Because it is the shortest",
+          "Because the first approved papers need change rules",
+          "Because the shop needs it to build"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Without rules, two people can hold two versions of the same paper."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which one comes first?",
+        "choices": [
+          "Your team's management plan",
+          "The risk plan",
+          "The customer's engineering plan"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Your plan must agree with theirs."
+      },
+      {
+        "id": "q3",
+        "prompt": "The team changed how it works after the SRR. What about the plan?",
+        "choices": [
+          "Update it",
+          "Leave it, because it is approved",
+          "Write a second plan"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "People should be able to trust the plan at every review."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Engineering the Documentation course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 53 (the contractor plan follows the customer plan)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, sections 5.4 to 5.10, pages 62 to 87 (what each review needs)",
+        "quote": false
+      },
+      {
+        "citation": "SE Workbench CDRL model: links, timing and purposes. A first draft, not yet reviewed one by one",
+        "quote": false
+      }
+    ]
+  }
+}

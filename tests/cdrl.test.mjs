@@ -15,8 +15,7 @@ test("every document in the model is listed, and only added ones are not in it",
 test("each draft and final in the model's own summary shows at the same review", () => {
   for (const [event, list] of Object.entries(model.station_summary_by_setr_event)) for (const s of list) {
     if (event === "SRR" && s.startsWith("CMP(")) continue;   // a course decision: approved before the first review
-    if (event === "SFR" && s.startsWith("SSS(")) continue;   // a course decision: approved at the SRR, so only kept current here
-    const [, id, level, state] = s.match(/^(\w+?)(?:\[(\w+)\])?\((\w+)\)$/), r = row(id + (level ? (level === "SYS" ? "-SYSTEM" : "-CONFIGURATION_ITEM") : id === "ICD" ? "-OUTSIDE" : ""));
+    const [, id, level, state] = s.match(/^(\w+?)(?:\[(\w+)\])?\((\w+)[^)]*\)$/), r = row(id + (level ? (level === "SYS" ? "-SYSTEM" : "-CONFIGURATION_ITEM") : id === "ICD" ? "-OUTSIDE" : ""));
     assert.ok(r?.at[event]?.includes(state.toUpperCase()), `${event} ${s}`);
   }
   for (const id of ["ASR", "ISR"]) assert.equal(c.events.find(e => e.id === id).due, 0, `${id} carries no documents`);
@@ -30,6 +29,12 @@ test("each DID agrees with the model, and so does its version note", () => {
     assert.equal(r.check, want, `${r.id}: ${v.change}`);
   }
   const one = c.rows.filter(r => r.did && r.id !== "ICD-INSIDE").map(r => r.did); assert.equal(new Set(one).size, one.length, "each DID is listed once");
+});
+test("every model document says what it is for, why it is there, and what it connects to", () => {
+  const nodes = c.rows.filter(r => model.nodes.some(n => n.id === r.id.replace(/-(SYSTEM|CONFIGURATION_ITEM|OUTSIDE|INSIDE)$/, "")));
+  for (const r of nodes) assert.ok(r.purpose && r.whyHere && r.from && r.feeds, r.id);
+  assert.deepEqual([row("SSS").from, row("SSS").reach, row("SAR").feeds, row("SAR").reach], [["CDD"], 42, [], 0]);
+  assert.ok(row("SRS").feeds.includes("SDD") && row("SDD").from.includes("SRS"));
 });
 test("entry and exit words", () => {
   assert.deepEqual(entryExit(row("SRS").at.SSR), { entry: "Draft sent in", exit: "Comments settled" });

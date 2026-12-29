@@ -9,9 +9,9 @@ const quote = v => /[",\n]/.test(v) ? `"${v.replaceAll('"', '""')}"` : v;
 /** The whole list as rows: two columns (entry, exit) for each review. */
 export function cdrlTable(cdrls) {
   const ev = cdrls.events.filter(e => e.due), group = id => cdrls.groups.find(g => g.id === id).name;
-  const head = ["Type", "Short name", "Title", "DID", "DID page", "DID date", "Web check", "Listed in source model", ...ev.flatMap(e => [`${e.abbr} entry`, `${e.abbr} exit`]), "Other timing", "Note"];
+  const head = ["Type", "Short name", "Title", "DID", "DID page", "DID date", "Web check", "Listed in source model", ...ev.flatMap(e => [`${e.abbr} entry`, `${e.abbr} exit`]), "Other timing", "Note", "What it is for", "Why it belongs there", "Written from", "Used to write"];
   const rows = cdrls.rows.map(r => [group(r.group), r.abbr, r.title + (r.level ? ` (${r.level})` : ""), r.did ?? "No DID", didUrl(r.did, cdrls.dids) ?? "", r.date ?? "", CHECK[r.check], r.origin === "model" ? "Yes" : "No",
-    ...ev.flatMap(e => { const x = entryExit(r.at[e.id]); return x ? [x.entry, x.exit] : ["", ""]; }), otherTiming(r), r.note ?? ""]);
+    ...ev.flatMap(e => { const x = entryExit(r.at[e.id]); return x ? [x.entry, x.exit] : ["", ""]; }), otherTiming(r), r.note ?? "", r.purpose ?? "", r.whyHere ?? "", (r.from ?? []).join("; "), (r.feeds ?? []).join("; ")]);
   return [head, ...rows];
 }
 export const cdrlCsv = cdrls => cdrlTable(cdrls).map(r => r.map(quote).join(",")).join("\r\n") + "\r\n";

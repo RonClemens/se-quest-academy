@@ -11,12 +11,16 @@ export function createDocuments({ el, cdrls, toast, framed = false }) {
     el("li", {}, el("strong", {}, "Final: "), "bring it ready to approve. It must be approved before the review ends."),
     el("li", {}, el("strong", {}, "Update: "), "it was approved earlier. Keep it matching the design."),
     el("li", {}, el("strong", {}, "Approved before: "), "it must be approved before the review starts. The configuration management plan works this way."));
+  const list = l => l.length ? l.join(", ") : "nothing in this list";
+  /** What it is for, then why it is due here and which documents it is tied to. */
+  const about = r => r.purpose ? [el("p", { class: "for" }, r.purpose), el("details", { class: "whyhere" }, el("summary", {}, "Why here? What is it tied to?"), el("p", {}, r.whyHere),
+    el("p", {}, el("strong", {}, "Written from: "), list(r.from)), el("p", {}, el("strong", {}, "Used to write: "), list(r.feeds), r.reach > r.feeds.length ? `. Down the line, ${r.reach} documents come from it.` : ""))] : null;
   const tabs = on => el("div", { class: "row picks", role: "group", "aria-label": "Pick a review" }, due.map(e => el("a", { href: "#/documents/" + e.id, "aria-current": e.id === on ? "page" : null }, e.abbr)));
 
   function review(id) {
     const e = events.find(x => x.id === id), here = rows.filter(r => r.at[id]), main = here.filter(r => r.at[id].some(s => s !== "UPDATE")), kept = here.filter(r => !main.includes(r));
     const line = r => { const x = entryExit(r.at[id]);
-      return el("li", { class: "doc" }, el("div", {}, el("strong", {}, r.abbr), " ", name(r), el("div", { class: "muted" }, did(r), r.check === "cancelled" ? " · Cancelled" : null, r.decided?.includes(id) ? " · Set by a course decision" : null)),
+      return el("li", { class: "doc" }, el("div", {}, el("strong", {}, r.abbr), " ", name(r), el("div", { class: "muted" }, did(r), r.check === "cancelled" ? " · Cancelled" : null, r.decided?.includes(id) ? " · Set by a course decision" : null), about(r)),
         el("dl", { class: "inout" }, el("div", {}, el("dt", {}, "To start"), el("dd", {}, x.entry)), el("div", {}, el("dt", {}, "To finish"), el("dd", { class: "right" }, x.exit)))); };
     return el("div", {}, el("p", { class: "crumb" }, el("a", { href: "#/reference" }, "Reference")), el("h2", {}, "Documents for each review"),
       el("p", {}, "A contract lists the documents it wants. Each one is a ", el("strong", {}, "CDRL"), ". The rules for writing it are in a ", el("strong", {}, "DID"), ". Press a DID number to open its official page. The PDF is at the bottom of that page."), tabs(id),
@@ -44,6 +48,7 @@ export function createDocuments({ el, cdrls, toast, framed = false }) {
       el("p", {}, "Your contract decides which documents apply, and when. Use this as a starting point. The SE Workbench can record what your contract changes."),
       el("h3", {}, "1. When each document is due"), el("p", { class: "muted" }, "D = Draft, F = Final, U = Update, A = Approved before the review starts. D/F = sent in as a draft and approved at the same review. ASR and ISR have no documents due."),
       table(["Document", ...due.map(e => e.abbr)], byGroup(placed, (g, l) => [groupRow(g, due.length + 1), l.map(r => el("tr", {}, el("th", { scope: "row" }, r.abbr + (r.level ? ` (${r.level})` : "")), due.map(e => el("td", { class: "mx c-" + (r.at[e.id]?.at(-1) ?? "no").toLowerCase() }, cellCode(r.at[e.id])))))]), "matrix"),
+      el("h4", {}, "What each one is for, and why it belongs there"), table(["Document", "What it is for", "Why there", "Written from"], byGroup(one.filter(r => r.purpose), (g, l) => [groupRow(g, 4), l.map(r => el("tr", {}, el("th", { scope: "row" }, r.abbr), el("td", {}, r.purpose), el("td", {}, r.whyHere), el("td", {}, r.from.join(", "))))])),
       el("h3", {}, "2. What each review needs to start and finish"),
       due.map(e => { const here = rows.filter(r => r.at[e.id]), isUpdate = r => r.at[e.id].every(s => s === "UPDATE"), kept = here.filter(isUpdate);
         return [el("h4", {}, `${e.abbr}: ${e.name}`), table(["Document", "DID", "To start", "To finish"], byGroup(here.filter(r => !isUpdate(r)), (g, l) => [groupRow(g, 4),

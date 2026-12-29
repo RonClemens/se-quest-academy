@@ -1,0 +1,40 @@
+{
+  "kind": "quest",
+  "id": "chase-the-ripple",
+  "title": "Chase the ripple",
+  "starter": false,
+  "region": "documentation",
+  "why": "Change one number, and see how far it travels.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn how a change spreads.",
+      "ref": "docs-change"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the lonely change.",
+      "ref": "ko-docs-lonely-change"
+    },
+    {
+      "type": "reflect",
+      "text": "Think of the last change on your project. Which paper did nobody check?"
+    }
+  ],
+  "opensUp": [
+    "docs-summary"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "SE Workbench CDRL model: links, timing and purposes. A first draft, not yet reviewed one by one",
+        "quote": false
+      }
+    ]
+  }
+}

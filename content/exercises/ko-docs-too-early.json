@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-docs-too-early",
+  "title": "Boss: The eager tester",
+  "mode": "knockout",
+  "region": "documentation",
+  "scenario": "The PDR is next. The test lead brings 90 pages of final test steps for approval. The control panel in the steps has not been designed yet.",
+  "failureMode": {
+    "name": "A paper approved before its answer exists",
+    "whyItFails": "The steps describe a guess. When the panel is designed, most of the 90 pages will be wrong, and approved.",
+    "fix": "Bring the test plan now. Draft the steps at the CDR, and approve them just before the test."
+  },
+  "decoys": [
+    "ko-docs-missing-proof",
+    "ko-docs-lonely-change"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, sections 5.4 to 5.10, pages 62 to 87 (what each review needs)",
+        "quote": false
+      },
+      {
+        "citation": "SE Workbench CDRL model: links, timing and purposes. A first draft, not yet reviewed one by one",
+        "quote": false
+      }
+    ]
+  }
+}

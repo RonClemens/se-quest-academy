@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "docs-intro",
+  "title": "Two jobs, one story",
+  "group": "Papers",
+  "order": 1,
+  "minutes": 5,
+  "concepts": [
+    "docs-two-rails"
+  ],
+  "body": "A team designs a pump test stand. It is a good design. Then the lead engineer leaves.\n\nNobody wrote down why the stop valve is so fast. Someone picks a cheaper, slower one. The first bad test wrecks a pump.\n\nThe design was fine. The **papers** failed.\n\n## You are building two things\n\n| Engineering the design | Engineering the documentation |\n| Asks a question | Keeps the answer |\n| Makes a choice | Says what was chosen, and why |\n| Moves to the next step | Gives the next step its start |\n\nThese are not two projects. They are two rails of one ladder. Each review is a rung that joins them. Take away one rail and nobody can climb.\n\n## A paper is a tool, not homework\n\n> bad: \"The design is done. Now we have to write it up.\"\n\n> good: \"The requirements are written. Now we can design to them.\"\n\nIn the first team, the papers trail behind, so nobody uses them. In the second team, each paper does a job.\n\n## What you will learn\n\n- What each document is **for**\n- Why that puts it at a certain **review**\n- Which documents come from which\n- What to check when one of them **changes**\n\n> note: Your contract calls these documents CDRLs. It decides which ones you owe, and when.",
+  "guidance": {
+    "topic": "Which documents you owe",
+    "options": [
+      {
+        "name": "Your contract's document list (CDRLs)",
+        "useWhen": "Always. It says which documents you owe, and when"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook",
+        "useWhen": "Defense work. Guidance on what each review should see"
+      },
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It says which reviews you hold"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "docs-intro"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does a good document do for the next step?",
+        "choices": [
+          "It shows how hard the team worked",
+          "It gives the next step its start",
+          "It ends the work on the design"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The next team builds on the answer it holds."
+      },
+      {
+        "id": "q2",
+        "prompt": "When should the papers be written?",
+        "choices": [
+          "Along with the design",
+          "After the design is done",
+          "Only when the customer asks"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A paper written late cannot guide any choice."
+      },
+      {
+        "id": "q3",
+        "prompt": "In the ladder, what are the rungs?",
+        "choices": [
+          "The teams",
+          "The parts",
+          "The reviews"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Each review checks that the design and its papers agree."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Engineering the Documentation course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.6, pages 116 to 118 (keeping a product and its documents matched)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, sections 5.4 to 5.10, pages 62 to 87 (what each review needs)",
+        "quote": false
+      }
+    ]
+  }
+}

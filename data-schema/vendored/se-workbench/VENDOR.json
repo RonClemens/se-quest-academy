@@ -1,16 +1,18 @@
 {
  "repo": "RonClemens/MK--710-SSR-SysEng-Story",
- "commit": "e3ee77dae4ea17f2ff59d7901e38bbac386b4ac1",
+ "commit": "ba5fc19c20ee0c6282478cf4689cf7ed9dcc47f9",
  "format": "lifecycle-series/1",
  "version": "0.1.0",
  "paths": {
   "series.json": "methodology/lifecycle-series/series.json",
   "lifecycle.mjs": "methodology/lifecycle-series/lifecycle.mjs",
-  "cdrl-model.json": "docs/cdrl-path/cdrl-did-data-model.json"
+  "cdrl-model.json": "docs/cdrl-path/cdrl-did-data-model.json",
+  "cdrl-purposes.json": "docs/cdrl-path/cdrl-purposes.json"
  },
  "files": {
   "series.json": "7df6852602c007fcb0e99034d25f4b1815d913e6fe3bca14fb788c16c4eeb5df",
   "lifecycle.mjs": "d02a535cdba46ece2d29299cdf80ac7e83de7c43f37101f82ebb3033d6ca93dd",
-  "cdrl-model.json": "5c0983a5592430d09ce68ab0b4afef47b37366903f99ab9966e322d17b91c754"
+  "cdrl-model.json": "21fe21d8a85693d5a9660eb2745ee004143f146269eabc941914c270b0ec8299",
+  "cdrl-purposes.json": "f34c43d7d70e013a8a602482b225a45d711b430c06880ed41ddb94b03531ac03"
  }
 }

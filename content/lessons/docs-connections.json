@@ -1,0 +1,97 @@
+{
+  "kind": "lesson",
+  "id": "docs-connections",
+  "title": "Agree before you split up",
+  "group": "Papers",
+  "order": 7,
+  "minutes": 5,
+  "concepts": [
+    "docs-parents-first",
+    "icd-boundaries"
+  ],
+  "body": "After the PDR, teams work apart. The only thing that keeps their parts fitting together is the paper between them.\n\n## Three papers, one connection\n\n| Paper | What it says | Pump stand example |\n| Requirements (IRS) | What must cross | Measurement sends pressure to Test Control |\n| Control document (ICD) | The facts both sides agree to | One plug, 24 volts, 100 readings a second |\n| Design description (IDD) | How it is built | The layout of each message |\n\nEach one is written from the one above it.\n\n## Why this order?\n\nYou can't agree on a plug until you know what has to cross. You can't lay out a message until you know how it travels.\n\n## Why these reviews?\n\n- **SRR:** connections to the **outside** are known, so their first draft starts.\n- **SFR:** jobs are shared out, so the **inside** connections appear.\n- **PDR:** all of them are approved, before the teams split up.\n\n> bad: Both teams finish their design. Then they compare plugs.\n\n> good: Both owners sign one page of facts. Then each team designs its own side.\n\n> note: Not every connection needs its own control document. It depends on who can change each side.",
+  "guidance": {
+    "topic": "How to control connections",
+    "options": [
+      {
+        "name": "Your configuration management plan",
+        "useWhen": "Always. It says who approves a change"
+      },
+      {
+        "name": "MIL-HDBK-61B, Configuration Management Guidance",
+        "useWhen": "Defense work. Guidance only"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "docs-connections"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What comes first for a connection?",
+        "choices": [
+          "What must cross it",
+          "The message layout",
+          "The plug"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The requirements come first. The rest is written from them."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why are the connection papers approved at the PDR?",
+        "choices": [
+          "The test team asks for them",
+          "The shop is ready to build",
+          "Teams design apart after it"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "They need fixed facts before they split up."
+      },
+      {
+        "id": "q3",
+        "prompt": "Inside connections are added at the SFR. Why not sooner?",
+        "choices": [
+          "The customer writes them",
+          "The jobs are not shared out until then",
+          "They are less important"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "You find the inside connections when each job gets an owner."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Engineering the Documentation course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, pages 69 and 75 (interfaces at the Preliminary Design Review)",
+        "quote": false
+      },
+      {
+        "citation": "SE Workbench CDRL model: links, timing and purposes. A first draft, not yet reviewed one by one",
+        "quote": false
+      }
+    ]
+  }
+}

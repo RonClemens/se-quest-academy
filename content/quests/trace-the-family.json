@@ -1,0 +1,40 @@
+{
+  "kind": "quest",
+  "id": "trace-the-family",
+  "title": "Trace the family",
+  "starter": false,
+  "region": "documentation",
+  "why": "Follow one test all the way back to the need behind it.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn who is whose parent.",
+      "ref": "docs-parents"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the team that guessed.",
+      "ref": "ko-docs-guessing-child"
+    },
+    {
+      "type": "reflect",
+      "text": "Pick one test on your own project. Name the papers between it and the user's need. Is one missing?"
+    }
+  ],
+  "opensUp": [
+    "docs-proof"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "SE Workbench CDRL model: links, timing and purposes. A first draft, not yet reviewed one by one",
+        "quote": false
+      }
+    ]
+  }
+}

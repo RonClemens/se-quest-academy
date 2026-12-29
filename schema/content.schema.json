@@ -508,6 +508,10 @@
         "setrEvent": {
           "$ref": "#/$defs/id"
         },
+        "region": {
+          "$ref": "#/$defs/id",
+          "description": "A course board that belongs to no review, such as 'documentation'. Default without a setrEvent: the team board."
+        },
         "criteria": {
           "type": "array",
           "items": {

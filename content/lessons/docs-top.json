@@ -1,0 +1,88 @@
+{
+  "kind": "lesson",
+  "id": "docs-top",
+  "title": "The paper at the top",
+  "group": "Papers",
+  "order": 6,
+  "minutes": 6,
+  "concepts": [
+    "docs-parents-first",
+    "docs-ripple"
+  ],
+  "body": "One paper matters more than most: the **system specification** (SSS). It says what the whole system must do.\n\n## How far does it reach?\n\nThere are 53 documents in our list. **42** of the other 52 are written from the system specification, straight from it or down the line.\n\nOnly the capability need (CDD) reaches further. The system specification comes from it.\n\n> note: This counts \"written from\" links in the SE Workbench model. The links are a first draft, so your own count may differ.\n\n## One weak line\n\n> bad: \"The stand shall stop quickly.\"\n\nHow quickly? The software team guesses one second. The valve buyer guesses three. The tester has no number to check.\n\n> good: \"The stand shall stop the shaft within 0.5 seconds of a stop command.\"\n\nNow four papers can use the same number: the software requirements, the valve requirements, the test steps and the safety study.\n\n## Seven papers that turn needs into a design\n\n| Document | What it is for | Why here |\n| **System specification** (SSS) | Says what the whole system must do, in words you can check. | The SRR asks if these are the right requirements. It is approved there, so the SFR can share them out. |\n| **Interface requirements** (IRS) | Says what must pass across each connection. | Connections show up when jobs are shared out. That happens at the SFR, so it is approved there. |\n| **Interface control document** (ICD) | Records the exact facts both sides of a connection agree to. | Outside connections are known first, so they are drafted at the SRR. All are approved at the PDR, before teams design apart. |\n| **Software requirements** (SRS) | Says what the software must do. | The SSR checks the draft. It is approved at the PDR, along with the rest of the item requirements. |\n| **Item requirements** (SHRS) | Says what one item must do, before anyone designs it. | Items get their jobs at the SFR, so the draft is due there. Approval at the PDR lets each team start its detailed design. |\n| **System design description** (SSDD) | Shows the chosen design: the parts, and the job each one does. | The PDR asks if this design can work. It is approved there, before the detailed design starts. |\n| **Interface design description** (IDD) | Shows how each connection is built, such as the message layout. | It answers the interface requirements. Both sides need it settled at the PDR to design their own part. |\n\n## So spend your time at the top\n\nFixing a line here takes an hour before the SRR. After the CDR, the same fix may touch drawings, code and test steps.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "docs-top"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Why does the system specification matter so much?",
+        "choices": [
+          "It is the longest",
+          "It is written last",
+          "Most other documents are written from it"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "A gap here spreads the furthest."
+      },
+      {
+        "id": "q2",
+        "prompt": "What is wrong with \"shall stop quickly\"?",
+        "choices": [
+          "Each team will guess a different number",
+          "It is too short",
+          "It belongs in the test report"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Nobody can design to it or test it."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which document is the system specification written from?",
+        "choices": [
+          "The software design",
+          "The capability need",
+          "The test plan"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Every requirement traces back to a need."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Engineering the Documentation course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 113 (tracing requirements both ways)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, sections 5.4 to 5.10, pages 62 to 87 (what each review needs)",
+        "quote": false
+      },
+      {
+        "citation": "SE Workbench CDRL model: links, timing and purposes. A first draft, not yet reviewed one by one",
+        "quote": false
+      }
+    ]
+  }
+}

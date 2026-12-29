@@ -118,3 +118,4 @@ select { font:inherit; padding:.25rem; }
 .mx { text-align:center; font-weight:700; } .matrix th:not(:first-child) { text-align:center; } .c-draft { background:#fbeccf; } .c-final, .c-approved { background:#cfe8d6; } .c-update { color:var(--muted); font-weight:400; }
 @media (max-width: 640px) { .doc { flex-direction:column; } .inout > div { width:auto; flex:1; } .inout { width:100%; } }
 @media print { .top, nav, .toast, .noprint, .rv { display:none !important; } body { background:#fff; } main { max-width:none; padding:0; } .scroll { overflow:visible; } .report { font-size:10pt; } tr { break-inside:avoid; } h3, h4 { break-after:avoid; } .mx, .grouprow th { print-color-adjust:exact; -webkit-print-color-adjust:exact; } }
+.for { margin:.2rem 0; } .whyhere { font-size:.92em; } .whyhere summary { cursor:pointer; } .whyhere p { margin:.3rem 0; } .doc .inout { align-self:flex-start; }

@@ -1,0 +1,88 @@
+{
+  "kind": "lesson",
+  "id": "docs-support",
+  "title": "Papers that keep it running",
+  "group": "Papers",
+  "order": 11,
+  "minutes": 7,
+  "concepts": [
+    "docs-parents-first",
+    "field-data"
+  ],
+  "body": "The design team goes home. The system runs for 20 more years. The support papers are what the crew has left.\n\n## The chain behind a spare part\n\n1. The **failure analysis** says the seal wears out.\n2. The **repair level analysis** says the crew can change it on site.\n3. The **spare parts data** says to stock four.\n4. The **manual** shows how to change it.\n\nSkip the first step and the rest are guesses.\n\n## Why start at the SRR?\n\nSupport **shapes** the design. A panel that opens in one minute has to be designed that way.\n\n> bad: \"Support comes after we ship.\"\n\n> good: \"The support plan says one person must reach the filter. Let's move the frame.\"\n\n## Eleven papers for the long run\n\n| Document | What it is for | Why here |\n| **Sustainment plan** (LCSP) | Says how the system will be kept working for its whole life. | Support needs shape the design, so it starts at the SRR. It is approved at the PDR, while the design can still change. |\n| **Parts obsolescence plan** | Says how the team will spot parts that may stop being made. | It must be ready before the parts are chosen. The PDR comes just before that. |\n| **Corrosion plan** | Says how the design will keep out rust and rot. | It guides the choice of metals and coatings, so it is approved before the detailed design. |\n| **Maintainer design approach** (HEDAD-M) | Shows that a person can reach, see and fix each part. | After the drawings are approved, moving a panel costs a lot. So this is settled by the CDR. |\n| **Calibration needs** (CMRS) | Lists what must be measured, and how exactly, to keep the system right. | You learn what to measure from the design. The gear must then be bought, so it is approved at the CDR. |\n| **Repair level analysis** (LORA) | Decides where each part gets fixed, or if it is thrown away. | It uses the failure study and the design. Spares and tools depend on it, so it is approved at the CDR. |\n| **Maintenance failure analysis** | Finds the failures that regular upkeep can prevent. | It builds on the main failure study, so it is finished with it at the CDR. |\n| **Scheduled upkeep plan** (Scheduled maintenance plan) | Lists the regular upkeep jobs, and when to do them. | It is written from the maintenance failure analysis. It is approved once the final unit is known. |\n| **Spare parts data** (Provisioning data) | Lists the spare parts to buy, and how many. | It needs the final drawings and the failure study. It is approved when the audit shows the parts lists are right. |\n| **Support data summaries** (Logistics summaries) | Gives the support data in short reports people can use. | It is drawn from the spare parts data, so it is finished with it. |\n| **Technical manuals** | Tells the crew how to run the system and fix it. | Testers try out the drafts at the TRR. They are approved at the PCA, when they match the real unit. |\n\n## Why finish at the PCA?\n\nA manual must show the unit that was really built. The PCA checks the real unit, so the manuals and parts lists can be approved there.\n\n> warn: Old manuals are a safety problem. When the design changes, the manual changes too.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "docs-support"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does the spare parts list depend on?",
+        "choices": [
+          "The meeting notes",
+          "The size of the shop",
+          "The failure analysis"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "You stock what is likely to fail."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why does the support plan start at the SRR?",
+        "choices": [
+          "It is short",
+          "Support needs shape the design",
+          "The crew has asked for spares"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It is hard to add easy access later."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why are the manuals approved at the PCA?",
+        "choices": [
+          "The real unit is checked there",
+          "The tests start there",
+          "The software is written there"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A manual must match what was built."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Engineering the Documentation course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 189 (failure analysis shapes support)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.10, pages 86 to 87 (the real unit against its documents)",
+        "quote": false
+      },
+      {
+        "citation": "SE Workbench CDRL model: links, timing and purposes. A first draft, not yet reviewed one by one",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -13,6 +13,7 @@
 | DID number, revision, title, date, active or cancelled | ASSIST-QuickSearch, looked up one by one on the date in `checkedOn` |
 | Design input or design output, and the other types | `reference/cdrl/did-catalog.json`. The model sorts by discipline, so this grouping is ours and needs review |
 | `decided` | A recorded course decision the model does not hold |
+| purpose, why here | From the Workbench's `cdrl-purposes.json`, copied word for word. Added documents have none yet |
 | What one contract changes | Not kept here. The SE Workbench saves contract tailoring with the program's own data |
 
 ## Entry and exit

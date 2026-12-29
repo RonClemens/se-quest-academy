@@ -1,6 +1,7 @@
 // Checks on the real course content (engine.test.mjs uses a frozen fixture instead).
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { loadBundle } from "../tools/build.mjs";
 import { lessonCards, wordsOf, buildBoards, boardSteps, buildCatalog, newState, withDone, encodeCompact, decodeCompact, parseBlocks, parseInline, scoreRate, lmsSummary } from "../engine/index.js";
 
@@ -29,7 +30,7 @@ test("right answers are not always in the same place", () => {
 
 test("lessons come in review order, one course after another", () => {
   const groups = bundle.lessons.map(l => l.group);
-  assert.deepEqual(groups.filter((g, i) => g !== groups[i - 1]), ["Team", "SRR", "SFR", "SSR", "PDR", "CDR", "TRR", "SVR", "PRR", "PCA", "ISR"]);
+  assert.deepEqual(groups.filter((g, i) => g !== groups[i - 1]), ["Team", "Papers", "SRR", "SFR", "SSR", "PDR", "CDR", "TRR", "SVR", "PRR", "PCA", "ISR"]);
 });
 
 test("LMS completion: a one-course package completes on its own track only", () => {
@@ -67,8 +68,8 @@ test("game boards: every playable item is on exactly one board, and no space is 
   const boards = buildBoards(catalog, bundle.pkmSetrEvents), all = boards.flatMap(boardSteps);
   assert.equal(new Set(all).size, all.length);
   for (const k of ["concept", "lesson", "quest", "exercise"]) for (const d of catalog.list[k]) assert.ok(all.includes(d.id), `${d.id} is on no board`);
-  assert.deepEqual(boards.filter(b => b.stages.length).map(b => b.abbr), ["Base camp", "Team", "SRR", "SFR", "SSR", "PDR", "CDR", "TRR", "SVR", "PRR", "PCA", "ISR"].map(a => boards.find(b => b.abbr.startsWith(a)).abbr));
-  assert.deepEqual(boards.map(b => b.capstone).filter(Boolean), ["working-as-one-team", "system-requirements-review", "system-functional-review", "software-requirements", "preliminary-design", "design-to-evidence", "production-and-service"]);
+  assert.deepEqual(boards.filter(b => b.stages.length).map(b => b.abbr), ["Base camp", "Team", "Papers", "SRR", "SFR", "SSR", "PDR", "CDR", "TRR", "SVR", "PRR", "PCA", "ISR"].map(a => boards.find(b => b.abbr.startsWith(a)).abbr));
+  assert.deepEqual(boards.map(b => b.capstone).filter(Boolean), ["working-as-one-team", "engineering-the-documentation", "system-requirements-review", "system-functional-review", "software-requirements", "preliminary-design", "design-to-evidence", "production-and-service"]);
 });
 
 test("lesson cards: no text is lost, and no card is a wall of text", () => {
@@ -77,4 +78,14 @@ test("lesson cards: no text is lost, and no card is a wall of text", () => {
     assert.deepEqual(text(cards.flatMap(c => c.blocks)), text(parseBlocks(l.body)), l.id);
     for (const c of cards) { assert.ok(text(c.blocks).length, l.id + ": a card with only a heading"); const n = text(c.blocks).filter(b => !(b.rows?.length > 6)).reduce((a, b) => a + wordsOf(b), 0); assert.ok(n <= 125, `${l.id}: a card of ${n} words`); }
   }
+});
+
+test("Engineering the Documentation: the lessons use the shared purposes word for word, cover every document, and count right", () => {
+  const P = JSON.parse(fs.readFileSync(new URL("../data-schema/vendored/se-workbench/cdrl-purposes.json", import.meta.url), "utf8")).cdrls, lessons = bundle.lessons.filter(l => l.group === "Papers"), text = lessons.map(l => l.body).join("\n");
+  const rows = lessons.flatMap(l => parseBlocks(l.body)).filter(b => b.type === "table" && b.head[1] === "What it is for").flatMap(b => b.rows);
+  assert.equal(rows.length, Object.keys(P).length);
+  for (const p of Object.values(P)) assert.ok(rows.some(r => r[0].startsWith(`**${p.name}**`) && r[1] === p.purpose && r[2] === p.why_here), p.name);
+  const reach = id => bundle.cdrls.rows.find(r => r.id === id).reach;
+  assert.ok(text.includes(`**${reach("SSS")}** of the other ${Object.keys(P).length - 1}`));
+  for (const [name, id] of [["System specification", "SSS"], ["Interface requirements", "IRS"], ["System design description", "SSDD"], ["Software requirements", "SRS"], ["Software design", "SDD"]]) assert.ok(text.includes(`| ${name} | ${reach(id)} |`), name);
 });
