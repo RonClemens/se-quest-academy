@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-isr-taped-switch",
+  "title": "Boss: The taped switch",
+  "mode": "knockout",
+  "setrEvent": "setr-isr",
+  "scenario": "A visitor sees tape over the switch on a safety door. \"Everyone does that,\" says the worker. \"You can't hear the pump with the door shut.\" The visitor writes in the notes: friendly shop, good coffee.",
+  "failureMode": {
+    "name": "People are working around a safety guard",
+    "whyItFails": "The guard is gone, and someone could be hurt today. Other shops may be doing the same thing.",
+    "fix": "Take off the tape now and report it. Give them a safe way to hear the pump, and check every other shop."
+  },
+  "decoys": [
+    "ko-isr-same-part-again",
+    "ko-isr-local-hero"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2 (October 2024), pages 64 to 68 (Operations and Support phase)",
+        "quote": false
+      }
+    ]
+  }
+}

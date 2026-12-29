@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "prr-suppliers",
+  "title": "Will the parts keep coming?",
+  "group": "PRR",
+  "order": 7,
+  "minutes": 6,
+  "concepts": [
+    "supply-chain"
+  ],
+  "body": "You can only build as fast as the slowest part arrives.\n\n## Find the slow parts\n\nMake a list. How long does each part take from order to door?\n\n| Part | Time to arrive | Makers |\n| Frame steel | 2 weeks | Many |\n| Motor | 10 weeks | Two |\n| Speed sensor | 30 weeks | One |\n\nThe speed sensor sets the pace. Order it first. A part like this is called a **long-lead item**.\n\n## One maker is a risk\n\nIf only one company makes a part, ask what happens if it stops. Three ways to get ready:\n\n1. Find a second maker, and test its part now.\n2. Buy enough for every stand, plus spares.\n3. Design the stand so another part can fit.\n\n## Parts that go away\n\nSome parts stop being made while you still need them. Check this now, and keep checking for as long as the system is in use.\n\n> bad: \"The sensor maker has always been reliable.\"\n\n> good: \"The sensor maker stops this model soon. We ordered 12, plus 6 spares, and we are testing a new model.\"",
+  "guidance": {
+    "topic": "How to look after a system in service",
+    "options": [
+      {
+        "name": "Your program's life cycle sustainment plan",
+        "useWhen": "Always. It says how the system is supported"
+      },
+      {
+        "name": "DoD Engineering of Defense Systems Guidebook",
+        "useWhen": "Defense programs. It covers engineering during use"
+      },
+      {
+        "name": "SD-22, DMSMS Guidebook (parts that go out of production)",
+        "useWhen": "A system with parts that may stop being made"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "prr-suppliers"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which part should you order first?",
+        "choices": [
+          "The one that costs the most",
+          "The one that takes longest to arrive",
+          "The one that is easiest to store"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It sets the pace for everything else."
+      },
+      {
+        "id": "q2",
+        "prompt": "Only one company makes your sensor. What is a good step?",
+        "choices": [
+          "Test a second maker's sensor now",
+          "Trust the company, since it is reliable",
+          "Wait and see if it stops"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A backup takes time. Start before you need it."
+      },
+      {
+        "id": "q3",
+        "prompt": "When can you stop checking if parts are still made?",
+        "choices": [
+          "After the PRR",
+          "After the last stand is delivered",
+          "When the system is no longer in use"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Repairs need parts for many years."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.9, pages 83 to 86 (Production Readiness Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, Table 5-7, page 85 (supply chain and parts that go out of production)",
+        "quote": false
+      }
+    ]
+  }
+}

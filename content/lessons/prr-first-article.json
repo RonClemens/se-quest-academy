@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "prr-first-article",
+  "title": "Check the first one with care",
+  "group": "PRR",
+  "order": 6,
+  "minutes": 6,
+  "concepts": [
+    "first-article"
+  ],
+  "body": "The first unit from the real shop gets extra attention. This check is called a **first article inspection**.\n\n## Every line, not just the big ones\n\nTake the first unit and its drawings. Check **every** size, material and note on the drawing. Write down what you found.\n\n| Drawing says | Found | Result |\n| Bolt holes 200 mm apart, give or take 0.5 | 200.2 mm | Good |\n| Steel, type A | Certificate shows type A | Good |\n| Guard painted yellow | Bare metal | Not good |\n\n## Why be so careful?\n\nA mistake in the first unit is often a mistake in the steps, the tool or the drawing. It will be in **every** unit until someone finds it.\n\nLater units get a shorter check. Do the full check again on the parts that change if you:\n\n- change the design\n- change the supplier\n- change the tool, or move it\n\n> note: This is not the Physical Configuration Audit. The first article check asks if the shop can make the part right. The audit asks if the approved papers and the real unit agree.",
+  "guidance": {
+    "topic": "How to check a first unit",
+    "options": [
+      {
+        "name": "SAE AS9102, First Article Inspection",
+        "useWhen": "A contract that calls for the aerospace standard"
+      },
+      {
+        "name": "Your contract's first article clause",
+        "useWhen": "A contract that asks the customer to approve the first unit"
+      },
+      {
+        "name": "Your quality plan",
+        "useWhen": "Always. It says who checks and what is recorded"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "prr-first-article"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What do you check on a first article?",
+        "choices": [
+          "Only the parts that affect safety",
+          "Every size, material and note on the drawing",
+          "A few sizes picked by chance"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The full check happens once, so later checks can be shorter."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why is a mistake in the first unit so important?",
+        "choices": [
+          "It is likely to be in every unit after it",
+          "The first unit costs the most",
+          "The first unit goes to the boss"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The cause is often in the steps, the tool or the drawing."
+      },
+      {
+        "id": "q3",
+        "prompt": "You change the supplier of the frame. What now?",
+        "choices": [
+          "Nothing, if the drawing is the same",
+          "Check every part of the stand again",
+          "Do the full check again on the frame"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The new supplier has to show it can make the part right."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 8.2.1.2, page 43, and 8.2.2.2, page 45 (first articles)",
+        "quote": false
+      }
+    ]
+  }
+}

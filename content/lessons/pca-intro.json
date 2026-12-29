@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "pca-intro",
+  "title": "What the PCA is for",
+  "group": "PCA",
+  "order": 1,
+  "minutes": 6,
+  "concepts": [
+    "pca-purpose"
+  ],
+  "body": "The Physical Configuration Audit (PCA) asks: **is the thing we built the same as the thing on paper?**\n\n## Building blocks\n\nYou build a model from a kit. The instructions show a red block. You used a blue one, because the red one was missing. The model looks great. But the next person who follows the instructions will build something different from yours.\n\nThe PCA finds the blue blocks.\n\n## Two audits, two questions\n\n| | FCA (part of the SVR/FCA) | PCA |\n| Asks | Does it **do** what it should? | **Is** it what the papers say? |\n| Compares | Test results with requirements | A real unit with its drawings |\n| Finds | Missing proof | Wrong parts and wrong papers |\n\n## Why it matters\n\nSomeone will repair a stand years from now. They will order parts from the drawing. If the drawing is wrong, the part will not fit.\n\n> warn: \"It works, so the drawing must be right\" is not true. A stand can work well and still not match a single page.",
+  "guidance": {
+    "topic": "How to run a configuration audit",
+    "options": [
+      {
+        "name": "MIL-HDBK-61B, Configuration Management Guidance",
+        "useWhen": "Defense work. Guidance only"
+      },
+      {
+        "name": "SAE EIA-649, Configuration Management Standard",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "Your configuration management plan",
+        "useWhen": "Always. It says how your program does it"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "pca-intro"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does the PCA compare?",
+        "choices": [
+          "Test results with requirements",
+          "A real unit with its papers",
+          "This year's cost with last year's"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It checks what the unit is, not what it does."
+      },
+      {
+        "id": "q2",
+        "prompt": "A stand passes every test but has a different motor from the drawing. What is true?",
+        "choices": [
+          "The PCA has a problem to record",
+          "All is well, since it works",
+          "The tests must be thrown out"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The papers and the unit do not agree."
+      },
+      {
+        "id": "q3",
+        "prompt": "Who is hurt most by a wrong drawing?",
+        "choices": [
+          "The person who drew it",
+          "The test team at the SVR/FCA",
+          "The person who repairs the stand later"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "They trust the drawing to order parts."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.10, pages 86 to 89 (Physical Configuration Audit)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 8.2, pages 43 to 46 (audits)",
+        "quote": false
+      }
+    ]
+  }
+}

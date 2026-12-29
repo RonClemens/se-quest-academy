@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "isr-intro",
+  "title": "What the ISR is for",
+  "group": "ISR",
+  "order": 1,
+  "minutes": 6,
+  "concepts": [
+    "isr-purpose"
+  ],
+  "body": "The In-Service Review (ISR) asks: **is it working well in real use, and what must change?**\n\nThe 12 Pump Test Stands are now in 12 repair shops. People use them every day. That is the real test.\n\n## Like a check-up\n\nYou go to the doctor for a check-up even when you feel fine. The doctor looks for small problems before they grow. The ISR is a check-up for a system.\n\n## What the board wants to know\n\n| Question | Where the answer comes from |\n| Is it safe? | Reports of accidents and near misses |\n| Does it work when it is needed? | Records of when each stand was up or down |\n| Can the shops keep it running? | Repairs, spare parts and cost |\n| What has changed? | Change requests and new needs |\n\n> bad: \"Nobody has complained, so all is well.\"\n\n> good: \"The 12 stands were ready 91 days out of 100. The goal is 95. Most lost days come from one sensor.\"\n\n> warn: Quiet is not the same as good. Some people stop reporting when nothing gets fixed.",
+  "guidance": {
+    "topic": "How to look after a system in service",
+    "options": [
+      {
+        "name": "Your program's life cycle sustainment plan",
+        "useWhen": "Always. It says how the system is supported"
+      },
+      {
+        "name": "DoD Engineering of Defense Systems Guidebook",
+        "useWhen": "Defense programs. It covers engineering during use"
+      },
+      {
+        "name": "SD-22, DMSMS Guidebook (parts that go out of production)",
+        "useWhen": "A system with parts that may stop being made"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "isr-intro"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does the ISR look at?",
+        "choices": [
+          "How the system does in real use",
+          "Whether the first design was a good idea",
+          "How fast the shop can build more"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The system is out in the world now."
+      },
+      {
+        "id": "q2",
+        "prompt": "No shop has sent a complaint. What should you do?",
+        "choices": [
+          "Tell the board that all is well",
+          "Wait until one comes in",
+          "Look at the records and ask the shops"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "People may have stopped reporting."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why hold a check-up when nothing seems wrong?",
+        "choices": [
+          "To have a date in the calendar",
+          "To find small problems before they grow",
+          "To plan a brand new system"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Small problems are cheaper and safer to fix."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2 (October 2024), pages 64 to 68 (Operations and Support phase)",
+        "quote": false
+      }
+    ]
+  }
+}

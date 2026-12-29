@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-pca-later-later",
+  "title": "Boss: We'll fix the drawings later",
+  "mode": "knockout",
+  "setrEvent": "setr-pca",
+  "scenario": "The audit found 9 wrong drawings. The shop is waiting to start the main batch. The lead says to go ahead, and promises to fix the drawings when things calm down.",
+  "failureMode": {
+    "name": "Building from papers known to be wrong",
+    "whyItFails": "Nine more stands will be built from drawings that everyone knows are wrong. Each one will need its own repair.",
+    "fix": "Fix and approve the drawings that affect the build first. Then start the main batch."
+  },
+  "decoys": [
+    "ko-pca-pen-and-ink",
+    "ko-pca-easy-parts"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.10, pages 86 to 89 (Physical Configuration Audit)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 8.2, pages 43 to 46 (audits)",
+        "quote": false
+      }
+    ]
+  }
+}

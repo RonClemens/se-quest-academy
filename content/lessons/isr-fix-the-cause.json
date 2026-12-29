@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "isr-fix-the-cause",
+  "title": "From report to real fix",
+  "group": "ISR",
+  "order": 5,
+  "minutes": 7,
+  "concepts": [
+    "failure-fix-loop"
+  ],
+  "body": "Changing a broken part gets the stand running today. It does not stop the next failure.\n\n## Keep asking why\n\nThe speed sensor failed. Why?\n\n1. **Why?** Water got inside.\n2. **Why?** The seal cracked.\n3. **Why?** The shop cleans the stand with a strong soap.\n4. **Why?** The manual does not say which soap to use.\n\nNow you have two fixes: a better seal, and one line in the manual.\n\n## Close the loop\n\n| Step | Done when |\n| Report | It is written down, with the stand and the hours |\n| Cause | You can make it happen on purpose |\n| Fix | It is approved and tested |\n| Spread | Every stand that needs it has it |\n| Check | The failures stop |\n\nPeople often skip the last step. A fix is a guess until the failures stop.\n\n> bad: \"Replaced the sensor. Closed.\"\n\n> good: \"New seal on all 12 stands. No sensor failures in the next 1,200 hours. Closed.\"",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "isr-fix-the-cause"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A sensor was replaced. Is the problem closed?",
+        "choices": [
+          "Yes. The stand works again",
+          "No. The cause is still there",
+          "Yes, if the shop is happy"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It will fail again for the same reason."
+      },
+      {
+        "id": "q2",
+        "prompt": "How do you show that you found the real cause?",
+        "choices": [
+          "You can make it happen on purpose",
+          "The team votes on it",
+          "It sounds like a good story"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "If you can cause it, you understand it."
+      },
+      {
+        "id": "q3",
+        "prompt": "When can you close the fix?",
+        "choices": [
+          "When the new part is ordered",
+          "When the drawing is approved",
+          "When the failures have stopped"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Use the records to show that it worked."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2 (October 2024), pages 64 to 68 (Operations and Support phase)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2 (October 2024), page 67 (failure reporting during use)",
+        "quote": false
+      }
+    ]
+  }
+}

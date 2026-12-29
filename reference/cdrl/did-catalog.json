@@ -244,6 +244,12 @@
       "group": "output",
       "check": "updated",
       "note": "The old number is no longer in the official list.",
+      "decided": [
+        {
+          "event": "SRR",
+          "state": "DRAFT"
+        }
+      ],
       "sources": [
         "assist"
       ]

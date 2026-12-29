@@ -1,0 +1,49 @@
+{
+  "kind": "setr-event",
+  "id": "setr-pca",
+  "purpose": "Compare a real unit from the shop with its papers, settle every difference, and approve the final product baseline.",
+  "keyQuestions": [
+    "Is this a unit from the real shop?",
+    "Does every part match its drawing and version?",
+    "Is there anything on the unit that is not on paper?",
+    "Can the software be built again from the store?",
+    "Do changes made since the SVR/FCA still meet their requirements?"
+  ],
+  "entryCriteria": [
+    "The earlier reviews are closed, and so are their actions",
+    "A unit from the real shop is ready, and it is frozen",
+    "The drawings, parts lists and software papers are current",
+    "Approved changes and exceptions are listed",
+    "The audit plan is agreed"
+  ],
+  "exitCriteria": [
+    "Every difference is closed: fix the unit, fix the paper, or an approved variance",
+    "Other finished units were checked for the same problems",
+    "The audit report is signed",
+    "The final product baseline is approved"
+  ],
+  "artifacts": [
+    "Configuration audit report, final",
+    "Software product specification (SPS), final",
+    "Spare parts and support data, final",
+    "Drawings and parts lists, updated",
+    "Product specification and software version description, updated",
+    "Build records for the audited unit"
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "Original wording. Topics compared with the DoD guidebooks and SoYouWantSETRs; no TRM or DRIP text copied",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.10, pages 86 to 89 (Physical Configuration Audit)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 8.2, pages 43 to 46 (audits)",
+        "quote": false
+      }
+    ]
+  }
+}

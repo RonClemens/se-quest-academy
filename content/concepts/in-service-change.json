@@ -1,0 +1,40 @@
+{
+  "kind": "concept",
+  "id": "in-service-change",
+  "title": "Change it without losing track",
+  "summary": "Start each change at the right level, and always know which unit has what.",
+  "area": "cm-plm",
+  "setrEvents": [
+    "setr-isr"
+  ],
+  "pkm": [
+    {
+      "entity": "Baseline"
+    },
+    {
+      "entity": "ReconciliationEvent"
+    }
+  ],
+  "buildsOn": [
+    "product-baseline",
+    "change-control"
+  ],
+  "glossary": [
+    {
+      "term": "Configuration record",
+      "plain": "A list of what each unit has right now."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2 (October 2024), pages 64 to 68 (Operations and Support phase)",
+        "quote": false
+      }
+    ]
+  }
+}

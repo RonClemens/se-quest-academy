@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "prr-intro",
+  "title": "What the PRR is for",
+  "group": "PRR",
+  "order": 1,
+  "minutes": 6,
+  "concepts": [
+    "prr-purpose"
+  ],
+  "body": "The Production Readiness Review (PRR) asks: **can we build it again and again, and get it right each time?**\n\nEvery review before this one looked at the system. This one looks at the **shop that will build it**.\n\n## One good cake\n\nYou baked one great cake. Now a school wants 200 by Friday. The recipe is fine. But do you have enough ovens? Does your helper know the recipe? Who checks each cake? The PRR asks those questions about your system.\n\n## The example\n\nOne **Pump Test Stand** passed all its tests. Now 12 repair shops each want one.\n\n| Batch | Stands | Why |\n| First, small batch | 3 | Learn to build it well |\n| Main batch | 9 | Build at the full pace |\n\nMany programs do the same. The small batch is called **low-rate production**. The main batch is **full-rate production**.\n\n> warn: The stand that passed was built by the people who designed it. They knew every trick. The next 12 will be built by people who only have the instructions.",
+  "guidance": {
+    "topic": "How to run technical reviews",
+    "options": [
+      {
+        "name": "NAVSEA Technical Review Manual (TRM)",
+        "useWhen": "Navy ship and combat system work"
+      },
+      {
+        "name": "IEEE 15288.2, Technical Reviews and Audits on Defense Programs",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It tailors the guide the contract names"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "prr-intro"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does the PRR look at most?",
+        "choices": [
+          "Whether the system meets its requirements",
+          "Whether the shop can build it well every time",
+          "Whether the users like the system"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The SVR/FCA already checked the requirements."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why build a small batch first?",
+        "choices": [
+          "To learn to build it well before going fast",
+          "To use up the leftover test parts",
+          "To give the test team more to do"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Problems are cheaper to fix on 3 stands than on 12."
+      },
+      {
+        "id": "q3",
+        "prompt": "One stand passed every test. What does that prove?",
+        "choices": [
+          "The next stand will pass too",
+          "The shop is ready to start",
+          "That one stand works"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "It says little about how the next one will be built."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.9, pages 83 to 86 (Production Readiness Review)",
+        "quote": false
+      }
+    ]
+  }
+}

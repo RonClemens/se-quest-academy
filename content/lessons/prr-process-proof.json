@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "prr-process-proof",
+  "title": "Prove the way you build it",
+  "group": "PRR",
+  "order": 5,
+  "minutes": 7,
+  "concepts": [
+    "production-readiness"
+  ],
+  "body": "The tests proved the **product**. Now prove the **process**: the steps that make it.\n\n## Do a trial run\n\nBuild one or more units the way you will build them all:\n\n- the real builders, not the designers\n- the real tools and the real room\n- only the written steps, with no hints\n\nThis is called a **pilot run**. Every time a builder stops to ask a question, you have found a gap in the steps.\n\n## Same result every time\n\nA good process gives nearly the same result each time. Measure it.\n\n| Stand | Time to reach test speed |\n| Trial 1 | 18 seconds |\n| Trial 2 | 17 seconds |\n| Trial 3 | 27 seconds |\n\nThe limit is 20 seconds. Trial 3 fails. But look closer: why is it so different? The belt was fitted by hand, with no setting written down.\n\n> good: \"Set the belt tension to 400 newtons. Record the reading.\"\n\n> bad: \"Tighten the belt until it feels right.\"\n\n> warn: Do not just fix trial 3. Fix the step, or stand 7 will fail the same way.",
+  "guidance": {
+    "topic": "How to judge if production is ready",
+    "options": [
+      {
+        "name": "Manufacturing Readiness Level Deskbook",
+        "useWhen": "A contract or plan that asks for readiness levels"
+      },
+      {
+        "name": "ISO/IEC/IEEE 24748-8, Technical Reviews and Audits on Defense Programs",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It sets the criteria for your review"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "prr-process-proof"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Who should build the trial units?",
+        "choices": [
+          "The designers, since they know it best",
+          "The builders who will build the rest",
+          "A team from another company"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The trial tests the real way of working."
+      },
+      {
+        "id": "q2",
+        "prompt": "One trial unit is slow because a step was not clear. What do you fix?",
+        "choices": [
+          "Only that unit",
+          "The limit for speed",
+          "The step, and then the unit"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "A weak step will fail again on another unit."
+      },
+      {
+        "id": "q3",
+        "prompt": "A builder asks a question during the trial. What does it tell you?",
+        "choices": [
+          "The written steps have a gap",
+          "The builder is not good enough",
+          "The trial should be stopped"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "That is just what a trial run is meant to find."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.9, pages 83 to 86 (Production Readiness Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, Table 5-7, page 85 (processes shown on a pilot line)",
+        "quote": false
+      }
+    ]
+  }
+}

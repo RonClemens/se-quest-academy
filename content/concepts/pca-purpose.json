@@ -1,0 +1,44 @@
+{
+  "kind": "concept",
+  "id": "pca-purpose",
+  "title": "What the PCA is for",
+  "summary": "The PCA compares a real unit with its papers. If they do not agree, one of them must change.",
+  "area": "cm-plm",
+  "setrEvents": [
+    "setr-pca"
+  ],
+  "pkm": [
+    {
+      "entity": "Milestone"
+    },
+    {
+      "entity": "Baseline"
+    }
+  ],
+  "buildsOn": [
+    "configuration-audit",
+    "prr-purpose"
+  ],
+  "glossary": [
+    {
+      "term": "PCA",
+      "plain": "Physical Configuration Audit: is it what the papers say?"
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.10, pages 86 to 89 (Physical Configuration Audit)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 8.2, pages 43 to 46 (audits)",
+        "quote": false
+      }
+    ]
+  }
+}

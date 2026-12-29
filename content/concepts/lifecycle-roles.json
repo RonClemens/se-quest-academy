@@ -11,7 +11,9 @@
     "setr-pdr",
     "setr-cdr",
     "setr-trr",
-    "setr-svr"
+    "setr-svr",
+    "setr-prr",
+    "setr-pca"
   ],
   "pkm": [
     {

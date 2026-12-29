@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "isr-entry-criteria",
+  "title": "Are you ready for the ISR?",
+  "group": "ISR",
+  "order": 3,
+  "minutes": 5,
+  "concepts": [
+    "entry-criteria"
+  ],
+  "body": "Bring facts from **all** the shops, not only the ones that called.\n\n## The nine things to check\n\n1. Records of use for every stand\n2. A list of every failure, with its cause or \"not known yet\"\n3. A list of repairs, with the time and parts they took\n4. Safety reports, with near misses too\n5. Spare parts: what was used, and what ran out\n6. Parts that are no longer made, or soon won't be\n7. Every open change request\n8. A record of which stand has which version\n9. The actions from the last ISR\n\n## Check the data first\n\nLook for holes before you look for patterns.\n\n| Shop | Hours of use | Failures reported |\n| 1 to 10 | About 400 each | 1 to 3 each |\n| 11 | 410 | 0 |\n| 12 | Blank | 0 |\n\nShop 12 sent nothing. A blank is **not** a zero. Call them.\n\n> bad: \"Two shops had no failures.\"\n\n> good: \"Shop 11 had none. We do not know about shop 12 yet.\"",
+  "guidance": {
+    "topic": "How to look after a system in service",
+    "options": [
+      {
+        "name": "Your program's life cycle sustainment plan",
+        "useWhen": "Always. It says how the system is supported"
+      },
+      {
+        "name": "DoD Engineering of Defense Systems Guidebook",
+        "useWhen": "Defense programs. It covers engineering during use"
+      },
+      {
+        "name": "SD-22, DMSMS Guidebook (parts that go out of production)",
+        "useWhen": "A system with parts that may stop being made"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "isr-entry-criteria"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A shop sent no records. What do you write?",
+        "choices": [
+          "Zero failures",
+          "Not known yet",
+          "Average of the other shops"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A blank tells you nothing."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which reports belong on the safety list?",
+        "choices": [
+          "Accidents and near misses",
+          "Only accidents where someone got hurt",
+          "Only reports the board asked for"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A near miss is a free warning."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why do you need to know which version each stand has?",
+        "choices": [
+          "To decide which shop is best",
+          "To make the list look complete",
+          "To see if a problem comes with one version"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "A pattern may point to one change."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2 (October 2024), pages 64 to 68 (Operations and Support phase)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2 (October 2024), page 66 (inputs: field failures and trouble reports)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "kind": "lesson",
+  "id": "prr-documents",
+  "title": "The papers at the PRR",
+  "group": "PRR",
+  "order": 10,
+  "minutes": 6,
+  "concepts": [
+    "review-document-set"
+  ],
+  "body": "By now, most design documents are approved. They only change through change control. A few are finished here.\n\n| Document | DID | At the PRR |\n| Product specification | DI-SDMP-81493 | Draft at the SVR/FCA. **Approved** here |\n| Software version description (SVD) | DI-IPSC-81442 | **Approved** here |\n| Drawings and parts lists | DI-SESS-81000 | Current version |\n| System safety hazard analysis report | DI-SAFT-80101 | Current version |\n| Safety assessment report | DI-SAFT-80102 | Current version |\n| Risk management plan | DI-MGMT-81808 | Updated for production |\n\n## Papers with no standard form\n\nThese matter just as much here. Your contract or your quality plan says what they look like.\n\n- Build steps and work instructions\n- Training records for the builders\n- Tool and test equipment records\n- The list of suppliers and slow parts\n- The check for each finished unit\n- Results from the trial run\n\n> warn: Two groups can each have an \"approved\" build step. Make sure the paper on the shop floor is the same version as the one in the file.\n\n> note: The numbers leave off the revision letter. Look up the current one. Your contract decides which documents you owe.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "prr-documents"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which document is approved at the PRR?",
+        "choices": [
+          "The system specification",
+          "The product specification",
+          "The software test plan"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It was a draft at the SVR/FCA."
+      },
+      {
+        "id": "q2",
+        "prompt": "Where should you check the version of a build step?",
+        "choices": [
+          "On the shop floor, against the file",
+          "On the slide at the review",
+          "In last month's report"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The builder follows the paper in hand."
+      },
+      {
+        "id": "q3",
+        "prompt": "How do the drawings change now?",
+        "choices": [
+          "Any designer can change them",
+          "They cannot change at all",
+          "Only through change control"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "They are approved, so each change is checked and recorded."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.9, pages 83 to 86 (Production Readiness Review)",
+        "quote": false
+      },
+      {
+        "citation": "DI-SDMP-81493, Program-Unique Specification Documents",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81442, Software Version Description (SVD)",
+        "quote": false
+      }
+    ]
+  }
+}

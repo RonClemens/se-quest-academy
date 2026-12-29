@@ -1,0 +1,39 @@
+{
+  "kind": "concept",
+  "id": "failure-fix-loop",
+  "title": "From report to real fix",
+  "summary": "A new part gets it running today. Find the cause, fix it everywhere, and check that the failures stop.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-isr"
+  ],
+  "pkm": [
+    {
+      "entity": "FailureEvent"
+    },
+    {
+      "entity": "ActionItem"
+    }
+  ],
+  "buildsOn": [
+    "field-data"
+  ],
+  "glossary": [
+    {
+      "term": "Closed loop",
+      "plain": "You follow a problem until records show the fix worked."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2 (October 2024), pages 64 to 68 (Operations and Support phase)",
+        "quote": false
+      }
+    ]
+  }
+}

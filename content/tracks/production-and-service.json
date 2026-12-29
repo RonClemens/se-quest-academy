@@ -1,0 +1,121 @@
+{
+  "kind": "track",
+  "id": "production-and-service",
+  "title": "From production to service",
+  "audience": "Anyone who builds, checks, supports or uses a system after it has passed its tests.",
+  "role": "role-lse",
+  "tiers": [
+    {
+      "name": "PRR: can we build it again?",
+      "steps": [
+        "prr-intro",
+        "prr-place-in-sequence",
+        "prr-entry-criteria",
+        "prr-ready-to-build",
+        "prr-process-proof",
+        "rate-a-build-step",
+        "walk-the-shop-floor",
+        "prr-first-article",
+        "prr-suppliers",
+        "prr-cost-and-pace",
+        "prr-unit-checks",
+        "prr-documents",
+        "prr-every-role"
+      ]
+    },
+    {
+      "name": "PRR bosses",
+      "steps": [
+        "ko-prr-only-one-expert",
+        "ko-prr-late-sensor",
+        "ko-prr-one-maker",
+        "ko-prr-hopeful-date",
+        "ko-prr-skipped-first",
+        "ko-prr-no-unit-check",
+        "ko-prr-moving-target",
+        "ko-prr-green-boxes",
+        "prr-exit",
+        "prr-summary"
+      ]
+    },
+    {
+      "name": "PCA: does it match its papers?",
+      "steps": [
+        "pca-intro",
+        "pca-place-in-sequence",
+        "pca-entry-criteria",
+        "pca-plan-the-audit",
+        "pca-part-by-part",
+        "rate-an-audit-finding",
+        "spot-the-difference",
+        "pca-software",
+        "pca-differences",
+        "pca-product-baseline",
+        "pca-documents"
+      ]
+    },
+    {
+      "name": "PCA bosses",
+      "steps": [
+        "ko-pca-show-model",
+        "ko-pca-moving-parts",
+        "ko-pca-pen-and-ink",
+        "ko-pca-wrong-way",
+        "ko-pca-quick-fix",
+        "ko-pca-easy-parts",
+        "ko-pca-new-part-old-proof",
+        "ko-pca-later-later",
+        "pca-exit",
+        "pca-summary"
+      ]
+    },
+    {
+      "name": "ISR: is it working in real use?",
+      "steps": [
+        "isr-intro",
+        "isr-place-in-sequence",
+        "isr-entry-criteria",
+        "isr-field-data",
+        "isr-fix-the-cause",
+        "rate-a-field-report",
+        "find-the-real-cause",
+        "isr-safety",
+        "isr-aging-parts",
+        "isr-changes"
+      ]
+    },
+    {
+      "name": "ISR bosses",
+      "steps": [
+        "ko-isr-quiet-shop",
+        "ko-isr-same-part-again",
+        "ko-isr-taped-switch",
+        "ko-isr-last-spare",
+        "ko-isr-local-hero",
+        "ko-isr-average-day",
+        "isr-exit",
+        "isr-summary"
+      ]
+    }
+  ],
+  "capstone": {
+    "title": "Follow one part from the shop to the end of its life",
+    "brief": "Use the demo data in the Workbench. Pick one configuration item.\n\n1. Name the five things a shop needs to build it. Which one worries you most?\n2. Write one build step for it, with a number and a check.\n3. List five things you would check on a real one at the PCA.\n4. Imagine that one of the five does not match. Write the finding, and say how you would close it.\n5. Imagine that it fails in use. Ask why four times.\n6. Say which requirement your fix touches, and which units need it.\n7. Write one lesson for the next team.\n\nTalk your answers through with a mentor or a teammate.",
+    "arena": {
+      "app": "se-workbench",
+      "route": "cis",
+      "starterPack": "fully-populated-example",
+      "instruction": "Load the example data, then start at the CI Inventory."
+    }
+  },
+  "report": {
+    "codeEnabled": true,
+    "passMark": 0.8
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New"
+  }
+}

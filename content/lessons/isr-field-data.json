@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "isr-field-data",
+  "title": "Read what the shops tell you",
+  "group": "ISR",
+  "order": 4,
+  "minutes": 7,
+  "concepts": [
+    "field-data"
+  ],
+  "body": "A pile of reports is not an answer. Turn it into a few clear numbers.\n\n## Three numbers to start with\n\n1. **How often is it ready?** Days it could be used, out of all days.\n2. **How long does it run between failures?** Hours of use, divided by failures.\n3. **How long is a repair?** From \"it broke\" to \"it works\".\n\n## Try it\n\nTwelve stands ran 4,800 hours in all. They had 24 failures.\n\n4,800 divided by 24 is **200 hours** between failures. The requirement says 300. So there is a problem.\n\n## Find the big one\n\n| Cause | Failures |\n| Speed sensor | 14 |\n| Loose cable | 5 |\n| Everything else | 5 |\n\nOne part causes more than half the trouble. Fix that first.\n\n> good: \"Without the sensor failures, it would run 480 hours between failures. That is above the goal.\"\n\n> warn: An average can hide a bad story. If one shop has 10 of the 24 failures, go and see that shop. It may be hot, dusty, or short of training.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "isr-field-data"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Stands ran 1,000 hours and failed 5 times. How long between failures?",
+        "choices": [
+          "5 hours",
+          "5,000 hours",
+          "200 hours"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "1,000 divided by 5."
+      },
+      {
+        "id": "q2",
+        "prompt": "One part causes 14 of 24 failures. What do you fix first?",
+        "choices": [
+          "That part",
+          "The part that costs the most",
+          "All the parts at the same time"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It gives the biggest gain."
+      },
+      {
+        "id": "q3",
+        "prompt": "One shop has far more failures than the others. What next?",
+        "choices": [
+          "Leave that shop out of the average",
+          "Go and see what is different there",
+          "Send that shop a new stand"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The place, the use or the training may be the cause."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2 (October 2024), pages 64 to 68 (Operations and Support phase)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2 (October 2024), page 67 (failure reporting during use)",
+        "quote": false
+      }
+    ]
+  }
+}

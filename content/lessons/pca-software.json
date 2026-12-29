@@ -1,0 +1,104 @@
+{
+  "kind": "lesson",
+  "id": "pca-software",
+  "title": "Audit the software too",
+  "group": "PCA",
+  "order": 6,
+  "minutes": 6,
+  "concepts": [
+    "physical-audit"
+  ],
+  "body": "You cannot measure software with a ruler. But you can still check that it is what the papers say.\n\n## Four checks\n\n1. **Version:** the stand shows the same version number as the version paper.\n2. **Files:** the files on the stand are the same as the files in the store. A computer can compare them.\n3. **Build:** you can make the same program again from the stored source code.\n4. **Papers:** the software papers describe this version, not an older one.\n\n| Software | Version paper | Stand 2 | Result |\n| Drive control | 3.2 | 3.2 | Match |\n| Data recording | 2.4 | 2.4 with a quick fix | Does not match |\n\n## The quick fix\n\nA builder changed one file to get a stand working. Everyone meant to write it down. Now stand 2 runs a program that is stored nowhere.\n\n> warn: If the stand breaks, the shop will load version 2.4 again. The old problem will come back, and nobody will know why.\n\n> good: \"The fix is now in version 2.5. It was tested, stored and loaded on every stand.\"",
+  "guidance": {
+    "topic": "How to run a configuration audit",
+    "options": [
+      {
+        "name": "MIL-HDBK-61B, Configuration Management Guidance",
+        "useWhen": "Defense work. Guidance only"
+      },
+      {
+        "name": "SAE EIA-649, Configuration Management Standard",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "Your configuration management plan",
+        "useWhen": "Always. It says how your program does it"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "pca-software"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What shows that the program can be made again?",
+        "choices": [
+          "Building it from the stored source code",
+          "A screen that shows the version",
+          "A note from the programmer"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "If you cannot rebuild it, you cannot repair it."
+      },
+      {
+        "id": "q2",
+        "prompt": "A stand has a quick fix that is not stored. What is the danger?",
+        "choices": [
+          "The stand will run faster than the others",
+          "The fix gets lost when the program is loaded again",
+          "The version number looks untidy on the screen"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The old problem comes back with no warning."
+      },
+      {
+        "id": "q3",
+        "prompt": "What does the software version paper tell you?",
+        "choices": [
+          "How many people wrote the code",
+          "How to teach a new user",
+          "Just what is in this version"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "It lets you compare the stand with the store."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 88 (detailed audit for software items)",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81441, Software Product Specification (SPS)",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81442, Software Version Description (SVD)",
+        "quote": false
+      }
+    ]
+  }
+}

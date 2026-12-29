@@ -1,0 +1,101 @@
+{
+  "kind": "lesson",
+  "id": "isr-changes",
+  "title": "Change it without losing track",
+  "group": "ISR",
+  "order": 8,
+  "minutes": 6,
+  "concepts": [
+    "in-service-change",
+    "change-control"
+  ],
+  "body": "Changes in use follow the same rules as before. The hard part is that the 12 stands are in 12 places.\n\n## Start at the right level\n\n| What came in | Where to start |\n| A new need (\"test bigger pumps\") | The system requirements |\n| A part that keeps failing | The design of that part |\n| A step that confuses people | The manual or the training |\n\nThen trace down. What else does the change touch? Tests? Spare parts? Manuals? Safety?\n\n## Know what each stand has\n\n| Stand | Seal | Software | Manual |\n| 1 | New | 2.6 | F |\n| 2 | New | 2.6 | F |\n| 3 | **Old** | 2.6 | F |\n\nWithout this table, someone will send stand 3 the wrong spare part.\n\n> bad: \"All the stands should have the new seal by now.\"\n\n> good: \"Eleven stands have the new seal. Stand 3 gets it at its next service.\"\n\n> warn: A shop may make its own small changes to help. Find them. Then either approve them or undo them.",
+  "guidance": {
+    "topic": "How to control baselines and changes",
+    "options": [
+      {
+        "name": "SAE EIA-649-1, Configuration Management Requirements for Defense Contracts",
+        "useWhen": "A contract that sets configuration management rules"
+      },
+      {
+        "name": "MIL-HDBK-61, Configuration Management Guidance",
+        "useWhen": "Background help. A handbook guides, it does not require"
+      },
+      {
+        "name": "Your approved configuration management plan",
+        "useWhen": "Always. It says who approves what on your program"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "isr-changes"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Shops ask to test bigger pumps. Where does the change start?",
+        "choices": [
+          "The motor drawing",
+          "The training slides",
+          "The system requirements"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "It is a new need."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why keep a table of what each stand has?",
+        "choices": [
+          "To send the right parts and the right manual",
+          "To see which shop is the tidiest",
+          "To count how many stands there are"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Stands can differ for a long time during a change."
+      },
+      {
+        "id": "q3",
+        "prompt": "A shop added its own bracket. What do you do?",
+        "choices": [
+          "Leave it, since it helps them",
+          "Approve it properly, or take it off",
+          "Add one to every stand today"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A hidden change makes the papers wrong."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2 (October 2024), pages 64 to 68 (Operations and Support phase)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2 (October 2024), page 67 (keeping the technical baseline current)",
+        "quote": false
+      }
+    ]
+  }
+}

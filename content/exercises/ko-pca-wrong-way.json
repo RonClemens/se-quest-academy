@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-pca-wrong-way",
+  "title": "Boss: The extra bracket",
+  "mode": "knockout",
+  "setrEvent": "setr-pca",
+  "scenario": "The team reads the parts list and finds every part on the stand. They sign the report. A month later, a repair shop calls. \"What is this bracket behind the motor? It is not in our book.\"",
+  "failureMode": {
+    "name": "The audit only went one way",
+    "whyItFails": "The list can only lead you to parts that are on it. Extra parts stay hidden, and nobody can order a spare.",
+    "fix": "Go back the other way too. Start at the unit, and find each part on the paper."
+  },
+  "decoys": [
+    "ko-pca-easy-parts",
+    "ko-pca-pen-and-ink"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.10, pages 86 to 89 (Physical Configuration Audit)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 8.2, pages 43 to 46 (audits)",
+        "quote": false
+      }
+    ]
+  }
+}

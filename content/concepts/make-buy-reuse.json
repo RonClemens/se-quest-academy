@@ -5,7 +5,8 @@
   "summary": "For each main part, choose to build it, buy it or reuse it. Write down why.",
   "area": "sustainability",
   "setrEvents": [
-    "setr-pdr"
+    "setr-pdr",
+    "setr-prr"
   ],
   "pkm": [
     {

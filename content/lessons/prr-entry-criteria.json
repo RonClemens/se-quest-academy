@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "prr-entry-criteria",
+  "title": "Are you ready for the PRR?",
+  "group": "PRR",
+  "order": 3,
+  "minutes": 6,
+  "concepts": [
+    "entry-criteria"
+  ],
+  "body": "Check these before you send the invitation.\n\n## The ten things to check\n\n1. The SVR/FCA is closed, and every action from it is done.\n2. The design has stopped changing. Any change goes through change control.\n3. Every step to build a unit is written down.\n4. Those steps have been tried on a real unit.\n5. The tools and test equipment are here and checked.\n6. The builders are trained.\n7. Every supplier is chosen, and the slow parts are ordered.\n8. There is a written check for every finished unit.\n9. The cost to build is based on real numbers.\n10. Known risks have a plan.\n\n## Real numbers beat hopeful ones\n\n> bad: \"We think each stand will take about two weeks.\"\n\n> good: \"The trial stand took 16 working days. Wiring took 6 of them. Here is the plan to cut that to 4.\"\n\n> note: Guides differ on what must be ready. Your contract's work statement (PWS) says which guide applies.",
+  "guidance": {
+    "topic": "How to judge if production is ready",
+    "options": [
+      {
+        "name": "Manufacturing Readiness Level Deskbook",
+        "useWhen": "A contract or plan that asks for readiness levels"
+      },
+      {
+        "name": "ISO/IEC/IEEE 24748-8, Technical Reviews and Audits on Defense Programs",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It sets the criteria for your review"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "prr-entry-criteria"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The design is still changing every week. What should you do?",
+        "choices": [
+          "Hold the PRR and list the changes",
+          "Start building the parts that are done",
+          "Wait until the design is steady"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "You cannot plan to build something that keeps moving."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which one is a real number?",
+        "choices": [
+          "The builder thinks it will be quick",
+          "The trial stand took 16 working days",
+          "A stand like this often takes two weeks"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Someone built one and timed it."
+      },
+      {
+        "id": "q3",
+        "prompt": "What must happen to SVR/FCA actions before the PRR?",
+        "choices": [
+          "They are all closed",
+          "They move to the PRR list",
+          "They wait for the main batch"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Otherwise you may build an old problem 12 times."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.9, pages 83 to 86 (Production Readiness Review)",
+        "quote": false
+      }
+    ]
+  }
+}

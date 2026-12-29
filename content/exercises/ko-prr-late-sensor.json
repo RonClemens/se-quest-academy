@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-prr-late-sensor",
+  "title": "Boss: The part that takes 30 weeks",
+  "mode": "knockout",
+  "setrEvent": "setr-prr",
+  "scenario": "The shop is ready to start. Then someone asks about the speed sensor. It takes 30 weeks to arrive, and nobody has ordered it. Everything else will be here in two weeks.",
+  "failureMode": {
+    "name": "A slow part was not ordered in time",
+    "whyItFails": "Every stand needs the sensor. The shop will fill up with stands that nobody can finish.",
+    "fix": "List how long each part takes to arrive. Order the slowest first, and match the build plan to it."
+  },
+  "decoys": [
+    "ko-prr-one-maker",
+    "ko-prr-hopeful-date"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.9, pages 83 to 86 (Production Readiness Review)",
+        "quote": false
+      }
+    ]
+  }
+}

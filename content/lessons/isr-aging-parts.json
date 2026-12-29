@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "isr-aging-parts",
+  "title": "When parts stop being made",
+  "group": "ISR",
+  "order": 7,
+  "minutes": 6,
+  "concepts": [
+    "parts-obsolescence"
+  ],
+  "body": "A stand may be used for 20 years. Many of its parts will not be sold for that long.\n\n## Keep a watch list\n\n| Part | Still made? | Spares | Used each year | Spares last |\n| Motor | Yes | 3 | 1 | 3 years |\n| Speed sensor | Ending soon | 6 | 4 | A year and a half |\n| Control screen | No | 2 | 1 | 2 years |\n\nThe sensor is the most urgent. It is ending, and the spares run out first.\n\n## Four choices\n\n1. **Buy enough now** to last. Simple, but parts can go bad on the shelf.\n2. **Find a match.** Another maker's part that fits. Test it first.\n3. **Repair** the old ones.\n4. **Redesign** so that a new part fits. It takes the longest.\n\n> good: \"We buy 8 more sensors now. That gives us time to test a new model.\"\n\n> bad: \"We'll deal with it when we run out.\"\n\n> warn: A new part that fits the bolts may still act in a new way. Check it against the requirements, and look at safety again.",
+  "guidance": {
+    "topic": "How to look after a system in service",
+    "options": [
+      {
+        "name": "Your program's life cycle sustainment plan",
+        "useWhen": "Always. It says how the system is supported"
+      },
+      {
+        "name": "DoD Engineering of Defense Systems Guidebook",
+        "useWhen": "Defense programs. It covers engineering during use"
+      },
+      {
+        "name": "SD-22, DMSMS Guidebook (parts that go out of production)",
+        "useWhen": "A system with parts that may stop being made"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "isr-aging-parts"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "You have 6 spares and use 4 a year. How long will they last?",
+        "choices": [
+          "A year and a half",
+          "Four years",
+          "Six years"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "6 divided by 4 is 1.5."
+      },
+      {
+        "id": "q2",
+        "prompt": "Another maker's part fits the same bolts. What next?",
+        "choices": [
+          "Use it on every stand today",
+          "Test it against the requirements",
+          "Change the name on the drawing"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The same shape does not mean the same behavior."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which choice takes the longest?",
+        "choices": [
+          "Buying more of the same part",
+          "Repairing the old ones",
+          "Redesigning so a new part fits"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "It is a design change, so start early."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2 (October 2024), pages 64 to 68 (Operations and Support phase)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2 (October 2024), page 65 and 67 (parts that go out of production)",
+        "quote": false
+      }
+    ]
+  }
+}

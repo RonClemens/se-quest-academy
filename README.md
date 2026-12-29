@@ -1,6 +1,6 @@
 # SE Quest Academy
 
-A quest-based systems engineering training program. DRAFT: the engine and seven courses are in place: the System Requirements Review (SRR), the System Functional Review (SFR), the Software Specification Review (SSR), the Preliminary Design Review (PDR), the Critical Design Review (CDR), the Test Readiness Review (TRR) and the System Verification Review with the Functional Configuration Audit (SVR/FCA). **The courses have not been reviewed by a subject-matter expert yet.** See `docs/SRR-MIGRATION.md`, `docs/SFR-MIGRATION.md`, `docs/SSR-MIGRATION.md`, `docs/PDR-MIGRATION.md` and `docs/CDR-TRR-SVR-MIGRATION.md`.
+A quest-based systems engineering training program. DRAFT: the engine and ten courses are in place: the System Requirements Review (SRR), the System Functional Review (SFR), the Software Specification Review (SSR), the Preliminary Design Review (PDR), the Critical Design Review (CDR), the Test Readiness Review (TRR), the System Verification Review with the Functional Configuration Audit (SVR/FCA), the Production Readiness Review (PRR), the Physical Configuration Audit (PCA) and the In-Service Review (ISR). **The courses have not been reviewed by a subject-matter expert yet.** See `docs/SRR-MIGRATION.md`, `docs/SFR-MIGRATION.md`, `docs/SSR-MIGRATION.md`, `docs/PDR-MIGRATION.md`, `docs/CDR-TRR-SVR-MIGRATION.md` and `docs/PRR-PCA-ISR-COURSES.md`.
 
 ## What this is
 

@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-pca-new-part-old-proof",
+  "title": "Boss: New part, old proof",
+  "mode": "knockout",
+  "setrEvent": "setr-pca",
+  "scenario": "The motor was changed after the SVR/FCA. The new one matches its new drawing perfectly. The team marks it as done. The test reports are all for the old motor.",
+  "failureMode": {
+    "name": "A redesigned part was not proven",
+    "whyItFails": "The PCA shows it matches the drawing. It does not show that the new motor meets the requirements.",
+    "fix": "List what the new motor could change. Test those things again, and link the results to the requirements."
+  },
+  "decoys": [
+    "ko-pca-quick-fix",
+    "ko-pca-later-later"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.10, pages 86 to 89 (Physical Configuration Audit)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 8.2, pages 43 to 46 (audits)",
+        "quote": false
+      }
+    ]
+  }
+}

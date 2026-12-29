@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "prr-unit-checks",
+  "title": "Check every unit",
+  "group": "PRR",
+  "order": 9,
+  "minutes": 6,
+  "concepts": [
+    "unit-acceptance"
+  ],
+  "body": "The big tests were done on one stand. You will not repeat them all 12 times. But every stand still needs a check.\n\n## Two kinds of test\n\n| | Big test | Unit check |\n| Asks | Is the design good? | Is this one built right? |\n| How many | One or a few | Every unit |\n| Example | Run hot and cold for days | Spin a known pump for 10 minutes |\n\nThe unit check is called an **acceptance test**. It looks for building mistakes: a loose wire, a wrong part, a bad setting.\n\n## Write it before you start\n\n- Which steps, in what order\n- What counts as a pass, with numbers\n- Which tools, and when they were last checked\n- Who signs\n\n> bad: \"Turn it on and see if it sounds normal.\"\n\n> good: \"Set 3,000 turns a minute. The reading stays within 60 for 10 minutes.\"\n\n## Keep a record of what goes wrong\n\nWrite down every failure, its cause and the fix. If the same thing goes wrong twice, the problem is in the process.\n\n> note: The unit check itself is controlled. Change it only through change control, like a drawing.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "prr-unit-checks"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What is an acceptance test for?",
+        "choices": [
+          "To show that the design is good",
+          "To show that this unit was built right",
+          "To find out what users want"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The design was already proven."
+      },
+      {
+        "id": "q2",
+        "prompt": "How many stands get the acceptance test?",
+        "choices": [
+          "Only the first one",
+          "One from each batch",
+          "Every one"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "A building mistake can happen on any unit."
+      },
+      {
+        "id": "q3",
+        "prompt": "The same wire is loose on two stands. What does it mean?",
+        "choices": [
+          "The building steps need a fix",
+          "It is bad luck, so tighten both",
+          "The design tests must be repeated"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A repeat points to the process."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.9, pages 83 to 86 (Production Readiness Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, Table 5-7, page 85 (acceptance procedures and failure reporting)",
+        "quote": false
+      }
+    ]
+  }
+}

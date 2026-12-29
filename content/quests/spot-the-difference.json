@@ -1,0 +1,40 @@
+{
+  "kind": "quest",
+  "id": "spot-the-difference",
+  "title": "Spot the difference",
+  "starter": false,
+  "region": "setr-pca",
+  "why": "The stand and its papers should be twins. Go and find where they are not.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn to audit part by part.",
+      "ref": "pca-part-by-part"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the extra bracket.",
+      "ref": "ko-pca-wrong-way"
+    },
+    {
+      "type": "exercise",
+      "text": "Rate six audit findings.",
+      "ref": "rate-an-audit-finding"
+    },
+    {
+      "type": "arena",
+      "text": "Plan an audit in the Workbench.",
+      "ref": "physical-audit"
+    }
+  ],
+  "opensUp": [
+    "pca-differences"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New"
+  }
+}

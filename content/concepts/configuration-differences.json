@@ -1,0 +1,44 @@
+{
+  "kind": "concept",
+  "id": "configuration-differences",
+  "title": "When they do not match",
+  "summary": "Fix the unit, fix the paper, or get an approved variance. Never change the paper just to pass.",
+  "area": "cm-plm",
+  "setrEvents": [
+    "setr-pca"
+  ],
+  "pkm": [
+    {
+      "entity": "ReconciliationEvent"
+    },
+    {
+      "entity": "Gap"
+    }
+  ],
+  "buildsOn": [
+    "physical-audit",
+    "change-control"
+  ],
+  "glossary": [
+    {
+      "term": "Variance",
+      "plain": "An approved exception for named units. Older guides say deviation or waiver."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.10, pages 86 to 89 (Physical Configuration Audit)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 8.2, pages 43 to 46 (audits)",
+        "quote": false
+      }
+    ]
+  }
+}

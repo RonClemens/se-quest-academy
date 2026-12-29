@@ -1,0 +1,39 @@
+{
+  "kind": "quest",
+  "id": "find-the-real-cause",
+  "title": "Find the real cause",
+  "starter": false,
+  "region": "setr-isr",
+  "why": "A new part gets it running. The real cause is still out there.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn to keep asking why.",
+      "ref": "isr-fix-the-cause"
+    },
+    {
+      "type": "exercise",
+      "text": "Rate six field reports.",
+      "ref": "rate-a-field-report"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the same part again.",
+      "ref": "ko-isr-same-part-again"
+    },
+    {
+      "type": "reflect",
+      "text": "Think of something that keeps breaking at home. Ask why four times."
+    }
+  ],
+  "opensUp": [
+    "isr-safety"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New"
+  }
+}

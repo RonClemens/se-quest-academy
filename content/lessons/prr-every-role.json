@@ -1,0 +1,73 @@
+{
+  "kind": "lesson",
+  "id": "prr-every-role",
+  "title": "Every role at the PRR and PCA",
+  "group": "PRR",
+  "order": 11,
+  "minutes": 6,
+  "concepts": [
+    "lifecycle-roles"
+  ],
+  "body": "A review is not one team's event. This table shows what each of the nine roles in the lifecycle series makes at this review, and what it needs from the others. It is worked out from the same model the SE Workbench and the other training apps use, so they all show the same thing.\n\n> note: The question this review answers: Can we build it again at rate, and does what we built match the design?\n\n## Who makes what\n\n| Role | Makes | Needs from others |\n| Program manager and chief engineer | Integrated Master Plan / Integrated Master Schedule (update); Risk/Issue/Opportunity Management Plan (update); FCA/PCA Audit Record (final) | Systems Engineering Management Plan (update); Requirements Verification Traceability Matrix (final); Software Test Report (final); Engineering Drawings / Technical Data Package (update); Prime/Critical Item Product Specification (MIL-STD-961E Type C) (update); Software Product Specification (final); Software Version Description (update) |\n| Systems engineer | Systems Engineering Management Plan (update); System/Subsystem Specification (update); Interface Requirements Specification (update); Interface Control Document (update); System/Subsystem Design Description (update); Interface Design Description (update); FCA/PCA Audit Record (final) | Systems Engineering Plan; Software Test Report (final); Engineering Drawings / Technical Data Package (update); Prime/Critical Item Product Specification (MIL-STD-961E Type C) (update); Software Product Specification (final); Software Version Description (update) |\n| Software engineer | Interface Requirements Specification (update); Interface Control Document (update); Software Requirements Specification (update); Interface Design Description (update); Software Design Description (update); Database Design Description (update); Software Version Description (update); Software Product Specification (final); FCA/PCA Audit Record (final) | System/Subsystem Specification (update); System/Subsystem Design Description (update); Software Test Report (final); Requirements Verification Traceability Matrix (final); Engineering Drawings / Technical Data Package (update); Prime/Critical Item Product Specification (MIL-STD-961E Type C) (update) |\n| Mechanical and drawings | Interface Requirements Specification (update); Interface Control Document (update); Interface Design Description (update); Engineering Drawings / Technical Data Package (update); FCA/PCA Audit Record (final); Prime/Critical Item Product Specification (MIL-STD-961E Type C) (update) | System/Subsystem Specification (update); System/Subsystem Design Description (update); Requirements Verification Traceability Matrix (final); Software Test Report (final); Software Product Specification (final); Software Version Description (update) |\n| Electrical and harness | Interface Requirements Specification (update); Interface Control Document (update); Interface Design Description (update); Engineering Drawings / Technical Data Package (update); FCA/PCA Audit Record (final); Prime/Critical Item Product Specification (MIL-STD-961E Type C) (update) | System/Subsystem Specification (update); System/Subsystem Design Description (update); Requirements Verification Traceability Matrix (final); Software Test Report (final); Software Product Specification (final); Software Version Description (update) |\n| Test and evaluation | Nothing due | Nothing due |\n| Safety and reliability | Safety Assessment Report (update); System Safety Hazard Analysis Report (covers PHA/SSHA/SHA/O&SHA phases) (update) | System/Subsystem Design Description (update) |\n| Sustainment and technical publications | Provisioning Technical Documentation (final) | Failure Modes, Effects & Criticality Analysis (final); Engineering Drawings / Technical Data Package (update) |\n| Quality and configuration management | Integrated Master Plan / Integrated Master Schedule (update); Risk/Issue/Opportunity Management Plan (update); FCA/PCA Audit Record (final) | Systems Engineering Management Plan (update); Requirements Verification Traceability Matrix (final); Software Test Report (final); Engineering Drawings / Technical Data Package (update); Prime/Critical Item Product Specification (MIL-STD-961E Type C) (update); Software Product Specification (final); Software Version Description (update) |\n\nOne table covers both reviews. It shows each document as it stands after the second one. The words in brackets say how far along each document is: draft, final or update. A document with no word after it is needed later, or has no set stages.\n\n> warn: In the model, test and evaluation has nothing due at this review. That does not mean they can skip it. Check what they need, and invite them.\n\n## How to use it\n\n1. Before the review, each lead reads their \"Needs\" column and checks every item is ready.\n2. A mismatch between what one role makes and what another needs is a finding.\n3. Swap roles for an exercise: let someone from another team rate your work.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson and find your own role."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "prr-every-role"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Who finalizes the software product specification here?",
+        "choices": [
+          "The test team",
+          "The software engineer",
+          "The program manager"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It locks the software and its papers with the rest of the product."
+      },
+      {
+        "id": "q2",
+        "prompt": "Test and evaluation has no document due. What is their part?",
+        "choices": [
+          "To check that the test for each finished unit is good",
+          "To write all the build steps for the shop floor",
+          "Nothing, so they can stay at home this time"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "They know best which mistakes a short test can find."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which document does the sustainment team finalize here?",
+        "choices": [
+          "The drawings",
+          "The audit record",
+          "The spare parts data"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The shops that use the system need the right spares from the first day."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "Generated by tools/role-lessons.mjs from the lifecycle series lifecycle-series/1 v0.1.0 (SE Workbench @ef32250); do not edit"
+  }
+}

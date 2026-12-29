@@ -1,0 +1,101 @@
+{
+  "kind": "lesson",
+  "id": "isr-place-in-sequence",
+  "title": "The review that repeats",
+  "group": "ISR",
+  "order": 2,
+  "minutes": 5,
+  "concepts": [
+    "isr-purpose",
+    "setr-sequence"
+  ],
+  "body": "The other reviews happen once, or a few times. The ISR comes back again and again for as long as the system is in use.\n\n## What starts one\n\nYour plan says when to hold one. Good reasons are:\n\n- a set number of hours of use\n- a big change to the system\n- a big change in how it is used\n- a safety problem, or a failure that keeps coming back\n- before a choice to keep it longer, or to retire it\n\n## Not every guide has it\n\n> note: The Navy's review manual lists an ISR. The current DoD Systems Engineering Guidebook does not have a section on it. It does expect the same work: watch the system in use, study its failures, and fix them. Your plan decides if you hold a review and what you call it.\n\n## A loop, not a line\n\nWhat you learn here goes back to the start.\n\n1. A shop reports a problem.\n2. You find the cause.\n3. You change a requirement, a design or a build step.\n4. You check the change like any other.\n5. The stands get the fix.\n\n> good: \"Shops now test a new kind of pump. That is a new need. We went back to the requirements first.\"",
+  "guidance": {
+    "topic": "How to run technical reviews",
+    "options": [
+      {
+        "name": "NAVSEA Technical Review Manual (TRM)",
+        "useWhen": "Navy ship and combat system work"
+      },
+      {
+        "name": "IEEE 15288.2, Technical Reviews and Audits on Defense Programs",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It tailors the guide the contract names"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "isr-place-in-sequence"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "How often do you hold an ISR?",
+        "choices": [
+          "Once, right after delivery",
+          "Only when a stand breaks",
+          "Again and again, as the plan says"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The system keeps changing, and so does its use."
+      },
+      {
+        "id": "q2",
+        "prompt": "Shops want to test a new kind of pump. Where do you start?",
+        "choices": [
+          "With the requirements",
+          "With a new motor",
+          "With the test report"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It is a new need, so treat it like one."
+      },
+      {
+        "id": "q3",
+        "prompt": "Your guide has no In-Service Review. What should you do?",
+        "choices": [
+          "Stop watching the system after delivery",
+          "Still watch, study and fix, the way your plan says",
+          "Hold a Critical Design Review again"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The work matters more than the name."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2 (October 2024), pages 64 to 68 (Operations and Support phase)",
+        "quote": false
+      },
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix C (lists the ISR as an event)",
+        "quote": false
+      }
+    ]
+  }
+}

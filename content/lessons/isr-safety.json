@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "isr-safety",
+  "title": "Look at the dangers again",
+  "group": "ISR",
+  "order": 6,
+  "minutes": 6,
+  "concepts": [
+    "in-service-safety"
+  ],
+  "body": "The safety work was done with the best guesses of the time. Now you have facts. Check the guesses.\n\n## Three things to look for\n\n- **A danger you missed.** Nobody thought of it.\n- **A danger that is more likely than you thought.**\n- **A guard that people work around.**\n\n## The taped switch\n\nThe stand has a safety door. If the door is open, the pump will not spin. At shop 5, someone put tape on the door switch, so the pump spins with the door open.\n\nIt is easy to blame the worker. Ask why first. They need to hear the pump, and the door blocks the sound.\n\n> bad: \"Tell shop 5 to follow the rules.\"\n\n> good: \"Take the tape off today. Then add a microphone, so they can hear with the door shut. Check the other 11 shops.\"\n\n## Who can say \"we accept that risk\"?\n\nNot the shop, and not the engineer alone. Your safety plan names the person. The bigger the risk, the higher up that person is.\n\n> warn: If someone could be hurt today, do not wait for the review. Stop using the stand first.",
+  "guidance": {
+    "topic": "How to handle hazards",
+    "options": [
+      {
+        "name": "MIL-STD-882E, System Safety",
+        "useWhen": "A contract that calls for the defense safety standard"
+      },
+      {
+        "name": "Your system safety program plan",
+        "useWhen": "Always. It says who can accept a risk"
+      },
+      {
+        "name": "Your industry's own safety rules",
+        "useWhen": "A system sold outside defense"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "isr-safety"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Workers tape over a safety switch. What should you ask first?",
+        "choices": [
+          "Who did it?",
+          "Why do they need to?",
+          "How much does tape cost?"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The reason tells you how to fix it for good."
+      },
+      {
+        "id": "q2",
+        "prompt": "Someone could be hurt today. What do you do?",
+        "choices": [
+          "Stop using it now",
+          "Put it on the list for the ISR",
+          "Add a line to the manual"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The review can wait. Safety cannot."
+      },
+      {
+        "id": "q3",
+        "prompt": "Who can accept a safety risk?",
+        "choices": [
+          "The worker who uses the stand",
+          "The engineer who found it",
+          "The person named in the safety plan"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The plan matches the size of the risk to the right person."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2 (October 2024), pages 64 to 68 (Operations and Support phase)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-STD-882E, Change 1, System Safety, sections 4.3.7 and 4.3.8, pages 14 to 15",
+        "quote": false
+      }
+    ]
+  }
+}

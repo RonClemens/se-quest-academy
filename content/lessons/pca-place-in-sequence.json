@@ -1,0 +1,105 @@
+{
+  "kind": "lesson",
+  "id": "pca-place-in-sequence",
+  "title": "Where the PCA fits",
+  "group": "PCA",
+  "order": 2,
+  "minutes": 6,
+  "concepts": [
+    "pca-purpose",
+    "setr-sequence"
+  ],
+  "body": "The PCA needs a real unit from the real shop. So it comes after production starts, and before the big batch.\n\n| Step | What happens |\n| SVR/FCA | The design is shown to work |\n| PRR | The shop is ready |\n| Small batch | The first 3 stands are built |\n| **PCA** | One of them is compared with its papers |\n| Main batch | The other 9 are built from checked papers |\n\n## Why not later?\n\nIf a drawing is wrong, you want to know before nine more stands are built from it.\n\n## Why not earlier?\n\nA stand built by the design team is not like one from the shop. Audit the kind of unit you will deliver.\n\n> note: Guides and programs differ. Some hold the PCA before the PRR or audit item by item along the way. Your plan decides.\n\n## Do it again when\n\n- production starts again after a long stop\n- a new company builds a hard part of the system\n\n> warn: If a part was redesigned after the SVR/FCA, matching the drawing is not enough. Show that the new part still meets its requirements.",
+  "guidance": {
+    "topic": "How to run a configuration audit",
+    "options": [
+      {
+        "name": "MIL-HDBK-61B, Configuration Management Guidance",
+        "useWhen": "Defense work. Guidance only"
+      },
+      {
+        "name": "SAE EIA-649, Configuration Management Standard",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "Your configuration management plan",
+        "useWhen": "Always. It says how your program does it"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "pca-place-in-sequence"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Why hold the PCA before the main batch?",
+        "choices": [
+          "So wrong papers are not copied nine more times",
+          "So the shop has something to do while it waits",
+          "So the tests on each stand can be skipped"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A mistake in the papers would go into every unit."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which unit is best for the audit?",
+        "choices": [
+          "The design team's first model",
+          "A drawing on a screen",
+          "One built by the real shop"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "It must be like the units you will deliver."
+      },
+      {
+        "id": "q3",
+        "prompt": "A part was redesigned after the SVR/FCA. What else must you show?",
+        "choices": [
+          "That it costs less than before",
+          "That it still meets its requirements",
+          "That the shop likes it more"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The old proof was for the old part."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.10, pages 86 to 89 (Physical Configuration Audit)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 8.2, pages 43 to 46 (audits)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 8.2.2.3, page 45 (when to repeat a PCA)",
+        "quote": false
+      }
+    ]
+  }
+}

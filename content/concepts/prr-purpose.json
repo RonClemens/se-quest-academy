@@ -1,0 +1,40 @@
+{
+  "kind": "concept",
+  "id": "prr-purpose",
+  "title": "What the PRR is for",
+  "summary": "The PRR checks that the shop can build the system again and again, and get it right each time.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-prr"
+  ],
+  "pkm": [
+    {
+      "entity": "Milestone"
+    }
+  ],
+  "buildsOn": [
+    "verification-evidence"
+  ],
+  "glossary": [
+    {
+      "term": "Low-rate production",
+      "plain": "A small first batch, built to learn."
+    },
+    {
+      "term": "Full-rate production",
+      "plain": "Building at the full pace."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.9, pages 83 to 86 (Production Readiness Review)",
+        "quote": false
+      }
+    ]
+  }
+}

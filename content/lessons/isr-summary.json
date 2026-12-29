@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "isr-summary",
+  "title": "The end, and the start of the next one",
+  "group": "ISR",
+  "order": 10,
+  "minutes": 5,
+  "concepts": [
+    "isr-purpose"
+  ],
+  "body": "## What to remember\n\n1. **The ISR is a check-up.** It repeats for as long as the system is used.\n2. **A blank is not a zero.** Get facts from every shop.\n3. **Find the big cause** and fix that first.\n4. **A fix is a guess** until the failures stop.\n5. **Look at the dangers again,** now that you have facts.\n6. **Watch the parts** that will stop being made.\n7. **Know what each stand has.**\n\n## When it is time to stop\n\nOne day the stands will be worn out. Retiring them is a job too. Plan it.\n\n- Remove oil and other harmful things safely.\n- Wipe the stored data.\n- Keep the records someone may need.\n- Write down what you learned.\n\n## Back to the start\n\nThe next team will build a new test stand. Your lessons are the best gift you can give them. They will hold an SRR, and someone will ask, \"What do the users need?\"\n\n> good: \"Lesson: ask how the stand will be cleaned. We forgot, and the soap broke the seals.\"\n\nYou have now walked the whole road, from the first need to the last day of use.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "isr-summary"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Why write down lessons at the end?",
+        "choices": [
+          "To show the board who was at fault",
+          "To help the next team avoid the same problem",
+          "To make the last report look complete"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The next SRR can start with what you learned."
+      },
+      {
+        "id": "q2",
+        "prompt": "What is part of retiring a stand?",
+        "choices": [
+          "Removing harmful things and wiping the data",
+          "Leaving it in the yard until it rusts",
+          "Throwing away all the records"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It must be done safely, and some records are still needed."
+      },
+      {
+        "id": "q3",
+        "prompt": "Where do the lessons go first?",
+        "choices": [
+          "To the last PCA",
+          "To the shop that built the stands",
+          "To the next team's requirements"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The end of one system is the start of the next."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2 (October 2024), pages 64 to 68 (Operations and Support phase)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2 (October 2024), page 68 (disposal and lessons learned)",
+        "quote": false
+      }
+    ]
+  }
+}

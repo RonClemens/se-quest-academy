@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "pca-part-by-part",
+  "title": "Go part by part",
+  "group": "PCA",
+  "order": 5,
+  "minutes": 7,
+  "concepts": [
+    "physical-audit"
+  ],
+  "body": "Now do the audit. Work in pairs. One person reads the paper. The other looks at the unit.\n\n## Four questions for each part\n\n1. **Is it the right part?** Match the part number.\n2. **Is it the right version?** Match the revision letter.\n3. **Is it in the right place?** Match the drawing.\n4. **Is there a record?** Match the serial number.\n\n| Part | Paper says | Stand 2 has | Result |\n| Motor | M-100, version B | M-100, version B | Match |\n| Speed sensor | S-20, version C | S-20, version B | Does not match |\n| Warning label | On the front door | On the side panel | Does not match |\n\n## Go both ways\n\nStart with the paper and find each part. Then start with the unit and find each part **on the paper**. The second pass finds things that nobody wrote down, such as an extra bracket.\n\n> good: \"There is a bracket behind the motor. It is not on any drawing.\"\n\n> bad: \"All the parts on the list are here, so we're done.\"\n\n> warn: Write what you **see**. Do not write what you think it should be.",
+  "guidance": {
+    "topic": "How to run a configuration audit",
+    "options": [
+      {
+        "name": "MIL-HDBK-61B, Configuration Management Guidance",
+        "useWhen": "Defense work. Guidance only"
+      },
+      {
+        "name": "SAE EIA-649, Configuration Management Standard",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "Your configuration management plan",
+        "useWhen": "Always. It says how your program does it"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "pca-part-by-part"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The part number matches but the version does not. What is the result?",
+        "choices": [
+          "It is a match",
+          "It does not match",
+          "It depends on the color"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A different version can be a different part."
+      },
+      {
+        "id": "q2",
+        "prompt": "How do you find an extra part that nobody wrote down?",
+        "choices": [
+          "Start from the unit and look for it on paper",
+          "Start from the paper and look for each part",
+          "Ask the designer to remember"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The list cannot show you what is not on it."
+      },
+      {
+        "id": "q3",
+        "prompt": "The label is on the side, not the front. What do you write?",
+        "choices": [
+          "Label is fine, since people can still see it",
+          "Label is on the front, as the drawing shows",
+          "Label is on the side. The drawing shows the front"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Write what you see, and what the paper says."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.10, pages 86 to 89 (Physical Configuration Audit)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 8.2, pages 43 to 46 (audits)",
+        "quote": false
+      }
+    ]
+  }
+}

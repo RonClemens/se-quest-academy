@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "prr-cost-and-pace",
+  "title": "Cost and pace",
+  "group": "PRR",
+  "order": 8,
+  "minutes": 5,
+  "concepts": [
+    "production-readiness"
+  ],
+  "body": "Two promises matter to the customer: the price and the pace.\n\n## Work out the pace\n\nThe shop has two work bays. Each stand takes 16 working days in a bay.\n\n- Two bays finish 2 stands every 16 days.\n- 12 stands need 6 rounds.\n- 6 rounds of 16 days is **96 working days**.\n\nIf the customer needs them in 80, you have a gap. It is much better to find it now.\n\n## Close the gap honestly\n\n| Idea | What to check |\n| Add a third bay | Is there room, and are there tools? |\n| Cut wiring from 6 days to 4 | Did the trial show it works? |\n| Work longer days | Can people keep it up? Do mistakes go up? |\n\n> bad: \"We will catch up later.\"\n\n> good: \"Pre-made cables cut two days from each stand. We tried it on trial stand 3.\"\n\n## The price\n\nBuild the price from the trial units: real hours, real part prices, real mistakes. A price based on a guess is a risk. Write it on the risk list.\n\n> note: The numbers here are made up. The method is what counts.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "prr-cost-and-pace"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Two bays each finish a stand in 16 days. How long for 4 stands?",
+        "choices": [
+          "16 working days",
+          "64 working days",
+          "32 working days"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Two rounds of 16 days."
+      },
+      {
+        "id": "q2",
+        "prompt": "What is the best base for the price of each stand?",
+        "choices": [
+          "Hours and costs from the trial units",
+          "The price of a stand from another company",
+          "What the customer hopes to pay"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Real numbers from real builds."
+      },
+      {
+        "id": "q3",
+        "prompt": "The plan is 16 days too slow. What should the team bring to the PRR?",
+        "choices": [
+          "A promise to catch up",
+          "A change that was tried and works",
+          "A note to talk about it later"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The board needs to see that the fix is real."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.9, pages 83 to 86 (Production Readiness Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, Table 5-7, page 85 (cost estimate and delivery schedule)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -27,7 +27,8 @@
     }
   ],
   "opensUp": [
-    "svr-fca"
+    "svr-fca",
+    "prr-intro"
   ],
   "xp": 40,
   "meta": {

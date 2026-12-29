@@ -1,0 +1,40 @@
+{
+  "kind": "concept",
+  "id": "unit-acceptance",
+  "title": "Check every unit",
+  "summary": "The design is proven once. Each finished unit still gets a short check for building mistakes.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-prr"
+  ],
+  "pkm": [
+    {
+      "entity": "VerificationEvent"
+    },
+    {
+      "entity": "FailureEvent"
+    }
+  ],
+  "buildsOn": [
+    "production-readiness",
+    "verification-evidence"
+  ],
+  "glossary": [
+    {
+      "term": "Acceptance test",
+      "plain": "A short check that this unit was built right."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.9, pages 83 to 86 (Production Readiness Review)",
+        "quote": false
+      }
+    ]
+  }
+}

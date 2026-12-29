@@ -1,0 +1,39 @@
+{
+  "kind": "quest",
+  "id": "walk-the-shop-floor",
+  "title": "Walk the shop floor",
+  "starter": false,
+  "region": "setr-prr",
+  "why": "A slide can say ready. A shop cannot pretend. Learn where to look.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn the five things a shop needs.",
+      "ref": "prr-ready-to-build"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the five green boxes.",
+      "ref": "ko-prr-green-boxes"
+    },
+    {
+      "type": "exercise",
+      "text": "Rate six build steps.",
+      "ref": "rate-a-build-step"
+    },
+    {
+      "type": "reflect",
+      "text": "Write down how to make a sandwich. Give it to someone and say nothing. Where do they stop?"
+    }
+  ],
+  "opensUp": [
+    "prr-first-article"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New"
+  }
+}

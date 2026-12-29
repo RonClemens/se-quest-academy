@@ -5,7 +5,9 @@
   "summary": "Once a baseline is approved, changes need a proposal. Big changes need the customer's approval. Small ones follow a lighter path.",
   "area": "cm-plm",
   "setrEvents": [
-    "setr-pdr"
+    "setr-pdr",
+    "setr-pca",
+    "setr-isr"
   ],
   "pkm": [
     {

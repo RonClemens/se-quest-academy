@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "pca-exit",
+  "title": "Closing the PCA",
+  "group": "PCA",
+  "order": 10,
+  "minutes": 5,
+  "concepts": [
+    "findings-and-exit"
+  ],
+  "body": "## Before you close\n\n1. Every part in the plan was checked.\n2. Every difference has an answer: fix the unit, fix the paper, or an approved variance.\n3. Changes made since the SVR/FCA still meet their requirements.\n4. The software can be built again from the store.\n5. The other finished stands were checked for the same problems.\n6. The audit report is signed.\n7. The product baseline is approved.\n\n## How bad is it?\n\n| Severity | Example | Must close |\n| Critical | The safety stop has a part that nobody approved | Before any stand is used |\n| Major | A drawing shows the wrong motor | Before the main batch |\n| Minor | A note on a drawing has a spelling mistake | By the agreed date |\n\n> warn: Do not close with \"the drawings will be updated later\". Those drawings are about to be used to build nine more stands.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "pca-exit"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A drawing shows the wrong motor. When must it be fixed?",
+        "choices": [
+          "Before the main batch",
+          "Whenever there is time",
+          "After all 12 stands are built"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Nine stands are about to be built from it."
+      },
+      {
+        "id": "q2",
+        "prompt": "Stand 2 had a wrong part. What about stands 1 and 3?",
+        "choices": [
+          "They are fine, since they were not audited",
+          "Audit them next year",
+          "Check them for the same problem"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "They came from the same shop and the same steps."
+      },
+      {
+        "id": "q3",
+        "prompt": "What is approved when the PCA closes?",
+        "choices": [
+          "The functional baseline",
+          "The product baseline",
+          "The test plan"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It is now checked against a real unit."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.10, pages 86 to 89 (Physical Configuration Audit)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 8.2, pages 43 to 46 (audits)",
+        "quote": false
+      }
+    ]
+  }
+}

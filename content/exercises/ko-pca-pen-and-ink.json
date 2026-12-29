@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-pca-pen-and-ink",
+  "title": "Boss: The pen fix",
+  "mode": "knockout",
+  "setrEvent": "setr-pca",
+  "scenario": "The drawing shows six bolts. The stand has eight. The lead takes a pen, writes \"8\" on the drawing, and adds a tick. \"Closed,\" they say.",
+  "failureMode": {
+    "name": "The paper was changed with no approval",
+    "whyItFails": "Nobody asked if eight is right. The copy in the file still says six, so the next stand will be built with six.",
+    "fix": "Find out which one is right. Then change the unit, or change the drawing through change control."
+  },
+  "decoys": [
+    "ko-pca-wrong-way",
+    "ko-pca-later-later"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.10, pages 86 to 89 (Physical Configuration Audit)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 8.2, pages 43 to 46 (audits)",
+        "quote": false
+      }
+    ]
+  }
+}

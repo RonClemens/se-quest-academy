@@ -1,0 +1,40 @@
+{
+  "kind": "concept",
+  "id": "first-article",
+  "title": "Check the first one with care",
+  "summary": "Check every size, material and note on the first unit from the shop. Its mistakes will repeat.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-prr"
+  ],
+  "pkm": [
+    {
+      "entity": "CI"
+    },
+    {
+      "entity": "VerificationEvent"
+    }
+  ],
+  "buildsOn": [
+    "production-readiness",
+    "build-to-package"
+  ],
+  "glossary": [
+    {
+      "term": "First article inspection",
+      "plain": "A full check of the first unit against its drawings."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 8.2.1.2, page 43",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-pca-show-model",
+  "title": "Boss: The show model",
+  "mode": "knockout",
+  "setrEvent": "setr-pca",
+  "scenario": "The team brings a stand to the audit. It is clean and lovely. The design team built it by hand a year ago. The shop has already built three stands, but they are \"a bit messy\".",
+  "failureMode": {
+    "name": "The wrong unit was audited",
+    "whyItFails": "The show model was not made with the real steps, tools or people. It tells you nothing about the stands you will deliver.",
+    "fix": "Pick a stand that the shop built. Note its serial number and audit that one."
+  },
+  "decoys": [
+    "ko-pca-moving-parts",
+    "ko-pca-easy-parts"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.10, pages 86 to 89 (Physical Configuration Audit)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 8.2, pages 43 to 46 (audits)",
+        "quote": false
+      }
+    ]
+  }
+}

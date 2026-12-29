@@ -7,7 +7,7 @@ Use this page to explain a course decision to someone else. Each row says what w
 - **Partial:** the source fits, but does not say all of it.
 - **Our choice:** no source found. It is a course decision, and we say so.
 
-Page numbers are the ones printed on the page. Every source marked *opened* was read on 2026-12-28. The wording here is ours. Guidance is not a contract: the Performance Work Statement decides.
+Page numbers are the ones printed on the page. Every source marked *opened* was read on 2026-12-28, unless the Sources table gives another date. The wording here is ours. Guidance is not a contract: the Performance Work Statement decides.
 
 ## Baselines
 
@@ -29,6 +29,7 @@ Page numbers are the ones printed on the page. Every source marked *opened* was 
 | 6 | The SRS is **final at the PDR** | Owner, 2026-12-25 | [SEG] 5.6, PDR table, p. 72: software and interface requirements specifications are complete and baselined | Direct |
 | 7 | The software test plan is a draft at the PDR | Course, from the Workbench | [1521B] Appendix D, p. 33: the PDR is held after the test plan is available. Cancelled 1995, history only | Partial. The "outline at the SSR" step is our choice |
 | 8 | The interface control document is agreed at the PDR, with small details until the CDR | Course, from the Workbench | [SEG] 5.6, p. 69: inside and outside interfaces are documented by the PDR. 5.7, p. 78: interface descriptions complete at the CDR | Direct for "documented by the PDR". Partial for "small details until the CDR" |
+| 8a | The **first draft** of the interface control document is due at the **SRR**, for outside connections. Inside connections are added at the SFR | Owner, 2026-12-29 | [SEG] 5.4, Table 5-2, p. 63: outside interfaces are documented in interface control documents at the SRR | Direct. The Workbench model has the first draft at the SFR, so `reference/cdrl/did-catalog.json` records this as a course decision |
 
 ## Technology readiness
 
@@ -57,6 +58,21 @@ Page numbers are the ones printed on the page. Every source marked *opened* was 
 | 24 | No technology level is named | Course | [SEG] Table 5-3, p. 67 names none | Direct |
 | 25 | Orphans: a group requirement needs a parent or a written reason | Course | [SEG] p. 113: tracing both ways keeps lower-level requirements from being orphaned | Direct |
 
+## Production and service
+
+| # | Decision | Decided by | Reference | Support |
+|---|---|---|---|---|
+| 26 | The order is SVR/FCA, then PRR, then PCA | Course | [SEG] 5.9, p. 84: plan to go from the PRR to the PCA. 5.10, p. 86: the PCA comes before the full-rate decision | Direct |
+| 27 | A small batch is built before the main batch | Course | [SEG] 5.9, p. 83: low-rate, then full-rate production | Direct. The batch sizes are invented |
+| 28 | A shop is judged on steps, people, tools and space, parts, and checks | Course | [SEG] Table 5-7, p. 85 covers all five | Direct for the topics. Sorting them into five is ours |
+| 29 | The way of building is proven in a trial run | Course | [SEG] Table 5-7, p. 85: processes are stable and shown on a pilot line | Direct. "Use the real builders" is our advice |
+| 30 | The first unit gets a full check, and so do changed parts | Course | [61B] 8.2.1.2, p. 43: inspect the first articles after a change. 8.2.2.2, p. 45: first articles get more than the normal checks | Partial. "Every line of the drawing" is common industry practice (AS9102, not opened) |
+| 31 | The PCA uses a unit from the real shop | Course | [SEG] 5.10, p. 86: a production-representative item. [61B] 8.2.2.4, p. 45: normally the first production units | Direct |
+| 32 | A part redesigned after the FCA must be shown to meet its requirements | Course | [SEG] 5.10, p. 87. [61B] 8.2.2.3, p. 45 | Direct |
+| 33 | The product baseline is **final at the PCA**, and later changes are formal | Course | [SEG] 5.10, p. 86 | Direct |
+| 34 | The ISR repeats, and studies failures, aging parts and changes in use | Course, from the Workbench | [EDS] pp. 64 to 68: collect data, assess and correct during use; failure reporting; parts that go out of production; keeping the baseline current | Direct for the work. **Partial for the review:** no guidebook we opened describes an ISR |
+| 35 | Look at hazards again with facts from use, and have any new or higher risk accepted | Course | [882E] 4.3.7 and 4.3.8, pp. 14 to 15 | Direct |
+
 ## Changes, safety, measurement and audits
 
 | # | Decision | Decided by | Reference | Support |
@@ -67,20 +83,13 @@ Page numbers are the ones printed on the page. Every source marked *opened* was 
 | 16 | The **SVR and the FCA are one review** with two names | Owner, 2026-12-28 | [SEG] 5.8, pp. 81 to 82: one section and one set of criteria for both, and the names are sometimes used for the same thing at system level. PKM lists FCA as another name for `setr-svr` | Direct at system level. The guidebook also uses FCA for one system element, and the lesson says so |
 | 17 | Every requirement is verified. The team **opens** every safety or critical record, every changed or failed one, and some of the rest | Course | [SEG] p. 82: all system requirements verified and documented. No sample size was found there or in [61B] 8.2.2.2, p. 44 | Direct for "every requirement". Which records to open is **our choice** |
 
-## Where the guidebook and the course differ
-
-This one is open. The course follows the Workbench model for now, and the lesson tells the learner.
-
-| Topic | Course (Workbench) | [SEG] 5.4, Table 5-2, p. 63 |
-|---|---|---|
-| Outside interfaces at the SRR | Named, with draft requirements. First interface control document draft at the SFR | Documented in interface control documents |
-
 ## Sources
 
 | Short name | Source | Status |
 |---|---|---|
 | [SEG] | [Systems Engineering Guidebook, September 2026](https://www.cto.mil/wp-content/uploads/2026/09/SE-Guidebook-2026.pdf), Office of Systems Engineering and Architecture. Public release | Opened |
 | [TRA] | [Technology Readiness Assessment Guidebook, October 2026](https://www.cto.mil/wp-content/uploads/2026/12/TRA-Guidebook-2026.pdf) | Opened |
+| [EDS] | [Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024](https://www.cto.mil/wp-content/uploads/2024/10/Eng-Def-Sys-Change2-7October2024-v3.pdf) | Opened, 2026-12-29 |
 | [61B] | [MIL-HDBK-61B, Change 1](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=202239), Configuration Management Guidance, 15 August 2025. Active. Guidance only | Opened |
 | [882E] | [MIL-STD-882E, Change 1](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=36027), System Safety, 27 September 2023. Active | Opened |
 | [1521B] | [MIL-STD-1521B](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=36945), Technical Reviews and Audits, 4 June 1985. **Cancelled 10 April 1995** | Opened, a poor scan |

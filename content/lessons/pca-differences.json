@@ -1,0 +1,104 @@
+{
+  "kind": "lesson",
+  "id": "pca-differences",
+  "title": "When they do not match",
+  "group": "PCA",
+  "order": 7,
+  "minutes": 7,
+  "concepts": [
+    "configuration-differences"
+  ],
+  "body": "You found a difference. Now ask: **which one is right, the unit or the paper?**\n\n## Three honest ways to close it\n\n| What is wrong | What to do |\n| The unit is wrong | Fix the unit, and check it again |\n| The paper is wrong | Change the paper through change control |\n| The unit is wrong, but safe to use | Ask for an approved exception for that unit |\n\nAn approved exception is called a **variance**. Older guides call it a deviation or a waiver. It names the unit, the reason and who said yes.\n\n## Who decides?\n\nNot the person who found it, and not the person who built it. The change board decides, with help from design and safety.\n\n> bad: \"The bracket is fine. I just drew it in with a pen.\"\n\n> good: \"The board approved the bracket. It is on drawing version D, and all 12 stands will have it.\"\n\n## Ask how it happened\n\nOne wrong label is a mistake. Five wrong labels are a sign. Find out if the steps, the training or the drawing is the cause. Then check the other stands.\n\n> warn: Never change the paper just to make the audit pass. First make sure the unit is **right**.",
+  "guidance": {
+    "topic": "How to control baselines and changes",
+    "options": [
+      {
+        "name": "SAE EIA-649-1, Configuration Management Requirements for Defense Contracts",
+        "useWhen": "A contract that sets configuration management rules"
+      },
+      {
+        "name": "MIL-HDBK-61, Configuration Management Guidance",
+        "useWhen": "Background help. A handbook guides, it does not require"
+      },
+      {
+        "name": "Your approved configuration management plan",
+        "useWhen": "Always. It says who approves what on your program"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "pca-differences"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The unit is right and the drawing is wrong. What do you do?",
+        "choices": [
+          "Draw the change in with a pen",
+          "Change the unit to match the drawing",
+          "Change the drawing through change control"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The paper needs the same care as the part."
+      },
+      {
+        "id": "q2",
+        "prompt": "What is a variance?",
+        "choices": [
+          "An approved exception for certain units",
+          "A second drawing of the same part",
+          "A test that was not finished"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It says which units, why, and who approved it."
+      },
+      {
+        "id": "q3",
+        "prompt": "You find the same wrong part on three stands. What next?",
+        "choices": [
+          "Fix those three stands and move on",
+          "Find the cause, and check the other stands",
+          "Ask for a new team to audit them"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A repeat points to the process."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.10, pages 86 to 89 (Physical Configuration Audit)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 8.2.2.3 and 8.2.2.4, pages 45 to 46",
+        "quote": false
+      },
+      {
+        "citation": "DI-SESS-81022, Configuration Audit Summary Report and Certification",
+        "quote": false
+      }
+    ]
+  }
+}

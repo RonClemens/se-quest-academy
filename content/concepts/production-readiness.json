@@ -1,0 +1,39 @@
+{
+  "kind": "concept",
+  "id": "production-readiness",
+  "title": "Is the shop ready?",
+  "summary": "A shop needs steps, people, tools and space, parts, and checks. The weakest one stops the line.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-prr"
+  ],
+  "pkm": [
+    {
+      "entity": "RiskItem"
+    },
+    {
+      "entity": "ChecklistItem"
+    }
+  ],
+  "buildsOn": [
+    "prr-purpose"
+  ],
+  "glossary": [
+    {
+      "term": "Pilot run",
+      "plain": "A trial build with the real builders, tools and steps."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.9, pages 83 to 86 (Production Readiness Review)",
+        "quote": false
+      }
+    ]
+  }
+}

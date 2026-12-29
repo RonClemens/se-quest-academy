@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-prr-no-unit-check",
+  "title": "Boss: It will be fine, the design passed",
+  "mode": "knockout",
+  "setrEvent": "setr-prr",
+  "scenario": "The design passed all its tests. So the team plans to pack each new stand and send it out. Someone asks how they will know if a wire is loose. The room goes quiet.",
+  "failureMode": {
+    "name": "No check for each finished unit",
+    "whyItFails": "The tests proved the design. They cannot find a loose wire on stand 7. The customer will find it instead.",
+    "fix": "Write a short test with numbers for a pass. Run it on every stand before it ships, and keep the record."
+  },
+  "decoys": [
+    "ko-prr-skipped-first",
+    "ko-prr-moving-target"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.9, pages 83 to 86 (Production Readiness Review)",
+        "quote": false
+      }
+    ]
+  }
+}

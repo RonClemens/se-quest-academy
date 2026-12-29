@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-isr-quiet-shop",
+  "title": "Boss: The quiet shop",
+  "mode": "knockout",
+  "setrEvent": "setr-isr",
+  "scenario": "The report says shop 12 has the best stand of all: zero failures. The board claps. In fact, shop 12 has not sent in a report since the stand arrived.",
+  "failureMode": {
+    "name": "A blank was counted as a zero",
+    "whyItFails": "Nobody knows how that stand is doing. It could be broken, or in a cupboard. The average is wrong too.",
+    "fix": "Call the shop and get the real records. Until then, write \"not known\" and leave it out of the average."
+  },
+  "decoys": [
+    "ko-isr-same-part-again",
+    "ko-isr-average-day"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2 (October 2024), pages 64 to 68 (Operations and Support phase)",
+        "quote": false
+      }
+    ]
+  }
+}

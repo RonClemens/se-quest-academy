@@ -1,0 +1,36 @@
+{
+  "kind": "concept",
+  "id": "field-data",
+  "title": "Read what the users tell you",
+  "summary": "Turn reports into a few clear numbers, then find the big cause. A blank is not a zero.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-isr"
+  ],
+  "pkm": [
+    {
+      "entity": "FailureEvent"
+    }
+  ],
+  "buildsOn": [
+    "isr-purpose"
+  ],
+  "glossary": [
+    {
+      "term": "Time between failures",
+      "plain": "Hours of use, divided by the number of failures."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2 (October 2024), pages 64 to 68 (Operations and Support phase)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "kind": "exercise",
+  "id": "rate-a-field-report",
+  "title": "Rate this field report",
+  "mode": "rate-items",
+  "setrEvent": "setr-isr",
+  "scenario": "These reports came from shops that use the stand. You must find the cause without being there. Rate each report on four questions.",
+  "criteria": [
+    {
+      "id": "which",
+      "label": "Says which stand",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "what",
+      "label": "Says what happened",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "when",
+      "label": "Says when, or at how many hours",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "did",
+      "label": "Says what was done",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "full",
+      "text": "Stand 4, at 612 hours: the speed reading dropped to zero during a test at 3,000 turns a minute. We stopped, changed the sensor and kept the old one for you.",
+      "expert": {
+        "which": "Yes",
+        "what": "Yes",
+        "when": "Yes",
+        "did": "Yes"
+      },
+      "rationale": "A model report. They even kept the broken part.",
+      "why": {
+        "which": "Stand 4.",
+        "what": "The reading, the speed and the moment are all there.",
+        "when": "At 612 hours.",
+        "did": "They changed the sensor and saved the old one."
+      }
+    },
+    {
+      "id": "broken-again",
+      "text": "It's broken again. Please send a new one.",
+      "expert": {
+        "which": "No",
+        "what": "No",
+        "when": "No",
+        "did": "No"
+      },
+      "rationale": "You can feel their frustration. You cannot find the cause.",
+      "why": {
+        "which": "Which stand?",
+        "what": "What broke, and how?",
+        "when": "No time and no hours.",
+        "did": "Did they try anything?"
+      },
+      "rewrite": "Stand 9, at 540 hours: the screen went black when we pressed Start. We turned it off and on. It is still black. Please send a new screen."
+    },
+    {
+      "id": "noise",
+      "text": "Stand 7 makes a loud noise sometimes. We just turn the radio up.",
+      "expert": {
+        "which": "Yes",
+        "what": "Partial",
+        "when": "No",
+        "did": "Partial"
+      },
+      "rationale": "A noise can be a warning. Ask more, soon.",
+      "why": {
+        "which": "Stand 7.",
+        "what": "What kind of noise? From where?",
+        "when": "\"Sometimes\" is not a time. Is it at one speed?",
+        "did": "They did something, but it hides the problem."
+      },
+      "rewrite": "Stand 7, at 300 hours: a loud grinding noise from the motor, only above 2,500 turns a minute. We stopped using it above that speed."
+    },
+    {
+      "id": "near-miss",
+      "text": "Stand 5, this morning: the pump started while the door was open. Nobody was hurt. We have locked the stand and put up a sign.",
+      "expert": {
+        "which": "Yes",
+        "what": "Yes",
+        "when": "Partial",
+        "did": "Yes"
+      },
+      "rationale": "A near miss, reported fast, with the right first step. Act on it today.",
+      "why": {
+        "which": "Stand 5.",
+        "what": "The pump started with the door open.",
+        "when": "It gives the day. The hours of use would help too.",
+        "did": "Locked, with a sign. That was a very good choice."
+      }
+    },
+    {
+      "id": "belt",
+      "text": "The belt on stand 2 snapped, so we put on one from the hardware store. It works great now!",
+      "expert": {
+        "which": "Yes",
+        "what": "Yes",
+        "when": "No",
+        "did": "Yes"
+      },
+      "rationale": "An honest report with a hidden change. That belt is not an approved part.",
+      "why": {
+        "which": "Stand 2.",
+        "what": "The belt snapped.",
+        "when": "At how many hours? A belt has a known life.",
+        "did": "They used a different belt, and they told you."
+      },
+      "rewrite": "Stand 2, at 890 hours: the belt snapped. We fitted a belt from the hardware store as a stopgap. Please send the right one and tell us if it is safe to use until then."
+    },
+    {
+      "id": "soap",
+      "text": "At about 200 hours, the clear cover turned cloudy. We think it is the new soap, so we went back to the old one.",
+      "expert": {
+        "which": "No",
+        "what": "Yes",
+        "when": "Yes",
+        "did": "Yes"
+      },
+      "rationale": "A great clue about the cause. Just add the stand number.",
+      "why": {
+        "which": "No stand number.",
+        "what": "The cover turned cloudy.",
+        "when": "At about 200 hours.",
+        "did": "They changed the soap back, and said why."
+      },
+      "rewrite": "Stand 11, at about 200 hours: the clear cover turned cloudy. We think it is the new soap, so we went back to the old one."
+    }
+  ],
+  "xp": 60,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional items",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2 (October 2024), pages 64 to 68 (Operations and Support phase)",
+        "quote": false
+      }
+    ]
+  }
+}

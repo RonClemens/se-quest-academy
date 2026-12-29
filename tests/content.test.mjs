@@ -29,7 +29,7 @@ test("right answers are not always in the same place", () => {
 
 test("lessons come in review order, one course after another", () => {
   const groups = bundle.lessons.map(l => l.group);
-  assert.deepEqual(groups.filter((g, i) => g !== groups[i - 1]), ["SRR", "SFR", "SSR", "PDR", "CDR", "TRR", "SVR"]);
+  assert.deepEqual(groups.filter((g, i) => g !== groups[i - 1]), ["SRR", "SFR", "SSR", "PDR", "CDR", "TRR", "SVR", "PRR", "PCA", "ISR"]);
 });
 
 test("LMS completion: a one-course package completes on its own track only", () => {
@@ -56,19 +56,19 @@ test("the expert key scores full marks", () => {
 });
 
 test("a finished course fits in SCORM 1.2 suspend_data", () => {
-  let s = newState(1);
-  for (const id of bundle.slots) s = withDone(s, id, 20000);
+  let s = { ...newState(), days: Array.from({ length: 60 }, (_, i) => 20000 + i * 2), name: "N".repeat(40), piece: 5, at: bundle.slots.at(-1), track: bundle.slots.at(-1) };   // as full as it gets
+  for (const id of bundle.slots) s = withDone(s, id, 0.87);
   const text = encodeCompact(s, bundle.slots);
-  assert.ok(text.length < 4096, String(text.length));
-  assert.equal(Object.keys(decodeCompact(text, bundle.slots).done).length, bundle.slots.length);
+  assert.ok(text.length < 4096 / 2, String(text.length));   // room for as much again
+  assert.deepEqual(decodeCompact(text, bundle.slots), s);
 });
 
 test("game boards: every playable item is on exactly one board, and no space is lost", () => {
   const boards = buildBoards(catalog, bundle.pkmSetrEvents), all = boards.flatMap(boardSteps);
   assert.equal(new Set(all).size, all.length);
   for (const k of ["concept", "lesson", "quest", "exercise"]) for (const d of catalog.list[k]) assert.ok(all.includes(d.id), `${d.id} is on no board`);
-  assert.deepEqual(boards.filter(b => b.stages.length).map(b => b.abbr), ["Base camp", "SRR", "SFR", "SSR", "PDR", "CDR", "TRR", "SVR"].map(a => boards.find(b => b.abbr.startsWith(a)).abbr));
-  assert.deepEqual(boards.map(b => b.capstone).filter(Boolean), ["system-requirements-review", "system-functional-review", "software-requirements", "preliminary-design", "design-to-evidence"]);
+  assert.deepEqual(boards.filter(b => b.stages.length).map(b => b.abbr), ["Base camp", "SRR", "SFR", "SSR", "PDR", "CDR", "TRR", "SVR", "PRR", "PCA", "ISR"].map(a => boards.find(b => b.abbr.startsWith(a)).abbr));
+  assert.deepEqual(boards.map(b => b.capstone).filter(Boolean), ["system-requirements-review", "system-functional-review", "software-requirements", "preliminary-design", "design-to-evidence", "production-and-service"]);
 });
 
 test("lesson cards: no text is lost, and no card is a wall of text", () => {

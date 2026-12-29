@@ -1,0 +1,46 @@
+{
+  "kind": "concept",
+  "id": "parts-obsolescence",
+  "title": "When parts stop being made",
+  "summary": "Systems outlive their parts. Keep a watch list, and start early: buy ahead, find a match, repair or redesign.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-prr",
+    "setr-isr"
+  ],
+  "pkm": [
+    {
+      "entity": "RiskItem"
+    },
+    {
+      "entity": "CI"
+    }
+  ],
+  "buildsOn": [
+    "supply-chain"
+  ],
+  "arena": {
+    "app": "se-workbench",
+    "route": "cots",
+    "starterPack": "fully-populated-example",
+    "instruction": "Open COTS Records. Pick one bought part. What would you do if its maker stopped?"
+  },
+  "glossary": [
+    {
+      "term": "DMSMS",
+      "plain": "The official name for parts and makers that go away: diminishing manufacturing sources and material shortages."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2 (October 2024), pages 64 to 68 (Operations and Support phase)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "pca-plan-the-audit",
+  "title": "Plan what to open",
+  "group": "PCA",
+  "order": 4,
+  "minutes": 6,
+  "concepts": [
+    "physical-audit"
+  ],
+  "body": "You cannot look inside a closed box from the outside. Plan what to open.\n\n## Pick how to look\n\n| Way to look | Good for |\n| Look from the outside | Labels, colors, layout |\n| Measure | Sizes and spacing |\n| Take it apart | Parts inside a cover |\n| Read the records | Things you cannot see later, such as a weld or a glue |\n\n## How deep?\n\nGo deep where a mistake would hurt most:\n\n1. parts that keep people safe\n2. parts that changed late\n3. parts made by a new supplier\n4. parts that are hard to put together\n\nFor the rest, a lighter look may be fine. Write down **why** you picked that depth. The plan should be agreed before the audit, not made up on the day.\n\n> bad: \"We checked the parts that were easy to reach.\"\n\n> good: \"We opened the safety stop box, because it was redesigned last month.\"\n\n> warn: Taking a unit apart can break it. Plan how to put it back, and test it again afterward.",
+  "guidance": {
+    "topic": "How to run a configuration audit",
+    "options": [
+      {
+        "name": "MIL-HDBK-61B, Configuration Management Guidance",
+        "useWhen": "Defense work. Guidance only"
+      },
+      {
+        "name": "SAE EIA-649, Configuration Management Standard",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "Your configuration management plan",
+        "useWhen": "Always. It says how your program does it"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "pca-plan-the-audit"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "How do you check a part hidden behind a cover?",
+        "choices": [
+          "Trust the drawing",
+          "Take off the cover, or read the build record",
+          "Skip it, since nobody can see it"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Hidden parts are where surprises live."
+      },
+      {
+        "id": "q2",
+        "prompt": "Where should the audit go deepest?",
+        "choices": [
+          "Where a mistake would hurt most",
+          "Where the parts are easy to reach",
+          "Where the team has the most friends"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Safety parts, late changes and new suppliers come first."
+      },
+      {
+        "id": "q3",
+        "prompt": "You took a stand apart for the audit. What must you do after?",
+        "choices": [
+          "Send it to the customer as it is",
+          "Throw it away",
+          "Put it back together and test it again"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Taking it apart may have changed something."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.10, pages 86 to 89 (Physical Configuration Audit)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 88 (ways to look at the unit)",
+        "quote": false
+      }
+    ]
+  }
+}

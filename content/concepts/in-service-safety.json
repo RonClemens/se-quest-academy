@@ -1,0 +1,46 @@
+{
+  "kind": "concept",
+  "id": "in-service-safety",
+  "title": "Look at the dangers again",
+  "summary": "The first safety work was a best guess. Use real reports to check it, and ask why people work around a guard.",
+  "area": "system-safety",
+  "setrEvents": [
+    "setr-isr"
+  ],
+  "pkm": [
+    {
+      "entity": "Hazard"
+    },
+    {
+      "entity": "RiskItem"
+    }
+  ],
+  "buildsOn": [
+    "field-data",
+    "failure-analysis"
+  ],
+  "arena": {
+    "app": "se-workbench",
+    "route": "riskItems",
+    "starterPack": "fully-populated-example",
+    "instruction": "Open Risks & Issues. Pick one risk. What report from real use would make you raise it?"
+  },
+  "glossary": [
+    {
+      "term": "Near miss",
+      "plain": "Nobody was hurt this time, but someone could have been."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "MIL-STD-882E, Change 1, System Safety, sections 4.3.7 and 4.3.8, pages 14 to 15",
+        "quote": false
+      }
+    ]
+  }
+}

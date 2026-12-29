@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-pca-moving-parts",
+  "title": "Boss: The unit that keeps changing",
+  "mode": "knockout",
+  "setrEvent": "setr-pca",
+  "scenario": "The audit starts on Monday with the frame. On Tuesday a builder swaps a cable and a sensor to help out. On Wednesday the team checks the wiring and signs the report.",
+  "failureMode": {
+    "name": "The unit changed during the audit",
+    "whyItFails": "The frame and the wiring were checked on what are now two different builds. The report does not describe any real stand.",
+    "fix": "Tag the unit and lock it. Check the changed parts again, and allow no more changes until the audit ends."
+  },
+  "decoys": [
+    "ko-pca-show-model",
+    "ko-pca-quick-fix"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.10, pages 86 to 89 (Physical Configuration Audit)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 8.2, pages 43 to 46 (audits)",
+        "quote": false
+      }
+    ]
+  }
+}

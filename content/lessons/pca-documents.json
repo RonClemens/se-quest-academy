@@ -1,0 +1,87 @@
+{
+  "kind": "lesson",
+  "id": "pca-documents",
+  "title": "The papers at the PCA",
+  "group": "PCA",
+  "order": 9,
+  "minutes": 5,
+  "concepts": [
+    "review-document-set"
+  ],
+  "body": "| Document | DID | At the PCA |\n| Configuration audit report | DI-SESS-81022 | **Approved** here |\n| Software product specification (SPS) | DI-IPSC-81441 | **Approved** here |\n| Spare parts and support data | DI-SESS-81758 | **Approved** here |\n| Drawings and parts lists | DI-SESS-81000 | Updated with what you found |\n| Product specification | DI-SDMP-81493 | Updated with what you found |\n| Software version description (SVD) | DI-IPSC-81442 | Updated with what you found |\n\n## The audit report\n\nIt should let a stranger see what you did:\n\n- which unit, by serial number\n- which papers, by version\n- what was checked, and how\n- every difference, and how it was closed\n- who signed\n\n> bad: \"The PCA was held. No major problems.\"\n\n> good: \"Stand 2 was checked against 48 drawings. Seven differences were found. All seven are closed, and here is how.\"\n\n> note: The numbers leave off the revision letter. Look up the current one. Your contract decides which documents you owe.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "pca-documents"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What must the audit report name first?",
+        "choices": [
+          "The people who came to the audit",
+          "The unit and the versions of its papers",
+          "The next customer"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Without them, nobody knows what was compared."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why are the drawings updated here?",
+        "choices": [
+          "The audit found places where they were wrong",
+          "The colors are out of style",
+          "New drawings are needed for each stand"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Fixes go in through change control."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which document is approved at the PCA?",
+        "choices": [
+          "The operational concept",
+          "The software development plan",
+          "The software product specification"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The software and its papers are locked with the rest."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.10, pages 86 to 89 (Physical Configuration Audit)",
+        "quote": false
+      },
+      {
+        "citation": "DI-SESS-81022, Configuration Audit Summary Report and Certification",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81441, Software Product Specification (SPS)",
+        "quote": false
+      }
+    ]
+  }
+}

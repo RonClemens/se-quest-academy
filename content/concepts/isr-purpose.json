@@ -1,0 +1,36 @@
+{
+  "kind": "concept",
+  "id": "isr-purpose",
+  "title": "What the ISR is for",
+  "summary": "The ISR is a check-up for a system in use. It repeats for as long as people use the system.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-isr"
+  ],
+  "pkm": [
+    {
+      "entity": "Milestone"
+    }
+  ],
+  "buildsOn": [
+    "product-baseline"
+  ],
+  "glossary": [
+    {
+      "term": "ISR",
+      "plain": "In-Service Review: is it working well in use, and what must change?"
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2 (October 2024), pages 64 to 68 (Operations and Support phase)",
+        "quote": false
+      }
+    ]
+  }
+}

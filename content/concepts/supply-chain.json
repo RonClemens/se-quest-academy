@@ -1,0 +1,40 @@
+{
+  "kind": "concept",
+  "id": "supply-chain",
+  "title": "Will the parts keep coming?",
+  "summary": "You can only build as fast as the slowest part arrives. Order it first, and have a backup for a part with one maker.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-prr"
+  ],
+  "pkm": [
+    {
+      "entity": "RiskItem"
+    },
+    {
+      "entity": "CI"
+    }
+  ],
+  "buildsOn": [
+    "prr-purpose",
+    "make-buy-reuse"
+  ],
+  "glossary": [
+    {
+      "term": "Long-lead item",
+      "plain": "A part that takes a long time to arrive."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.9, pages 83 to 86 (Production Readiness Review)",
+        "quote": false
+      }
+    ]
+  }
+}

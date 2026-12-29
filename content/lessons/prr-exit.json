@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "prr-exit",
+  "title": "Closing the PRR",
+  "group": "PRR",
+  "order": 12,
+  "minutes": 6,
+  "concepts": [
+    "findings-and-exit"
+  ],
+  "body": "The board has three choices.\n\n- **Go:** start the small batch.\n- **Go with limits:** build the first 3, and stop until the open items close.\n- **Not yet:** fix the gap, then look again.\n\n## Before you say go\n\n1. The design is steady and under change control.\n2. The build steps worked in a trial run.\n3. People, tools and space are ready.\n4. Suppliers are in place, and slow parts are on the way.\n5. Every unit will be checked, and the check is approved.\n6. The price and the pace come from real numbers.\n7. Each open item has an owner and a date.\n\n## How bad is it?\n\n| Severity | Example | Must close |\n| Critical | A safety step is missing from the build steps | Before any unit is built |\n| Major | Only one builder is trained to wire the stand | Before the main batch |\n| Minor | A photo in the steps is out of date | By the agreed date |\n\n> warn: \"Go\" because the customer is waiting is not a reason. Building 12 wrong stands takes longer than waiting.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "prr-exit"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A safety step is missing from the build steps. When must it close?",
+        "choices": [
+          "Before the main batch",
+          "By the date the team agrees",
+          "Before any unit is built"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "It could hurt someone, so it is critical."
+      },
+      {
+        "id": "q2",
+        "prompt": "What does \"go with limits\" mean?",
+        "choices": [
+          "Build a set number, then stop until items close",
+          "Build them all, but more slowly",
+          "Build only the parts that are easy"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The limit keeps a small problem small."
+      },
+      {
+        "id": "q3",
+        "prompt": "The customer is in a hurry and a major gap is open. What should guide the board?",
+        "choices": [
+          "How long the customer has waited",
+          "The evidence that the shop is ready",
+          "How much money is already spent"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Wrong units take longer than a short wait."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.9, pages 83 to 86 (Production Readiness Review)",
+        "quote": false
+      }
+    ]
+  }
+}

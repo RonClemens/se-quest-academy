@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "prr-ready-to-build",
+  "title": "Five things a shop needs",
+  "group": "PRR",
+  "order": 4,
+  "minutes": 7,
+  "concepts": [
+    "production-readiness"
+  ],
+  "body": "A shop needs five things. If one is missing, the whole line stops.\n\n| Need | Question to ask |\n| Steps | Could a new builder follow them? |\n| People | Are enough of them trained? |\n| Tools and space | Are they here, and do they work? |\n| Parts | Will they come on time, and be good? |\n| Checks | How do we know each unit is right? |\n\n## Go and look\n\nA slide can say \"ready\". A shop cannot pretend. Walk the floor before the review.\n\n- Pick one step. Ask a builder to show you.\n- Pick one tool. Ask when it was last checked.\n- Pick one part. Ask what happens if it is late.\n\n> bad: A green box on a slide that says \"Tools: ready\".\n\n> good: \"The lifting frame came last week. We used it to build the trial stand.\"\n\n## The weakest one wins\n\nFour strong needs do not make up for one weak one. Ten builders can do nothing without parts.\n\n> warn: Do not average the five. Report each one, and fix the weakest first.",
+  "guidance": {
+    "topic": "How to judge if production is ready",
+    "options": [
+      {
+        "name": "Manufacturing Readiness Level Deskbook",
+        "useWhen": "A contract or plan that asks for readiness levels"
+      },
+      {
+        "name": "ISO/IEC/IEEE 24748-8, Technical Reviews and Audits on Defense Programs",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It sets the criteria for your review"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "prr-ready-to-build"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Four needs are ready and one is not. Is the shop ready?",
+        "choices": [
+          "No. The missing one stops the line",
+          "Yes. Most of them are ready",
+          "Yes, if the average is high"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Each need can stop production alone."
+      },
+      {
+        "id": "q2",
+        "prompt": "What is the best way to check that the tools are ready?",
+        "choices": [
+          "Read the slide about tools",
+          "Go and watch someone use them",
+          "Ask the lead to promise"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "You learn more in ten minutes on the floor."
+      },
+      {
+        "id": "q3",
+        "prompt": "Who should be able to follow the build steps?",
+        "choices": [
+          "Only the person who wrote them",
+          "Only the design team",
+          "A trained builder who is new to the job"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The people who build unit 12 may never meet the designer."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.9, pages 83 to 86 (Production Readiness Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.14, pages 175 to 177 (manufacturing and quality)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -28,7 +28,7 @@ test("crosswalk: every series gate maps to PKM SETR events that exist", () => {
 });
 
 test("role lessons do not show PKM role names to learners", () => {
-  for (const id of ["srr", "sfr", "ssr", "pdr", "cdr", "trr", "svr"]) assert.doesNotMatch(fs.readFileSync(new URL(`../content/lessons/${id}-every-role.json`, import.meta.url), "utf8").split('"meta"')[0], /PKM/);
+  for (const id of ["srr", "sfr", "ssr", "pdr", "cdr", "trr", "svr", "prr"]) assert.doesNotMatch(fs.readFileSync(new URL(`../content/lessons/${id}-every-role.json`, import.meta.url), "utf8").split('"meta"')[0], /PKM/);
 });
 
 test("crosswalk: every series persona maps to known PKM roles, and gaps are explicit", () => {

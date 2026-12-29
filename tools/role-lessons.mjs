@@ -46,13 +46,29 @@ const LESSONS = {
     ["What do most roles finalize at the SVR/FCA?", ["The drawings", "The audit record for their part", "The test plan"], 1, "Each owner signs the audit record that shows their part meets its requirements."],
     ["Which report becomes final here, with no draft before it?", ["The software test report", "The software design", "The interface specification"], 0, "It reports what happened in testing, so there is nothing to draft ahead of time."],
     ["Sustainment again has nothing due. Where do they belong?", ["Nowhere until the field", "On the audit team, checking that maintenance was shown on real hardware", "Writing the test report"], 1, "Maintainability must be shown, not only predicted. Sustainment should see it done."]] },
+  PRR_PCA: { title: "Every role at the PRR and PCA", order: 11, checks: [
+    ["Who finalizes the software product specification here?", ["The test team", "The software engineer", "The program manager"], 1, "It locks the software and its papers with the rest of the product."],
+    ["Test and evaluation has no document due. What is their part?", ["To check that the test for each finished unit is good", "To write all the build steps for the shop floor", "Nothing, so they can stay at home this time"], 0, "They know best which mistakes a short test can find."],
+    ["Which document does the sustainment team finalize here?", ["The drawings", "The audit record", "The spare parts data"], 2, "The shops that use the system need the right spares from the first day."]] },
 };
-const GROUP = { SRR: "SRR", SFR: "SFR", SSR: "SSR", PDR: "PDR", CDR: "CDR", TRR: "TRR", SVR_FCA: "SVR" };
+const GROUP = { SRR: "SRR", SFR: "SFR", SSR: "SSR", PDR: "PDR", CDR: "CDR", TRR: "TRR", SVR_FCA: "SVR", PRR_PCA: "PRR" };
 const EV = Object.fromEntries(X.gates.map((g) => [g.gate, g.setrEvents[0]]));
 // A recorded course decision beats the model: the catalog says how far along those documents are at a review.
 const DECIDED = new Map(read(path.join(ROOT, "reference", "cdrl", "did-catalog.json")).documents.flatMap((d) => (d.decided ?? []).map((x) => [x.event + "/" + d.id, x.state])));
+for (const [k, state] of DECIDED) {   // a decision can also put a document at a review where the model has none
+  const [at_event, id] = k.split("/"), n = M.nodes.find((x) => x.id === id);
+  if (n?.maturity_states && !n.maturity_states.some((s) => s.at_event === at_event)) n.maturity_states.unshift({ state, at_event });
+}
+// Some documents go through their stages twice: once for the whole system, once for each item. Say both when they differ.
+const ORDER = S.gates.flatMap((g) => g.events), LEVELS = { SYSTEM: "whole system", CONFIGURATION_ITEM: "each item" };
+function byLevel(id, gate) {
+  const lv = M.nodes.find((x) => x.id === id)?.maturity_states_by_level; if (!lv) return null;
+  const last = Math.max(...S.gates.find((g) => g.id === gate).events.map((e) => ORDER.indexOf(e)));
+  const now = Object.entries(lv).map(([k, xs]) => [LEVELS[k], xs.filter((s) => ORDER.includes(s.at_event) && ORDER.indexOf(s.at_event) <= last).pop()?.state.toLowerCase()]).filter(([, s]) => s);
+  return new Set(now.map(([, s]) => s)).size > 1 ? now.map(([k, s]) => `${s} for the ${k}`.replace("the each", "each")).join(", ") : now[0]?.[1] ?? null;
+}
 const WORD = { APPROVED: "approved before the review" };
-const stateOf = (x, gate) => { const s = DECIDED.get(gate + "/" + x.id) ?? x.state; return s ? WORD[s] ?? s.toLowerCase() : null; };
+const stateOf = (x, gate) => { const lv = byLevel(x.id, gate); if (lv) return lv; const s = DECIDED.get(gate + "/" + x.id) ?? x.state; return s ? WORD[s] ?? s.toLowerCase() : null; };
 const cell = (xs, gate) => xs.length ? xs.map((x) => { const s = stateOf(x, gate); return s ? `${x.title} (${s})` : x.title; }).join("; ") : "Nothing due";
 const plain = (s) => s.replace(/\s+/g, " ").replace(/\|/g, "/").trim();
 
@@ -65,7 +81,7 @@ function lesson(gateId) {
     `> note: The question this review answers: ${g.question}`,
     `## Who makes what`,
     [`| Role | Makes | Needs from others |`, ...rows].join("\n"),
-    `The words in brackets say how far along each document is: draft, final or update. A document with no word after it is needed later, or has no set stages.`,
+    `${g.events.length > 1 && gateId !== "SVR_FCA" ? "One table covers both reviews. It shows each document as it stands after the second one. " : ""}The words in brackets say how far along each document is: draft, final or update. A document with no word after it is needed later, or has no set stages.`,
     gaps.length ? `> warn: In the model, ${gaps.join(" and ")} ${gaps.length > 1 ? "have" : "has"} nothing due at this review. That does not mean they can skip it. Check what they need, and invite them.` : null,
     `## How to use it`,
     `1. Before the review, each lead reads their "Needs" column and checks every item is ready.\n2. A mismatch between what one role makes and what another needs is a finding.\n3. Swap roles for an exercise: let someone from another team rate your work.`,

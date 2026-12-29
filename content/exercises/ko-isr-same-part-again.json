@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-isr-same-part-again",
+  "title": "Boss: The same part again",
+  "mode": "knockout",
+  "setrEvent": "setr-isr",
+  "scenario": "Shop 4 has changed its speed sensor five times. Each time the record says \"Replaced sensor. Closed.\" The shop is now very fast at changing sensors.",
+  "failureMode": {
+    "name": "The part was fixed, but not the cause",
+    "whyItFails": "Each new sensor fails for the same reason as the last one. The shop is using up the spares.",
+    "fix": "Look at the failed sensors and find the cause. Fix it on every stand, and check that the failures stop."
+  },
+  "decoys": [
+    "ko-isr-quiet-shop",
+    "ko-isr-last-spare"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2 (October 2024), pages 64 to 68 (Operations and Support phase)",
+        "quote": false
+      }
+    ]
+  }
+}

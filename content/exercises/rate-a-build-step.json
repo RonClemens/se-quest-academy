@@ -1,0 +1,168 @@
+{
+  "kind": "exercise",
+  "id": "rate-a-build-step",
+  "title": "Rate this build step",
+  "mode": "rate-items",
+  "setrEvent": "setr-prr",
+  "scenario": "These lines come from the build steps for the Pump Test Stand. A new builder will follow them with nobody to ask. Rate each one on four questions.",
+  "criteria": [
+    {
+      "id": "do",
+      "label": "Says what to do",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "number",
+      "label": "Has a number or limit",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "tool",
+      "label": "Names the tool or part",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Says how to check it",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "torque",
+      "text": "Tighten the four M10 frame bolts to 45 newton meters with the torque wrench. Mark each bolt with a line of paint when it is done.",
+      "expert": {
+        "do": "Yes",
+        "number": "Yes",
+        "tool": "Yes",
+        "check": "Yes"
+      },
+      "rationale": "A strong step. A new builder could do it, and the next person can see that it was done.",
+      "why": {
+        "do": "One clear action.",
+        "number": "It gives the force.",
+        "tool": "It names the bolts and the wrench.",
+        "check": "The paint line shows which bolts are done."
+      }
+    },
+    {
+      "id": "feels-right",
+      "text": "Tighten the belt until it feels right.",
+      "expert": {
+        "do": "Yes",
+        "number": "No",
+        "tool": "Partial",
+        "check": "No"
+      },
+      "rationale": "Only an expert knows what \"right\" feels like.",
+      "why": {
+        "do": "You know the action.",
+        "number": "\"Feels right\" is not a number.",
+        "tool": "It names the belt, but no tool.",
+        "check": "Nobody can check a feeling."
+      },
+      "rewrite": "Tighten the belt to 400 newtons with the belt gauge. Write the reading on the build sheet."
+    },
+    {
+      "id": "wire-it",
+      "text": "Connect the sensor cables.",
+      "expert": {
+        "do": "Partial",
+        "number": "No",
+        "tool": "Partial",
+        "check": "No"
+      },
+      "rationale": "Which cables go where? A mistake here is easy to make and hard to see.",
+      "why": {
+        "do": "Connect them to what?",
+        "number": "It does not say how many cables.",
+        "tool": "It names the cables, but not the plugs.",
+        "check": "It does not say how to tell that it is right."
+      },
+      "rewrite": "Plug cables 1 to 4 into the sockets with the same numbers. Turn each plug until it clicks. Run the cable check and record four green lights."
+    },
+    {
+      "id": "glue",
+      "text": "Put 5 milliliters of sealant S-3 on the cover edge with the sealant gun. Press the cover down and wait.",
+      "expert": {
+        "do": "Yes",
+        "number": "Partial",
+        "tool": "Yes",
+        "check": "No"
+      },
+      "rationale": "A good start, but how long is \"wait\"? And how do you know that it worked?",
+      "why": {
+        "do": "Clear actions, in order.",
+        "number": "It has the amount, but not the time.",
+        "tool": "It names the sealant and the gun.",
+        "check": "There is no check at the end."
+      },
+      "rewrite": "Put 5 milliliters of sealant S-3 on the cover edge with the sealant gun. Press the cover down for 60 seconds. Check that sealant shows all the way around."
+    },
+    {
+      "id": "speed-set",
+      "text": "Set the speed limit to 3,300 turns a minute. Spin the stand past it, and see that the power cuts off.",
+      "expert": {
+        "do": "Yes",
+        "number": "Yes",
+        "tool": "Partial",
+        "check": "Yes"
+      },
+      "rationale": "Nearly there. The builder needs to know where to set it.",
+      "why": {
+        "do": "Two clear actions.",
+        "number": "It gives the limit.",
+        "tool": "Which screen or dial do you use? It does not say.",
+        "check": "The power must cut off, and you can see it."
+      },
+      "rewrite": "On the Safety screen, set the speed limit to 3,300 turns a minute. Spin the stand past it. Check that the power cuts off, and record the speed."
+    },
+    {
+      "id": "be-careful",
+      "text": "Be careful with the glass tube, as it is easy to break.",
+      "expert": {
+        "do": "No",
+        "number": "No",
+        "tool": "Partial",
+        "check": "No"
+      },
+      "rationale": "A warning, not a step. It belongs just before the step that uses the tube.",
+      "why": {
+        "do": "It does not say what to do.",
+        "number": "Nothing to measure.",
+        "tool": "It names the tube, but not what to hold it with.",
+        "check": "Nothing to check."
+      },
+      "rewrite": "Lift the glass tube with both hands and the padded holder. Look for cracks with a lamp. If you see one, put the tube in the red box."
+    }
+  ],
+  "xp": 60,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional items",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.9, pages 83 to 86 (Production Readiness Review)",
+        "quote": false
+      }
+    ]
+  }
+}

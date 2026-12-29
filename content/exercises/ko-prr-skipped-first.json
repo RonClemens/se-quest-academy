@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-prr-skipped-first",
+  "title": "Boss: It looks fine to me",
+  "mode": "knockout",
+  "setrEvent": "setr-prr",
+  "scenario": "The first stand from the shop is done. It spins, so the team moves on. Nobody measured it against the drawings. On stand 6, a new cover will not fit. The bolt holes are in the wrong place on all six.",
+  "failureMode": {
+    "name": "No full check of the first unit",
+    "whyItFails": "The mistake came from the drilling tool, so it went into every stand. One careful check would have caught it on the first.",
+    "fix": "Check the first unit against every line of its drawings. Fix the tool or the step before you build more."
+  },
+  "decoys": [
+    "ko-prr-no-unit-check",
+    "ko-prr-only-one-expert"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.9, pages 83 to 86 (Production Readiness Review)",
+        "quote": false
+      }
+    ]
+  }
+}

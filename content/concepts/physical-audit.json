@@ -1,0 +1,46 @@
+{
+  "kind": "concept",
+  "id": "physical-audit",
+  "title": "Go part by part",
+  "summary": "Pick a real unit and freeze it. Go from the paper to the parts, then from the parts to the paper.",
+  "area": "cm-plm",
+  "setrEvents": [
+    "setr-pca"
+  ],
+  "pkm": [
+    {
+      "entity": "CI"
+    }
+  ],
+  "buildsOn": [
+    "pca-purpose"
+  ],
+  "arena": {
+    "app": "se-workbench",
+    "route": "cis",
+    "starterPack": "fully-populated-example",
+    "instruction": "Open the CI Inventory. Pick one item. Name three things you would check on a real one."
+  },
+  "glossary": [
+    {
+      "term": "Serial number",
+      "plain": "A number that belongs to just one unit."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.10, pages 86 to 89 (Physical Configuration Audit)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 8.2, pages 43 to 46 (audits)",
+        "quote": false
+      }
+    ]
+  }
+}

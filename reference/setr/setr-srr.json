@@ -28,6 +28,7 @@
   "artifacts": [
     "System/Subsystem Specification (SSS), approved before the review closes",
     "Interface Requirements Specification (IRS), draft",
+    "Interface Control Document (ICD), first draft, for outside connections",
     "Operational Concept Description (OCD)",
     "Traceability matrix (RTM), first version",
     "Configuration management plan, approved before the review",

@@ -1,0 +1,84 @@
+{
+  "kind": "lesson",
+  "id": "prr-place-in-sequence",
+  "title": "Where the PRR fits",
+  "group": "PRR",
+  "order": 2,
+  "minutes": 5,
+  "concepts": [
+    "prr-purpose",
+    "setr-sequence"
+  ],
+  "body": "The PRR comes after the system has passed, and before you spend money on many units.\n\n| Review | Main question |\n| SVR/FCA | Does the system do what it must? |\n| PRR | Can we build more of them? |\n| PCA | Does a built unit match its drawings? |\n| ISR | Is it working well in use? |\n\n## Do not wait for the review\n\nBeing ready to build is not a one-day job. Look at it early and often.\n\n1. **Early design:** which parts will be hard to make?\n2. **Final design:** what tools do we need? Which parts take longest to arrive?\n3. **PRR:** is it all in place?\n\n> good: \"At the design review we saw that the frame needed a special weld. We trained two welders before the PRR.\"\n\n## Sometimes you do it again\n\nHold another PRR if something big changes:\n\n- a new builder, or a new building\n- a long stop in production\n- a big change to the design, or to how it is made\n\n> note: Your plan sets how many PRRs you hold. A complex system may need one for each main part.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "prr-place-in-sequence"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "When should you first ask if a part is hard to make?",
+        "choices": [
+          "After the small batch",
+          "At the PRR",
+          "During early design"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "By the PRR it is late and costly to change the part."
+      },
+      {
+        "id": "q2",
+        "prompt": "Production moves to a new building. What should you do?",
+        "choices": [
+          "Think about another PRR",
+          "Carry on, since the design is the same",
+          "Repeat the first system review"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The people, tools and space have changed."
+      },
+      {
+        "id": "q3",
+        "prompt": "What comes right after the PRR in this course?",
+        "choices": [
+          "The Test Readiness Review",
+          "The Physical Configuration Audit",
+          "The Critical Design Review"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A unit from the shop is compared with its drawings."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.9, pages 83 to 86 (Production Readiness Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 84 (plans to go from the PRR to the PCA)",
+        "quote": false
+      }
+    ]
+  }
+}

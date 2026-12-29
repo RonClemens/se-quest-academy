@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-prr-only-one-expert",
+  "title": "Boss: Only one expert",
+  "mode": "knockout",
+  "setrEvent": "setr-prr",
+  "scenario": "The trial stand was built by Sam from the design team. Sam knows every trick. The report says the build steps work well. The builders who will make the other 12 watched from the door.",
+  "failureMode": {
+    "name": "The trial did not use the real builders",
+    "whyItFails": "It proves that Sam can build one. It says nothing about whether the written steps work for anyone else.",
+    "fix": "Run the trial again with the real builders, and only the written steps. Fix each step that makes them stop."
+  },
+  "decoys": [
+    "ko-prr-hopeful-date",
+    "ko-prr-skipped-first"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.9, pages 83 to 86 (Production Readiness Review)",
+        "quote": false
+      }
+    ]
+  }
+}

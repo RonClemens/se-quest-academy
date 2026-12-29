@@ -1,0 +1,44 @@
+{
+  "kind": "concept",
+  "id": "product-baseline",
+  "title": "The product baseline",
+  "summary": "The approved set of papers that says how to build, check and repair the system. It starts at the CDR and is final at the PCA.",
+  "area": "cm-plm",
+  "setrEvents": [
+    "setr-pca"
+  ],
+  "pkm": [
+    {
+      "entity": "Baseline"
+    },
+    {
+      "entity": "Deliverable"
+    }
+  ],
+  "buildsOn": [
+    "configuration-differences",
+    "allocated-baseline"
+  ],
+  "glossary": [
+    {
+      "term": "Product baseline",
+      "plain": "The approved build papers. After the PCA, every change to them is formal."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.10, pages 86 to 89 (Physical Configuration Audit)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 8.2, pages 43 to 46 (audits)",
+        "quote": false
+      }
+    ]
+  }
+}

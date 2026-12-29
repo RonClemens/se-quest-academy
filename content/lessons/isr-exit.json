@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "isr-exit",
+  "title": "Closing the ISR",
+  "group": "ISR",
+  "order": 9,
+  "minutes": 5,
+  "concepts": [
+    "findings-and-exit"
+  ],
+  "body": "The board picks one answer for the system:\n\n- **Keep going** as it is.\n- **Keep going, with changes.**\n- **Limit how it is used** until something is fixed.\n- **Start planning to replace or retire it.**\n\n## Before you close\n\n1. Every serious safety problem has a fix, or the right person accepted the risk.\n2. The biggest causes of failure have owners and a plan.\n3. Parts that are running out have a plan.\n4. Each change traces to the requirements it touches.\n5. You know what version each stand has.\n6. The lessons are written down.\n7. You know what will start the next ISR.\n\n## How bad is it?\n\n| Severity | Example | Must close |\n| Critical | Someone could be hurt | Stop using it until it is safe |\n| Major | The sensor keeps failing | By the date the board sets |\n| Minor | The manual has an old photo | At the next update |\n\n> bad: \"Look into the sensor problem.\"\n\n> good: \"Design lead: new seal on all 12 stands before the next 500 hours of use.\"",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "isr-exit"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which action is written well?",
+        "choices": [
+          "Someone on the team should look into the sensor",
+          "Fix the sensor problem as soon as you possibly can",
+          "Design lead: new seal on all stands within 500 hours of use"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "It says who, what and when."
+      },
+      {
+        "id": "q2",
+        "prompt": "Someone could be hurt by a stand. What does the board do?",
+        "choices": [
+          "Set a date to talk about it",
+          "Stop its use until it is safe",
+          "Add it to the minor list"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "This is critical."
+      },
+      {
+        "id": "q3",
+        "prompt": "What should the board know before it closes?",
+        "choices": [
+          "What will start the next ISR",
+          "Who had the most failures",
+          "How long the meeting took"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The check-ups go on for as long as the system is used."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2 (October 2024), pages 64 to 68 (Operations and Support phase)",
+        "quote": false
+      }
+    ]
+  }
+}

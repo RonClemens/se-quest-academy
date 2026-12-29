@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "pca-summary",
+  "title": "Wrap-up, and out into the world",
+  "group": "PCA",
+  "order": 11,
+  "minutes": 4,
+  "concepts": [
+    "pca-purpose"
+  ],
+  "body": "## What to remember\n\n1. **The PCA compares a real unit with its papers.** The FCA checked what it does.\n2. **Audit a unit from the real shop,** before the main batch.\n3. **Freeze it** while you look.\n4. **Go both ways:** paper to part, then part to paper.\n5. **Software counts.** You must be able to build it again.\n6. **Three honest fixes:** the unit, the paper, or an approved variance.\n7. **The product baseline is now final.** Every change after this is formal.\n\n## Next\n\nThe stands go out to 12 repair shops. People use them every day. Things wear out, and users have ideas. The **In-Service Review** (ISR) asks how it is going.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "pca-summary"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which sentence is about the PCA?",
+        "choices": [
+          "The stand reached test speed in time",
+          "The sensor is version C, just like the drawing",
+          "The users want a bigger screen"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It compares the unit with the paper."
+      },
+      {
+        "id": "q2",
+        "prompt": "How do you find a part that nobody wrote down?",
+        "choices": [
+          "Go from the unit to the paper",
+          "Read the parts list twice",
+          "Run the acceptance test again"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The list cannot show what is missing from it."
+      },
+      {
+        "id": "q3",
+        "prompt": "What does the next review look at?",
+        "choices": [
+          "The first ideas for the design",
+          "The price of steel this month",
+          "How the system is doing in real use"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "That is the In-Service Review."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.10, pages 86 to 89 (Physical Configuration Audit)",
+        "quote": false
+      }
+    ]
+  }
+}

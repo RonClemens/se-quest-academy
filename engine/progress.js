@@ -3,7 +3,8 @@
 //             piece: 0..5 (playing piece), at: id|null (the board space the piece stands on) }
 // `days` holds days on which a daily challenge was finished (last 60).
 // The compact form indexes ids through the append-only slot registry (content/_slots.json) so a long course
-// still fits in SCORM 1.2 suspend_data (about 4 KB).
+// still fits in SCORM 1.2 suspend_data (about 4 KB). Scores (`s`) take two characters for each finished item, in slot
+// order: 00 to 99, or -- for full marks. Older saves hold a list of [slot, percent] pairs, which still loads.
 
 /** An item is done when it has an entry, even with a score of 0. Never test done[id] for truthiness. */
 export const isDone = (done, id) => done[id] !== undefined;
@@ -38,20 +39,20 @@ export function bestStreak(days) {
 
 export function encodeCompact(state, slots) {
   const bits = new Uint8Array(Math.ceil(slots.length / 8));
-  const partial = [];
+  const pcts = new Map();
   for (const [id, score] of Object.entries(state.done)) {
     const i = slots.indexOf(id);
     if (i < 0) continue; // unknown id: dropped (content removed or slot registry out of date)
     bits[i >> 3] |= 1 << (i & 7);
-    const pct = Math.round(score * 100);
-    if (pct !== 100) partial.push([i, pct]);
+    pcts.set(i, Math.max(0, Math.min(100, Math.round(score * 100))));
   }
   let hex = "";
   for (const b of bits) hex += b.toString(16).padStart(2, "0");
   hex = hex.replace(/(00)+$/, "");
   const t = state.track ? slots.indexOf(state.track) : -1;
   const o = { v: 1, d: hex };
-  if (partial.length) o.s = partial;
+  const scores = [...pcts].sort((a, b) => a[0] - b[0]).map(([, p]) => (p === 100 ? "--" : String(p).padStart(2, "0"))).join("").replace(/(--)+$/, "");
+  if (scores) o.s = scores;
   if (state.days.length) o.a = state.days;
   if (t >= 0) o.t = t;
   if (state.name) o.n = state.name;
@@ -67,10 +68,14 @@ export function decodeCompact(str, slots) {
   let o;
   try { o = JSON.parse(str); } catch { return s; }
   if (!o || o.v !== 1 || typeof o.d !== "string") return s;
-  const partial = new Map(o.s ?? []);
+  const old = Array.isArray(o.s) ? new Map(o.s) : null, scores = typeof o.s === "string" ? o.s : "";
+  let nth = 0;
   for (let i = 0; i < slots.length; i++) {
     const byte = parseInt(o.d.slice((i >> 3) * 2, (i >> 3) * 2 + 2) || "00", 16) || 0;
-    if (byte & (1 << (i & 7))) s.done[slots[i]] = (partial.has(i) ? partial.get(i) : 100) / 100;
+    if (!(byte & (1 << (i & 7)))) continue;
+    const pct = old ? old.get(i) ?? 100 : parseInt(scores.slice(nth * 2, nth * 2 + 2), 10);   // "--" and a missing score are full marks
+    s.done[slots[i]] = (Number.isNaN(pct) ? 100 : pct) / 100;
+    nth++;
   }
   s.days = Array.isArray(o.a) ? o.a.filter(Number.isInteger) : [];
   s.track = Number.isInteger(o.t) && slots[o.t] ? slots[o.t] : null;

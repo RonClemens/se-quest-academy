@@ -37,7 +37,6 @@ References for each decision, with pages, are in `docs/DECISIONS.md`.
 | Functional baseline | Set at the SRR | Approved at SFR exit | Owner decision, 2026-12-28. The Workbench model and DAU agree |
 | Allocated baseline | Set at the SFR | Not taught here. The PDR course sets it at the PDR | Owner decision, 2026-12-28 |
 | Technology readiness | Level 4 is a hard floor | No formal minimum at the SRR. Level 6 is recommended by Milestone B | The DoD guidebook (October 2026) names no level for the SRR, and the owner knows of none (2026-12-28) |
-| Interface control document | Draft at the SRR | First draft at the SFR | Workbench |
 | Concept of operations | Signed before the review | Agreed before the review | Who signs depends on the program |
 | Cost of late changes | "10 to 100 times" | What has to be redone at each stage, with no multiplier | No source was given for the number |
 
@@ -56,6 +55,5 @@ References for each decision, with pages, are in `docs/DECISIONS.md`.
 
 ## Still to check
 
-1. The DoD guidebook asks for outside connections in interface control documents at the SRR. The course follows the Workbench: first draft at the SFR. It is a question in the review panel.
-2. The alternatives lists for requirements, concepts and technology readiness were written from general knowledge. Only the two DoD guidebooks were opened.
-3. **TRM references** name the SRR part of Appendix B. Nobody opened the TRM during this work.
+1. The alternatives lists for requirements, concepts and technology readiness were written from general knowledge. Only the two DoD guidebooks were opened.
+2. **TRM references** name the SRR part of Appendix B. Nobody opened the TRM during this work.

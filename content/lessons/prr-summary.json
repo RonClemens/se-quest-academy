@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "prr-summary",
+  "title": "Wrap-up, and on to the audit",
+  "group": "PRR",
+  "order": 13,
+  "minutes": 4,
+  "concepts": [
+    "prr-purpose"
+  ],
+  "body": "## What to remember\n\n1. **The PRR looks at the shop,** not just the system.\n2. **Five needs:** steps, people, tools and space, parts, and checks. The weakest one stops the line.\n3. **Prove the process** with a trial run by the real builders.\n4. **Check the first unit line by line.** Its mistakes will repeat.\n5. **Order the slow parts first,** and have a plan for a part with one maker.\n6. **Check every unit,** with numbers.\n\n## Next\n\nThe shop builds the first stands. Then comes the **Physical Configuration Audit** (PCA). It takes a real stand and compares it with its drawings, part by part.\n\n> note: Try the judge's table and the bosses before you move on.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "prr-summary"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which one sums up the PRR?",
+        "choices": [
+          "Can we build it right, again and again?",
+          "Does the system meet its requirements?",
+          "Are the users happy with it?"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The other two belong to other reviews."
+      },
+      {
+        "id": "q2",
+        "prompt": "What does a trial run prove?",
+        "choices": [
+          "The price",
+          "The process",
+          "The requirements"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It shows that the steps work for the real builders."
+      },
+      {
+        "id": "q3",
+        "prompt": "What happens at the next review?",
+        "choices": [
+          "The design starts again from the top",
+          "The users send in their first reports",
+          "A real unit is compared with its drawings"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "That is the Physical Configuration Audit."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.9, pages 83 to 86 (Production Readiness Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.10, pages 86 to 89 (Physical Configuration Audit)",
+        "quote": false
+      }
+    ]
+  }
+}

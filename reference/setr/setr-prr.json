@@ -1,0 +1,49 @@
+{
+  "kind": "setr-event",
+  "id": "setr-prr",
+  "purpose": "Confirm that the shop can build the system again and again, at the price and pace planned, and get it right each time.",
+  "keyQuestions": [
+    "Has the design stopped changing?",
+    "Do the build steps work for the real builders?",
+    "Are people, tools and space ready?",
+    "Will the parts come on time?",
+    "How is each finished unit checked?",
+    "Do the price and the pace come from real numbers?"
+  ],
+  "entryCriteria": [
+    "The SVR/FCA is closed, and every action from it is done",
+    "The design is under change control",
+    "The build steps are written, and tried in a trial run",
+    "Suppliers are chosen, and slow parts are ordered",
+    "A check for every finished unit is written"
+  ],
+  "exitCriteria": [
+    "The build steps are proven by the real builders",
+    "People, tools, space and suppliers are ready",
+    "The check for each finished unit is approved",
+    "The product specification and the software version description are approved",
+    "Price and pace are based on real numbers",
+    "Every open item has an owner and a date"
+  ],
+  "artifacts": [
+    "Product specification, final",
+    "Software version description (SVD), final",
+    "Build steps and trial run results",
+    "First article inspection plan",
+    "Acceptance test procedure",
+    "Supplier list with slow parts",
+    "Risk plan, updated for production"
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "Original wording. Topics compared with the DoD guidebooks and SoYouWantSETRs; no TRM or DRIP text copied",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.9, pages 83 to 86 (Production Readiness Review)",
+        "quote": false
+      }
+    ]
+  }
+}

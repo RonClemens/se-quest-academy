@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-pca-easy-parts",
+  "title": "Boss: The easy parts",
+  "mode": "knockout",
+  "setrEvent": "setr-pca",
+  "scenario": "The audit report lists 30 parts, all correct. They are all on the outside. The safety stop box was redesigned last month. It stayed closed because \"it has a lot of screws\".",
+  "failureMode": {
+    "name": "The riskiest part was skipped",
+    "whyItFails": "The one part most likely to be wrong, and most able to hurt someone, was never looked at.",
+    "fix": "Plan the audit by risk. Open the safety parts, the late changes and the new suppliers' parts first."
+  },
+  "decoys": [
+    "ko-pca-show-model",
+    "ko-pca-wrong-way"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.10, pages 86 to 89 (Physical Configuration Audit)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 8.2, pages 43 to 46 (audits)",
+        "quote": false
+      }
+    ]
+  }
+}

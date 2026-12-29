@@ -1,5 +1,5 @@
 {
-  "srr-documents": [
-    "The DoD SE Guidebook (5.4, page 63) asks for outside connections to be in interface control documents at the SRR. The course follows the Workbench: first draft at the SFR. Should the first draft move to the SRR?"
+  "svr-fca": [
+    "At the SVR/FCA the team opens every safety or critical record, every changed or failed one, and some of the rest. No guidebook we opened gives a rule, so this one is ours. Is it the rule you want to teach?"
   ]
 }

@@ -43,6 +43,8 @@ test("compact encoding round-trips and stays small", () => {
   const slots = Array.from({ length: 600 }, (_, i) => "item-" + i);
   const big = { ...newState(), done: Object.fromEntries(slots.map(i => [i, 1])), days: Array.from({ length: 60 }, (_, i) => 1000 + i) };
   assert.ok(encodeCompact(big, slots).length < 4096);
+  assert.deepEqual(decodeCompact('{"v":1,"d":"07","s":[[1,40],[2,0]]}', ["a", "b", "c"]).done, { a: 1, b: 0.4, c: 0 }, "a save in the older form still loads");
+  assert.deepEqual(decodeCompact(encodeCompact({ ...newState(), done: { c: 0, a: 1, b: 0.05 } }, ["a", "b", "c"]), ["a", "b", "c"]).done, { a: 1, b: 0.05, c: 0 });
   assert.deepEqual(decodeCompact("not json", slots), newState());
   assert.deepEqual(decodeCompact(null, slots), newState());
 });

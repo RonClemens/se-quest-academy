@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "pca-entry-criteria",
+  "title": "Are you ready for the PCA?",
+  "group": "PCA",
+  "order": 3,
+  "minutes": 5,
+  "concepts": [
+    "entry-criteria"
+  ],
+  "body": "An audit goes badly when people spend the day looking for papers. Get these ready first.\n\n## The nine things to check\n\n1. The earlier reviews are closed, and so are their actions.\n2. A unit from the real shop is ready, and nobody will change it during the audit.\n3. You know its serial number and the version of its design.\n4. The drawings and parts lists are complete and current.\n5. The software and its version papers are ready.\n6. Every approved change is in the papers, or on a list.\n7. Every approved exception is on a list.\n8. The build records for this unit are here.\n9. The audit plan says who checks what, and how.\n\n## Freeze the unit\n\n> bad: \"We'll fix that cable while you look at the frame.\"\n\n> good: \"Stand 2 is tagged and locked. Nothing changes until the audit ends.\"\n\nIf the unit changes during the audit, you no longer know what you checked.\n\n> note: Guides differ on the list. Your configuration management plan sets the one you use.",
+  "guidance": {
+    "topic": "How to run a configuration audit",
+    "options": [
+      {
+        "name": "MIL-HDBK-61B, Configuration Management Guidance",
+        "useWhen": "Defense work. Guidance only"
+      },
+      {
+        "name": "SAE EIA-649, Configuration Management Standard",
+        "useWhen": "A contract that calls for the industry standard"
+      },
+      {
+        "name": "Your configuration management plan",
+        "useWhen": "Always. It says how your program does it"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "pca-entry-criteria"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Why must nobody change the unit during the audit?",
+        "choices": [
+          "It would make the audit cost more",
+          "The shop needs to rest",
+          "You would not know what you had checked"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The audit is a picture of one unit at one time."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which papers show how this one stand was built?",
+        "choices": [
+          "The build records for its serial number",
+          "The slides shown at the PRR",
+          "The system specification"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "They record the real parts and steps used."
+      },
+      {
+        "id": "q3",
+        "prompt": "What do you do with approved changes that are not in the drawings yet?",
+        "choices": [
+          "Leave them out, as they are not finished",
+          "List them before the audit starts",
+          "Ask the builder to remove them"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Then the team can tell a planned difference from a mistake."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from the DoD guidebooks and the Workbench model, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.10, pages 86 to 89 (Physical Configuration Audit)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 8.2, pages 43 to 46 (audits)",
+        "quote": false
+      }
+    ]
+  }
+}

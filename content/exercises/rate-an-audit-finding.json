@@ -1,0 +1,171 @@
+{
+  "kind": "exercise",
+  "id": "rate-an-audit-finding",
+  "title": "Rate this audit finding",
+  "mode": "rate-items",
+  "setrEvent": "setr-pca",
+  "scenario": "These lines come from the audit notes for stand 2. Someone who was not there must fix each problem. Rate each note on four questions.",
+  "criteria": [
+    {
+      "id": "where",
+      "label": "Names the part",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "saw",
+      "label": "Says what was seen",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "paper",
+      "label": "Says what the paper shows",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "fair",
+      "label": "Sticks to the facts",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "sensor",
+      "text": "Speed sensor, serial 0417: version B is fitted. Drawing 210, version D, calls for version C.",
+      "expert": {
+        "where": "Yes",
+        "saw": "Yes",
+        "paper": "Yes",
+        "fair": "Yes"
+      },
+      "rationale": "A strong finding. Anyone can go and check it.",
+      "why": {
+        "where": "The part and its serial number are there.",
+        "saw": "Version B is fitted.",
+        "paper": "It gives the drawing, its version and what it asks for.",
+        "fair": "No blame and no guesses."
+      }
+    },
+    {
+      "id": "sloppy",
+      "text": "The wiring is a mess. Someone was in a hurry.",
+      "expert": {
+        "where": "Partial",
+        "saw": "No",
+        "paper": "No",
+        "fair": "No"
+      },
+      "rationale": "It is a feeling, with some blame on top.",
+      "why": {
+        "where": "\"The wiring\" is most of the stand.",
+        "saw": "What was seen? A loose wire? A wrong color?",
+        "paper": "No drawing is named.",
+        "fair": "\"In a hurry\" is a guess about a person."
+      },
+      "rewrite": "Cable 7 is tied to the motor frame. Drawing 305, version B, shows it in the side channel."
+    },
+    {
+      "id": "bracket",
+      "text": "There is a steel bracket behind the motor. It is not on any drawing in the audit set.",
+      "expert": {
+        "where": "Yes",
+        "saw": "Yes",
+        "paper": "Yes",
+        "fair": "Yes"
+      },
+      "rationale": "A strong finding. It was found by going from the unit to the paper.",
+      "why": {
+        "where": "You can find it from this.",
+        "saw": "A steel bracket is there.",
+        "paper": "It says that no drawing shows it.",
+        "fair": "It does not guess why."
+      }
+    },
+    {
+      "id": "label",
+      "text": "The warning label is in the wrong place.",
+      "expert": {
+        "where": "Yes",
+        "saw": "No",
+        "paper": "No",
+        "fair": "Yes"
+      },
+      "rationale": "It may be true, but the reader cannot tell what is wrong.",
+      "why": {
+        "where": "The part is clear.",
+        "saw": "Where is it now?",
+        "paper": "Where should it be? Which drawing says so?",
+        "fair": "It is short, but it does not blame anyone."
+      },
+      "rewrite": "The warning label is on the side panel. Drawing 118, version A, shows it on the front door."
+    },
+    {
+      "id": "holes",
+      "text": "Frame bolt holes are 203 mm apart. The drawing shows 200 mm, give or take 0.5. The new supplier must have used the wrong tool.",
+      "expert": {
+        "where": "Yes",
+        "saw": "Yes",
+        "paper": "Partial",
+        "fair": "No"
+      },
+      "rationale": "Good facts, then a guess. Leave the cause for later.",
+      "why": {
+        "where": "The bolt holes in the frame.",
+        "saw": "It gives the size that was measured.",
+        "paper": "It gives the size, but not the drawing number.",
+        "fair": "The tool is a guess. Nobody has looked into it yet."
+      },
+      "rewrite": "Frame bolt holes are 203 mm apart. Drawing 101, version C, shows 200 mm, give or take 0.5."
+    },
+    {
+      "id": "software",
+      "text": "Stand 2 shows data recording software 2.4, as the version paper says. But one file is different from the stored copy.",
+      "expert": {
+        "where": "Partial",
+        "saw": "Yes",
+        "paper": "Yes",
+        "fair": "Yes"
+      },
+      "rationale": "A very useful finding. One more fact would make it easy to act on.",
+      "why": {
+        "where": "Which file? Give its name.",
+        "saw": "One file is different.",
+        "paper": "It names the paper and the stored copy.",
+        "fair": "No blame and no guesses."
+      },
+      "rewrite": "Stand 2 shows data recording software 2.4, as the version paper says. The file \"start-up\" is different from the stored copy."
+    }
+  ],
+  "xp": 60,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional items",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.10, pages 86 to 89 (Physical Configuration Audit)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 8.2, pages 43 to 46 (audits)",
+        "quote": false
+      }
+    ]
+  }
+}

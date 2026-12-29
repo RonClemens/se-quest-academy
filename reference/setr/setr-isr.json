@@ -1,0 +1,52 @@
+{
+  "kind": "setr-event",
+  "id": "setr-isr",
+  "purpose": "Check how the system is doing in real use, and decide what must change. It repeats for as long as the system is used.",
+  "keyQuestions": [
+    "Is it safe?",
+    "Is it ready when people need it?",
+    "What fails most, and why?",
+    "Which parts will stop being made?",
+    "Does each unit's record match the unit?",
+    "Has the need changed?"
+  ],
+  "entryCriteria": [
+    "Records of use, failures and repairs from every site",
+    "Safety reports, with near misses",
+    "A list of parts that are running out or no longer made",
+    "Open change requests and their status",
+    "A record of which unit has which version"
+  ],
+  "exitCriteria": [
+    "Every serious safety problem has a fix, or the right person accepted the risk",
+    "The biggest causes of failure have owners and a plan",
+    "Parts that are running out have a plan",
+    "Each change traces to the requirements it touches",
+    "The lessons are written down",
+    "You know what will start the next ISR"
+  ],
+  "artifacts": [
+    "Failure and repair records",
+    "Safety assessment, updated",
+    "Parts watch list",
+    "Change requests",
+    "Record of what each unit has",
+    "Lessons learned"
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "Original wording. Topics compared with the DoD guidebooks and SoYouWantSETRs; no TRM or DRIP text copied",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2 (October 2024), pages 64 to 68 (Operations and Support phase)",
+        "quote": false
+      },
+      {
+        "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix C (lists the ISR as an event)",
+        "quote": false
+      }
+    ]
+  }
+}

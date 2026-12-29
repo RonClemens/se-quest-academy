@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-prr-one-maker",
+  "title": "Boss: All eggs in one basket",
+  "mode": "knockout",
+  "setrEvent": "setr-prr",
+  "scenario": "Just one small company makes the pump clamp. Its shop is next to a river. The team says it has never missed a delivery, so there is no need for a plan.",
+  "failureMode": {
+    "name": "One maker and no backup",
+    "whyItFails": "One flood, one fire or one sale of the company would stop all production. A backup takes a long time to find and test.",
+    "fix": "Find and test a second maker, or buy enough clamps now for every stand and its spares."
+  },
+  "decoys": [
+    "ko-prr-late-sensor",
+    "ko-prr-green-boxes"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.9, pages 83 to 86 (Production Readiness Review)",
+        "quote": false
+      }
+    ]
+  }
+}

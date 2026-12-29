@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-pca-quick-fix",
+  "title": "Boss: The secret quick fix",
+  "mode": "knockout",
+  "setrEvent": "setr-pca",
+  "scenario": "Stand 2 shows software 2.4, and so does the paper. But one file is newer than the rest. A builder changed it late one night so that the stand would start.",
+  "failureMode": {
+    "name": "The software does not match its stored version",
+    "whyItFails": "The fix is saved nowhere. The next time the program is loaded, it will be gone, and the old fault will come back.",
+    "fix": "Compare every file with the store. Put the fix through change control, test it, and store it as a new version."
+  },
+  "decoys": [
+    "ko-pca-moving-parts",
+    "ko-pca-new-part-old-proof"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.10, pages 86 to 89 (Physical Configuration Audit)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 8.2, pages 43 to 46 (audits)",
+        "quote": false
+      }
+    ]
+  }
+}
