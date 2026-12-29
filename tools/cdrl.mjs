@@ -46,5 +46,6 @@ export function buildCdrls(model = read("data-schema/vendored/se-workbench/cdrl-
     else if (levels) for (const [k, states] of Object.entries(levels)) row(`${d.id}-${k}`, LEVEL[k], { maturity_states: states }); else row(d.id, null, n);
   }
   const events = eventIds(model).map(id => ({ id, setr: EVENTS[id], abbr: id.replace("_", "/"), name: model.lifecycle_lanes.setr_events.find(e => e.id === id).name, due: rows.filter(r => r.at[id]).length }));
-  return { events, groups: catalog.groups, rows, checkedOn: catalog.checkedOn };
+  const dids = { base: catalog.recordUrl, records: Object.fromEntries(catalog.records.map(({ did, ...r }) => [did, r])) };
+  return { events, groups: catalog.groups, rows, checkedOn: catalog.checkedOn, dids };
 }

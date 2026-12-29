@@ -2,9 +2,11 @@
 // Saves suggested edits and test results to the page's private store when it has one, else to this browser.
 // Text is set with textContent only.
 import { listFields, applyEdit, unitsOf, keyOf, fingerprint, hash, isGenerated, splitBlocks } from "./fields.js";
+import { createDidLinks } from "../did-links.js";
 import { pageKinds, blocker, pickStep, fits } from "./steps.js";
 
 const B = window.SEQA_CONTENT, FOCUS = window.SEQA_REVIEW.focus, FEATURES = window.SEQA_REVIEW.features, BUILD = window.SEQA_REVIEW.build;
+const didLinks = createDidLinks(B.cdrls.dids);
 const docs = new Map(["concepts", "lessons", "quests", "exercises", "tracks", "setrReference"].flatMap(k => B[k]).map(d => [d.id, d]));
 const base = new Map([...docs].map(([id, d]) => [id, JSON.stringify(d)]));
 const baseDoc = id => JSON.parse(base.get(id));
@@ -17,8 +19,8 @@ function el(tag, attrs, ...kids) {
     if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
     else if (v === true) e.setAttribute(k, ""); else if (v !== false && v != null) e.setAttribute(k, v);
   }
-  for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false) e.append(kid.nodeType ? kid : String(kid));
-  return e;
+  for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false) e.append(...(kid.nodeType ? [kid] : didLinks.nodes(tag, String(kid))));
+  return didLinks.settle(e);
 }
 const memo = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* this visit only */ } } };
 const plain = s => s.replace(/\*\*/g, "");

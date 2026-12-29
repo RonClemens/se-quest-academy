@@ -895,6 +895,8 @@
         "groups",
         "sources",
         "documents",
+        "recordUrl",
+        "records",
         "meta"
       ],
       "properties": {
@@ -1082,6 +1084,44 @@
         },
         "meta": {
           "$ref": "#/$defs/meta"
+        },
+        "recordUrl": {
+          "type": "string",
+          "pattern": "^https://quicksearch\\.dla\\.mil/",
+          "description": "The start of the address of a DID's official record. A record number goes at the end."
+        },
+        "records": {
+          "type": "array",
+          "description": "One entry for each DID number named anywhere in the content, so the app can link it.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "did",
+              "record",
+              "title"
+            ],
+            "properties": {
+              "did": {
+                "type": "string",
+                "pattern": "^DI-[A-Z]{4}-[0-9]{5}$"
+              },
+              "record": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "title": {
+                "$ref": "#/$defs/text"
+              },
+              "now": {
+                "type": "string",
+                "description": "The number on the record today, when it is not the one named."
+              },
+              "cancelled": {
+                "type": "boolean"
+              }
+            }
+          }
         }
       },
       "description": "Data Item Descriptions (DIDs) for the documents in the vendored SE Workbench CDRL model, with a web check of each. When each is due comes from the model, not from here."

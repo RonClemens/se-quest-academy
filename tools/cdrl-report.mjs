@@ -4,12 +4,13 @@
 import { mkdirSync, writeFileSync, readFileSync, cpSync, rmSync } from "node:fs";
 import { buildCdrls } from "./cdrl.mjs";
 import { cdrlCsv } from "../engine/cdrl.js";
+import { splitDids } from "../engine/dids.js";
 
 const root = new URL("../", import.meta.url), out = new URL("dist-report/", root), cdrls = buildCdrls();
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 /** Writes text where the app builds page elements. */
 const el = (tag, attrs, ...kids) => ({ html: `<${tag}${Object.entries(attrs ?? {}).filter(([, v]) => v != null && v !== false).map(([k, v]) => ` ${k}="${esc(v)}"`).join("")}>${str(kids)}</${tag}>` });
-const str = k => k == null ? "" : Array.isArray(k) ? k.map(str).join("") : k.html ?? esc(k);
+const str = k => k == null ? "" : Array.isArray(k) ? k.map(str).join("") : k.html ?? splitDids(k, cdrls.dids).map(p => p.href ? `<a href="${esc(p.href)}" title="${esc(p.title)}" target="_blank" rel="noopener noreferrer">${esc(p.text)}</a>` : esc(p.text)).join("");
 
 // app/documents.js imports ./engine/, the layout of a built app, so load it from one
 const tmp = new URL("dist-report/.app/", root); rmSync(out, { recursive: true, force: true }); mkdirSync(tmp, { recursive: true });

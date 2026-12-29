@@ -29,7 +29,9 @@ export function createDeck(api) {
     return el("div", { class: "tiles" }, table.rows.map((r, n) => {
       const back = el("span", { class: "back" }, table.head.slice(1).map((h, k) => el("span", { class: "cell" }, table.head.length > 2 ? el("strong", {}, T(h) + ": ") : null, T(r[k + 1]).replace(/\*\*/g, ""))));
       const t = el("button", { class: "flip", "aria-expanded": String(open.has(n)), onclick: () => { open.has(n) ? open.delete(n) : open.add(n); t.setAttribute("aria-expanded", String(open.has(n))); } }, el("strong", {}, T(r[0]).replace(/\*\*/g, "")), back);
-      return t;
+      // A link cannot sit inside a button, so a card's DID numbers go under it once it is turned over
+      const dids = [...new Set(r.slice(1).join(" ").match(/DI-[A-Z]{4}-\d{5}[A-Z]?/g) ?? [])];
+      return dids.length ? el("div", {}, t, el("p", { class: "tile-did" }, "Read the DID: " + dids.join(", "))) : t;
     }));
   }
   const show = (blocks, open) => blocks.flatMap(b => b.type === "table" && b.rows.length > LONG_TABLE ? [el("p", { class: "muted" }, "Tap a card to turn it over."), tiles(b, open)] : api.blocks([b]));

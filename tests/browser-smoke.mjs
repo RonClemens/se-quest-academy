@@ -78,6 +78,16 @@ await page.goto(base + "#/today"); await page.goto(base + "#/item/ssr-intro"); a
 await page.goto(base + "#/item/pdr-every-role"); await page.click(".decknav button:has-text('Next')"); assert.equal(await page.$$eval(`${shown} .flip`, x => x.length), 9);
 assert.equal(await page.isVisible(`${shown} .flip .back`), false); await page.click(`${shown} .flip >> nth=0`); await page.waitForSelector(`${shown} .flip >> nth=0 >> .back`, { state: "visible" }); assert.equal(await page.isVisible(`${shown} .flip >> nth=1 >> .back`), false);
 
+// 3c. DID numbers are links to the official record, in a new tab: under a turned card, in the sources, in a table and in the document list
+const official = /^DI-[A-Z]{4}-\d{5}[A-Z]? https:\/\/quicksearch\.dla\.mil\/\S+ident_number=\d+ _blank noopener noreferrer$/;
+await page.goto(base + "#/item/pca-documents"); await page.waitForSelector(`${shown} .flip`);
+assert.equal(await page.isVisible(`${shown} .tile-did >> nth=0`), false); await page.click(`${shown} .flip >> nth=0`); assert.equal(await page.isVisible(`${shown} .tile-did >> nth=0`), true);
+for (const [hash, sel] of [["#/item/pca-documents", ".tile-did a"], ["#/item/pca-documents", ".src a"], ["#/documents/PDR", ".doc a"], ["#/documents/report", ".report table a"], ["#/reference", ".sources a"]]) {
+  await page.goto(base + hash); await page.waitForSelector(sel, { state: "attached" });
+  const found = await page.$$eval(sel, x => x.map(a => [a.textContent, a.href, a.target, a.rel].join(" "))); assert.ok(found.length); for (const x of found) assert.match(x, official);
+}
+assert.equal((await page.$$("button a, a a, label a, summary a")).length, 0);
+
 // 4. judge's table: every question needs a stamp, the card turns over, and all wrong earns no XP but still counts as done
 const judge = async (x, pick) => {
   await page.goto(base + "#/item/" + x.id); await page.click("text=Take your seat");

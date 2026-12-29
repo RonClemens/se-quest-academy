@@ -19,7 +19,7 @@ export function createDocuments({ el, cdrls, toast, framed = false }) {
       return el("li", { class: "doc" }, el("div", {}, el("strong", {}, r.abbr), " ", name(r), el("div", { class: "muted" }, did(r), r.check === "cancelled" ? " · Cancelled" : null, r.decided?.includes(id) ? " · Set by a course decision" : null)),
         el("dl", { class: "inout" }, el("div", {}, el("dt", {}, "To start"), el("dd", {}, x.entry)), el("div", {}, el("dt", {}, "To finish"), el("dd", { class: "right" }, x.exit)))); };
     return el("div", {}, el("p", { class: "crumb" }, el("a", { href: "#/reference" }, "Reference")), el("h2", {}, "Documents for each review"),
-      el("p", {}, "A contract lists the documents it wants. Each one is a ", el("strong", {}, "CDRL"), ". The rules for writing it are in a ", el("strong", {}, "DID"), "."), tabs(id),
+      el("p", {}, "A contract lists the documents it wants. Each one is a ", el("strong", {}, "CDRL"), ". The rules for writing it are in a ", el("strong", {}, "DID"), ". Press a DID number to open its official page. The PDF is at the bottom of that page."), tabs(id),
       el("h3", { class: "revname" }, `${e.abbr}: ${e.name}`),
       byGroup(main, (g, l) => el("div", { class: "card" }, el("h3", {}, g.name), el("p", { class: "muted" }, g.plain), el("ul", { class: "plain" }, l.map(line)))),
       kept.length ? el("details", { class: "all kept" }, el("summary", {}, `Already approved. Keep these up to date (${kept.length})`), el("ul", { class: "plain card" }, kept.map(line))) : null,
@@ -54,7 +54,7 @@ export function createDocuments({ el, cdrls, toast, framed = false }) {
       el("h3", {}, "4. Every DID and its title"),
       el("p", {}, `We looked up each DID in ASSIST, the official list, on ${cdrls.checkedOn}. The date is the newest notice on it.`),
       el("p", {}, `${withDid.length} DIDs: ${withDid.filter(r => r.origin === "model").length} from the source model, and ${withDid.filter(r => r.origin === "added").length} more we found. The extra ones are not tied to a review yet, except where a course decision sets one.`),
-      el("p", {}, "A DID can change at any time. Look it up again before you put it in a contract."),
+      el("p", {}, "Press a DID number to open its official page, with the PDF at the bottom. A DID can change at any time, so look at that page again before you put it in a contract."),
       table(["DID", "Title", "Date", "Web check", "Notes"], byGroup(one, (g, l) => [groupRow(g, 5),
         l.map(r => el("tr", {}, el("td", {}, did(r)), el("td", {}, `${r.title} (${r.abbr})`), el("td", {}, r.date ?? ""), el("td", {}, CHECK[r.check]), el("td", {}, [r.note, r.origin === "added" ? "Not in the source model." : null].filter(Boolean).join(" "))))]), "dids"),
       el("h3", {}, "5. DID version updates"),

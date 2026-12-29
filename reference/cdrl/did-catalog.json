@@ -1516,6 +1516,578 @@
       "added": true
     }
   ],
+  "recordUrl": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=",
+  "records": [
+    {
+      "did": "DI-CMAN-80639",
+      "record": "205026",
+      "title": "Engineering Change Proposal (ECP)",
+      "now": "DI-SESS-80639E"
+    },
+    {
+      "did": "DI-CMAN-80858",
+      "record": "205149",
+      "title": "Supplier's Configuration Management Plan",
+      "now": "DI-SESS-80858D"
+    },
+    {
+      "did": "DI-CMAN-81248",
+      "record": "205309",
+      "title": "Interface Control Document (ICD)",
+      "now": "DI-SESS-81248B"
+    },
+    {
+      "did": "DI-EMCS-80199",
+      "record": "204978",
+      "title": "Electromagnetic Interference Control Procedures (EMICP)"
+    },
+    {
+      "did": "DI-EMCS-80200",
+      "record": "204979",
+      "title": "Electromagnetic Interference Test Report (EMITR)"
+    },
+    {
+      "did": "DI-EMCS-80201",
+      "record": "204794",
+      "title": "Electromagnetic Interference Test Procedures (EMITP)"
+    },
+    {
+      "did": "DI-EMCS-81540",
+      "record": "206865",
+      "title": "Electromagnetic Environmental Effects (E3) Integration and Analysis Report (E3IAR)"
+    },
+    {
+      "did": "DI-EMCS-81541",
+      "record": "206866",
+      "title": "Electromagnetic Environmental Effects (E3) Verification Procedures (E3VP)"
+    },
+    {
+      "did": "DI-EMCS-81542",
+      "record": "206867",
+      "title": "Electromagnetic Environmental Effects (E3) Verification Report (E3VR)"
+    },
+    {
+      "did": "DI-GDRQ-80650",
+      "record": "205036",
+      "title": "Design Data and Calculations"
+    },
+    {
+      "did": "DI-HFAC-80743",
+      "record": "215315",
+      "title": "Human Engineering Test Plan"
+    },
+    {
+      "did": "DI-HFAC-80744",
+      "record": "215316",
+      "title": "Human Engineering Test Report"
+    },
+    {
+      "did": "DI-HFAC-80745",
+      "record": "215317",
+      "title": "Human Engineering Systems Analysis Report"
+    },
+    {
+      "did": "DI-HFAC-80746",
+      "record": "205047",
+      "title": "Human Engineering Design Approach Document - Operator"
+    },
+    {
+      "did": "DI-HFAC-80747",
+      "record": "205955",
+      "title": "Human Engineering Design Approach Document-Maintainer"
+    },
+    {
+      "did": "DI-HFAC-81399",
+      "record": "205415",
+      "title": "Critical Task Analysis Report"
+    },
+    {
+      "did": "DI-HFAC-81742",
+      "record": "275653",
+      "title": "Human Engineering Program Plan"
+    },
+    {
+      "did": "DI-IPSC-81427",
+      "record": "205530",
+      "title": "Software Development Plan (SDP)"
+    },
+    {
+      "did": "DI-IPSC-81428",
+      "record": "205905",
+      "title": "Software Installation Plan (SIP)"
+    },
+    {
+      "did": "DI-IPSC-81429",
+      "record": "205908",
+      "title": "Software Transition Plan (STRP)"
+    },
+    {
+      "did": "DI-IPSC-81430",
+      "record": "205909",
+      "title": "Operational Concept Description (OCD)"
+    },
+    {
+      "did": "DI-IPSC-81431",
+      "record": "205910",
+      "title": "System/Subsystem Specification (SSS)"
+    },
+    {
+      "did": "DI-IPSC-81432",
+      "record": "205911",
+      "title": "System/Subsystem Design Description (SSDD)"
+    },
+    {
+      "did": "DI-IPSC-81433",
+      "record": "205912",
+      "title": "Software Requirements Specification (SRS)"
+    },
+    {
+      "did": "DI-IPSC-81434",
+      "record": "205914",
+      "title": "Interface Requirements Specification (IRS)"
+    },
+    {
+      "did": "DI-IPSC-81435",
+      "record": "205915",
+      "title": "Software Design Description (SDD)"
+    },
+    {
+      "did": "DI-IPSC-81436",
+      "record": "205916",
+      "title": "Interface Design Description (IDD)"
+    },
+    {
+      "did": "DI-IPSC-81437",
+      "record": "205532",
+      "title": "Database Design Description (DBDD)"
+    },
+    {
+      "did": "DI-IPSC-81438",
+      "record": "205917",
+      "title": "Software Test Plan (STP)"
+    },
+    {
+      "did": "DI-IPSC-81439",
+      "record": "205918",
+      "title": "Software Test Description (STD)"
+    },
+    {
+      "did": "DI-IPSC-81440",
+      "record": "205919",
+      "title": "Software Test Report (STR)"
+    },
+    {
+      "did": "DI-IPSC-81441",
+      "record": "205920",
+      "title": "Software Product Specification (SPS)"
+    },
+    {
+      "did": "DI-IPSC-81442",
+      "record": "205921",
+      "title": "Software Version Description (SVD)"
+    },
+    {
+      "did": "DI-IPSC-81443",
+      "record": "205922",
+      "title": "Software User Manual (SUM)"
+    },
+    {
+      "did": "DI-IPSC-82167",
+      "record": "282483",
+      "title": "Software Build Plan"
+    },
+    {
+      "did": "DI-IPSC-82259",
+      "record": "283189",
+      "title": "Software/Hardware Requirements Specification (SHRS)"
+    },
+    {
+      "did": "DI-IPSC-82284",
+      "record": "283271",
+      "title": "Software/Hardware Design Description (SHDD)"
+    },
+    {
+      "did": "DI-MGMT-81650",
+      "record": "217578",
+      "title": "Integrated Master Schedule (IMS)",
+      "cancelled": true
+    },
+    {
+      "did": "DI-MGMT-81808",
+      "record": "277164",
+      "title": "Contractor's Risk Management Plan"
+    },
+    {
+      "did": "DI-MGMT-81861",
+      "record": "278901",
+      "title": "Integrated Program Management Data and Analysis Report (IPMDAR)"
+    },
+    {
+      "did": "DI-MNTY-81602",
+      "record": "209375",
+      "title": "Maintainability Predictions Report",
+      "now": "DI-SESS-81602",
+      "cancelled": true
+    },
+    {
+      "did": "DI-NDTI-80566",
+      "record": "205041",
+      "title": "Test Plan"
+    },
+    {
+      "did": "DI-NDTI-80603",
+      "record": "205061",
+      "title": "Test Procedure"
+    },
+    {
+      "did": "DI-NDTI-80809",
+      "record": "206263",
+      "title": "Test/Inspection Report"
+    },
+    {
+      "did": "DI-NDTI-81307",
+      "record": "205441",
+      "title": "First Article Qualification Test Plan and Procedures"
+    },
+    {
+      "did": "DI-PSSS-81872",
+      "record": "279089",
+      "title": "Level of Repair Analysis (LORA) Report"
+    },
+    {
+      "did": "DI-PSSS-81873",
+      "record": "279090",
+      "title": "Level of Repair Analysis (LORA) Input Data"
+    },
+    {
+      "did": "DI-QCIC-80278",
+      "record": "206453",
+      "title": "Calibration and Measurement Requirements Summary (CMRS)"
+    },
+    {
+      "did": "DI-RELI-80247",
+      "record": "204771",
+      "title": "Thermal Survey Report",
+      "cancelled": true
+    },
+    {
+      "did": "DI-RELI-80255",
+      "record": "204830",
+      "title": "Failure Summary and Analysis Report",
+      "now": "DI-SESS-80255B"
+    },
+    {
+      "did": "DI-SAFT-80101",
+      "record": "209470",
+      "title": "System Safety Hazard Analysis Report (SSHAR)"
+    },
+    {
+      "did": "DI-SAFT-80102",
+      "record": "206532",
+      "title": "Safety Assessment Report (SAR)"
+    },
+    {
+      "did": "DI-SAFT-80106",
+      "record": "205745",
+      "title": "Health Hazard Assessment Report (HHAR)"
+    },
+    {
+      "did": "DI-SAFT-81626",
+      "record": "212277",
+      "title": "System Safety Program Plan (SSPP)"
+    },
+    {
+      "did": "DI-SAFT-82493",
+      "record": "286308",
+      "title": "Software Level of Rigor Safety Report (SLORSR)"
+    },
+    {
+      "did": "DI-SAFT-82502",
+      "record": "286603",
+      "title": "Functional Hazard Analysis (FHA)"
+    },
+    {
+      "did": "DI-SDMP-81465",
+      "record": "206250",
+      "title": "Performance Specification Documents"
+    },
+    {
+      "did": "DI-SDMP-81493",
+      "record": "205552",
+      "title": "Program-Unique Specification Documents"
+    },
+    {
+      "did": "DI-SESS-80255",
+      "record": "204830",
+      "title": "Failure Summary and Analysis Report"
+    },
+    {
+      "did": "DI-SESS-80463",
+      "record": "205014",
+      "title": "Engineering Release Record (ERR)"
+    },
+    {
+      "did": "DI-SESS-80639",
+      "record": "205026",
+      "title": "Engineering Change Proposal (ECP)"
+    },
+    {
+      "did": "DI-SESS-80640",
+      "record": "205028",
+      "title": "Request for Variance (RFV)"
+    },
+    {
+      "did": "DI-SESS-80642",
+      "record": "205031",
+      "title": "Notice of Revision (NOR)"
+    },
+    {
+      "did": "DI-SESS-80643",
+      "record": "205033",
+      "title": "Specification Change Notice (SCN)"
+    },
+    {
+      "did": "DI-SESS-80685",
+      "record": "205880",
+      "title": "Reliability Critical Items List"
+    },
+    {
+      "did": "DI-SESS-80776",
+      "record": "205021",
+      "title": "Technical Data Package (TDP)"
+    },
+    {
+      "did": "DI-SESS-80858",
+      "record": "205149",
+      "title": "Supplier's Configuration Management Plan"
+    },
+    {
+      "did": "DI-SESS-81000",
+      "record": "204783",
+      "title": "Product Engineering Design Data and Associated Lists"
+    },
+    {
+      "did": "DI-SESS-81001",
+      "record": "204786",
+      "title": "Conceptual Engineering Design Data"
+    },
+    {
+      "did": "DI-SESS-81002",
+      "record": "204787",
+      "title": "Developmental Design Drawings/Models and Associated Lists"
+    },
+    {
+      "did": "DI-SESS-81003",
+      "record": "204789",
+      "title": "Commercial Engineering Design Data and Associated Lists"
+    },
+    {
+      "did": "DI-SESS-81004",
+      "record": "204790",
+      "title": "Special Inspection Equipment (SIE) Engineering Design Data and Associated Lists"
+    },
+    {
+      "did": "DI-SESS-81008",
+      "record": "204791",
+      "title": "Special Tooling (ST) Engineering Design Data and Associated Lists"
+    },
+    {
+      "did": "DI-SESS-81022",
+      "record": "205177",
+      "title": "Configuration Audit Summary Report and Certification"
+    },
+    {
+      "did": "DI-SESS-81121",
+      "record": "205300",
+      "title": "Baseline Description Document"
+    },
+    {
+      "did": "DI-SESS-81188",
+      "record": "205512",
+      "title": "Verification, Demonstration, and Evaluation Plan"
+    },
+    {
+      "did": "DI-SESS-81248",
+      "record": "205309",
+      "title": "Interface Control Document (ICD)"
+    },
+    {
+      "did": "DI-SESS-81253",
+      "record": "205315",
+      "title": "Configuration Status Accounting (CSA) Information"
+    },
+    {
+      "did": "DI-SESS-81314",
+      "record": "205448",
+      "title": "System/Segment Interface Control Specification"
+    },
+    {
+      "did": "DI-SESS-81359",
+      "record": "205399",
+      "title": "Parts List"
+    },
+    {
+      "did": "DI-SESS-81495",
+      "record": "205553",
+      "title": "Failure Modes, Effects, And Criticality Analysis"
+    },
+    {
+      "did": "DI-SESS-81496",
+      "record": "205555",
+      "title": "Reliability and Maintainability (R&M) Block Diagrams and Mathematical Models Report"
+    },
+    {
+      "did": "DI-SESS-81497",
+      "record": "205554",
+      "title": "Reliability and Maintainability Predictions Report"
+    },
+    {
+      "did": "DI-SESS-81585",
+      "record": "209122",
+      "title": "Reliability and Maintainability Test Plan"
+    },
+    {
+      "did": "DI-SESS-81603",
+      "record": "209370",
+      "title": "Maintainability and Built in Test Demonstration Report"
+    },
+    {
+      "did": "DI-SESS-81604",
+      "record": "209374",
+      "title": "Maintainability and Built in Test Demonstration Procedure"
+    },
+    {
+      "did": "DI-SESS-81613",
+      "record": "212281",
+      "title": "Reliability and Maintainability (R&M) Program Plan"
+    },
+    {
+      "did": "DI-SESS-81628",
+      "record": "212275",
+      "title": "Reliability Test Report"
+    },
+    {
+      "did": "DI-SESS-81629",
+      "record": "212274",
+      "title": "Reliability Test Procedure"
+    },
+    {
+      "did": "DI-SESS-81632",
+      "record": "211087",
+      "title": "Interface Specification"
+    },
+    {
+      "did": "DI-SESS-81646",
+      "record": "215283",
+      "title": "Configuration Audit Plan"
+    },
+    {
+      "did": "DI-SESS-81757",
+      "record": "276168",
+      "title": "Design Review Information Package (DRIP)"
+    },
+    {
+      "did": "DI-SESS-81758",
+      "record": "276210",
+      "title": "Logistics Product Data"
+    },
+    {
+      "did": "DI-SESS-81759",
+      "record": "276212",
+      "title": "Logistics Product Data Summaries"
+    },
+    {
+      "did": "DI-SESS-81785",
+      "record": "276889",
+      "title": "Systems Engineering Management Plan (SEMP)"
+    },
+    {
+      "did": "DI-SESS-81901",
+      "record": "279299",
+      "title": "Level of Repair Analysis (LORA) Report",
+      "cancelled": true
+    },
+    {
+      "did": "DI-SESS-81968",
+      "record": "280513",
+      "title": "Reliability and Maintainability (R&M) Allocation Report"
+    },
+    {
+      "did": "DI-SESS-82007",
+      "record": "281254",
+      "title": "Configuration Item (CI) Documentation Recommendation"
+    },
+    {
+      "did": "DI-SESS-82043",
+      "record": "281553",
+      "title": "Software Architecture Document (SAD)"
+    },
+    {
+      "did": "DI-SESS-82044",
+      "record": "281572",
+      "title": "System/Software Integration Plan"
+    },
+    {
+      "did": "DI-SESS-82177",
+      "record": "282573",
+      "title": "Specification Tree"
+    },
+    {
+      "did": "DI-SESS-82304",
+      "record": "283330",
+      "title": "Systems Architecture Deliverable"
+    },
+    {
+      "did": "DI-SESS-82318",
+      "record": "283721",
+      "title": "Design Data and Calculations"
+    },
+    {
+      "did": "DI-SESS-82364",
+      "record": "284695",
+      "title": "Digital System Model"
+    },
+    {
+      "did": "DI-SESS-82400",
+      "record": "285021",
+      "title": "System Architecture Model (SAM)"
+    },
+    {
+      "did": "DI-SESS-82424",
+      "record": "285319",
+      "title": "Design Analysis Report"
+    },
+    {
+      "did": "DI-SESS-82438",
+      "record": "285437",
+      "title": "System/Design Trade Study Report"
+    },
+    {
+      "did": "DI-SESS-82514",
+      "record": "287010",
+      "title": "Software Architecture Model (SWAM)"
+    },
+    {
+      "did": "DI-SESS-82537",
+      "record": "287003",
+      "title": "Integrated Verification Plan"
+    },
+    {
+      "did": "DI-SESS-82544",
+      "record": "287064",
+      "title": "Hardware Design Description (HDD)"
+    },
+    {
+      "did": "DI-SESS-82545",
+      "record": "287076",
+      "title": "Engineering Drawings"
+    },
+    {
+      "did": "DI-STDZ-81993",
+      "record": "281048",
+      "title": "Parts, Materials, and Processes (PM&P) Management Plan"
+    }
+  ],
   "meta": {
     "classification": "public",
     "contentVersion": "0.2.0",

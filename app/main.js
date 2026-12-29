@@ -7,10 +7,11 @@ import { createGame } from "./game-ui.js";
 import { createDeck } from "./deck.js";
 import { createJudge } from "./judge.js";
 import { createDocuments } from "./documents.js";
+import { createDidLinks } from "./did-links.js";
 
 const bundle = window.SEQA_CONTENT;
 const config = bundle.config;
-const catalog = buildCatalog(bundle, config);
+const catalog = buildCatalog(bundle, config), didLinks = createDidLinks(bundle.cdrls.dids);
 let overlay = window.SEQA_OVERLAY || {};   // program-specific text; held in memory only, never saved by this app
 
 const storage = createScormStorage(window) ?? (() => { try { return createBrowserStorage(window.localStorage); } catch { return createMemoryStorage(); } })();
@@ -29,8 +30,8 @@ function el(tag, attrs, ...kids) {
     else if (v === true) e.setAttribute(k, "");
     else if (v !== false && v != null) e.setAttribute(k, v);
   }
-  for (const kid of kids.flat(Infinity)) if (kid != null) e.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
-  return e;
+  for (const kid of kids.flat(Infinity)) if (kid != null) e.append(...(kid.nodeType ? [kid] : didLinks.nodes(tag, String(kid))));
+  return didLinks.settle(e);
 }
 const inline = text => parseInline(T(text)).map(s => s.bold ? el("strong", {}, s.text) : s.text);
 const TONES = { good: "Good example", bad: "Weak example", note: "Key point", warn: "Watch out" };

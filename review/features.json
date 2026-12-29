@@ -66,6 +66,7 @@
   "steps": [
     {"id": "pick", "do": "Open Reference, press Documents for each review, then pick a review.", "see": "Design input and design output come first. Each document shows what you need to start and to finish.", "at": ".picks", "open": "#/documents/SRR", "done": {"click": ".picks a"}},
     {"id": "right", "do": "Read the documents for a review you know well.", "see": "The right documents, at the right stage. If one is wrong, press Problem and say which.", "at": "#view .doc"},
+    {"id": "did", "do": "Press a DID number.", "see": "Its official page opens in a new tab. The PDF is at the bottom of that page. DID numbers in lessons and in Where this comes from work the same way.", "at": "#view a.did-open", "open": "#/documents/PDR", "done": {"click": "#view a.did-open"}},
     {"id": "report", "do": "Press Open the full report.", "see": "One table with every review, a start and finish list for each, and every DID with its title.", "at": "#view a.btn[href='#/documents/report']", "done": {"at": "#view .report"}},
     {"id": "copy", "do": "Press Copy for a spreadsheet, then paste it into a blank sheet.", "see": "A row for each document, with an entry and an exit column for each review.", "at": "#view .report button", "open": "#/documents/report", "needs": ["report"], "done": {"click": "#view .report button"}}]},
  {"id": "progress", "title": "Saved progress", "what": "Your progress is kept, so you can stop and come back.", "open": "#/settings", "on": "settings", "shot": [],

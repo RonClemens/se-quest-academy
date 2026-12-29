@@ -38,6 +38,16 @@ The owner confirmed the rule on 2026-12-28. Everything stays event-driven: no ca
 
 - Settled 2026-12-29: the ICD is approved at the PDR, with full details by the CDR. It is listed twice, for outside and inside connections, because their first drafts come at different reviews (`split` in the catalog). It is still one document type with one DID. Both kinds, and the IDD, are kept up to date through the PCA. The Workbench model holds these dates since v1.44.0.
 
+## Links
+
+Every DID number in the app, the review panel and the report is a link to its official ASSIST record. The PDF is at the bottom of that page. The link goes to the record, not to the PDF, so it still works after a new revision.
+
+- `records` in the catalog holds the ASSIST record number for each DID. `engine/dids.js` finds the numbers in the text, and `app/did-links.js` makes the links. Authors just type the number.
+- An old number opens the record that number has now, such as DI-CMAN-81248, now DI-SESS-81248B.
+- Buttons and quiz answers keep the number as plain text. A turned card shows its link underneath.
+- The links need the internet. The app itself still loads nothing from outside.
+- Add a new DID to `records` when a lesson first names it. `tests/dids.test.mjs` fails if you forget.
+
 ## To check the DIDs again
 
 Look up each number in ASSIST-QuickSearch. Update the SE Workbench model first, with its version note, and vendor it again. Then change `did`, `date`, `title` and `check` in the catalog, and set `checkedOn`. `tests/cdrl.test.mjs` fails if the two disagree.

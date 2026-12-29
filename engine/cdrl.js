@@ -1,3 +1,4 @@
+import { didUrl } from "./dids.js";
 // The entry and exit words for a document at a review. tools/cdrl.mjs explains the rule.
 const WORDS = { DRAFT: ["Draft sent in", "Comments settled"], FINAL: ["Ready to approve", "Approved"], UPDATE: ["Current version", "Still current"], APPROVED: ["Already approved", "Still current"] };
 /** states: the document's states at one review, oldest first, e.g. ["DRAFT", "FINAL"]. */
@@ -8,8 +9,8 @@ const quote = v => /[",\n]/.test(v) ? `"${v.replaceAll('"', '""')}"` : v;
 /** The whole list as rows: two columns (entry, exit) for each review. */
 export function cdrlTable(cdrls) {
   const ev = cdrls.events.filter(e => e.due), group = id => cdrls.groups.find(g => g.id === id).name;
-  const head = ["Type", "Short name", "Title", "DID", "DID date", "Web check", "Listed in source model", ...ev.flatMap(e => [`${e.abbr} entry`, `${e.abbr} exit`]), "Other timing", "Note"];
-  const rows = cdrls.rows.map(r => [group(r.group), r.abbr, r.title + (r.level ? ` (${r.level})` : ""), r.did ?? "No DID", r.date ?? "", CHECK[r.check], r.origin === "model" ? "Yes" : "No",
+  const head = ["Type", "Short name", "Title", "DID", "DID page", "DID date", "Web check", "Listed in source model", ...ev.flatMap(e => [`${e.abbr} entry`, `${e.abbr} exit`]), "Other timing", "Note"];
+  const rows = cdrls.rows.map(r => [group(r.group), r.abbr, r.title + (r.level ? ` (${r.level})` : ""), r.did ?? "No DID", didUrl(r.did, cdrls.dids) ?? "", r.date ?? "", CHECK[r.check], r.origin === "model" ? "Yes" : "No",
     ...ev.flatMap(e => { const x = entryExit(r.at[e.id]); return x ? [x.entry, x.exit] : ["", ""]; }), otherTiming(r), r.note ?? ""]);
   return [head, ...rows];
 }
