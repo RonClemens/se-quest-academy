@@ -57,8 +57,9 @@ A course across all the reviews, asked for by the owner on 2026-12-29: the order
 | 51 | Failure analysis feeds support decisions | Course | [SEG] p. 189: it shapes the design for support and the support package | Direct |
 | 52 | The course has its own board, "Papers", before the reviews | Course | None | **Our choice** |
 | 53 | The five rules, and the ladder picture | Course | Rows 44 to 47, and row 8 for connections | **Our choice** of words |
-
-Two reasons are weaker than the rest. **TEMP:** its true clock is the program milestones, and the SFR is a stand-in. **SPS:** its draft is due at the CDR, before the software exists. The Workbench model already marks that date as unsure.
+| 54 | The test master plan (TEMP) is updated at the SFR and approved at the **PDR** (was the SFR) | Recommended by the course, 2026-12-29 | [SEG] pp. 71 and 73: the TEMP is in the PDR criteria. P. 68: Milestone B normally needs a PDR first for major programs | Partial. Page 73 says "drafted", so approval there is **our choice**. The true clock is the program milestones |
+| 55 | The draft software product specification (SPS) is due at the **SVR/FCA** (was the CDR) | Recommended by the course, 2026-12-29 | MIL-STD-498, 5.13: the source files and the "as built" design are prepared for handover. Read only as search extracts of public copies | Partial. No source names a review, so this is **our choice** |
+| 56 | When a program differs from the usual timing, write down why. The contract wins | Owner, 2026-12-29 | Workbench decision 98: each change needs a reason from a list | Owner's direction |
 
 ## Technology readiness
 

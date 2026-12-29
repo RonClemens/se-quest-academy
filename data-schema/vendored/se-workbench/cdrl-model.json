@@ -1094,8 +1094,8 @@
       "domains": [
         "SW"
       ],
-      "team_facing_note": "Timing here (Draft at CDR, Final at PCA) is still being confirmed for this program \u2014 treat these dates as provisional until your actual CDRL schedule verifies them.",
-      "drafted_at": "CDR",
+      "team_facing_note": "Drafts at SVR/FCA, once the tests are done, so it can describe the software as built. Finalizes at PCA. Some contracts ask for a draft at the CDR: record that with contract tailoring.",
+      "drafted_at": "SVR_FCA",
       "baselined_at": "PCA (software Product Baseline)",
       "influenced_by": [
         "SDD",
@@ -1115,19 +1115,18 @@
       "maturity_states": [
         {
           "state": "DRAFT",
-          "at_event": "CDR",
-          "note": "Kept as originally modeled - Ron unsure, flagged for later review."
+          "at_event": "SVR_FCA",
+          "note": "Moved from CDR 2026-12-29 (DECISIONS #97): it holds the finished software, which does not exist at the CDR."
         },
         {
           "state": "FINAL",
           "at_event": "PCA",
-          "note": "Kept as originally modeled - Ron unsure, flagged for later review.",
+          "note": "Kept as originally modeled.",
           "note2": "Software Product Baseline"
         }
       ],
       "decomposition_level": "CONFIGURATION_ITEM",
       "decomposition_level_note": "First-pass tag - review together, several of these (FMECA, ICD, drawings) legitimately recur at multiple levels and this single-value tag oversimplifies that.",
-      "flagged_for_further_research": true,
       "influences": [
         "PROVISIONING",
         "FCA_PCA_evidence"
@@ -1429,7 +1428,7 @@
       "domains": [
         "TE"
       ],
-      "team_facing_note": "Its real baseline is tied to acquisition Milestones (A/B/C), not SETR events \u2014 SFR is used here as the closest event-based approximation. Check your actual Milestone schedule for the true due date, not just this map.",
+      "team_facing_note": "Its real baseline is tied to acquisition Milestones (A/B/C), not SETR events \u2014 PDR is used here as the closest event-based approximation. Check your actual Milestone schedule for the true due date, not just this map.",
       "drafted_at": "MSA/SRR",
       "baselined_at": "each Milestone",
       "influenced_by": [
@@ -1450,12 +1449,18 @@
       "maturity_states": [
         {
           "state": "DRAFT",
-          "at_event": "SRR"
+          "at_event": "SRR",
+          "note": "The test approach."
+        },
+        {
+          "state": "DRAFT",
+          "at_event": "SFR",
+          "note": "Updated draft: what must be proven, now that the functions are known."
         },
         {
           "state": "FINAL",
-          "at_event": "SFR",
-          "note": "Loosely tied - TEMP baselines are formally Milestone-driven, SFR is the closest SETR-event proxy."
+          "at_event": "PDR",
+          "note": "Moved from SFR 2026-12-29 (DECISIONS #97). Loosely tied - TEMP baselines are formally Milestone-driven, and PDR is the closest SETR-event proxy."
         },
         {
           "state": "UPDATE",
@@ -3375,7 +3380,7 @@
       "SSDD(draft)",
       "IDD(draft)",
       "RVTM[SYS](final)",
-      "TEMP(final)",
+      "TEMP(draft)",
       "HW_DEV_SPEC(draft)",
       "RM_ALLOCATION(draft)",
       "DMSMS_PLAN(draft)",
@@ -3392,6 +3397,7 @@
       "SDD(draft)",
       "DBDD(draft)",
       "ENG_DRAWINGS(draft)",
+      "TEMP(final)",
       "STP(draft)",
       "RVTM[CI](draft)",
       "SAR(draft)",
@@ -3414,7 +3420,6 @@
       "SDD(final)",
       "DBDD(final)",
       "ENG_DRAWINGS(final)",
-      "SPS(draft)",
       "STP(final)",
       "STD(draft)",
       "RVTM[CI](final)",
@@ -3448,6 +3453,7 @@
     ],
     "SVR_FCA": [
       "STR(final)",
+      "SPS(draft)",
       "FAILURE_SUMMARY_REPORT(final)",
       "FCA_PCA_evidence(final)",
       "R_TEST_REPORT(final)",

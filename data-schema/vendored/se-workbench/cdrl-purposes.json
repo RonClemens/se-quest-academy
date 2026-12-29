@@ -79,7 +79,7 @@
     "SPS": {
       "name": "Software product specification",
       "purpose": "Holds the finished software, and how to build it again.",
-      "why_here": "The draft lays out what will be handed over. It is approved at the PCA, when the real software is checked against it."
+      "why_here": "It describes software that is built and tested, so the draft comes at the SVR. It is approved at the PCA, when the real software is checked against it."
     },
     "STP": {
       "name": "Software test plan",
@@ -104,7 +104,7 @@
     "TEMP": {
       "name": "Test master plan",
       "purpose": "Says what must be proven, and which big tests will prove it.",
-      "why_here": "You can plan the proof once you know the jobs. Its true clock is the program milestones; the SFR is the closest review."
+      "why_here": "Big tests need real parts, gear and dates, and the PDR settles those. Its true clock is the program milestones; the PDR is the closest review."
     },
     "SSPP": {
       "name": "System safety plan",
