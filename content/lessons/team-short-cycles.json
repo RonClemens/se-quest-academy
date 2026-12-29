@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "team-short-cycles",
+  "title": "Work in short cycles",
+  "group": "Team",
+  "order": 5,
+  "minutes": 7,
+  "concepts": [
+    "short-cycles"
+  ],
+  "body": "Do not work for a year and then show it. Work for two weeks, show it, and learn.\n\n## One cycle\n\n1. **Plan:** pick a few things you can finish.\n2. **Build:** talk for a few minutes each day about what is stuck.\n3. **Show:** put the real thing on the table. A half-built clamp beats a lovely slide.\n4. **Learn:** choose one thing to do better next time.\n\n## Many cycles, one goal\n\nString a few cycles together and aim at something big you can show.\n\n| Cycles | Goal you can show |\n| 1 to 5 | A first model that spins one pump |\n| 6 to 10 | A test stand that measures and stops safely |\n| 11 to 15 | The first stand from the real shop |\n\n## Do short cycles replace reviews?\n\nIt depends on your program. On many contracts, the big reviews still happen. The cycles fill them with real proof. The newest DoD guidebook wants teams that work this way to review more often, in smaller steps.\n\n> warn: Short cycles are no excuse to skip writing things down. The next team still needs to know what you built and why.",
+  "guidance": {
+    "topic": "How to work in short cycles",
+    "options": [
+      {
+        "name": "DoD Systems Engineering Guidebook, section 3.8",
+        "useWhen": "Defense programs that build in steps"
+      },
+      {
+        "name": "Your contract's work statement (PWS)",
+        "useWhen": "Always. It says which reviews and papers you still owe"
+      },
+      {
+        "name": "A named method, such as Scrum or SAFe",
+        "useWhen": "A team that has chosen one. Use the parts that help"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "team-short-cycles"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What should you show at the end of a cycle?",
+        "choices": [
+          "A slide about your plans for the next one",
+          "A list of all the hours that you worked",
+          "The real thing, even if it is half-built"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "People can touch it, test it and tell you what is wrong."
+      },
+      {
+        "id": "q2",
+        "prompt": "What do you do first in a cycle?",
+        "choices": [
+          "Pick a few things you can finish",
+          "Start building right away",
+          "Write the final report"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A small goal you can finish beats a big one you can't."
+      },
+      {
+        "id": "q3",
+        "prompt": "Do short cycles mean there are no big reviews?",
+        "choices": [
+          "Yes. That is why teams choose them",
+          "It depends on your contract and your plan",
+          "Yes, if the team is fast enough"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Many programs do both."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "IPPDTraining, lasting ideas only, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 3.8, pages 30 to 37 (Systems Engineering in Agile Development)",
+        "quote": false
+      }
+    ]
+  }
+}

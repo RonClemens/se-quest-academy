@@ -1,0 +1,23 @@
+{
+  "kind": "exercise",
+  "id": "ko-team-lost-message",
+  "title": "Boss: The lost message",
+  "mode": "knockout",
+  "scenario": "In March, the tester sent a message: \"The switch sticks when it is cold. Can you fix it?\" The designer replied with a thumbs up. Then 200 more messages came in. In June, the switch sticks at the big demo.",
+  "failureMode": {
+    "name": "The task was never put on the board",
+    "whyItFails": "A message is easy to miss and has no date. Nobody could see that the work was still waiting.",
+    "fix": "Put each request on the task board with a name and a date. Then send a message that links to it."
+  },
+  "decoys": [
+    "ko-team-five-bosses",
+    "ko-team-almost-done"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario, from a lasting idea in IPPDTraining"
+  }
+}

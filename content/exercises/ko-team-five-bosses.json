@@ -1,0 +1,23 @@
+{
+  "kind": "exercise",
+  "id": "ko-team-five-bosses",
+  "title": "Boss: Five bosses",
+  "mode": "knockout",
+  "scenario": "The team must pick a paint color for the guard. Safety wants yellow. The customer likes gray. Five leads have talked about it in four meetings. Each one says, \"It's not really my call.\"",
+  "failureMode": {
+    "name": "Nobody owns the choice",
+    "whyItFails": "The talk goes around in circles, and the shop is waiting. The longer it takes, the more people join in.",
+    "fix": "Name one person to decide, and tell everyone who it is. The rest give their facts, and then the choice is made."
+  },
+  "decoys": [
+    "ko-team-calendar-key",
+    "ko-team-lost-message"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario, from a lasting idea in IPPDTraining"
+  }
+}

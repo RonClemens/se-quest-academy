@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "team-done",
+  "title": "What does \"done\" mean?",
+  "group": "Team",
+  "order": 4,
+  "minutes": 7,
+  "concepts": [
+    "definition-of-done"
+  ],
+  "body": "\"I'm done!\" says the designer. But is it checked? Is it stored? Does anyone else know?\n\nAgree on what \"done\" means **before** you start. Write it down as a short list. This is called a **definition of done**.\n\n## Three lists\n\n| A requirement is done when | A drawing is done when | A test is done when |\n| It is clear | It meets its requirements | The steps were followed |\n| It has a parent | Someone else checked it | The results are stored |\n| It has an owner | The comments are settled | Each result links to a requirement |\n| It has a way to check it | It is stored as approved | Failures are written up |\n\n## What comes first\n\nA drawing cannot be done if its requirement is not. If the requirement changes, so may the drawing.\n\n> bad: \"The drawing is finished. We're just waiting for the requirement.\"\n\n> good: \"The requirement was approved on Monday. Now the drawing can be finished.\"\n\n> warn: \"90 percent done\" often stays at 90 percent for weeks. Count what is done. Do not guess how done it is.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "team-done"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "When should you agree on what \"done\" means?",
+        "choices": [
+          "Before the work starts",
+          "When the work looks finished",
+          "At the final review"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Then nobody has to argue about it later."
+      },
+      {
+        "id": "q2",
+        "prompt": "The drawing is ready, but its requirement is still a draft. Is the drawing done?",
+        "choices": [
+          "Yes. The designer has finished",
+          "Yes, if it looks good",
+          "No. The requirement could still change"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The drawing rests on the requirement."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which report tells you the most?",
+        "choices": [
+          "The team feels about 90 percent done",
+          "7 of 10 drawings are checked and stored",
+          "The work is going well"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "You can count it and check it."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "IPPDTraining, lasting ideas only, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 27 (definition of done)",
+        "quote": false
+      }
+    ]
+  }
+}

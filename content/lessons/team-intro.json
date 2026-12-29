@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "team-intro",
+  "title": "One team, many skills",
+  "group": "Team",
+  "order": 1,
+  "minutes": 6,
+  "concepts": [
+    "one-team"
+  ],
+  "body": "A system is built by people with different skills. If each group works alone, the pieces will not fit.\n\n## Throwing it over the wall\n\nHere is how it goes wrong. Designers finish a drawing. They throw it \"over the wall\" to the builders. The builders find it cannot be built, and throw it back. Weeks go by.\n\n## Put everyone in the room\n\nThe better way is one team, with every skill in it from the start.\n\n| Skill | A question only they would ask |\n| Design | Will it do the job? |\n| Build | Can we make it? |\n| Test | How will we check it? |\n| Repair | Can someone fix it in a cold shed? |\n| Safety | Who could get hurt? |\n\nSuch a group is called an **Integrated Product Team** (IPT). It owns one **product**, not one skill. Building the product and the way to make it, both at once, is called **Integrated Product and Process Development** (IPPD).\n\n> bad: \"That's not my part. Ask the wiring team.\"\n\n> good: \"Our team owns the Safety Stop. Wiring is part of it.\"\n\n> note: This board belongs to no single review. The ideas help at all of them.",
+  "guidance": {
+    "topic": "How to set up the team",
+    "options": [
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It names the teams and the leads"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook, section 4",
+        "useWhen": "Defense programs"
+      },
+      {
+        "name": "Your company's own team charter",
+        "useWhen": "Work outside defense, or inside one company"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "team-intro"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does an Integrated Product Team own?",
+        "choices": [
+          "One skill, such as wiring",
+          "One product, from start to finish",
+          "One document, such as a plan"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The team has every skill the product needs."
+      },
+      {
+        "id": "q2",
+        "prompt": "When should the repair person join the team?",
+        "choices": [
+          "At the start",
+          "When something breaks",
+          "After the drawings are done"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Their questions are cheap to answer early on."
+      },
+      {
+        "id": "q3",
+        "prompt": "What does \"throwing it over the wall\" mean?",
+        "choices": [
+          "Moving a machine from one building to the next one",
+          "Asking another team to check your work with you",
+          "Handing work to the next group with no talk between you"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Problems come back late, and cost more."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "IPPDTraining, lasting ideas only, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 4.1.2, pages 42 to 43 (Integrated Product Teams)",
+        "quote": false
+      }
+    ]
+  }
+}

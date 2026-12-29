@@ -1,0 +1,23 @@
+{
+  "kind": "exercise",
+  "id": "ko-team-two-of-everything",
+  "title": "Boss: Which one is the latest?",
+  "mode": "knockout",
+  "scenario": "The parts list lives in the design store. Ana's folder has a copy, with notes. So does the shop's wall. The three lists show three different bolts. The shop orders from the one on the wall.",
+  "failureMode": {
+    "name": "The same fact has three homes",
+    "whyItFails": "Copies drift apart, and nobody can tell which one is right. The shop bought the wrong bolts in good faith.",
+    "fix": "Choose one real list. Throw out the copies, and put a link where each one used to be."
+  },
+  "decoys": [
+    "ko-team-over-the-wall",
+    "ko-team-lost-message"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario, from a lasting idea in IPPDTraining"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "team-three-hats",
+  "title": "Three hats, three questions",
+  "group": "Team",
+  "order": 2,
+  "minutes": 7,
+  "concepts": [
+    "decision-rights"
+  ],
+  "body": "On many teams, nobody is sure who decides. Three hats help. Each one answers its own question.\n\n| Hat | Asks | Owns |\n| Team lead | When, who, and how much? | People, time and money |\n| Chief engineer | Is this the **right answer**? | What the system is |\n| Lead systems engineer | Did we do it the **right way**? | Requirements, traces and reviews |\n\n## Try it\n\n- \"Can I have two more welders?\" Ask the team lead.\n- \"Is this motor strong enough?\" Ask the chief engineer.\n- \"Does this requirement have a parent?\" Ask the lead systems engineer.\n\n## One person, two hats\n\nOn a small team, one person may wear two hats. That is fine. Say out loud which one you have on.\n\n> good: \"As team lead, I'd love to ship on Friday. As chief engineer, I say the motor isn't ready.\"\n\n> warn: Watch out when the person who feels the deadline is also the only one who judges the design.\n\n> note: This split is one common way to do it. The DoD guidebook uses \"systems engineer\" for both engineering hats. Your plan names who does what.",
+  "guidance": {
+    "topic": "How to set up the team",
+    "options": [
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It names the teams and the leads"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook, section 4",
+        "useWhen": "Defense programs"
+      },
+      {
+        "name": "Your company's own team charter",
+        "useWhen": "Work outside defense, or inside one company"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "team-three-hats"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Is this motor strong enough? Who decides?",
+        "choices": [
+          "The team lead",
+          "The chief engineer",
+          "The lead systems engineer"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It is a question about what the system is."
+      },
+      {
+        "id": "q2",
+        "prompt": "Who checks that every requirement has a parent?",
+        "choices": [
+          "The lead systems engineer",
+          "The team lead",
+          "The newest engineer"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It is about doing the work the right way."
+      },
+      {
+        "id": "q3",
+        "prompt": "One person wears two hats. What should they do?",
+        "choices": [
+          "Give one of the hats away at once",
+          "Keep quiet about it",
+          "Say which hat they have on"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Then everyone knows which question is being answered."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "IPPDTraining, lasting ideas only, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 3 (what \"systems engineer\" covers)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 4.1.2, pages 42 to 43 (Integrated Product Teams)",
+        "quote": false
+      }
+    ]
+  }
+}

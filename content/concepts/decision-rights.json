@@ -1,0 +1,33 @@
+{
+  "kind": "concept",
+  "id": "decision-rights",
+  "title": "One owner for each choice",
+  "summary": "Name who decides before you need a decision. Others bring facts. One person says yes or no.",
+  "area": "systems-engineering",
+  "pkm": [
+    {
+      "entity": "Role"
+    }
+  ],
+  "buildsOn": [
+    "one-team"
+  ],
+  "glossary": [
+    {
+      "term": "Change board",
+      "plain": "The group that decides on changes to an approved design. Its chair makes the call."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "IPPDTraining, lasting ideas only, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 6.1.5, page 37 (who decides on changes)",
+        "quote": false
+      }
+    ]
+  }
+}

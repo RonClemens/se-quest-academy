@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "team-one-home",
+  "title": "One home for every fact",
+  "group": "Team",
+  "order": 9,
+  "minutes": 6,
+  "concepts": [
+    "one-home"
+  ],
+  "body": "\"Which one is the latest?\" If you hear that, your facts have too many homes.\n\n## Give each kind one home\n\n| Kind of fact | Its one home |\n| Requirements | The requirements list |\n| Drawings and parts lists | The design store |\n| Who does what, and by when | The task board |\n| Why we chose something | The decision log |\n\nIt does not matter much which tools you use. It matters that everyone knows **which one is the real one**. Everywhere else, use a link and not a copy.\n\n## If it is not on the board, it will be forgotten\n\nA friend asks you for help in a message. You say yes. Then 50 more messages come in.\n\nPut the task on the board, with a name and a date. Then send the message to say that it is there.\n\n## Write down why\n\n> good: \"We chose the belt drive over the gear drive. It is quieter and easier to repair. It wears out sooner, so we will stock spares.\"\n\n> bad: \"We went with the belt.\"\n\nIn a year, someone will ask why. They will thank you.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "team-one-home"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Two lists show two different numbers. What went wrong?",
+        "choices": [
+          "The fact has two homes",
+          "The list is too short",
+          "The tool is too old"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Pick the real one, and link to it from the other."
+      },
+      {
+        "id": "q2",
+        "prompt": "Someone asks for help in a message. What do you do?",
+        "choices": [
+          "Try hard to remember it until you have time",
+          "Reply with a thumbs up, so they know you saw it",
+          "Put it on the task board with a name and a date"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Messages get buried. Tasks on the board do not."
+      },
+      {
+        "id": "q3",
+        "prompt": "What makes a decision note useful later?",
+        "choices": [
+          "It is long",
+          "It says why",
+          "It has a nice title"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "People can see if the reason still holds."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "IPPDTraining, lasting ideas only, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 3 (one trusted source of data)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.2, pages 103 to 104 (Decision Analysis Process)",
+        "quote": false
+      }
+    ]
+  }
+}

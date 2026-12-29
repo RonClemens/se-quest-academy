@@ -1,0 +1,38 @@
+{
+  "kind": "concept",
+  "id": "one-team",
+  "title": "One team, many skills",
+  "summary": "Put every skill in the team from the start. The team owns a product, not a skill.",
+  "area": "systems-engineering",
+  "pkm": [
+    {
+      "entity": "Role"
+    },
+    {
+      "entity": "FunctionalArea"
+    }
+  ],
+  "buildsOn": [],
+  "glossary": [
+    {
+      "term": "IPT",
+      "plain": "Integrated Product Team: people with different skills who own one product together."
+    },
+    {
+      "term": "IPPD",
+      "plain": "Integrated Product and Process Development: design the product and the way to make it at the same time."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "IPPDTraining, lasting ideas only, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 4.1.2, pages 42 to 43 (Integrated Product Teams)",
+        "quote": false
+      }
+    ]
+  }
+}

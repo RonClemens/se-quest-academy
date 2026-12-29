@@ -268,7 +268,7 @@ const hrefOf = id => { const d = docs.get(id); return d.kind === "track" ? `#/tr
 function goTo(id) { if (docs.get(id).kind === "setr-event") refItem = id; location.hash = hrefOf(id); draw(); if (refItem === id) setTimeout(() => document.getElementById(id)?.scrollIntoView(), 80); }
 // Review order: each course's track, step by step, then the track page, its reference entry, then what is left (concepts).
 const order = (() => {
-  const seq = ev => B.pkmSetrEvents.find(e => e.id === ev)?.sequence ?? 99, first = t => Math.min(...t.tiers.flatMap(x => x.steps).map(s => { const g = docs.get(s)?.group; return g ? B.pkmSetrEvents.find(e => e.abbr === g)?.sequence ?? 99 : 99; }));
+  const seq = ev => B.pkmSetrEvents.find(e => e.id === ev)?.sequence ?? 99, first = t => Math.min(...t.tiers.flatMap(x => x.steps).map(s => { const g = docs.get(s)?.group; return g === "Team" ? 0 : g ? B.pkmSetrEvents.find(e => e.abbr === g)?.sequence ?? 99 : 99; }));
   const ids = [...B.tracks].sort((a, b) => first(a) - first(b)).flatMap(t => [...t.tiers.flatMap(x => x.steps), t.id]);
   return [...new Set([...ids, ...[...B.setrReference].sort((a, b) => seq(a.id) - seq(b.id)).map(r => r.id), ...docs.keys()])];
 })();

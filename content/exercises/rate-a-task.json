@@ -1,0 +1,167 @@
+{
+  "kind": "exercise",
+  "id": "rate-a-task",
+  "title": "Rate this task",
+  "mode": "rate-items",
+  "scenario": "These cards are on the team's task board. The people are made up. Rate each card on four questions.",
+  "criteria": [
+    {
+      "id": "result",
+      "label": "Says what the result is",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "owner",
+      "label": "Has one owner",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "done",
+      "label": "Says when it is done",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "link",
+      "label": "Links to where it belongs",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "clamp",
+      "text": "Priya: measure how hard the clamp grips at 5 degrees, three times. Done when the results are stored under requirement 22 and Leo has checked them.",
+      "expert": {
+        "result": "Yes",
+        "owner": "Yes",
+        "done": "Yes",
+        "link": "Yes"
+      },
+      "rationale": "A great task. Anyone can tell what it is, who has it and when it is finished.",
+      "why": {
+        "result": "A measured grip, three times.",
+        "owner": "Priya has it. Leo only checks.",
+        "done": "Stored and checked.",
+        "link": "It links to requirement 22."
+      }
+    },
+    {
+      "id": "look-into",
+      "text": "Look into the noise.",
+      "expert": {
+        "result": "No",
+        "owner": "No",
+        "done": "No",
+        "link": "No"
+      },
+      "rationale": "It could take an hour or a year.",
+      "why": {
+        "result": "Look into it, and then what?",
+        "owner": "No name.",
+        "done": "When would you stop?",
+        "link": "Which noise? Which stand?"
+      },
+      "rewrite": "Leo: find what causes the grinding noise on stand 7 above 2,500 turns a minute. Done when you can start it and stop it on purpose, and the report is linked to problem 31."
+    },
+    {
+      "id": "team-drawing",
+      "text": "Design team: finish the frame drawing. It is done when it is checked and stored as approved. It meets requirements 4 to 9.",
+      "expert": {
+        "result": "Yes",
+        "owner": "No",
+        "done": "Yes",
+        "link": "Yes"
+      },
+      "rationale": "Nearly right. But a team is not a name.",
+      "why": {
+        "result": "A finished frame drawing.",
+        "owner": "\"Design team\" is everyone, so it is no one.",
+        "done": "Checked, and stored as approved.",
+        "link": "Requirements 4 to 9."
+      },
+      "rewrite": "Sofia: finish the frame drawing. It is done when it is checked and stored as approved. It meets requirements 4 to 9."
+    },
+    {
+      "id": "manual",
+      "text": "Omar: work on the manual, chapter 3.",
+      "expert": {
+        "result": "Partial",
+        "owner": "Yes",
+        "done": "No",
+        "link": "Partial"
+      },
+      "rationale": "Omar could work on it forever.",
+      "why": {
+        "result": "Work on it how? A draft? A final copy?",
+        "owner": "Omar has it.",
+        "done": "No end is given.",
+        "link": "It names the chapter, but not what the chapter must cover."
+      },
+      "rewrite": "Omar: write the first draft of manual chapter 3, on cleaning. Done when two shop workers have followed it without help. It covers requirement 40."
+    },
+    {
+      "id": "two-names",
+      "text": "Omar and Mia: pick a belt supplier. Done when the choice and the reason are in the decision log.",
+      "expert": {
+        "result": "Yes",
+        "owner": "Partial",
+        "done": "Yes",
+        "link": "Yes"
+      },
+      "rationale": "A good task with one owner too many.",
+      "why": {
+        "result": "One supplier is picked.",
+        "owner": "Two names. If it is late, whom do you ask?",
+        "done": "The choice and the reason are written down.",
+        "link": "It goes in the decision log."
+      },
+      "rewrite": "Omar: pick a belt supplier, with help from Mia. Done when the choice and the reason are in the decision log."
+    },
+    {
+      "id": "test-plan",
+      "text": "Leo: have the overspeed test ready soon. It checks requirement 12.",
+      "expert": {
+        "result": "Partial",
+        "owner": "Yes",
+        "done": "No",
+        "link": "Yes"
+      },
+      "rationale": "\"Ready\" and \"soon\" mean something different to everyone.",
+      "why": {
+        "result": "Is it the steps, the tools, or both?",
+        "owner": "Leo has it.",
+        "done": "\"Soon\" is not an end point.",
+        "link": "It names requirement 12."
+      },
+      "rewrite": "Leo: write the steps for the overspeed test. Done when Safety has checked them and one practice run has worked. It checks requirement 12."
+    }
+  ],
+  "xp": 60,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional items, from a lasting idea in IPPDTraining",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 27 (definition of done)",
+        "quote": false
+      }
+    ]
+  }
+}

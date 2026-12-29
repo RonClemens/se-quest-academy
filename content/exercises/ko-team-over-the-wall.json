@@ -1,0 +1,23 @@
+{
+  "kind": "exercise",
+  "id": "ko-team-over-the-wall",
+  "title": "Boss: Over the wall",
+  "mode": "knockout",
+  "scenario": "The design group finishes the frame and emails it to the shop. The shop says no drill can reach the bottom hole. The design group fixes it and emails it again. Now a wrench will not fit. This is round four.",
+  "failureMode": {
+    "name": "The builders joined too late",
+    "whyItFails": "Each round costs days. The shop knew the answers on day one, but nobody asked.",
+    "fix": "Put a builder on the design team now, and look at the next drawing together before it is finished."
+  },
+  "decoys": [
+    "ko-team-two-of-everything",
+    "ko-team-board-alone"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario, from a lasting idea in IPPDTraining"
+  }
+}

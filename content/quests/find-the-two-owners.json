@@ -1,0 +1,35 @@
+{
+  "kind": "quest",
+  "id": "find-the-two-owners",
+  "title": "Find the two owners",
+  "starter": false,
+  "region": "program",
+  "why": "Every connection needs a person on each side. Find one that has none.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn who owns a connection.",
+      "ref": "team-connections"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the board that went alone.",
+      "ref": "ko-team-board-alone"
+    },
+    {
+      "type": "arena",
+      "text": "Name the owners in the Workbench.",
+      "ref": "connection-ownership"
+    }
+  ],
+  "opensUp": [
+    "team-check-papers"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New"
+  }
+}

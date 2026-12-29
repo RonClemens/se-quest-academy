@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "team-connections",
+  "title": "Two owners for every connection",
+  "group": "Team",
+  "order": 6,
+  "minutes": 6,
+  "concepts": [
+    "connection-ownership"
+  ],
+  "body": "Most trouble hides where two teams meet. So give every connection **two named people**, one on each side.\n\n## Three kinds\n\n| Kind | Example | If they disagree, go to |\n| Inside one part | The circuit board and the code on it | The leads for hardware and software |\n| Inside one team | The sensor and its cable | The team's lead engineer |\n| Between two teams | Drive and Safety Stop | The lead systems engineer |\n\nThe further apart the two sides are, the more care it needs. People who share a room fix things over lunch. People on two teams may not even know there is a problem.\n\n## Meet about it\n\nHold a short, regular meeting just for connections. Go down the list. For each one, ask three things:\n\n1. Do both sides have the same number?\n2. Is it written down?\n3. What is still open, and who has it?\n\n> bad: \"We'll figure it out when we join the parts.\"\n\n> good: \"Drive sends the stop signal in 0.1 seconds. Safety Stop agrees. It's on page 4.\"",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "team-connections"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "How many named people does each connection need?",
+        "choices": [
+          "One, on the bigger team",
+          "Two, one on each side",
+          "None, if the drawing is clear"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Each side needs someone who has agreed."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which connection needs the most care?",
+        "choices": [
+          "Between two teams",
+          "Inside one part",
+          "Between two people who share a desk"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "They talk the least, so a problem can hide."
+      },
+      {
+        "id": "q3",
+        "prompt": "What is wrong with \"we'll figure it out when we join the parts\"?",
+        "choices": [
+          "It takes too many meetings",
+          "It makes the drawings too long",
+          "By then, a fix costs much more"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Both sides are already built."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "IPPDTraining, lasting ideas only, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 128 (interface control working group)",
+        "quote": false
+      }
+    ]
+  }
+}

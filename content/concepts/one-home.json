@@ -1,0 +1,36 @@
+{
+  "kind": "concept",
+  "id": "one-home",
+  "title": "One home for every fact",
+  "summary": "Each kind of fact has one real source. Everywhere else, use a link. Write down why you chose something.",
+  "area": "data-process-risk",
+  "pkm": [
+    {
+      "entity": "ActionItem"
+    },
+    {
+      "entity": "ReconciliationEvent"
+    }
+  ],
+  "buildsOn": [
+    "one-team"
+  ],
+  "glossary": [
+    {
+      "term": "Decision log",
+      "plain": "A list of choices, with the reason for each one."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "IPPDTraining, lasting ideas only, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 3 (one trusted source of data)",
+        "quote": false
+      }
+    ]
+  }
+}

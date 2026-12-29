@@ -1,0 +1,39 @@
+{
+  "kind": "concept",
+  "id": "connection-ownership",
+  "title": "Two owners for every connection",
+  "summary": "Trouble hides where two teams meet. Name one person on each side, and keep pairs at the same stage.",
+  "area": "systems-engineering",
+  "pkm": [
+    {
+      "entity": "Interface"
+    }
+  ],
+  "buildsOn": [
+    "decision-rights"
+  ],
+  "arena": {
+    "app": "se-workbench",
+    "route": "n2",
+    "starterPack": "fully-populated-example",
+    "instruction": "Open the N² Diagram. Pick a filled square. Who would you name on each side?"
+  },
+  "glossary": [
+    {
+      "term": "Interface",
+      "plain": "A place where two parts, or two teams, meet."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "IPPDTraining, lasting ideas only, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 128 (interface control working group)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "concept",
+  "id": "paper-review",
+  "title": "Check a paper before you send it",
+  "summary": "One copy, one list of comments, and an answer to each one. Two people sign: one for content, one for the steps.",
+  "area": "data-process-risk",
+  "pkm": [
+    {
+      "entity": "Comment"
+    },
+    {
+      "entity": "Deliverable"
+    }
+  ],
+  "buildsOn": [
+    "definition-of-done"
+  ],
+  "glossary": [
+    {
+      "term": "Settle a comment",
+      "plain": "Say yes, yes but different, or no, and write why."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "IPPDTraining, lasting ideas only, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.1, page 57",
+        "quote": false
+      }
+    ]
+  }
+}

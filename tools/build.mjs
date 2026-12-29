@@ -27,7 +27,7 @@ export function loadBundle() {
   const of = k => docs.filter(d => d.kind === k).sort((a, b) => a.id.localeCompare(b.id));
   const pkm = read("data-schema/vendored/pkm/setr-events.json");
   const order = [...pkm.events].sort((a, b) => a.sequence - b.sequence).map(e => e.abbr);   // courses in review order; PRR and PCA share a number, and keep the order PKM lists them in
-  const seq = l => (order.indexOf(l.group) + 1) || 999;
+  const seq = l => l.group === "Team" ? 0 : (order.indexOf(l.group) + 1) || 999;
   return {
     concepts: of("concept"), lessons: of("lesson").sort((a, b) => seq(a) - seq(b) || (a.order ?? 999) - (b.order ?? 999)), quests: of("quest"), exercises: of("exercise"), tracks: of("track"),
     setrReference: of("setr-event"),

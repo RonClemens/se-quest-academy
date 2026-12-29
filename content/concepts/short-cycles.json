@@ -1,0 +1,33 @@
+{
+  "kind": "concept",
+  "id": "short-cycles",
+  "title": "Work in short cycles",
+  "summary": "Plan a little, build it, show the real thing, and learn. Then do it again.",
+  "area": "systems-engineering",
+  "pkm": [
+    {
+      "entity": "Milestone"
+    }
+  ],
+  "buildsOn": [
+    "definition-of-done"
+  ],
+  "glossary": [
+    {
+      "term": "Sprint",
+      "plain": "A short cycle of work, often two weeks."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "IPPDTraining, lasting ideas only, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 3.8, pages 30 to 37 (Systems Engineering in Agile Development)",
+        "quote": false
+      }
+    ]
+  }
+}

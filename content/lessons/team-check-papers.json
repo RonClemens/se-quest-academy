@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "team-check-papers",
+  "title": "Check a paper before you send it",
+  "group": "Team",
+  "order": 8,
+  "minutes": 6,
+  "concepts": [
+    "paper-review"
+  ],
+  "body": "A customer opens your document and finds 40 mistakes. Now they wonder what else is wrong. Check it at home first.\n\n## Five steps\n\n1. **Write** a draft. Say when it is ready to read.\n2. **Read:** the right people read it by a set day. All comments go in **one** place.\n3. **Settle** every comment.\n4. **Check:** two people sign. One says the **content** is right. One says the **steps** were followed.\n5. **Send** it, and store that same version.\n\n## Settle every comment\n\n| Answer | What to write |\n| Yes | What you changed |\n| Yes, but different | What you did, and why |\n| No | Why not |\n\nSilence is not an answer. If you say no, the reader needs to know why.\n\n> bad: \"Comment 12: noted.\"\n\n> good: \"Comment 12: no. The 2 percent limit comes from the customer. See requirement 14.\"\n\n> warn: Two people with two marked-up copies will lose comments. Keep one copy and one list.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "team-check-papers"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What do you owe a reader when you say no to a comment?",
+        "choices": [
+          "A thank-you note",
+          "A reason",
+          "A new draft"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Without one, the same comment comes back."
+      },
+      {
+        "id": "q2",
+        "prompt": "Two people sign. What do they check?",
+        "choices": [
+          "That the content is right, and that the steps were followed",
+          "That the spelling is right, and the page count",
+          "That it is on time, and that it is short"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Both can go wrong, so each has its own check."
+      },
+      {
+        "id": "q3",
+        "prompt": "Where should all the comments go?",
+        "choices": [
+          "In emails to the writer",
+          "On each reader's own copy",
+          "In one shared place"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Then none get lost, and people can see each other's."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "IPPDTraining, lasting ideas only, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.1, page 57 (what to do before, during and after a review)",
+        "quote": false
+      }
+    ]
+  }
+}

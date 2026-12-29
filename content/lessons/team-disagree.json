@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "team-disagree",
+  "title": "How to disagree well",
+  "group": "Team",
+  "order": 11,
+  "minutes": 6,
+  "concepts": [
+    "decision-rights"
+  ],
+  "body": "Good teams disagree. If nobody ever does, someone is staying quiet.\n\n## Four steps\n\n1. **Say the other side's view first.** Say it so well that they nod.\n2. **Bring facts.** \"I tested it at 5 degrees\" beats \"I've got years of experience\".\n3. **Name what is at risk.** What goes wrong, and for whom?\n4. **Ask the person who owns the choice.** Then help make it work, even if you lost.\n\n## Write it down\n\nIf the choice goes against you and there is a real risk, put it on the risk list. That is not being a bad sport. It is how the team remembers to watch for it.\n\n> good: \"We chose the thinner frame. Risk: it may shake at high speed. We will measure it in week 3.\"\n\n> bad: \"Fine. But don't blame me.\"\n\n## When it gets stuck\n\nDo not let it drag on. Agree on a time limit. After that, take it to the next person up, **together**, with one page that both of you think is fair.\n\n> warn: Safety is different. If someone could be hurt, anyone can stop the work, right now.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "team-disagree"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What should you do first when you disagree?",
+        "choices": [
+          "Show that you understand the other view",
+          "Tell your manager",
+          "Repeat your view, but louder"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "People listen once they feel heard."
+      },
+      {
+        "id": "q2",
+        "prompt": "The choice went against you, and there is a real risk. What now?",
+        "choices": [
+          "Wait for it to go wrong",
+          "Put the risk on the list and help",
+          "Keep arguing until they give in"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The team can watch for it and still move on."
+      },
+      {
+        "id": "q3",
+        "prompt": "You see something that could hurt someone. Who can stop the work?",
+        "choices": [
+          "Only the team lead",
+          "Only the safety expert",
+          "Anyone"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Stop first. Talk after."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "IPPDTraining, lasting ideas only, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.2, pages 103 to 104 (Decision Analysis Process)",
+        "quote": false
+      }
+    ]
+  }
+}

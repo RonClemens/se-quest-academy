@@ -22,7 +22,8 @@
   ],
   "opensUp": [
     "requirements-traceability",
-    "srr-intro"
+    "srr-intro",
+    "team-intro"
   ],
   "xp": 20,
   "meta": {

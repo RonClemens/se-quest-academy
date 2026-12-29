@@ -1,0 +1,23 @@
+{
+  "kind": "exercise",
+  "id": "ko-team-board-alone",
+  "title": "Boss: The board goes alone",
+  "mode": "knockout",
+  "scenario": "The circuit board for the Safety Stop is final. Its code is still a first draft. The team passes the board, so that it can be ordered. A month later, the code team needs one more wire.",
+  "failureMode": {
+    "name": "One half of a pair went ahead",
+    "whyItFails": "The board was fixed in place while the code could still change. Now the boards must be thrown away or patched.",
+    "fix": "Hold the board until its code is at the same stage. Then review the two together."
+  },
+  "decoys": [
+    "ko-team-over-the-wall",
+    "ko-team-almost-done"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario, from a lasting idea in IPPDTraining"
+  }
+}

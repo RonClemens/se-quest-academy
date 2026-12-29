@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "team-move-together",
+  "title": "Hardware and software move together",
+  "group": "Team",
+  "order": 7,
+  "minutes": 6,
+  "concepts": [
+    "connection-ownership"
+  ],
+  "body": "A circuit board does nothing without its code. The code does nothing without its board. Treat them as a **pair**.\n\n## The pair rule\n\nBoth halves should be at the **same stage** when a review comes.\n\n| Pair | Board | Code | Ready for the review? |\n| Speed control | Final | Final | Yes |\n| Safety stop | Final | First draft | **No** |\n\nIf one half is held back, hold them both. A final board with draft code is a guess. The code may still need a wire that the board does not have.\n\n## Where the requirements come from\n\nIt is tempting for the code team to ask the board team, \"What does your board do?\" and write that down. Then the code only does what the board happens to do.\n\nGo back to the top. Start from the jobs the **system** must do. Decide which half does each one.\n\n> bad: \"The board has a spare button, so the code will use it.\"\n\n> good: \"The system must stop within half a second. The board cuts the power. The code tells the operator.\"\n\n> note: The pair rule is this course's advice. It fits any two parts that cannot work apart.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "team-move-together"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The board is final and its code is a first draft. What do you do?",
+        "choices": [
+          "Pass the board and wait for the code",
+          "Hold both until they match",
+          "Drop the code from the review"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The code may still change what the board needs."
+      },
+      {
+        "id": "q2",
+        "prompt": "Where should the code's requirements come from?",
+        "choices": [
+          "From the jobs the system must do",
+          "From the buttons on the board",
+          "From the last project's code"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Start at the top, then decide which half does each job."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why treat them as a pair?",
+        "choices": [
+          "They cost the same",
+          "The same person makes them both",
+          "Neither one works without the other"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "A change to one can break the other."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "IPPDTraining, lasting ideas only, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 27 (software and systems work side by side)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 133 (functions go to hardware, software and people)",
+        "quote": false
+      }
+    ]
+  }
+}

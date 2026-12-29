@@ -1,0 +1,73 @@
+{
+  "kind": "lesson",
+  "id": "team-meetings",
+  "title": "Meetings that earn their time",
+  "group": "Team",
+  "order": 10,
+  "minutes": 6,
+  "concepts": [
+    "one-home"
+  ],
+  "body": "Ten people in a one-hour meeting is ten hours of work. Make it count.\n\n## Before you send the invite\n\nFinish this sentence: \"At the end, we will have ___.\"\n\n> bad: \"At the end, we will have talked about the sensor.\"\n\n> good: \"At the end, we will have picked one of three sensors.\"\n\nIf you cannot finish it, write a note instead.\n\n## Four habits\n\n1. **The person who runs it can decide.** If not, you will hold the same meeting again.\n2. **Invite who you need.** Send notes to the rest.\n3. **No reading out loud.** If it is on the board, people can read it there.\n4. **End with names and dates.** Who does what, by when?\n\n## Guard quiet time\n\nHard thinking needs long, quiet hours. One small meeting in the middle of a morning can break it in two. Keep some part of each day free of meetings, for everyone.\n\n> note: These habits come from experience, not from a guidebook. Try them, and keep what works for your team.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "team-meetings"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which one is a good reason to meet?",
+        "choices": [
+          "To talk about the sensor",
+          "To pick one of three sensors",
+          "To read out the task board"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "You will know when you are done."
+      },
+      {
+        "id": "q2",
+        "prompt": "Who should run a meeting that needs a decision?",
+        "choices": [
+          "Someone who can make the decision",
+          "The person with the loudest voice",
+          "Whoever booked the room"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Otherwise the choice has to be made again somewhere else."
+      },
+      {
+        "id": "q3",
+        "prompt": "How should every meeting end?",
+        "choices": [
+          "With a long summary",
+          "With a group photo",
+          "With names and dates"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Work with no name on it does not get done."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "IPPDTraining, lasting ideas only, rewritten in plain language with a fictional example"
+  }
+}

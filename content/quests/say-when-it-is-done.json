@@ -1,0 +1,39 @@
+{
+  "kind": "quest",
+  "id": "say-when-it-is-done",
+  "title": "Say when it is done",
+  "starter": false,
+  "region": "program",
+  "why": "Teams lose weeks because \"done\" means five different things. Fix that in ten minutes.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn what done means.",
+      "ref": "team-done"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the drawings that are almost done.",
+      "ref": "ko-team-almost-done"
+    },
+    {
+      "type": "exercise",
+      "text": "Rate six task cards.",
+      "ref": "rate-a-task"
+    },
+    {
+      "type": "reflect",
+      "text": "Write three lines that say when your next piece of work is done. Show them to a teammate."
+    }
+  ],
+  "opensUp": [
+    "team-short-cycles"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New"
+  }
+}

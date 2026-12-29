@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "team-who-decides",
+  "title": "Who gets to say yes?",
+  "group": "Team",
+  "order": 3,
+  "minutes": 7,
+  "concepts": [
+    "decision-rights"
+  ],
+  "body": "A choice with no owner takes forever. A choice with five owners takes even longer. Name one person for each kind.\n\n| Choice | One owner | Others help by |\n| Change an approved design | The change board's chair | Working out what it affects |\n| Accept a safety risk | The person the safety plan names | Finding and explaining the risk |\n| Settle a fight about a connection | The lead systems engineer | Bringing the facts from both sides |\n| Move people between teams | The program manager | Saying what will slip |\n\n## Opening a review\n\nFor a review, use **two** keys. The chief engineer says the design is ready. The lead systems engineer says the papers are ready. Either one can say \"not yet\".\n\nThe person who says \"not yet\" must name what is missing.\n\n> bad: \"I just don't feel good about it.\"\n\n> good: \"Not yet. Two of nine interfaces have no owner.\"\n\n> warn: The calendar does not get a key. A date can start a hard talk. It cannot make a design ready.\n\n> note: On defense programs, the program manager owns decisions at the change board, and may hand that job to someone else. The two keys are this course's advice.",
+  "guidance": {
+    "topic": "How to set up the team",
+    "options": [
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It names the teams and the leads"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook, section 4",
+        "useWhen": "Defense programs"
+      },
+      {
+        "name": "Your company's own team charter",
+        "useWhen": "Work outside defense, or inside one company"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "team-who-decides"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Who can hold a review back in this course?",
+        "choices": [
+          "Either the chief engineer or the lead systems engineer",
+          "Only the program manager, who owns the money",
+          "Anyone who feels unsure about the design"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Each one holds a key, and each must say what is missing."
+      },
+      {
+        "id": "q2",
+        "prompt": "What must you say when you hold a review back?",
+        "choices": [
+          "That you have a bad feeling",
+          "That more time is always better",
+          "Just what is missing"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Then the team knows what to fix."
+      },
+      {
+        "id": "q3",
+        "prompt": "How many owners should one choice have?",
+        "choices": [
+          "As many as possible",
+          "One",
+          "One from each team"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Others give facts and advice. One person decides."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "IPPDTraining, lasting ideas only, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 6.1.5, page 37 (who decides on changes)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 58 (do not call a review complete too soon)",
+        "quote": false
+      }
+    ]
+  }
+}

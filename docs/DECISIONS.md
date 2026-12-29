@@ -58,6 +58,19 @@ Page numbers are the ones printed on the page. Every source marked *opened* was 
 | 24 | No technology level is named | Course | [SEG] Table 5-3, p. 67 names none | Direct |
 | 25 | Orphans: a group requirement needs a parent or a written reason | Course | [SEG] p. 113: tracing both ways keeps lower-level requirements from being orphaned | Direct |
 
+## How the team works
+
+| # | Decision | Decided by | Reference | Support |
+|---|---|---|---|---|
+| 36 | Teams are built around a product, with every skill in them | Course, from IPPDTraining | [SEG] 4.1.2, p. 42, and 3.8, p. 33 | Direct |
+| 37 | Three hats: team lead, chief engineer, lead systems engineer | Course, from IPPDTraining | [SEG] p. 3 uses "systems engineer" for both engineering roles | **Our choice.** The lesson says so |
+| 38 | The change board's chair decides | Course | [61B] 6.1.5, p. 37: the program manager owns the decision and may delegate it | Direct |
+| 39 | Two keys to open a review, and the date is not one of them | Course, from IPPDTraining | [SEG] 5.2, p. 58: do not call a review complete too early | Partial. The two keys are **our choice** |
+| 40 | Agree on "done" before the work starts | Course, from IPPDTraining | [SEG] p. 27: a full definition of done before a sprint begins (said of software) | Direct for software. We use it for all work |
+| 41 | Short cycles, and the contract decides if the big reviews stay | Course | [SEG] 3.8.3, pp. 33 to 35: reviews every two to four weeks in place of milestone gates | Direct for short cycles. "Your contract decides" is ours |
+| 42 | Two named owners for each connection, and a regular meeting | Course, from IPPDTraining | [SEG] p. 128: interface control working group | Direct for the meeting. "Two names" is ours |
+| 43 | Paired hardware and code stay at the same stage. Meeting habits, comment rules, one home for each fact | Course, from IPPDTraining | No exact source found | **Our choice** |
+
 ## Production and service
 
 | # | Decision | Decided by | Reference | Support |

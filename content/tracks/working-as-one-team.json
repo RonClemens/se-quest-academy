@@ -1,0 +1,76 @@
+{
+  "kind": "track",
+  "id": "working-as-one-team",
+  "title": "Working as one team",
+  "audience": "Everyone. Start here if you are new to a project, or if you lead one.",
+  "role": "role-lse",
+  "tiers": [
+    {
+      "name": "Tier 1: who does what",
+      "steps": [
+        "team-intro",
+        "team-three-hats",
+        "team-who-decides"
+      ]
+    },
+    {
+      "name": "Tier 2: get work done",
+      "steps": [
+        "team-done",
+        "say-when-it-is-done",
+        "rate-a-task",
+        "team-short-cycles"
+      ]
+    },
+    {
+      "name": "Tier 3: fit it together",
+      "steps": [
+        "team-connections",
+        "team-move-together",
+        "find-the-two-owners",
+        "team-check-papers"
+      ]
+    },
+    {
+      "name": "Tier 4: work well together",
+      "steps": [
+        "team-one-home",
+        "team-meetings",
+        "team-disagree"
+      ]
+    },
+    {
+      "name": "Tier 5: face the bosses",
+      "steps": [
+        "ko-team-over-the-wall",
+        "ko-team-five-bosses",
+        "ko-team-almost-done",
+        "ko-team-lost-message",
+        "ko-team-board-alone",
+        "ko-team-calendar-key",
+        "ko-team-two-of-everything",
+        "team-summary"
+      ]
+    }
+  ],
+  "capstone": {
+    "title": "Write your team's one-page playbook",
+    "brief": "Use your own team, or make one up for the Pump Test Stand.\n\n1. Name the product your team owns.\n2. List the skills you need. Who is missing?\n3. Name one person for each of the three hats.\n4. List five choices your team will face. Name one owner for each.\n5. Write what \"done\" means for two kinds of work.\n6. Open the N² Diagram in the Workbench. Pick three connections, and name a person for each side.\n7. Say where each kind of fact lives.\n\nKeep it to one page. Ask a teammate what is unclear.",
+    "arena": {
+      "app": "se-workbench",
+      "route": "n2",
+      "starterPack": "fully-populated-example",
+      "instruction": "Load the example data, then open the N² Diagram."
+    }
+  },
+  "report": {
+    "codeEnabled": true,
+    "passMark": 0.8
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "kind": "concept",
+  "id": "definition-of-done",
+  "title": "Agree what done means",
+  "summary": "Write a short list before you start. The work is done when every line is true.",
+  "area": "systems-engineering",
+  "pkm": [
+    {
+      "entity": "ChecklistItem"
+    }
+  ],
+  "buildsOn": [
+    "one-team"
+  ],
+  "glossary": [
+    {
+      "term": "Definition of done",
+      "plain": "A short list, agreed at the start, that says when work is finished."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "IPPDTraining, lasting ideas only, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 27 (definition of done)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "kind": "exercise",
+  "id": "ko-team-calendar-key",
+  "title": "Boss: The calendar key",
+  "mode": "knockout",
+  "scenario": "The review is on Friday, and the customer has booked flights. Two connections have no owner, and six requirements have no check. \"We can't move it now,\" says the lead. \"Let's just go and see.\"",
+  "failureMode": {
+    "name": "The date decided, not the evidence",
+    "whyItFails": "The review will find what everyone already knows. It must be held again, and the customer will trust the team less.",
+    "fix": "Tell the customer today what is missing. Hold the review when the design and the papers are both ready."
+  },
+  "decoys": [
+    "ko-team-five-bosses",
+    "ko-team-lost-message"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario, from a lasting idea in IPPDTraining"
+  }
+}

@@ -1,6 +1,6 @@
 // SE Quest Academy: minimal UI over the engine. DOM is built with textContent only (no innerHTML).
 import {
-  buildCatalog, decodeCompact, encodeCompact, resolveTokens, earnedXp, levelFor, dailyChallenges,
+  TEAM, regionOf, buildCatalog, decodeCompact, encodeCompact, resolveTokens, earnedXp, levelFor, dailyChallenges,
   parseBlocks, parseInline, completeItem, lmsSummary, allBadges, earnedBadges, streakInfo, trackCode, isoToday, createScormStorage, createBrowserStorage, createMemoryStorage
 } from "./engine/index.js";
 import { createGame } from "./game-ui.js";
@@ -129,15 +129,14 @@ function viewToday() {
 function viewQuests() {
   const group = (title, items) => el("div", { class: "card" }, el("h3", {}, title),
     items.length ? el("ul", { class: "plain" }, items.map(i => el("li", {}, itemLink(i.id), " ", doneTag(i.id)))) : el("p", { class: "muted" }, "None yet."));
-  // One card per course, in PKM review order
-  const byCourse = (title, items, eventOf) => [...bundle.pkmSetrEvents].sort((a, b) => a.sequence - b.sequence)
-    .map(ev => [ev, items.filter(i => eventOf(i) === ev.id)]).filter(([, l]) => l.length).map(([ev, l]) => group(`${ev.abbr}: ${title}`, l));
-  const eventOfLesson = l => bundle.pkmSetrEvents.find(e => e.abbr === l.group)?.id;
+  // One card per course: the team course, then PKM review order
+  const byCourse = (title, items) => [TEAM, ...[...bundle.pkmSetrEvents].sort((a, b) => a.sequence - b.sequence)]
+    .map(ev => [ev, items.filter(i => regionOf(i, bundle.pkmSetrEvents) === ev.id)]).filter(([, l]) => l.length).map(([ev, l]) => group(`${ev.abbr}: ${title}`, l));
   return el("div", {}, game.viewMap(), el("details", { class: "all" }, el("summary", {}, "Everything as a list"),
     group("Starter quests", catalog.starters),
-    byCourse("quests", catalog.list.quest.filter(q => !q.starter), q => q.region),
-    byCourse("lessons", catalog.list.lesson, eventOfLesson),
-    byCourse("exercises and bosses", catalog.list.exercise, x => x.setrEvent),
+    byCourse("quests", catalog.list.quest.filter(q => !q.starter)),
+    byCourse("lessons", catalog.list.lesson),
+    byCourse("exercises and bosses", catalog.list.exercise),
     group("Concepts", catalog.list.concept)));
 }
 

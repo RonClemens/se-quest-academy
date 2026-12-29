@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "team-summary",
+  "title": "Wrap-up, and on to the reviews",
+  "group": "Team",
+  "order": 12,
+  "minutes": 4,
+  "concepts": [
+    "one-team"
+  ],
+  "body": "## What to remember\n\n1. **One team per product,** with every skill in it from the start.\n2. **Three hats:** when and who, the right answer, the right way.\n3. **One owner for each choice.** Two keys to open a review.\n4. **Agree on \"done\" first.** Then count what is done.\n5. **Work in short cycles,** and show the real thing.\n6. **Two names for every connection.** Pairs move together.\n7. **Settle every comment.**\n8. **One home for every fact,** and write down why.\n\n## Next\n\nNow take your team down the road. The first review is the **System Requirements Review** (SRR). It asks if everyone agrees on what to build.\n\n> good: Try this first: write down what \"done\" means for one thing you are working on now.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "team-summary"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does \"one home for every fact\" mean?",
+        "choices": [
+          "Everyone works in the same building",
+          "Each kind of fact has one real source",
+          "Only one person may know it"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Everything else links to it."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which two keys open a review in this course?",
+        "choices": [
+          "The design is ready, and the papers are ready",
+          "The date has come, and the room is booked",
+          "The money is spent, and the boss is happy"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The calendar does not get a key."
+      },
+      {
+        "id": "q3",
+        "prompt": "What is the first review on the road?",
+        "choices": [
+          "The Test Readiness Review",
+          "The Critical Design Review",
+          "The System Requirements Review"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "It asks if everyone agrees on what to build."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "IPPDTraining, lasting ideas only, rewritten in plain language with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 4.1.2, pages 42 to 43 (Integrated Product Teams)",
+        "quote": false
+      }
+    ]
+  }
+}

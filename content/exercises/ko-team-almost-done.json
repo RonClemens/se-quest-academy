@@ -1,0 +1,23 @@
+{
+  "kind": "exercise",
+  "id": "ko-team-almost-done",
+  "title": "Boss: Almost done",
+  "mode": "knockout",
+  "scenario": "\"The drawings are 90 percent done,\" says the lead. They said that last week too, and the week before. One person means \"drawn\". Another means \"checked\". A third means \"stored and approved\".",
+  "failureMode": {
+    "name": "Nobody agreed on what done means",
+    "whyItFails": "Each person counts in a different way, so the number means nothing. The team cannot tell how much is left.",
+    "fix": "Write a short list that says when a drawing is done. Count only the drawings that pass every line."
+  },
+  "decoys": [
+    "ko-team-calendar-key",
+    "ko-team-two-of-everything"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario, from a lasting idea in IPPDTraining"
+  }
+}
