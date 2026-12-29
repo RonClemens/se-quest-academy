@@ -30,9 +30,10 @@ export function buildCdrls(model = read("data-schema/vendored/se-workbench/cdrl-
     const n = d.added ? null : nodes.get(d.id), levels = n?.maturity_states_by_level;
     const src = n ?? (d.added ? null : changes.get(d.id));
     if (!d.added && !src) throw new Error(`${d.id} is not in the CDRL model`);
-    const { added, decided: all, split, sources, ...base } = d;
-    const row = (id, level, node, decided = all) => {
-      const at = node ? statesByEvent(model, node) : {};
+    const { added, decided, split, sources, ...base } = d;
+    const row = (id, level, node, from) => {
+      const at = node ? statesByEvent(model, node) : {}, order = eventIds(model);
+      if (from) for (const e of order.slice(0, order.indexOf(from))) delete at[e];
       for (const x of decided ?? []) at[x.event] = ["APPROVED", "UPDATE"].includes(x.state) ? [x.state] : [...new Set([...(at[x.event] ?? []), x.state])];
       rows.push({ ...base, id, ...(level ? { level } : {}), origin: added ? "added" : "model", at,
         ...(decided ? { decided: decided.map(x => x.event) } : {}), ...(src?.did_version_update ? { version: { change: src.did_version_update.change, from: src.did_version_update.from.match(/^DI-[A-Z]+-\d+[A-Z]?/)?.[0] ?? null } } : {}),
@@ -41,7 +42,7 @@ export function buildCdrls(model = read("data-schema/vendored/se-workbench/cdrl-
         sources: (sources ?? []).map(s => { const c = catalog.sources.find(x => x.id === s); if (!c) throw new Error(`${d.id}: unknown source ${s}`); return c.citation; }) });
     };
     // One document in the model, listed once for each kind of connection because their first drafts differ
-    if (split) for (const x of split) row(`${d.id}-${x.id}`, x.level, n, x.decided);
+    if (split) for (const x of split) row(`${d.id}-${x.id}`, x.level, n, x.from);
     else if (levels) for (const [k, states] of Object.entries(levels)) row(`${d.id}-${k}`, LEVEL[k], { maturity_states: states }); else row(d.id, null, n);
   }
   const events = eventIds(model).map(id => ({ id, setr: EVENTS[id], abbr: id.replace("_", "/"), name: model.lifecycle_lanes.setr_events.find(e => e.id === id).name, due: rows.filter(r => r.at[id]).length }));

@@ -534,9 +534,9 @@
         "SW",
         "HW"
       ],
-      "team_facing_note": "Finalizes at CDR, later than you might expect given drafting starts at SFR \u2014 interface details take the full design period to lock down. Post-baseline changes follow the same ECP pattern as SSS and IRS.",
-      "drafted_at": "SFR",
-      "baselined_at": "CDR",
+      "team_facing_note": "Starts at SRR with the interfaces to outside systems, and adds the interfaces inside the system at SFR. Approved at PDR as part of the Allocated Baseline, with the last design details filled in by CDR. After PDR, changes follow the same ECP pattern as SSS and IRS.",
+      "drafted_at": "SRR",
+      "baselined_at": "PDR",
       "influences": [
         "IDD"
       ],
@@ -544,17 +544,23 @@
       "maturity_states": [
         {
           "state": "DRAFT",
-          "at_event": "SFR"
+          "at_event": "SRR",
+          "note": "External interfaces only. Per Ron 2026-12-29 (was SFR)."
+        },
+        {
+          "state": "DRAFT",
+          "at_event": "SFR",
+          "note": "Internal interfaces added: which subsystems connect. Item-to-item detail follows once the CIs are chosen."
         },
         {
           "state": "FINAL",
-          "at_event": "CDR",
-          "note": "Corrected from original draft which had this at PDR."
+          "at_event": "PDR",
+          "note": "External and internal, approved with the Allocated Baseline. Per Ron 2026-12-29 (was CDR)."
         },
         {
           "state": "UPDATE",
-          "at_event": "every SETR through PRR",
-          "note": "Same ECP-driven update pattern as SSS/IRS.",
+          "at_event": "every SETR through PCA",
+          "note": "Same ECP-driven update pattern as SSS/IRS. Full design detail is due by CDR. Through PCA per Ron 2026-12-29 (was PRR): the audit checks the as-built interfaces against it.",
           "recurring": true
         }
       ],
@@ -772,8 +778,8 @@
         },
         {
           "state": "UPDATE",
-          "at_event": "every SETR through PRR",
-          "note": "Via ECP.",
+          "at_event": "every SETR through PCA",
+          "note": "Via ECP. Through PCA per Ron 2026-12-29 (was PRR): the audit checks the as-built interfaces against it.",
           "recurring": true
         }
       ],
@@ -2429,9 +2435,9 @@
       "RMP(final)",
       "SSS(draft)",
       "IRS(draft)",
+      "ICD(draft)",
       "RVTM[SYS](draft)",
       "TEMP(draft)",
-      "SSPP(draft)",
       "SSPP(final)",
       "SSHAR(draft)",
       "RPP(draft)",
@@ -2453,6 +2459,7 @@
       "SRS(draft)"
     ],
     "PDR": [
+      "ICD(final)",
       "SRS(final)",
       "SSDD(final)",
       "IDD(final)",
@@ -2470,7 +2477,6 @@
       "CMRS(draft)"
     ],
     "CDR": [
-      "ICD(final)",
       "SDD(final)",
       "DBDD(final)",
       "ENG_DRAWINGS(final)",

@@ -6,6 +6,7 @@
     "Is this a unit from the real shop?",
     "Does every part match its drawing and version?",
     "Is there anything on the unit that is not on paper?",
+    "Do the real connections match their interface control documents?",
     "Can the software be built again from the store?",
     "Do changes made since the SVR/FCA still meet their requirements?"
   ],
@@ -28,6 +29,7 @@
     "Spare parts and support data, final",
     "Drawings and parts lists, updated",
     "Product specification and software version description, updated",
+    "Interface control documents (ICDs) and interface design descriptions (IDDs), updated",
     "Build records for the audited unit"
   ],
   "meta": {

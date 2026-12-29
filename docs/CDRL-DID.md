@@ -35,7 +35,7 @@ The owner confirmed the rule on 2026-12-28. Everything stays event-driven: no ca
 - Added documents (`added: true`) have no review unless `decided` gives one. The owner chose to leave them that way for now.
 - The SE Workbench model was brought up to date on 2026-12-28. Each DID there has a `did_version_update` note. `ipb_viz` still has the older copy.
 
-- Settled 2026-12-29: the ICD is approved at the PDR, with full details by the CDR. It is listed twice, for outside and inside connections, because their first drafts come at different reviews (`split` in the catalog). It is still one document type with one DID.
+- Settled 2026-12-29: the ICD is approved at the PDR, with full details by the CDR. It is listed twice, for outside and inside connections, because their first drafts come at different reviews (`split` in the catalog). It is still one document type with one DID. Both kinds, and the IDD, are kept up to date through the PCA. The Workbench model holds these dates since v1.44.0.
 
 ## To check the DIDs again
 

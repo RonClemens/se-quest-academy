@@ -1039,8 +1039,7 @@
                   "additionalProperties": false,
                   "required": [
                     "id",
-                    "level",
-                    "decided"
+                    "level"
                   ],
                   "properties": {
                     "id": {
@@ -1050,33 +1049,13 @@
                     "level": {
                       "$ref": "#/$defs/text"
                     },
-                    "decided": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "additionalProperties": false,
-                        "required": [
-                          "event",
-                          "state"
-                        ],
-                        "properties": {
-                          "event": {
-                            "type": "string"
-                          },
-                          "state": {
-                            "enum": [
-                              "DRAFT",
-                              "FINAL",
-                              "UPDATE",
-                              "APPROVED"
-                            ]
-                          }
-                        }
-                      }
+                    "from": {
+                      "type": "string",
+                      "description": "The first review this kind is due at, when it starts later than the document itself."
                     }
                   }
                 },
-                "description": "List the document once for each kind, when the kinds are first drafted at different reviews. Each has its own course decisions."
+                "description": "List the document once for each kind, when the kinds are first drafted at different reviews."
               }
             },
             "if": {

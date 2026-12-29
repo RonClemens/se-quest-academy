@@ -16,9 +16,7 @@ test("each draft and final in the model's own summary shows at the same review",
   for (const [event, list] of Object.entries(model.station_summary_by_setr_event)) for (const s of list) {
     if (event === "SRR" && s.startsWith("CMP(")) continue;   // a course decision: approved before the first review
     if (event === "SFR" && s.startsWith("SSS(")) continue;   // a course decision: approved at the SRR, so only kept current here
-    if (event === "SRR" && s === "SSPP(draft)") continue;   // the model sets this draft 3 months after contract award, not at the SRR
-    const [, id, level, state] = s.match(/^(\w+?)(?:\[(\w+)\])?\((\w+)\)$/), r = row(id + (level ? (level === "SYS" ? "-SYSTEM" : "-CONFIGURATION_ITEM") : id === "ICD" ? "-INSIDE" : ""));
-    if (event === "CDR" && s.startsWith("ICD(")) continue;   // a course decision: approved at the PDR, so the CDR only fills in the details
+    const [, id, level, state] = s.match(/^(\w+?)(?:\[(\w+)\])?\((\w+)\)$/), r = row(id + (level ? (level === "SYS" ? "-SYSTEM" : "-CONFIGURATION_ITEM") : id === "ICD" ? "-OUTSIDE" : ""));
     assert.ok(r?.at[event]?.includes(state.toUpperCase()), `${event} ${s}`);
   }
   for (const id of ["ASR", "ISR"]) assert.equal(c.events.find(e => e.id === id).due, 0, `${id} carries no documents`);
@@ -46,6 +44,7 @@ test("the interface control document starts at the SRR for the outside, and at t
   const out = row("ICD-OUTSIDE").at, inside = row("ICD-INSIDE").at;
   assert.deepEqual([out.SRR, inside.SRR, out.SFR, inside.SFR], [["DRAFT"], undefined, ["DRAFT"], ["DRAFT"]]);
   for (const at of [out, inside]) assert.deepEqual([at.PDR, at.CDR], [["FINAL"], ["UPDATE"]]);
+  for (const at of [out, inside, row("IDD").at]) assert.deepEqual(at.PCA, ["UPDATE"]);   // the audit needs current interface papers
 });
 test("every review has a PKM id, and the spreadsheet has one width", () => {
   for (const e of c.events) assert.ok(pkm.events.some(x => x.id === e.setr), e.id);

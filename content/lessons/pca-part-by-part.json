@@ -4,11 +4,11 @@
   "title": "Go part by part",
   "group": "PCA",
   "order": 5,
-  "minutes": 7,
+  "minutes": 8,
   "concepts": [
     "physical-audit"
   ],
-  "body": "Now do the audit. Work in pairs. One person reads the paper. The other looks at the unit.\n\n## Four questions for each part\n\n1. **Is it the right part?** Match the part number.\n2. **Is it the right version?** Match the revision letter.\n3. **Is it in the right place?** Match the drawing.\n4. **Is there a record?** Match the serial number.\n\n| Part | Paper says | Stand 2 has | Result |\n| Motor | M-100, version B | M-100, version B | Match |\n| Speed sensor | S-20, version C | S-20, version B | Does not match |\n| Warning label | On the front door | On the side panel | Does not match |\n\n## Go both ways\n\nStart with the paper and find each part. Then start with the unit and find each part **on the paper**. The second pass finds things that nobody wrote down, such as an extra bracket.\n\n> good: \"There is a bracket behind the motor. It is not on any drawing.\"\n\n> bad: \"All the parts on the list are here, so we're done.\"\n\n> warn: Write what you **see**. Do not write what you think it should be.",
+  "body": "Now do the audit. Work in pairs. One person reads the paper. The other looks at the unit.\n\n## Four questions for each part\n\n1. **Is it the right part?** Match the part number.\n2. **Is it the right version?** Match the revision letter.\n3. **Is it in the right place?** Match the drawing.\n4. **Is there a record?** Match the serial number.\n\n| Part | Paper says | Stand 2 has | Result |\n| Motor | M-100, version B | M-100, version B | Match |\n| Speed sensor | S-20, version C | S-20, version B | Does not match |\n| Warning label | On the front door | On the side panel | Does not match |\n\n## Go both ways\n\nStart with the paper and find each part. Then start with the unit and find each part **on the paper**. The second pass finds things that nobody wrote down, such as an extra bracket.\n\n> good: \"There is a bracket behind the motor. It is not on any drawing.\"\n\n> bad: \"All the parts on the list are here, so we're done.\"\n\n## Audit both sides of a connection\n\nParts can all match and still not fit the next part you buy. So check each connection against its interface control document (ICD):\n\n- the plug, and which wire goes to which pin\n- the cable, and how it is shielded\n- the software version on each side\n\n> bad: The team fits a stronger plug for the stop signal during testing. It works, so nobody changes the ICD. The next supplier builds to the old ICD, and their part will not plug in.\n\n> good: \"The stop signal has a six-pin plug. The ICD shows a four-pin plug. Does not match.\"\n\n## Write what you see\n\n> warn: Write what you **see**. Do not write what you think it should be.",
   "guidance": {
     "topic": "How to run a configuration audit",
     "options": [
@@ -78,6 +78,19 @@
           2
         ],
         "why": "Write what you see, and what the paper says."
+      },
+      {
+        "id": "q4",
+        "prompt": "The new plug works well, but the ICD shows the old one. What do you write?",
+        "choices": [
+          "Does not match. The unit and the ICD show different plugs",
+          "It is a match, since the stand passed its tests",
+          "Nothing yet. Wait and ask the next supplier about it"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The next supplier will build to the ICD, so it must show the real plug."
       }
     ]
   },

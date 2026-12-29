@@ -244,55 +244,18 @@
       "group": "output",
       "check": "updated",
       "note": "The old number is no longer in the official list.",
-      "decided": [
-        {
-          "event": "SRR",
-          "state": "DRAFT"
-        },
-        {
-          "event": "PDR",
-          "state": "FINAL"
-        },
-        {
-          "event": "CDR",
-          "state": "UPDATE"
-        }
-      ],
       "sources": [
         "assist"
       ],
       "split": [
         {
           "id": "OUTSIDE",
-          "level": "outside connections",
-          "decided": [
-            {
-              "event": "SRR",
-              "state": "DRAFT"
-            },
-            {
-              "event": "PDR",
-              "state": "FINAL"
-            },
-            {
-              "event": "CDR",
-              "state": "UPDATE"
-            }
-          ]
+          "level": "outside connections"
         },
         {
           "id": "INSIDE",
           "level": "inside connections",
-          "decided": [
-            {
-              "event": "PDR",
-              "state": "FINAL"
-            },
-            {
-              "event": "CDR",
-              "state": "UPDATE"
-            }
-          ]
+          "from": "SFR"
         }
       ]
     },
