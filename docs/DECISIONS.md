@@ -79,7 +79,7 @@ A course across all the reviews, asked for by the owner on 2026-12-29: the order
 | # | Decision | Decided by | Reference | Support |
 |---|---|---|---|---|
 | 65 | The ASR comes before a development contract. The SRR is the first review with the builder | Course | [SEG] 5.2, p. 58: a government-to-government understanding, before a development contract is awarded | Direct |
-| 66 | So "the first review" in row  means the SRR for the builder's configuration management plan. The ASR does not need it | Course | Row 65. The plan is a contractor's document | **Our choice.** To confirm with the owner |
+| 66 | So "the first review" in row 4 means the SRR for the builder's configuration management plan. The ASR does not need it | Course | Row 65. The plan is a contractor's document | **Our choice.** To confirm with the owner |
 | 67 | The ASR is a best practice, and a program may leave it out | Course | [SEG] 5.3, p. 60: a best practice review. [EDS] Figure 3-1, p. 22 | Direct |
 | 68 | To start: a preferred solution is already picked, with a draft story of use and an early draft specification | Course | [SEG] 5.3, pp. 59 to 60: held after a preferred solution is selected, with a draft CONOPS as an input | Direct |
 | 69 | To finish: the reason is written down, neighbors are named, risks have plans, and the first hazard analysis is done | Course | [SEG] Table 5-1, p. 60 | Direct. "The users confirm the need lately" is our wording |
