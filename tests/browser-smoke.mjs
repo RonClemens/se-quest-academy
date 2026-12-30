@@ -53,7 +53,7 @@ assert.equal(await xp(), 40);
 
 const lesson = JSON.parse(readFileSync("content/lessons/ssr-intro.json", "utf8"));
 const rate = JSON.parse(readFileSync("content/exercises/rate-a-software-requirement.json", "utf8"));
-const tracks = ["start-here", "software-requirements", "preliminary-design", "engineering-the-documentation", "design-to-evidence", "system-requirements-review", "system-functional-review", "production-and-service", "working-as-one-team"].map(id => JSON.parse(readFileSync(`content/tracks/${id}.json`, "utf8")));
+const tracks = ["start-here", "find-the-need", "software-requirements", "preliminary-design", "engineering-the-documentation", "design-to-evidence", "system-requirements-review", "system-functional-review", "production-and-service", "working-as-one-team"].map(id => JSON.parse(readFileSync(`content/tracks/${id}.json`, "utf8")));
 const shown = ".dcard:not([hidden])";
 // Play a lesson's quiz from its first card. `wrong` is how many questions to miss.
 const answer = async (l, wrong = 0) => {
@@ -122,13 +122,13 @@ assert.equal(before, 90); // 20 quest + 20 two concepts + 20 lesson + 0 all-wron
 
 // 6a. the program page: five stages, nine roles, and a path that is remembered
 await go("#/program"); await expectText("main h2", /The program/); assert.equal(await page.$$eval(".stages > li", x => x.length), 5); assert.equal(await page.$$eval(".roles button", x => x.length), 9);
-assert.equal(await page.$$eval(".gates > li", x => x.length), 12); assert.equal(await page.$$eval(".gates .soon", x => x.length), 2);
+assert.equal(await page.$$eval(".gates > li", x => x.length), 12); assert.equal(await page.$$eval(".gates .soon", x => x.length), 1);
 await page.click('[data-role="software"]'); await expectText(".rolename", /Software engineer/); assert.equal(await page.$$eval(".path > li", x => x.length), tracks.length);
 await page.reload(); await expectText(".rolename", /Software engineer/); assert.equal(await page.$$eval(".tag.whole", x => x.length), 6);
 await page.click('#path a:has-text("Next on my path")'); await expectText("main h2", /What is systems engineering/);
 
 // 6b. map and board: the die moves the piece to an open space of the stage and opens its card; the piece stays there
-await page.goto(base + "#/quests"); await expectText("main h2", /World map/); assert.equal(await page.$$eval(".region", x => x.length), 15); assert.equal(await page.$$eval(".region:not(.fog)", x => x.length), 13);
+await page.goto(base + "#/quests"); await expectText("main h2", /World map/); assert.equal(await page.$$eval(".region", x => x.length), 15); assert.equal(await page.$$eval(".region:not(.fog)", x => x.length), 14);
 await page.click('.pieces button[aria-label="Fox"]'); await page.waitForSelector('.pieces button[aria-label="Fox"][aria-pressed="true"]');
 await page.click('.region[href="#/board/setr-pdr"]'); await expectText("main h2", /PDR/); assert.equal(await page.$$eval(".board .space", x => x.length), 29);
 for (let i = 0; i < 3; i++) {
@@ -159,7 +159,7 @@ for (const id of track.tiers.flatMap(t => t.steps)) {
     const x = JSON.parse(readFileSync(`content/exercises/${id}.json`, "utf8")), n = x.items.length * x.criteria.length;
     await judge(x, (it, c) => it.expert[c.id]); await expectText("#result", new RegExp(`Head judge.*${n} of ${n}`, "s"));
   }
-  else if (/^(start|team|docs|srr|sfr|prr|pca|isr|ssr|pdr|cdr|trr|svr)-/.test(id)) { await answer(JSON.parse(readFileSync(`content/lessons/${id}.json`, "utf8"))); await expectText("#result", /Passed/); }
+  else if (/^(start|asr|team|docs|srr|sfr|prr|pca|isr|ssr|pdr|cdr|trr|svr)-/.test(id)) { await answer(JSON.parse(readFileSync(`content/lessons/${id}.json`, "utf8"))); await expectText("#result", /Passed/); }
   else {   // a quest: its pages tick themselves; the rest are ticked by hand
     for (const s of JSON.parse(readFileSync(`content/quests/${id}.json`, "utf8")).steps.filter(s => s.ref && /^ko-/.test(s.ref))) { await fight(s.ref); }
     for (const s of JSON.parse(readFileSync(`content/quests/${id}.json`, "utf8")).steps.filter(s => s.ref && /^rate-|^requirements-|^interface-|^system-requirements$|^function-allocation$|^n2-diagram$|^physical-audit$|^connection-ownership$/.test(s.ref))) { await page.goto(base + "#/item/" + s.ref); if (await page.$("main .tag.done")) continue; if (await page.$("text=I've got it")) await page.click("text=I've got it"); else await judge(JSON.parse(readFileSync(`content/exercises/${s.ref}.json`, "utf8")), (it, c) => it.expert[c.id]); }
@@ -201,7 +201,7 @@ await page.waitForFunction(() => scrollY === 0);
 
 // 7c. phone width: no sideways scrolling of the page
 await page.setViewportSize({ width: 375, height: 800 });
-for (const h of ["#/program", "#/board/foundations", "#/item/start-people", "#/item/ssr-documents", "#/item/rate-a-software-requirement", "#/item/pdr-documents", "#/item/srr-documents", "#/item/sfr-documents", "#/item/sfr-n2", "#/item/prr-suppliers", "#/item/team-who-decides", "#/board/program", "#/board/documentation", "#/item/docs-top", "#/item/docs-change", "#/documents/SRR", "#/item/pca-part-by-part", "#/item/isr-changes", "#/board/setr-isr", "#/board/setr-sfr", "#/item/srr-requirement-grows", "#/item/pdr-interface-design", "#/item/ko-pdr-black-box", "#/item/fit-together", "#/board/setr-pdr", "#/quests", "#/reference"]) {
+for (const h of ["#/program", "#/board/foundations", "#/item/start-people", "#/item/asr-scoring", "#/item/rate-a-need", "#/board/setr-asr", "#/item/ssr-documents", "#/item/rate-a-software-requirement", "#/item/pdr-documents", "#/item/srr-documents", "#/item/sfr-documents", "#/item/sfr-n2", "#/item/prr-suppliers", "#/item/team-who-decides", "#/board/program", "#/board/documentation", "#/item/docs-top", "#/item/docs-change", "#/documents/SRR", "#/item/pca-part-by-part", "#/item/isr-changes", "#/board/setr-isr", "#/board/setr-sfr", "#/item/srr-requirement-grows", "#/item/pdr-interface-design", "#/item/ko-pdr-black-box", "#/item/fit-together", "#/board/setr-pdr", "#/quests", "#/reference"]) {
   await page.goto(base + h); await page.waitForSelector("h2");
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "page scrolls sideways at " + h);
   assert.ok(await page.evaluate(() => { const n = document.getElementById("nav"), a = n.querySelector("[aria-current]").getBoundingClientRect(); return n.offsetHeight < 70 && a.left >= 0 && a.right <= innerWidth; }), "menu is one row with the open page in view at " + h);

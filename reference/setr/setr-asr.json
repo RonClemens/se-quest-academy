@@ -1,0 +1,56 @@
+{
+  "kind": "setr-event",
+  "id": "setr-asr",
+  "purpose": "Confirm that the need is real, that the choices were compared fairly, and that the chosen kind of answer can meet the need at a price and a risk people accept.",
+  "keyQuestions": [
+    "Is the need still true today, and do the users agree?",
+    "Did more than one answer get a fair look?",
+    "Could a stranger follow the reason for the choice?",
+    "Does the choice depend on anything unproven, and what is the backup?",
+    "Which other systems must it work with, and who owns them?",
+    "Can we pay for it over its whole life?"
+  ],
+  "entryCriteria": [
+    "The study of the choices is done",
+    "The sponsor has picked a preferred solution",
+    "There is a draft of how people will use the system",
+    "There is an early draft of the system specification"
+  ],
+  "exitCriteria": [
+    "The users confirm the need",
+    "The reason for the choice is written down, with the guesses",
+    "The outside systems it depends on are named",
+    "Technical risks are listed, and plans for them are under way",
+    "The first look at hazards is done for the preferred solution",
+    "The early draft specification is clear and leaves room for design choices",
+    "All action items are closed"
+  ],
+  "artifacts": [
+    "Statement of the need, such as an Initial Capabilities Document (ICD) or what your program uses in its place",
+    "Concept of operations (ConOps), draft",
+    "Report on the choices, such as an Analysis of Alternatives (AoA) report",
+    "System specification, early draft",
+    "Systems Engineering Plan (SEP), started",
+    "First hazard analysis"
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "Original wording, from public guidebooks",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.3, pages 58 to 61, and Table 5-1, page 60 (the Alternative Systems Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.2, page 58 (a government review, held before a development contract)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, Figure 3-1, page 22 (the ASR is a best practice review)",
+        "quote": false
+      }
+    ]
+  }
+}

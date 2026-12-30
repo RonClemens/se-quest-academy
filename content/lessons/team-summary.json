@@ -8,7 +8,7 @@
   "concepts": [
     "one-team"
   ],
-  "body": "## What to remember\n\n1. **One team per product,** with every skill in it from the start.\n2. **Three hats:** when and who, the right answer, the right way.\n3. **One owner for each choice.** Two keys to open a review.\n4. **Agree on \"done\" first.** Then count what is done.\n5. **Work in short cycles,** and show the real thing.\n6. **Two names for every connection.** Pairs move together.\n7. **Settle every comment.**\n8. **One home for every fact,** and write down why.\n\n## Next\n\nNow take your team down the road. The first review is the **System Requirements Review** (SRR). It asks if everyone agrees on what to build.\n\n> good: Try this first: write down what \"done\" means for one thing you are working on now.",
+  "body": "## What to remember\n\n1. **One team per product,** with every skill in it from the start.\n2. **Three hats:** when and who, the right answer, the right way.\n3. **One owner for each choice.** Two keys to open a review.\n4. **Agree on \"done\" first.** Then count what is done.\n5. **Work in short cycles,** and show the real thing.\n6. **Two names for every connection.** Pairs move together.\n7. **Settle every comment.**\n8. **One home for every fact,** and write down why.\n\n## Next\n\nNow take your team down the road. It starts with finding the need, and the **Alternative Systems Review** (ASR). Then comes the **System Requirements Review** (SRR), the first review with the builder.\n\n> good: Try this first: write down what \"done\" means for one thing you are working on now.",
   "steps": [
     {
       "type": "read",
@@ -51,7 +51,7 @@
       },
       {
         "id": "q3",
-        "prompt": "What is the first review on the road?",
+        "prompt": "What is the first review with the builder in the room?",
         "choices": [
           "The Test Readiness Review",
           "The Critical Design Review",
@@ -60,7 +60,7 @@
         "answer": [
           2
         ],
-        "why": "It asks if everyone agrees on what to build."
+        "why": "The ASR comes earlier, before there is a builder."
       }
     ]
   },

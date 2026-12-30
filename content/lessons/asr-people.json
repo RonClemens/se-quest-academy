@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "asr-people",
+  "title": "Who has a stake?",
+  "group": "ASR",
+  "order": 3,
+  "minutes": 5,
+  "concepts": [
+    "capability-gap"
+  ],
+  "body": "A **stakeholder** is anyone the system will touch. Miss one now, and you will meet them later, when a change costs far more.\n\n## Walk through its whole life\n\nDon't guess. Go through the life of the system and ask, \"Who touches it here?\"\n\n| When | Who |\n| We pay for it | The sponsor |\n| It arrives | The people who move it and set it up |\n| It works | The operator, and the person waiting for the pump |\n| It breaks | The mechanic, and the person who orders parts |\n| Someone new starts | The trainer |\n| It could hurt someone | The safety team |\n| It is worn out | The people who take it away |\n\nTurn the cards over, and see if you guessed right.\n\n## The quiet ones\n\nSome people will not come to your meeting. They work nights. They are far away. They think nobody will listen.\n\n> bad: \"We sent an email to everyone. Nobody wrote back.\"\n\n> good: \"I went to the shop at 10 at night. The night crew has a problem we had never heard of.\"\n\n## Keep the list\n\nWrite down each person's role, what they need, and when you last talked. You will come back to this list for the whole life of the system.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "asr-people"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What is the best way to find every stakeholder?",
+        "choices": [
+          "Ask the boss for three names",
+          "Walk through the system's whole life and ask who touches it",
+          "Wait to see who complains"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Each part of its life brings in new people."
+      },
+      {
+        "id": "q2",
+        "prompt": "Nobody from the night crew answered your email. What now?",
+        "choices": [
+          "They must have no needs",
+          "Cross them off",
+          "Go and see them"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Silence is not the same as \"no needs\"."
+      },
+      {
+        "id": "q3",
+        "prompt": "When do you stop using the stakeholder list?",
+        "choices": [
+          "When the system is gone",
+          "After the ASR",
+          "When the design starts"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "People keep having needs for as long as the system lives."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the ASR course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.1, pages 128 to 130 (finding out what everyone needs)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 3 (who counts as an end user)",
+        "quote": false
+      }
+    ]
+  }
+}

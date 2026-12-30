@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-asr-sticker-price",
+  "title": "Boss: The bargain",
+  "mode": "knockout",
+  "setrEvent": "setr-asr",
+  "scenario": "The team picks the stand with the lowest price. Everyone is pleased. In year two, the shop finds out that the special oil costs more each year than the stand did. Nobody had asked what it takes to run it.",
+  "failureMode": {
+    "name": "They compared the price, not the whole cost",
+    "whyItFails": "Most of the money goes out after the stand is bought. A low price can hide a high cost.",
+    "fix": "Add up buying, running, repairing and retiring each choice. Compare those totals."
+  },
+  "decoys": [
+    "ko-asr-missing-voice",
+    "ko-asr-moved-goalposts"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, section 3.1.3.1, pages 27 to 34 (Materiel Solution Analysis)",
+        "quote": false
+      }
+    ]
+  }
+}

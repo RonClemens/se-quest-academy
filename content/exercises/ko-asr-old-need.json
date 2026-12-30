@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-asr-old-need",
+  "title": "Boss: Yesterday's problem",
+  "mode": "knockout",
+  "setrEvent": "setr-asr",
+  "scenario": "The need was written five years ago, for the shop's old pumps. The study is neat and fair, and the choice is clear. Then an operator says, \"We sent the last of those pumps away in the spring. We fix a different kind now.\"",
+  "failureMode": {
+    "name": "Nobody checked if the need was still true",
+    "whyItFails": "Good work on an old problem is still wasted. Needs change while a study is going on.",
+    "fix": "Go back to the users just before the review. Ask what has changed, and update the need first."
+  },
+  "decoys": [
+    "ko-asr-moved-goalposts",
+    "ko-asr-untried-idea"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.3, pages 58 to 61, and Table 5-1, page 60 (the Alternative Systems Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.1, pages 128 to 130 (finding out what everyone needs)",
+        "quote": false
+      }
+    ]
+  }
+}

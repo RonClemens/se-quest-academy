@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "asr-whole-cost",
+  "title": "Count the whole cost",
+  "group": "ASR",
+  "order": 10,
+  "minutes": 5,
+  "concepts": [
+    "whole-life-cost"
+  ],
+  "body": "A cheap printer with costly ink is not cheap. Big systems work the same way.\n\n## The price is only the start\n\nThe shop looks at 20 years of use. The numbers are in thousands of dollars.\n\n| | Send out | Buy | Build |\n| To get it | 0 | 300 | 600 |\n| Each year | 100 | 60 | 35 |\n| 20 years of use | 2,000 | 1,200 | 700 |\n| To retire it | 0 | 20 | 30 |\n| **Whole life** | **2,000** | **1,520** | **1,330** |\n\nSend out costs nothing to start, and the most in the end. Build costs the most to start, and the least in the end.\n\n## What to count\n\n- Power, oil and floor space\n- People to run it, and their training\n- Repairs and spare parts\n- Updates to the software\n- Taking it apart at the end\n\n## Be honest about guesses\n\nNobody knows what things will cost in year 15. So give a range, and say what you guessed.\n\n> bad: \"It will cost 1,330.\"\n\n> good: \"Between 1,200 and 1,600. The big unknown is how often the seals wear out.\"\n\n> warn: Costing less over 20 years does not help if you can't pay for year 1. Check both.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "asr-whole-cost"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which choice costs the least over 20 years?",
+        "choices": [
+          "Send out",
+          "Build",
+          "Buy"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It costs the most to get, but the least to run."
+      },
+      {
+        "id": "q2",
+        "prompt": "What do people often leave out of the cost?",
+        "choices": [
+          "The price tag",
+          "The shipping box",
+          "Repairs, training and retirement"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Most of a system's life comes after you pay for it."
+      },
+      {
+        "id": "q3",
+        "prompt": "How do you show a cost you are not sure of?",
+        "choices": [
+          "Give a range, and say what you guessed",
+          "Give one exact number",
+          "Leave it out"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A single number hides the guess inside it."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the ASR course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, section 3.1.3.1, pages 27 to 34 (Materiel Solution Analysis)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7, page 140, and section 7.7, pages 165 to 166 (thinking about support and disposal early)",
+        "quote": false
+      }
+    ]
+  }
+}

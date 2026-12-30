@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "asr-options",
+  "title": "Give every choice a fair look",
+  "group": "ASR",
+  "order": 8,
+  "minutes": 6,
+  "concepts": [
+    "fair-comparison"
+  ],
+  "body": "Training helped, but it was not enough. The shop needs something more. What are the choices?\n\n## Real choices only\n\n1. **Keep going** as we do now.\n2. **Send out** the pumps to another shop.\n3. **Buy** a stand from a store.\n4. **Build** our own.\n\nAlways keep choice 1 on the list. It shows what doing nothing would cost.\n\n> bad: \"Our choices are a gold stand, a paper stand, or the one the boss likes.\"\n\nTwo of those are there to lose. That is not a comparison. It is a show.\n\n> good: \"Someone in this room would really pick each one of these.\"\n\n## A study with a long name\n\nBig defense programs do a formal study called an **Analysis of Alternatives** (AoA). It looks at many choices from many sides: how well they work, the cost, the time and the risk.\n\n## The study does not choose\n\nThis surprises people. The study **shows** how the choices compare. Then a leader **picks** one, and signs their name.\n\nWhy split it? The people doing the math stay fair. The person who picks can also weigh things that are hard to count.\n\n> note: The chosen one is called the **preferred solution**. It is a kind of answer, not a design.",
+  "guidance": {
+    "topic": "How to compare the choices",
+    "options": [
+      {
+        "name": "Your sponsor's study guidance and study plan",
+        "useWhen": "Large defense programs. They set the choices, the rules and the depth"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook, section 6.1.2",
+        "useWhen": "Any defense decision, large or small"
+      },
+      {
+        "name": "Your organization's trade study steps",
+        "useWhen": "Smaller choices, or work outside defense"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "asr-options"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Why keep \"do nothing\" on the list?",
+        "choices": [
+          "It always wins",
+          "The rules ask for four choices",
+          "It shows what happens if we change nothing"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Every other choice is measured against it."
+      },
+      {
+        "id": "q2",
+        "prompt": "What does the study do?",
+        "choices": [
+          "It picks the winner",
+          "It shows how the choices compare",
+          "It designs the stand"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A leader makes the choice, using the study."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which list of choices is fair?",
+        "choices": [
+          "One where someone would truly pick each choice",
+          "One good choice and two silly ones",
+          "One choice, checked twice"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A choice that is there to lose teaches you nothing."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the ASR course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, pages 28 to 29 (the Analysis of Alternatives informs the choice and does not make it)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, section 3.1.3.1, pages 27 to 34 (Materiel Solution Analysis)",
+        "quote": false
+      }
+    ]
+  }
+}

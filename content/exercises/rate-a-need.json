@@ -1,0 +1,143 @@
+{
+  "kind": "exercise",
+  "id": "rate-a-need",
+  "title": "Is that really a need?",
+  "mode": "rate-items",
+  "setrEvent": "setr-asr",
+  "scenario": "The pump shop asked everyone, \"What do you need?\" Here are six replies. Judge each one before it goes on the list.",
+  "criteria": [
+    {
+      "id": "need",
+      "label": "Does it say what someone must be able to do?",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Could you tell when it is met?",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "id": "open",
+      "label": "Does it leave more than one answer open?",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "safe",
+      "text": "The shop must catch at least 9 out of 10 bad pumps before they go back to work.",
+      "expert": {
+        "need": "Yes",
+        "check": "Yes",
+        "open": "Yes"
+      },
+      "rationale": "This is a strong one. It has a job, a number, and no product in it.",
+      "why": {
+        "need": "Someone must be able to catch bad pumps.",
+        "check": "Count the bad pumps that got out.",
+        "open": "Training, a stand or another shop could all do it."
+      }
+    },
+    {
+      "id": "motor",
+      "text": "We need a stand with a 50 horsepower motor.",
+      "expert": {
+        "need": "No",
+        "check": "Yes",
+        "open": "No"
+      },
+      "rationale": "Better: \"The shop must be able to test its largest pump at full speed.\"",
+      "why": {
+        "need": "It names a part, not something a person must do.",
+        "check": "You could read the label on the motor.",
+        "open": "It has already picked a stand, and even the motor."
+      }
+    },
+    {
+      "id": "better",
+      "text": "The shop needs a better way to check pumps.",
+      "expert": {
+        "need": "Yes",
+        "check": "No",
+        "open": "Yes"
+      },
+      "rationale": "Better: \"The shop must be able to tell if a repaired pump is safe in 30 minutes or less.\"",
+      "why": {
+        "need": "It is about something the shop must do.",
+        "check": "How much better? Nobody could say when it is done.",
+        "open": "It does not pick an answer."
+      }
+    },
+    {
+      "id": "far",
+      "text": "The operator must be able to read the result from 10 feet away.",
+      "expert": {
+        "need": "Yes",
+        "check": "Yes",
+        "open": "Yes"
+      },
+      "rationale": "A clear need. It started as \"I want a bigger screen,\" until someone asked why.",
+      "why": {
+        "need": "The operator must read the result.",
+        "check": "Stand 10 feet away and try it.",
+        "open": "A screen, a light or a voice could all work."
+      }
+    },
+    {
+      "id": "brand",
+      "text": "Buy the same stand that the shop across town has.",
+      "expert": {
+        "need": "No",
+        "check": "Yes",
+        "open": "No"
+      },
+      "rationale": "Ask why. Maybe the need is: \"Both shops must be able to share their results.\"",
+      "why": {
+        "need": "It tells you what to buy, not what someone must do.",
+        "check": "You could check that it is the same one.",
+        "open": "Only one product fits."
+      }
+    },
+    {
+      "id": "future",
+      "text": "The shop must be ready for the future.",
+      "expert": {
+        "need": "No",
+        "check": "No",
+        "open": "Yes"
+      },
+      "rationale": "Better: \"The shop must be able to test the new pump that arrives next year.\"",
+      "why": {
+        "need": "Ready to do what? It names no job.",
+        "check": "Nobody can check this.",
+        "open": "It rules nothing out, because it says almost nothing."
+      }
+    }
+  ],
+  "xp": 60,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional statements",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.1, pages 128 to 130 (finding out what everyone needs)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.3, pages 58 to 61, and Table 5-1, page 60 (the Alternative Systems Review)",
+        "quote": false
+      }
+    ]
+  }
+}

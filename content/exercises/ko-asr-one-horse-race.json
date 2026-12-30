@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-asr-one-horse-race",
+  "title": "Boss: The one-horse race",
+  "mode": "knockout",
+  "setrEvent": "setr-asr",
+  "scenario": "The study shows three choices. One costs ten times the budget. One was taken off the market last year. The third is the one the team wanted all along. It wins by a mile. \"See?\" says the lead. \"We compared.\"",
+  "failureMode": {
+    "name": "Two of the choices were only there to lose",
+    "whyItFails": "Nobody learned anything. A better answer may exist, and the study was built so that nobody would see it.",
+    "fix": "List only choices that someone would truly pick, and keep \"do nothing\" as one of them."
+  },
+  "decoys": [
+    "ko-asr-missing-voice",
+    "ko-asr-lost-reason"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, pages 28 to 29 (the Analysis of Alternatives informs the choice and does not make it)",
+        "quote": false
+      }
+    ]
+  }
+}

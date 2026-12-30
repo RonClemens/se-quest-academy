@@ -1,0 +1,91 @@
+{
+  "kind": "track",
+  "id": "find-the-need",
+  "title": "Finding the need, to ASR",
+  "audience": "Anyone who helps decide what to build, or if to build it at all. Best right after the Start here course.",
+  "role": "role-lse",
+  "tiers": [
+    {
+      "name": "Base: know the review",
+      "steps": [
+        "asr-intro",
+        "asr-roles"
+      ]
+    },
+    {
+      "name": "Tier 1: hear the need",
+      "steps": [
+        "asr-gap",
+        "asr-people",
+        "who-else-touches-it",
+        "asr-listen",
+        "rate-a-need",
+        "asr-measures",
+        "asr-bigger-picture"
+      ]
+    },
+    {
+      "name": "Tier 2: compare the answers",
+      "steps": [
+        "asr-no-new-thing",
+        "asr-options",
+        "asr-scoring",
+        "a-fair-race",
+        "asr-whole-cost"
+      ]
+    },
+    {
+      "name": "Tier 3: check it and plan it",
+      "steps": [
+        "asr-proven",
+        "try-it-small",
+        "asr-plan",
+        "asr-papers"
+      ]
+    },
+    {
+      "name": "Tier 4: face the bosses",
+      "steps": [
+        "ko-asr-old-need",
+        "ko-asr-missing-voice",
+        "ko-asr-lonely-island",
+        "ko-asr-one-horse-race",
+        "ko-asr-moved-goalposts",
+        "ko-asr-sticker-price",
+        "ko-asr-untried-idea",
+        "ko-asr-lost-reason"
+      ]
+    },
+    {
+      "name": "Tier 5: finish the review",
+      "steps": [
+        "asr-exit",
+        "asr-summary"
+      ]
+    }
+  ],
+  "capstone": {
+    "title": "Find a need, and choose an answer",
+    "brief": "Pick a real problem near you, at work or at home. Keep it small, and leave out anything private.\n\n1. Write the gap in one sentence, with no product in it.\n2. List everyone who touches it, from the first day to the last. Talk to two of them.\n3. Pick three measures. Give each one a must-have and a goal.\n4. Write four choices. One is \"do nothing\", and one needs no new thing.\n5. Agree on the weights, and then score the choices.\n6. Change one weight. Does the winner change?\n7. Name the shakiest part, and the smallest test that could prove it wrong.\n8. Explain your choice to someone in three minutes. Ask them to find the weak spot."
+  },
+  "report": {
+    "codeEnabled": true,
+    "passMark": 0.8
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.3, pages 58 to 61, and Table 5-1, page 60 (the Alternative Systems Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.2, pages 102 to 104 (making a decision you can explain)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "asr-scoring",
+  "title": "Score it so you can explain it",
+  "group": "ASR",
+  "order": 9,
+  "minutes": 7,
+  "concepts": [
+    "fair-comparison"
+  ],
+  "body": "A good decision is one you can explain to someone who was not there.\n\n## Rules first, scores second\n\n1. Agree on what matters.\n2. Agree on how much each thing counts. That number is its **weight**.\n3. **Then** score each choice from 1 to 5.\n4. Multiply each score by its weight, and add them up.\n\n> bad: The team scores first, sees that their favorite lost, and changes the weights.\n\n## The pump shop's scores\n\n| What matters | Weight | Send out | Buy | Build |\n| Fits every pump | 5 | 5 | 2 | 5 |\n| Quick results | 3 | 1 | 5 | 4 |\n| Whole-life cost | 4 | 2 | 3 | 4 |\n| Low risk | 2 | 5 | 4 | 2 |\n| **Total** | | **46** | **45** | **57** |\n\nFor Build, that is 25 + 12 + 16 + 4 = 57.\n\n## Push on it\n\nWould the answer change if you were a little wrong? Try it.\n\nWhat if low risk counts for 6, not 2? Now Send out gets 66, and Build gets 65. The winner has changed!\n\nThat does not make the first answer wrong. It tells you where to look. **Risk is the weak spot of Build.** So work on the risk now.\n\n## The numbers do not decide\n\nThey help people talk. Write down the scores, the reasons, and anything you had to guess.",
+  "guidance": {
+    "topic": "How to compare the choices",
+    "options": [
+      {
+        "name": "Your sponsor's study guidance and study plan",
+        "useWhen": "Large defense programs. They set the choices, the rules and the depth"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook, section 6.1.2",
+        "useWhen": "Any defense decision, large or small"
+      },
+      {
+        "name": "Your organization's trade study steps",
+        "useWhen": "Smaller choices, or work outside defense"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "asr-scoring"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "When do you agree on the weights?",
+        "choices": [
+          "After the scores are in",
+          "Never, just add them up",
+          "Before anyone scores"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Weights picked later can be bent to fit a favorite."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why change a weight and add it up again?",
+        "choices": [
+          "To see if the answer still holds",
+          "To help your favorite win",
+          "To fix bad math"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "If a small change flips the answer, you have found the weak spot."
+      },
+      {
+        "id": "q3",
+        "prompt": "A choice scored the most. What do you still write down?",
+        "choices": [
+          "Only the total",
+          "The reasons, and what you had to guess",
+          "Nothing. The number is enough"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Someone will ask why in two years. You may not be there."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the ASR course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.2, pages 102 to 104 (making a decision you can explain)",
+        "quote": false
+      }
+    ]
+  }
+}

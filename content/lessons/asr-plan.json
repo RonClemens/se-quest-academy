@@ -1,0 +1,101 @@
+{
+  "kind": "lesson",
+  "id": "asr-plan",
+  "title": "Plan the road ahead",
+  "group": "ASR",
+  "order": 12,
+  "minutes": 5,
+  "concepts": [
+    "asr-purpose",
+    "try-it-early"
+  ],
+  "body": "You know the need and the kind of answer. Now plan how to get there. Planning before a program starts is called **development planning**.\n\n## Six questions for the plan\n\n1. What must we learn first?\n2. Which parts will we try out early?\n3. Which reviews will we hold, and what must be true at each one?\n4. Who do we need, and with what skills?\n5. Which neighbors must agree with us?\n6. What will we do if the money or the time shrinks?\n\n## Plan by events, not by dates\n\n> bad: \"The brake test is done on March 3.\"\n\n> good: \"We pick the brake after it stops the shaft 50 times in a row.\"\n\nDates will move. What must be **true** should not. Put the events in order first. Then work out the dates.\n\n## Use the riskiest thing first\n\nWhich question could sink the whole project? Answer that one first, while little has been spent.\n\n| Plan A | Plan B |\n| Build the easy parts, then try the brake | Try the brake, then build the easy parts |\n| Bad news comes late | Bad news comes early |\n\nPlan B feels slower. It is not.\n\n## Where it goes\n\nThe plan for the engineering work is the **Systems Engineering Plan** (SEP). It starts here and grows with the project.",
+  "guidance": {
+    "topic": "How to write the early engineering plan",
+    "options": [
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It says which reviews you hold, and what each one needs"
+      },
+      {
+        "name": "DoD Systems Engineering Plan outline",
+        "useWhen": "Defense programs that must send in a plan"
+      },
+      {
+        "name": "Your organization's own planning guide",
+        "useWhen": "Smaller projects, and work outside defense"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "asr-plan"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which one is a good plan line?",
+        "choices": [
+          "Finish in the spring",
+          "Pick the brake after 50 good stops in a row",
+          "Work hard on the brake"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It says what must be true before you move on."
+      },
+      {
+        "id": "q2",
+        "prompt": "What should you work on first?",
+        "choices": [
+          "The easiest part",
+          "The part with the best pictures",
+          "The question that could sink the project"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Get bad news early, while it is cheap."
+      },
+      {
+        "id": "q3",
+        "prompt": "What is the SEP?",
+        "choices": [
+          "The plan for the engineering work",
+          "A list of spare parts",
+          "The final test report"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It says how the engineering will be done, and which reviews you will hold."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the ASR course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 1.3, pages 4 to 5 (planning before a program starts)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, section 3.1.3.1, pages 27 to 34 (Materiel Solution Analysis)",
+        "quote": false
+      }
+    ]
+  }
+}

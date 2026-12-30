@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-asr-lost-reason",
+  "title": "Boss: Nobody remembers",
+  "mode": "knockout",
+  "setrEvent": "setr-asr",
+  "scenario": "Two years into the project, a new leader asks, \"Why are we building this and not buying one?\" The report shows a single number: 57. The people who did the study have moved on. The team spends three months doing it all again.",
+  "failureMode": {
+    "name": "The reason for the choice was not written down",
+    "whyItFails": "A score with no reasons can't be checked or defended. So the same question keeps coming back.",
+    "fix": "Write down the choices, the scores, the reasons and the guesses, so that a stranger could follow them."
+  },
+  "decoys": [
+    "ko-asr-one-horse-race",
+    "ko-asr-old-need"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.2, pages 102 to 104 (making a decision you can explain)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.3, pages 58 to 61, and Table 5-1, page 60 (the Alternative Systems Review)",
+        "quote": false
+      }
+    ]
+  }
+}

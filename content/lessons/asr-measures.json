@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "asr-measures",
+  "title": "What would success look like?",
+  "group": "ASR",
+  "order": 5,
+  "minutes": 5,
+  "concepts": [
+    "must-have-and-goal"
+  ],
+  "body": "\"Better\" is not a target. How would you know when you got there?\n\n## Measure the job, not the machine\n\nAt this stage, measure what people can **do**. Do not measure parts.\n\n> bad: \"The motor has 50 horsepower.\"\n\n> good: \"Nine out of ten bad pumps are caught before they leave.\"\n\nThe first one belongs to a design. The second one is true for **any** answer, so you can use it to compare them all.\n\n## Two numbers\n\nGive each important measure two numbers.\n\n| Measure | Must-have | Goal |\n| Bad pumps caught | 9 of 10 | 99 of 100 |\n| Pumps tested in a day | 8 | 12 |\n| People hurt | None | None |\n\nThe must-have is called the **threshold**. The goal is called the **objective**. The space between them is room to choose.\n\n## Keep the list short\n\nIf everything is a must-have, nothing is. Pick the few that decide if the job gets done.\n\n> good: \"If it catches bad pumps but tests only 6 a day, do we still want it?\" \"No.\" \"Then 8 a day is a must-have.\"\n\n> note: These numbers are a first try. They get sharper before the SRR.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "asr-measures"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Why measure the job and not the machine?",
+        "choices": [
+          "It is easier to spell",
+          "The same measure works for every kind of answer",
+          "Machines can't be measured"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "You can only compare choices fairly with a measure that fits them all."
+      },
+      {
+        "id": "q2",
+        "prompt": "What is a threshold?",
+        "choices": [
+          "The least that is good enough",
+          "The best anyone has ever done",
+          "The price limit"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The number you hope for is the objective."
+      },
+      {
+        "id": "q3",
+        "prompt": "A team marked all 60 measures as must-haves. What is wrong?",
+        "choices": [
+          "60 is an odd number",
+          "Nothing",
+          "They left themselves no room to choose"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Keep the must-haves to the few that decide if the job gets done."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the ASR course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.3, pages 58 to 61, and Table 5-1, page 60 (the Alternative Systems Review)",
+        "quote": false
+      }
+    ]
+  }
+}

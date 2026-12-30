@@ -1,0 +1,47 @@
+{
+  "kind": "quest",
+  "id": "a-fair-race",
+  "title": "Run a fair race",
+  "starter": false,
+  "region": "setr-asr",
+  "why": "A choice you can explain will last. A trick will not.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn what makes a list of choices fair.",
+      "ref": "asr-options"
+    },
+    {
+      "type": "read",
+      "text": "Learn to score, and to push on the answer.",
+      "ref": "asr-scoring"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the one-horse race.",
+      "ref": "ko-asr-one-horse-race"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the moving goalposts.",
+      "ref": "ko-asr-moved-goalposts"
+    }
+  ],
+  "opensUp": [
+    "asr-whole-cost",
+    "make-buy-reuse"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.3, pages 58 to 61, and Table 5-1, page 60 (the Alternative Systems Review)",
+        "quote": false
+      }
+    ]
+  }
+}

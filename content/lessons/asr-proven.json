@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "asr-proven",
+  "title": "Can it really work?",
+  "group": "ASR",
+  "order": 11,
+  "minutes": 6,
+  "concepts": [
+    "try-it-early"
+  ],
+  "body": "The team likes \"Build\". But it needs a new kind of brake that nobody has used on a pump stand. What if it doesn't work?\n\n## Find the shaky parts\n\nGo through the chosen answer and ask, \"Has anyone ever done this?\"\n\n| Part | Has it been done? |\n| Motor | Yes, thousands of times |\n| Measuring pressure | Yes, in most shops |\n| Stopping the shaft in 0.5 seconds | **Not at this size** |\n\nA new thing that the whole answer depends on is a **critical technology**. Give each one a name now.\n\n## Build small, learn fast\n\nYou do not need a whole stand to test one brake. Put a brake on a bench. Spin a weight. Stop it. Measure.\n\nA model built to learn something is called a **prototype**.\n\n> bad: \"The brochure says it works.\"\n\n> good: \"We tried it 50 times. It was too slow 3 times, when it was hot.\"\n\nNow you know what to work on.\n\n## Keep a second way\n\nWhat if the new brake never works? Have another way ready, even if it is not as good. Decide now **when** you would switch.\n\n## Ask who could get hurt\n\nTake a first look at the dangers of the chosen answer. A spinning shaft can throw a broken part. It is easier to pick a safer answer than to add safety later.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "asr-proven"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What is a critical technology?",
+        "choices": [
+          "Something new that the whole answer depends on",
+          "The most costly part",
+          "Any part with a computer in it"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "If it fails, the whole answer fails."
+      },
+      {
+        "id": "q2",
+        "prompt": "What is the smartest way to check a new brake?",
+        "choices": [
+          "Read the brochure",
+          "Build the whole stand and hope",
+          "Test the brake alone on a bench"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Test the shaky part, small and soon."
+      },
+      {
+        "id": "q3",
+        "prompt": "When do you decide to switch to the backup plan?",
+        "choices": [
+          "When everyone is tired",
+          "You set the point now, before you need it",
+          "At the final test"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It is hard to give up on an idea later. Set the rule while you are calm."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the ASR course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.3, pages 58 to 61, and Table 5-1, page 60 (the Alternative Systems Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, section 3.1.3.1, pages 27 to 34 (Materiel Solution Analysis)",
+        "quote": false
+      }
+    ]
+  }
+}

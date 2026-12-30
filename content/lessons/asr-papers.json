@@ -1,0 +1,104 @@
+{
+  "kind": "lesson",
+  "id": "asr-papers",
+  "title": "The first papers",
+  "group": "ASR",
+  "order": 13,
+  "minutes": 5,
+  "concepts": [
+    "asr-purpose"
+  ],
+  "body": "Four kinds of papers grow up in this stage. Each one answers a question.\n\n| Paper | The question | How ready at the ASR |\n| Statement of the need | What can't we do today? | Agreed, and checked again |\n| Story of use (ConOps) | How will people use it? | Draft |\n| Report on the choices | How do they compare, and why this one? | Done |\n| System specification | What must the system do? | Early draft |\n\nThe engineering plan and the first look at dangers are started here, too.\n\n## Leave some room\n\nThe early draft of the system specification should not be too tight. Leave space for the designers to make choices.\n\n> bad: \"It shall be 6 feet wide.\" Nobody knows why.\n\n> good: \"It shall fit through the shop door.\" There are many ways to do that.\n\n## Watch out: two ICDs\n\nThe same three letters mean two different papers.\n\n| ICD | When | What it holds |\n| **Initial Capabilities Document** | Now | The gap |\n| **Interface Control Document** | From the SRR on | How two things connect |\n\nIf someone says \"ICD\", ask which one.\n\n> warn: Defense changed how it handles needs in 2025. The names of the need papers may differ on your program. Ask what yours calls them.\n\n## Not yet\n\nThe builder's own plans come after the contract. One of them is the configuration management plan. It must be approved before the **SRR**, the first review with the builder.",
+  "guidance": {
+    "topic": "Which papers hold the need",
+    "options": [
+      {
+        "name": "Your service's current needs process",
+        "useWhen": "Defense work. The names and steps changed in 2025, so check"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook, Table 5-1",
+        "useWhen": "Defense work. It lists the need papers, or papers that do the same job"
+      },
+      {
+        "name": "ISO/IEC/IEEE 29148",
+        "useWhen": "When your contract or plan names this standard for requirements"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "asr-papers"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "How ready is the system specification at the ASR?",
+        "choices": [
+          "Approved and locked",
+          "An early draft with room for choices",
+          "Not needed until the CDR"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It is a full draft at the start of the SRR, and approved by the end."
+      },
+      {
+        "id": "q2",
+        "prompt": "At this stage, someone says \"the ICD\". What do they most likely mean?",
+        "choices": [
+          "The Interface Control Document",
+          "The Internal Cost Diary",
+          "The Initial Capabilities Document"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Early on, it is the paper about the gap. If you are not sure, ask."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why leave room in the early draft?",
+        "choices": [
+          "So that the designers can find the best way",
+          "To make it shorter",
+          "Because nobody will read it"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A tight number with no reason can rule out a better answer."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the ASR course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.3, pages 58 to 61, and Table 5-1, page 60 (the Alternative Systems Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, section 3.1.3.1, pages 27 to 34 (Materiel Solution Analysis)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 3.5, pages 24 to 25 (looking at the whole mission, and answers that need no new equipment)",
+        "quote": false
+      }
+    ]
+  }
+}

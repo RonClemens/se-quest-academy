@@ -5,6 +5,7 @@
   "start": "start-here",
   "order": [
     "working-as-one-team",
+    "find-the-need",
     "system-requirements-review",
     "system-functional-review",
     "software-requirements",
@@ -14,6 +15,10 @@
     "engineering-the-documentation"
   ],
   "basics": {
+    "find-the-need": [
+      "asr-intro",
+      "asr-people"
+    ],
     "working-as-one-team": [
       "team-intro",
       "team-three-hats"
@@ -57,13 +62,10 @@
       "reviews": [
         "setr-asr"
       ],
-      "courses": [],
-      "planned": [
-        {
-          "title": "Find the need",
-          "about": "Users and their needs, comparing answers, early planning, and the ASR"
-        }
-      ]
+      "courses": [
+        "find-the-need"
+      ],
+      "planned": []
     },
     {
       "id": "define",
@@ -177,6 +179,7 @@
       "why": "You decide when to go on, so know the start, the big design gate and the papers.",
       "full": [
         "working-as-one-team",
+        "find-the-need",
         "system-requirements-review",
         "preliminary-design",
         "engineering-the-documentation"
@@ -187,6 +190,7 @@
       "why": "You join everything together, so you walk the whole road.",
       "full": [
         "working-as-one-team",
+        "find-the-need",
         "system-requirements-review",
         "system-functional-review",
         "software-requirements",
@@ -254,6 +258,7 @@
       "why": "You keep it working for years, so shape it early.",
       "full": [
         "working-as-one-team",
+        "find-the-need",
         "system-requirements-review",
         "preliminary-design",
         "production-and-service",

@@ -1,0 +1,84 @@
+{
+  "kind": "lesson",
+  "id": "asr-summary",
+  "title": "Wrap-up, and on to the SRR",
+  "group": "ASR",
+  "order": 16,
+  "minutes": 4,
+  "concepts": [
+    "fair-comparison",
+    "asr-purpose"
+  ],
+  "body": "## What to remember\n\n1. **A gap is not a product.** Say what people can't do.\n2. **Ask everyone** the system will touch, for its whole life.\n3. **Measure the job,** not the machine.\n4. **Try the simple answers** before you build something new.\n5. **Set the rules first,** then score.\n6. **Count the whole cost,** down to the last day.\n7. **Test the shaky part** small and soon.\n8. **Write down why.**\n\n## What changes next\n\n| At the ASR | At the SRR |\n| What can't we do today? | What must the system do? |\n| Broad goals | Requirements you can check |\n| Four choices | One, seen from the outside |\n| Users and buyers | The builder joins in |\n\n## The thread keeps going\n\n\"Nine out of ten bad pumps are caught\" is a goal for the job. At the SRR, it turns into requirements. How closely must the stand measure? How fast must it stop?\n\nEach of those will point back to the gap you found here.\n\n> good: \"Why must it measure to 1 percent?\" \"So we catch the bad pumps. That was the whole point.\"\n\nGo to the **SRR** board next, and bring your list of people with you.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "asr-summary"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does the SRR add that the ASR did not have?",
+        "choices": [
+          "A list of choices",
+          "Requirements you can check",
+          "The reason for the project"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Broad goals turn into requirements."
+      },
+      {
+        "id": "q2",
+        "prompt": "A new engineer asks why the stand measures so closely. Where does the answer start?",
+        "choices": [
+          "With the gap: bad pumps were getting out",
+          "With the sensor catalog",
+          "With the last project"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Every requirement leads back to a need."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which list do you take with you to the SRR?",
+        "choices": [
+          "The list of choices that lost",
+          "The list of slides",
+          "The list of people with a stake"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "You will ask them again: does this requirement match your need?"
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the ASR course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.3, pages 58 to 61, and Table 5-1, page 60 (the Alternative Systems Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.1, pages 128 to 130 (finding out what everyone needs)",
+        "quote": false
+      }
+    ]
+  }
+}

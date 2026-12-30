@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-asr-moved-goalposts",
+  "title": "Boss: The moving goalposts",
+  "mode": "knockout",
+  "setrEvent": "setr-asr",
+  "scenario": "The scores come in on Tuesday, and the boss's favorite is third. On Wednesday, \"looks modern\" is worth twice as much, and \"cost\" is worth half. The favorite is now first. The report shows only Wednesday's table.",
+  "failureMode": {
+    "name": "The rules were changed after the scores came in",
+    "whyItFails": "You can make any choice win that way. Once people find out, nobody will trust the study.",
+    "fix": "Agree on what counts, and how much, before you score. If you must change it, show both results and say why."
+  },
+  "decoys": [
+    "ko-asr-one-horse-race",
+    "ko-asr-sticker-price"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.2, pages 102 to 104 (making a decision you can explain)",
+        "quote": false
+      }
+    ]
+  }
+}

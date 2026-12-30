@@ -1,0 +1,39 @@
+{
+  "kind": "concept",
+  "id": "try-it-early",
+  "title": "Try it early",
+  "summary": "If the answer depends on something new, test that part small and soon. Keep a second way ready.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-asr"
+  ],
+  "buildsOn": [
+    "asr-purpose"
+  ],
+  "glossary": [
+    {
+      "term": "Prototype",
+      "plain": "An early model, built to learn something."
+    },
+    {
+      "term": "Critical technology",
+      "plain": "Something new that the whole answer depends on."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the ASR course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.3, pages 58 to 61, and Table 5-1, page 60 (the Alternative Systems Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, section 3.1.3.1, pages 27 to 34 (Materiel Solution Analysis)",
+        "quote": false
+      }
+    ]
+  }
+}

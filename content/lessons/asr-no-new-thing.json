@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "asr-no-new-thing",
+  "title": "Do we need a new thing?",
+  "group": "ASR",
+  "order": 7,
+  "minutes": 4,
+  "concepts": [
+    "capability-gap"
+  ],
+  "body": "The cheapest new machine is the one you don't build.\n\n## Try the simple answers first\n\n| Could we... | For the pump shop |\n| Train people? | Teach everyone to spot a worn seal |\n| Change the steps? | Add a second check before a pump leaves |\n| Change who does it? | Send the hard ones to an expert shop |\n| Use what we have? | Borrow the stand across town at night |\n\nThese are called **non-materiel** answers. That means you do not have to buy or build a system.\n\n## Sometimes it is a bit of both\n\nTraining might catch half of the bad pumps. Then the stand has a smaller job to do. It may even be a cheaper stand.\n\n> bad: \"Training didn't fix everything, so forget it.\"\n\n> good: \"Training fixes half of it today. Let's start it now, and study the rest.\"\n\n## Say what you tried\n\nWrite down each simple answer, and why it was not enough. Someone will ask at the review. You will want a better reply than \"We never thought of that.\"",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "asr-no-new-thing"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What is a non-materiel answer?",
+        "choices": [
+          "One that uses light materials",
+          "One that needs no new system, like training",
+          "One that does not work"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Training, new steps and sharing are all examples."
+      },
+      {
+        "id": "q2",
+        "prompt": "Training would catch half of the bad pumps. What is the smart move?",
+        "choices": [
+          "Start it now, and study the rest",
+          "Skip it, because it is not perfect",
+          "Cancel the project"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "You help people today and shrink the problem."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why write down the simple answers that were not enough?",
+        "choices": [
+          "To make the report longer",
+          "To blame someone",
+          "Because someone will ask at the review"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "It shows that a new system is really needed."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the ASR course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 3.5, pages 24 to 25 (looking at the whole mission, and answers that need no new equipment)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, section 3.1.3.1, pages 27 to 34 (Materiel Solution Analysis)",
+        "quote": false
+      }
+    ]
+  }
+}

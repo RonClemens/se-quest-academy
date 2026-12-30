@@ -1,0 +1,88 @@
+{
+  "kind": "lesson",
+  "id": "asr-roles",
+  "title": "Every role, before the contract",
+  "group": "ASR",
+  "order": 14,
+  "minutes": 5,
+  "concepts": [
+    "lifecycle-roles",
+    "asr-purpose"
+  ],
+  "body": "It is early. Is there work for all nine roles? Yes. Turn the cards and see what each one can bring.\n\n| Role | What they bring to this stage |\n| Program manager and chief engineer | What we can spend, and who must agree |\n| Systems engineer | The big picture, the fair comparison and the early draft of the specification |\n| Software engineer | Which jobs software could do, and what it takes to keep it up to date |\n| Mechanical and drawings | Which choices could really be built |\n| Electrical and harness | What power and signals each choice needs |\n| Test and evaluation | How we would prove that each choice works |\n| Safety and reliability | Who could get hurt, and what would wear out |\n| Sustainment and manuals | What each choice costs to keep running |\n| Quality and configuration | Which version of the study is the real one |\n\n## Small jobs, big effect\n\nMost of these people are needed for hours, not months. One hour from a mechanic now can save a year later.\n\n> bad: \"We'll bring in the repair people when there is something to repair.\"\n\n> good: \"The repair lead looked at all four choices. Two of them need a crane. The shop has no crane.\"\n\n## People from outside, too\n\nUsers, sponsors and neighbors all have a seat at this table.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "asr-roles"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What can the sustainment team bring at this stage?",
+        "choices": [
+          "What each choice costs to keep running",
+          "The finished manual",
+          "Nothing yet"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Most of the cost comes later, and they know it best."
+      },
+      {
+        "id": "q2",
+        "prompt": "The repair lead found that two choices need a crane. When is the best time to learn that?",
+        "choices": [
+          "At the first repair",
+          "At the CDR",
+          "Now"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Now it is a note in a study. Later it is a new building."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why does a tester help with the choices?",
+        "choices": [
+          "To run the final test early",
+          "To say how we could prove each one works",
+          "To take notes"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A choice you can't prove is a risky choice."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the ASR course, with a fictional example",
+    "sources": [
+      {
+        "citation": "SE Workbench lifecycle series, version 0.1.0 (the nine roles)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.1, pages 128 to 130 (finding out what everyone needs)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, section 3.1.3.1, pages 27 to 34 (Materiel Solution Analysis)",
+        "quote": false
+      }
+    ]
+  }
+}

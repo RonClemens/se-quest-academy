@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "asr-gap",
+  "title": "Find the gap",
+  "group": "ASR",
+  "order": 2,
+  "minutes": 5,
+  "concepts": [
+    "capability-gap"
+  ],
+  "body": "A **gap** is the space between two things: what people can do today, and what they must be able to do.\n\n## Today and tomorrow\n\n| Today | What is needed |\n| Pumps are checked by eye | Every repaired pump is proven safe |\n| 1 in 10 fails in its first week | Fewer than 1 in 100 |\n| Nobody knows why they fail | The shop can see the cause |\n\n## Say it without the answer\n\nA good gap statement has **who**, **what** and **where**. It has no product in it.\n\n> bad: \"The shop does not have a test stand.\"\n\n> good: \"The shop can't tell if a repaired pump is safe before it goes back to work.\"\n\n\"We don't have an X\" is an answer in disguise. It says that X is the only fix.\n\n## Show that it is real\n\nUse facts, not just stories.\n\n- How often does it happen?\n- What does it cost, in money or in harm?\n- What happens if we do nothing?\n\n> good: \"Forty pumps came back last year. Two of them hurt someone.\"\n\n## Check it again later\n\nNeeds change. A new pump arrives, or the shop moves. Ask the users again right before the review.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "asr-gap"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which one is a good gap statement?",
+        "choices": [
+          "We don't own a test stand",
+          "The stand must be blue",
+          "The shop can't tell if a repaired pump is safe"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "It says what people can't do. It does not name a product."
+      },
+      {
+        "id": "q2",
+        "prompt": "What makes a gap feel real to a leader?",
+        "choices": [
+          "Facts, such as how often it happens",
+          "A long report",
+          "A picture of a new machine"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Numbers show how big the problem is."
+      },
+      {
+        "id": "q3",
+        "prompt": "The need was written three years ago. What do you do?",
+        "choices": [
+          "Use it as it is",
+          "Ask the users if it is still true",
+          "Throw it away"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The shop, the pumps and the people may have changed."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the ASR course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.1, pages 128 to 130 (finding out what everyone needs)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.3, pages 58 to 61, and Table 5-1, page 60 (the Alternative Systems Review)",
+        "quote": false
+      }
+    ]
+  }
+}

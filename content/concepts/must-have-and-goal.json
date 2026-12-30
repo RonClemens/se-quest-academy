@@ -1,0 +1,35 @@
+{
+  "kind": "concept",
+  "id": "must-have-and-goal",
+  "title": "Must-have and goal",
+  "summary": "Give each important measure two numbers: the least you can live with, and the number you hope for.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-asr"
+  ],
+  "buildsOn": [
+    "capability-gap"
+  ],
+  "glossary": [
+    {
+      "term": "Threshold",
+      "plain": "The least that is good enough."
+    },
+    {
+      "term": "Objective",
+      "plain": "The number you hope for."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the ASR course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.3, pages 58 to 61, and Table 5-1, page 60 (the Alternative Systems Review)",
+        "quote": false
+      }
+    ]
+  }
+}

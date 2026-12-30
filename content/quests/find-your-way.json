@@ -16,7 +16,7 @@
     },
     {
       "type": "read",
-      "text": "Learn what the first review, the SRR, is for.",
+      "text": "Learn what the SRR is for. It is the first review with the builder.",
       "ref": "srr-purpose"
     }
   ],

@@ -1,0 +1,104 @@
+{
+  "kind": "lesson",
+  "id": "asr-intro",
+  "title": "What the ASR is for",
+  "group": "ASR",
+  "order": 1,
+  "minutes": 5,
+  "concepts": [
+    "asr-purpose"
+  ],
+  "body": "A repair shop wants to stop sending out bad pumps. Someone says, \"Let's build a test stand!\" Is that the right answer?\n\nThe **Alternative Systems Review** (ASR) is where the team finds out. It asks: **do we understand the need, and did we pick the right kind of answer?**\n\n## Three things it checks\n\n1. The need is real, and it is still true today.\n2. More than one answer got a fair look.\n3. The chosen answer can work, for a price we can pay.\n\n## What it does not check\n\nNo one has designed anything yet. If people argue about motor sizes, they have gone too far.\n\n> bad: \"Slide 4 shows the wiring.\"\n\n> good: \"Slide 4 shows the four choices, and why we picked this one.\"\n\n## It comes before the builder\n\nOn defense work, the ASR is a talk between the people who will use the system and the people who will buy it. They are both in the government. No company has a contract to develop it yet.\n\nThe next review, the SRR, brings in the builder.\n\n> note: The ASR is a **best practice**. Not every program holds one. The questions still need answers.",
+  "guidance": {
+    "topic": "How this review is run",
+    "options": [
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It says which reviews you hold, and what each one needs"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook, section 5.3",
+        "useWhen": "Defense work. Calls the ASR a best practice, so a program may fit it to its needs"
+      },
+      {
+        "name": "ISO/IEC/IEEE 24748-8",
+        "useWhen": "When your contract or plan names this standard for reviews"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "asr-intro"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does the ASR ask?",
+        "choices": [
+          "Is the wiring correct?",
+          "Do we understand the need, and is this the right kind of answer?",
+          "Can we make 100 of them?"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It looks at the need and the choice, not the design."
+      },
+      {
+        "id": "q2",
+        "prompt": "Who talks to each other at an ASR on defense work?",
+        "choices": [
+          "The people who will use it and the people who will buy it",
+          "Two companies that want the job",
+          "The testers and the painters"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It comes before a development contract, so both sides are in the government."
+      },
+      {
+        "id": "q3",
+        "prompt": "Your program does not hold an ASR. What still matters?",
+        "choices": [
+          "Nothing. Move on",
+          "Making slides that look like one",
+          "Getting answers to its questions"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "A review can be dropped. The questions behind it can't."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the ASR course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.3, pages 58 to 61, and Table 5-1, page 60 (the Alternative Systems Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.2, page 58 (a government review, held before a development contract)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, Figure 3-1, page 22 (the ASR is a best practice review)",
+        "quote": false
+      }
+    ]
+  }
+}

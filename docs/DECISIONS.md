@@ -74,6 +74,22 @@ A course across all the reviews, asked for by the owner on 2026-12-29: the order
 | 63 | Tailoring changes how a step is done, never whether its question gets an answer | Course | [SEG] section 5, p. 53: tailoring is expected, and the plan records it | Partial. The rule in these words is ours |
 | 64 | Which courses each role takes in full, and which it only looks at | Course | The nine roles come from the SE Workbench lifecycle series | **Our choice.** Needs a check by people in each role |
 
+## Finding the need, to the ASR
+
+| # | Decision | Decided by | Reference | Support |
+|---|---|---|---|---|
+| 65 | The ASR comes before a development contract. The SRR is the first review with the builder | Course | [SEG] 5.2, p. 58: a government-to-government understanding, before a development contract is awarded | Direct |
+| 66 | So "the first review" in row  means the SRR for the builder's configuration management plan. The ASR does not need it | Course | Row 65. The plan is a contractor's document | **Our choice.** To confirm with the owner |
+| 67 | The ASR is a best practice, and a program may leave it out | Course | [SEG] 5.3, p. 60: a best practice review. [EDS] Figure 3-1, p. 22 | Direct |
+| 68 | To start: a preferred solution is already picked, with a draft story of use and an early draft specification | Course | [SEG] 5.3, pp. 59 to 60: held after a preferred solution is selected, with a draft CONOPS as an input | Direct |
+| 69 | To finish: the reason is written down, neighbors are named, risks have plans, and the first hazard analysis is done | Course | [SEG] Table 5-1, p. 60 | Direct. "The users confirm the need lately" is our wording |
+| 70 | The study compares the choices. A leader makes the choice | Course | [EDS] p. 28: the AoA does not recommend one, and the sponsor selects | Direct |
+| 71 | Answers that need no new system are tried first | Course | [SEG] 3.5, p. 25: consider materiel and non-materiel solutions | Partial. "First" is ours |
+| 72 | Weights are agreed before scoring. Then one is changed to see if the answer holds | Course | [SEG] 6.1.2, p. 104: assess against criteria, then analyze sensitivities | Direct for the steps. The order and the 1 to 5 scale are ours, and all numbers are invented |
+| 73 | "ICD" is taught as two papers: the need, and a connection | Course | [SEG] Table 5-1, p. 60, names the Initial Capabilities Document. Rows on the Interface Control Document are above | Direct |
+| 74 | The names of the need papers may differ, because the defense needs process changed in 2025 | Course | [SEG] 3.5, p. 25: cites the November 2025 memorandum. Table 5-1 says "or equivalents" | Direct |
+| 75 | The early draft specification leaves room for design | Course | [SEG] Table 5-1, p. 60 | Direct |
+
 ## Technology readiness
 
 | # | Decision | Decided by | Reference | Support |

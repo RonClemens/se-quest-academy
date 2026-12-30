@@ -1,0 +1,35 @@
+{
+  "kind": "concept",
+  "id": "whole-life-cost",
+  "title": "Whole-life cost",
+  "summary": "The price is only the start. Add the cost to run it, repair it and retire it.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-asr"
+  ],
+  "buildsOn": [
+    "fair-comparison"
+  ],
+  "glossary": [
+    {
+      "term": "Life cycle cost",
+      "plain": "Everything it costs, from the first idea to the last day."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the ASR course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, section 3.1.3.1, pages 27 to 34 (Materiel Solution Analysis)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7, page 140, and section 7.7, pages 165 to 166 (thinking about support and disposal early)",
+        "quote": false
+      }
+    ]
+  }
+}

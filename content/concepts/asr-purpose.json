@@ -1,0 +1,35 @@
+{
+  "kind": "concept",
+  "id": "asr-purpose",
+  "title": "What the ASR checks",
+  "summary": "The ASR checks that the need is real, that the choices got a fair look, and that the chosen kind of answer can work.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-asr"
+  ],
+  "buildsOn": [
+    "life-five-stages"
+  ],
+  "glossary": [
+    {
+      "term": "ASR",
+      "plain": "Alternative Systems Review. The check at the end of finding the need."
+    },
+    {
+      "term": "Preferred solution",
+      "plain": "The kind of answer the team chose, before anyone designs it."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the ASR course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.3, pages 58 to 61, and Table 5-1, page 60 (the Alternative Systems Review)",
+        "quote": false
+      }
+    ]
+  }
+}

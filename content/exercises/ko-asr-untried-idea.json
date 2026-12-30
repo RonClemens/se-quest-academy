@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-asr-untried-idea",
+  "title": "Boss: The magic brake",
+  "mode": "knockout",
+  "setrEvent": "setr-asr",
+  "scenario": "The whole plan rests on a new kind of brake. \"The maker says it will be ready soon,\" says the lead. Has anyone seen it stop a shaft this big? No. What will they do if it can't? \"It will.\"",
+  "failureMode": {
+    "name": "The answer depends on something nobody has tried",
+    "whyItFails": "If the brake fails, everything fails with it. The team will find out late, after the money is spent.",
+    "fix": "Test that one part now, on a small model. Keep a second way ready, and decide when you would switch."
+  },
+  "decoys": [
+    "ko-asr-lonely-island",
+    "ko-asr-lost-reason"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, section 3.1.3.1, pages 27 to 34 (Materiel Solution Analysis)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.3, pages 58 to 61, and Table 5-1, page 60 (the Alternative Systems Review)",
+        "quote": false
+      }
+    ]
+  }
+}

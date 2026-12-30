@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-asr-lonely-island",
+  "title": "Boss: The lonely island",
+  "mode": "knockout",
+  "setrEvent": "setr-asr",
+  "scenario": "The chosen stand prints its results on paper. At the review, someone from the store room speaks up. \"Our computer won't take in a pump without a digital record.\" The team didn't know the store room had a computer.",
+  "failureMode": {
+    "name": "Nobody looked at the systems it must work with",
+    "whyItFails": "The stand does its own job, but the pumps are stuck. The whole trip is only as good as its worst connection.",
+    "fix": "Follow the pump from start to end. Name each system it meets, and talk to each owner before you choose."
+  },
+  "decoys": [
+    "ko-asr-untried-idea",
+    "ko-asr-sticker-price"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 3.5, pages 24 to 25 (looking at the whole mission, and answers that need no new equipment)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.3, pages 58 to 61, and Table 5-1, page 60 (the Alternative Systems Review)",
+        "quote": false
+      }
+    ]
+  }
+}

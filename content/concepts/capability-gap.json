@@ -1,0 +1,39 @@
+{
+  "kind": "concept",
+  "id": "capability-gap",
+  "title": "The gap",
+  "summary": "A gap is the space between what people can do today and what they must be able to do.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-asr"
+  ],
+  "buildsOn": [
+    "asr-purpose"
+  ],
+  "glossary": [
+    {
+      "term": "Capability",
+      "plain": "Being able to do a job, in real conditions, when it is needed."
+    },
+    {
+      "term": "Gap",
+      "plain": "The part of the job that can't be done today."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the ASR course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.1, pages 128 to 130 (finding out what everyone needs)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, section 3.1.3.1, pages 27 to 34 (Materiel Solution Analysis)",
+        "quote": false
+      }
+    ]
+  }
+}

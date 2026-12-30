@@ -1,0 +1,41 @@
+{
+  "kind": "quest",
+  "id": "who-else-touches-it",
+  "title": "Who else touches it?",
+  "starter": false,
+  "region": "setr-asr",
+  "why": "The person you forget to ask is the one who finds the problem.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn how to find everyone with a stake.",
+      "ref": "asr-people"
+    },
+    {
+      "type": "reflect",
+      "text": "Pick something at your work. Name one person who touches it on its first day, on a bad day, and on its last day."
+    },
+    {
+      "type": "exercise",
+      "text": "Face the empty chair.",
+      "ref": "ko-asr-missing-voice"
+    }
+  ],
+  "opensUp": [
+    "asr-listen",
+    "srr-concept-of-operations"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.3, pages 58 to 61, and Table 5-1, page 60 (the Alternative Systems Review)",
+        "quote": false
+      }
+    ]
+  }
+}

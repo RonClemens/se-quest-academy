@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "asr-exit",
+  "title": "Ready to start, ready to finish",
+  "group": "ASR",
+  "order": 15,
+  "minutes": 5,
+  "concepts": [
+    "asr-purpose"
+  ],
+  "body": "A review has two lists. One says when you may start. The other says when you are done.\n\n## To start\n\n- The study of the choices is done.\n- The sponsor has picked a preferred solution.\n- There is a draft of the story of use.\n- There is an early draft of the system specification.\n\n> bad: \"Let's hold the review, and pick a choice there.\"\n\nThe review checks a choice. It is not the place to make one.\n\n## To finish\n\n| Question | What a yes looks like |\n| Is the need still true? | The users said so, and lately |\n| Is the reason written down? | A stranger could follow it |\n| Do we know the neighbors? | Each one has a name and an owner |\n| Do we know the shaky parts? | Each one has a plan |\n| Did we look at the dangers? | The first list is done |\n| Can we pay for all of its life? | The range is written, with the guesses |\n\n## If the answer is no\n\n> bad: \"Close enough. We'll fix it at the SRR.\"\n\n> good: \"Two items are still open. We are not finished until they are closed.\"\n\n## What you leave with\n\nYou leave with a clear description of the chosen kind of answer. It is good enough for a builder to understand what you want.",
+  "guidance": {
+    "topic": "How this review is run",
+    "options": [
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It says which reviews you hold, and what each one needs"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook, section 5.3",
+        "useWhen": "Defense work. Calls the ASR a best practice, so a program may fit it to its needs"
+      },
+      {
+        "name": "ISO/IEC/IEEE 24748-8",
+        "useWhen": "When your contract or plan names this standard for reviews"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "asr-exit"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The team has not picked a solution yet. Can the ASR start?",
+        "choices": [
+          "Yes, pick one at the review",
+          "Yes, if the slides are ready",
+          "No. The review checks a choice that was already made"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "First the study, then the choice, then the review."
+      },
+      {
+        "id": "q2",
+        "prompt": "What does \"the reason is written down\" mean?",
+        "choices": [
+          "A stranger could read it and follow it",
+          "The boss remembers it",
+          "There is a total score"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "People leave. The paper stays."
+      },
+      {
+        "id": "q3",
+        "prompt": "Two items are still open at the end. What now?",
+        "choices": [
+          "Close it and move on",
+          "Keep the review open until they are closed",
+          "Cancel the project"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A review is done when its list is done."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the ASR course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.3, pages 58 to 61, and Table 5-1, page 60 (the Alternative Systems Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.2, page 58 (a government review, held before a development contract)",
+        "quote": false
+      }
+    ]
+  }
+}

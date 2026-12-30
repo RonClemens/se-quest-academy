@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-asr-missing-voice",
+  "title": "Boss: The empty chair",
+  "mode": "knockout",
+  "setrEvent": "setr-asr",
+  "scenario": "At the review, the lead thanks the operators for their help. A mechanic at the back puts up a hand. \"Who fixes it?\" The room goes quiet. \"I do,\" says the mechanic. \"This is the first I've heard of it. That machine won't fit in my shop.\"",
+  "failureMode": {
+    "name": "A group with a stake was never asked",
+    "whyItFails": "The people who repair it know things nobody else does. Their needs will come out anyway, and later they cost more.",
+    "fix": "Walk through the system's whole life, list everyone who touches it, and go and ask each group."
+  },
+  "decoys": [
+    "ko-asr-sticker-price",
+    "ko-asr-old-need"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.1, pages 128 to 130 (finding out what everyone needs)",
+        "quote": false
+      }
+    ]
+  }
+}

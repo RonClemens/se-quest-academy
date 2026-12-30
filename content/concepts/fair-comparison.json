@@ -1,0 +1,39 @@
+{
+  "kind": "concept",
+  "id": "fair-comparison",
+  "title": "A fair comparison",
+  "summary": "Agree on the rules, use them on every choice, and write down why you picked one.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-asr"
+  ],
+  "buildsOn": [
+    "must-have-and-goal"
+  ],
+  "glossary": [
+    {
+      "term": "Analysis of Alternatives (AoA)",
+      "plain": "A study that compares several ways to close a gap."
+    },
+    {
+      "term": "Weight",
+      "plain": "How much one thing counts next to the others."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the ASR course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, pages 28 to 29 (the Analysis of Alternatives informs the choice and does not make it)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.2, pages 102 to 104 (making a decision you can explain)",
+        "quote": false
+      }
+    ]
+  }
+}

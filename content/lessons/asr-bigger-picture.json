@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "asr-bigger-picture",
+  "title": "The bigger picture",
+  "group": "ASR",
+  "order": 6,
+  "minutes": 5,
+  "concepts": [
+    "capability-gap"
+  ],
+  "body": "Nothing works alone. The test stand is one stop on a longer trip.\n\n## Follow the pump\n\n1. A truck breaks down in the field.\n2. Its pump comes out and goes to the shop.\n3. The shop repairs it.\n4. **The stand tests it.**\n5. It goes to the store room.\n6. It goes back into a truck.\n\nNow you can see things the shop alone would miss. The store room needs the test result, too. The truck crew needs the pump by Friday.\n\n## Who are the neighbors?\n\nA **neighbor** is any system yours must work with. For each one, ask three things.\n\n| Ask | Example |\n| What passes between us? | The test result |\n| Who owns the other side? | The store room's computer team |\n| Is it changing, too? | Yes, they get a new computer next year |\n\nThat last question is the one people forget.\n\n> bad: \"We'll connect it to their computer when we get there.\"\n\n> good: \"Their computer changes next year. We talked to its owner today.\"\n\nMany systems working together to do one big job are called a **system of systems**.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "asr-bigger-picture"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Why follow the pump through its whole trip?",
+        "choices": [
+          "To count the trucks",
+          "To fill the time before the review",
+          "To see needs that the shop alone would miss"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The store room and the truck crew have needs, too."
+      },
+      {
+        "id": "q2",
+        "prompt": "What do people often forget to ask about a neighbor?",
+        "choices": [
+          "Is it changing, too?",
+          "What color is it?",
+          "How old is its owner?"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "You could build a perfect connection to something that will be gone."
+      },
+      {
+        "id": "q3",
+        "prompt": "When should you first talk to a neighbor's owner?",
+        "choices": [
+          "After the design is done",
+          "Now, while you are choosing",
+          "When the connection fails"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It may change which answer is best."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the ASR course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 3.5, pages 24 to 25 (looking at the whole mission, and answers that need no new equipment)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.3, pages 58 to 61, and Table 5-1, page 60 (the Alternative Systems Review)",
+        "quote": false
+      }
+    ]
+  }
+}

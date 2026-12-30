@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "asr-listen",
+  "title": "Ask, and really listen",
+  "group": "ASR",
+  "order": 4,
+  "minutes": 5,
+  "concepts": [
+    "capability-gap"
+  ],
+  "body": "People tell you what they want. Your job is to find out what they **need**.\n\n## Ask about the work\n\n| Weak question | Better question |\n| Do you want a touch screen? | Show me how you do it today |\n| Is it hard? | What was the worst day last month? |\n| What should we build? | What would you do if it worked perfectly? |\n\nA weak question has the answer inside it. A better one lets the person teach you.\n\n## Keep asking why\n\n1. \"I need a bigger screen.\" Why?\n2. \"I can't read it.\" Why?\n3. \"I stand ten feet away. The pump sprays oil.\"\n\nThe need is not a bigger screen. The need is to read the result **from a safe distance**.\n\n## When two people disagree\n\nThe operator wants it fast. The safety team wants it slow. Don't pick a winner by yourself.\n\n- Write down both needs, in their own words.\n- Put both people in one room.\n- Ask what each one is trying to protect.\n- If they still can't agree, ask the person whose job it is to decide.\n\n> bad: \"I dropped the safety one. It clashed with speed.\"\n\n> good: \"They clash. Both are on the list. We meet Thursday.\"",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "asr-listen"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which question will teach you the most?",
+        "choices": [
+          "You like the new stand, right?",
+          "Do you want it in red?",
+          "Can you show me how you do it today?"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Watching real work shows needs that people forget to mention."
+      },
+      {
+        "id": "q2",
+        "prompt": "A user says, \"I need a bigger screen.\" What do you do first?",
+        "choices": [
+          "Ask why",
+          "Order a bigger screen",
+          "Say it costs too much"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The real need was to read it from a safe distance."
+      },
+      {
+        "id": "q3",
+        "prompt": "Two needs clash. What is the wrong move?",
+        "choices": [
+          "Write both down",
+          "Quietly drop one",
+          "Bring both people together"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The person whose need vanished will find out, and it will cost more then."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the ASR course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.1, pages 128 to 130 (finding out what everyone needs)",
+        "quote": false
+      }
+    ]
+  }
+}
