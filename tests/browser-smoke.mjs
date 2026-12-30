@@ -75,7 +75,7 @@ await page.click("text=Play missed cards"); await expectText(shown, /Question 1 
 await expectText("#result", /3 of 3 right. Passed/); await expectText(".popcard", /\+20 XP/); assert.equal(await xp(), 60);
 await page.goto(base + "#/today"); await page.goto(base + "#/item/ssr-intro"); await expectText(".where", /Card 1 of 10/);
 // 3b. a role table is tiles that turn over; extra practice is offered at the end
-await page.goto(base + "#/item/pdr-every-role"); await page.click(".decknav button:has-text('Next')"); assert.equal(await page.$$eval(`${shown} .flip`, x => x.length), 9);
+await page.goto(base + "#/item/pdr-every-role"); await page.click(".decknav button:has-text('Next')"); assert.equal(await page.$$eval(`${shown} .flip`, x => x.length), 10);
 assert.equal(await page.isVisible(`${shown} .flip .back`), false); await page.click(`${shown} .flip >> nth=0`); await page.waitForSelector(`${shown} .flip >> nth=0 >> .back`, { state: "visible" }); assert.equal(await page.isVisible(`${shown} .flip >> nth=1 >> .back`), false);
 
 // 3c. DID numbers are links to the official record, in a new tab: under a turned card, in the sources, in a table and in the document list
@@ -120,11 +120,11 @@ await page.reload(); await page.waitForSelector("h2");
 assert.equal(await xp(), before);
 assert.equal(before, 90); // 20 quest + 20 two concepts + 20 lesson + 0 all-wrong rating + 30 boss
 
-// 6a. the program page: five stages, nine roles, and a path that is remembered
-await go("#/program"); await expectText("main h2", /The program/); assert.equal(await page.$$eval(".stages > li", x => x.length), 5); assert.equal(await page.$$eval(".roles button", x => x.length), 9);
+// 6a. the program page: five stages, ten roles, and a path that is remembered
+await go("#/program"); await expectText("main h2", /The program/); assert.equal(await page.$$eval(".stages > li", x => x.length), 5); assert.equal(await page.$$eval(".roles button", x => x.length), 10);
 assert.equal(await page.$$eval(".gates > li", x => x.length), 12); assert.equal(await page.$$eval(".gates .soon", x => x.length), 0);
-await page.click('[data-role="software"]'); await expectText(".rolename", /Software engineer/); assert.equal(await page.$$eval(".path > li", x => x.length), tracks.length);
-await page.reload(); await expectText(".rolename", /Software engineer/); assert.equal(await page.$$eval(".tag.whole", x => x.length), 10);
+await page.click('[data-role="software"]'); await expectText(".rolename", /Software design engineer/); assert.equal(await page.$$eval(".path > li", x => x.length), tracks.length);
+await page.reload(); await expectText(".rolename", /Software design engineer/); assert.equal(await page.$$eval(".tag.whole", x => x.length), 10);
 await page.click('#path a:has-text("Next on my path")'); await expectText("main h2", /What is systems engineering/);
 
 // 6b. map and board: the die moves the piece to an open space of the stage and opens its card; the piece stays there

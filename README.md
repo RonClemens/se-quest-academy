@@ -6,7 +6,7 @@ A quest-based systems engineering training program. DRAFT: the engine is in plac
 
 - **Engine**: a small static web app with levels, XP, starter quests, role tracks, badges, daily challenges, and progress that survives in a browser or in an LMS. The design follows the `ipb_viz` Quest mode and Training center.
 - **Curriculum**: SETR and program-process lessons, exercises and tracks, migrated from `SETR_Trng`, `SoYouWantSETRs` and the durable parts of `IPPDTraining`.
-- **Lifecycle series**: the nine-gate, nine-role model shared with the SE Workbench, `ipb_viz` and `SETR_Trng`, vendored under `data-schema/vendored/se-workbench/` and mapped onto PKM ids in `data-schema/crosswalk/`. The "Every role at ..." lessons are generated from it.
+- **Lifecycle series**: the nine-gate, ten-role model shared with the SE Workbench, `ipb_viz` and `SETR_Trng`, vendored under `data-schema/vendored/se-workbench/` and mapped onto PKM ids in `data-schema/crosswalk/`. The "Every role at ..." lessons are generated from it.
 - **Arena**: the SE Workbench (`MK--710-SSR-SysEng-Story`) is where learners practise on demo data. This repo links to it and does not copy it.
 
 ## Layers

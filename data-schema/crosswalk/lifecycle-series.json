@@ -1,6 +1,6 @@
 {
   "note": "Maps the SE Workbench lifecycle series (data-schema/vendored/se-workbench/series.json) onto PKM ids this repo uses: SETR events (data-schema/vendored/pkm/setr-events.json) and default Roles (pkm/data/roles.json, not vendored here; ids as in the Workbench seed data). Checked by tests/lifecycle.test.mjs. 'exact' means the same thing; 'nearest' means the closest default PKM role, with the gap noted; null means PKM has no default role for it. Gaps are candidates to raise upstream (udm-exchange for roles, the Workbench for gates), not to patch here.",
-  "series": { "format": "lifecycle-series/1", "version": "0.1.0" },
+  "series": { "format": "lifecycle-series/1", "version": "0.2.0" },
   "pkmRoles": {
     "role-lse": "Lead Systems Engineer",
     "role-cm": "CM Lead",
@@ -30,7 +30,8 @@
     { "persona": "systems", "roles": ["role-lse"], "match": "exact" },
     { "persona": "software", "roles": ["role-sw"], "match": "exact" },
     { "persona": "mechanical", "roles": ["role-ipt-lead"], "match": "nearest", "note": "No default discipline role for mechanical design; an IPT lead usually owns it." },
-    { "persona": "harness", "roles": ["role-ipt-lead"], "match": "nearest", "note": "No default discipline role for electrical and harness design." },
+    { "persona": "electrical", "roles": ["role-ipt-lead"], "match": "nearest", "note": "No default discipline role for electrical design; an IPT lead usually owns it." },
+    { "persona": "harness", "roles": ["role-ipt-lead"], "match": "nearest", "note": "No default discipline role for harness and wiring design." },
     { "persona": "test", "roles": [], "match": null, "note": "No default PKM role for test and evaluation." },
     { "persona": "safety", "roles": ["role-safety"], "match": "exact", "note": "The series persona also covers reliability." },
     { "persona": "sustainment", "roles": [], "match": null, "note": "No default PKM role for sustainment and technical publications. The series also gives this persona no documents at TRR and SVR_FCA." },

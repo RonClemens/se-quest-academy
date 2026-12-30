@@ -1,7 +1,7 @@
 {
   "format": "lifecycle-series/1",
-  "version": "0.1.0",
-  "date": "2026-12-25",
+  "version": "0.2.0",
+  "date": "2026-12-30",
   "purpose": "The shared methodology layer for a series of training webapps that teach every team member the whole system lifecycle, from the first requirements to how the system is serviced, and how each discipline depends on the others. Program-agnostic and public-safe (Architecture Guidance section 1): no program names, no program data. Each app in the series vendors a pinned copy (section 6).",
   "cdrlModel": "docs/cdrl-path/cdrl-did-data-model.json",
   "apps": [
@@ -69,9 +69,10 @@
   "personas": [
     { "id": "pm", "title": "Program manager and chief engineer", "who": "Runs the program and the customer reviews; owns schedule, cost and risk.", "lines": ["PM_CM"], "ippdRoles": ["Program manager", "Chief engineer"], "viewerTrack": null },
     { "id": "systems", "title": "Systems engineer", "who": "Owns the requirements, the architecture and how the parts fit together.", "lines": ["SE"], "ippdRoles": ["Lead systems engineer", "Subsystem systems engineer"], "viewerTrack": "systems" },
-    { "id": "software", "title": "Software engineer", "who": "Designs, builds and tests the software and firmware.", "lines": ["SW"], "ippdRoles": ["Lead software engineer", "Firmware lead"], "viewerTrack": null },
-    { "id": "mechanical", "title": "Mechanical and drawings", "who": "Designs the physical parts and assemblies and their drawings.", "lines": ["HW"], "ippdRoles": ["Mechanical lead", "Designer and drafter"], "viewerTrack": "mechanical" },
-    { "id": "harness", "title": "Electrical and harness", "who": "Designs the boards, cables and harnesses and how they are built.", "lines": ["HW"], "ippdRoles": ["Electrical lead", "Harness designer", "Manufacturing engineer"], "viewerTrack": "harness" },
+    { "id": "software", "title": "Software design engineer", "who": "Designs, builds and tests the software and firmware.", "lines": ["SW"], "ippdRoles": ["Lead software engineer", "Firmware lead"], "viewerTrack": null },
+    { "id": "mechanical", "title": "Mechanical design engineer", "who": "Designs the physical parts and assemblies and their drawings.", "lines": ["HW"], "ippdRoles": ["Mechanical lead", "Designer and drafter"], "viewerTrack": "mechanical" },
+    { "id": "electrical", "title": "Electrical design engineer", "who": "Designs the circuits, boards and power, and picks the electrical parts.", "lines": ["HW"], "ippdRoles": ["Electrical lead"], "viewerTrack": null },
+    { "id": "harness", "title": "Harness and wiring engineer", "who": "Designs the cables and harnesses, and how they are routed and built.", "lines": ["HW"], "ippdRoles": ["Harness designer", "Manufacturing engineer"], "viewerTrack": "harness" },
     { "id": "test", "title": "Test and evaluation", "who": "Plans and runs the tests that prove the system works, and the test equipment.", "lines": ["TE"], "ippdRoles": ["Verification and validation lead", "Test engineer"], "viewerTrack": "signal" },
     { "id": "safety", "title": "Safety and reliability", "who": "Makes sure it will not hurt anyone and will keep working as long as it must.", "lines": ["SAFETY_RELIABILITY"], "ippdRoles": ["System safety lead", "Reliability and maintainability engineer"], "viewerTrack": null },
     { "id": "sustainment", "title": "Sustainment and technical publications", "who": "Plans how it is maintained, repaired and supported, and writes the manuals.", "lines": ["ILS"], "ippdRoles": ["Logistics lead", "Technical writer"], "viewerTrack": "techpubs" },

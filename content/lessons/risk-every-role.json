@@ -8,7 +8,7 @@
   "concepts": [
     "risk-three-kinds"
   ],
-  "body": "One person can't see every risk. Here is what each role is good at spotting.\n\n| Role | Sees first |\n| Program manager | Money running out, and dates with no slack |\n| Systems engineer | Gaps between the parts, and choices nobody has made |\n| Software engineer | Code that grows, and old code in a new job |\n| Mechanical engineer | Heat, weight and parts that wear out |\n| Harness engineer | Cables that rub, and plugs that nobody owns |\n| Test engineer | Promises that no one knows how to check |\n| Safety engineer | Ways that people could get hurt |\n| Sustainment engineer | Parts that will be hard to buy in ten years |\n| Quality engineer | Small mistakes that keep coming back |\n\n## Make it easy to speak up\n\nThe best risk list in the world is useless if people are afraid to add to it.\n\n> bad: \"Don't bring me problems.\"\n\n> good: \"Thanks. When did you notice? Who else should know?\"\n\n> note: Who **decides** is a different question. The program manager owns the risk process on a defense program. The systems engineer leads on the technical risks.",
+  "body": "One person can't see every risk. Here is what each role is good at spotting.\n\n| Role | Sees first |\n| Program manager | Money running out, and dates with no slack |\n| Systems engineer | Gaps between the parts, and choices nobody has made |\n| Software design engineer | Code that grows, and old code in a new job |\n| Mechanical design engineer | Heat, weight and parts that wear out |\n| Electrical design engineer | Too little power, too much heat, and chips you can no longer buy |\n| Harness engineer | Cables that rub, and plugs that nobody owns |\n| Test engineer | Promises that no one knows how to check |\n| Safety engineer | Ways that people could get hurt |\n| Sustainment engineer | Parts that will be hard to buy in ten years |\n| Quality engineer | Small mistakes that keep coming back |\n\n## Make it easy to speak up\n\nThe best risk list in the world is useless if people are afraid to add to it.\n\n> bad: \"Don't bring me problems.\"\n\n> good: \"Thanks. When did you notice? Who else should know?\"\n\n> note: Who **decides** is a different question. The program manager owns the risk process on a defense program. The systems engineer leads on the technical risks.",
   "steps": [
     {
       "type": "read",
@@ -71,7 +71,7 @@
     "origin": "New, written for the Risk and choices course, with a fictional example",
     "sources": [
       {
-        "citation": "SE Workbench lifecycle series, version 0.1.0 (the nine roles)",
+        "citation": "SE Workbench lifecycle series, version 0.2.0 (the ten roles)",
         "quote": false
       },
       {

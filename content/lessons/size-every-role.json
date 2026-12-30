@@ -8,7 +8,7 @@
   "concepts": [
     "size-same-questions"
   ],
-  "body": "On a big program, each role is a person, or a whole team. On a small job, one person may wear four hats.\n\nThe hats don't go away. Somebody has to ask each question.\n\n| Role | The question to ask, even on a small job |\n| Program manager | Who decides, and what can we spend? |\n| Systems engineer | What does it touch, and what did we miss? |\n| Software engineer | Which version is on it right now? |\n| Mechanical engineer | Can someone else build it from this drawing? |\n| Harness engineer | Which plug goes where, and is it marked? |\n| Test engineer | How will we know that it works? |\n| Safety engineer | How could this hurt someone? |\n| Sustainment engineer | Who will fix it, and with what parts? |\n| Quality engineer | Does what we built match what we drew? |\n\n## Try this\n\nTake your one page. Read the nine questions out loud. Which one makes the room go quiet? Start there.\n\n> good: \"None of us does safety. Can we borrow someone for an hour?\"\n\n> warn: Don't check your own work alone. Even on a team of two, swap.",
+  "body": "On a big program, each role is a person, or a whole team. On a small job, one person may wear four hats.\n\nThe hats don't go away. Somebody has to ask each question.\n\n| Role | The question to ask, even on a small job |\n| Program manager | Who decides, and what can we spend? |\n| Systems engineer | What does it touch, and what did we miss? |\n| Software design engineer | Which version is on it right now? |\n| Mechanical design engineer | Can someone else build it from this drawing? |\n| Electrical design engineer | What powers it, and what happens if the power goes out? |\n| Harness engineer | Which plug goes where, and is it marked? |\n| Test engineer | How will we know that it works? |\n| Safety engineer | How could this hurt someone? |\n| Sustainment engineer | Who will fix it, and with what parts? |\n| Quality engineer | Does what we built match what we drew? |\n\n## Try this\n\nTake your one page. Read the ten questions out loud. Which one makes the room go quiet? Start there.\n\n> good: \"None of us does safety. Can we borrow someone for an hour?\"\n\n> warn: Don't check your own work alone. Even on a team of two, swap.",
   "steps": [
     {
       "type": "read",
@@ -71,7 +71,7 @@
     "origin": "New, written for the Big jobs, small jobs course, with a fictional example",
     "sources": [
       {
-        "citation": "SE Workbench lifecycle series, version 0.1.0 (the nine roles)",
+        "citation": "SE Workbench lifecycle series, version 0.2.0 (the ten roles)",
         "quote": false
       },
       {

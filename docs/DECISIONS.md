@@ -72,7 +72,7 @@ A course across all the reviews, asked for by the owner on 2026-12-29: the order
 | 61 | The PRR is shown in stage 4, as the door to it. The lesson says it is usually held just before the stage starts | Course | [SEG] 5.9, p. 83: it decides if the program is ready to enter low-rate production. The lifecycle series lists it under P&D | Partial. Where it sits on the map is ours |
 | 62 | Verification is "built right". Validation is "the right thing" | Course | [SEG] 6.2.6, p. 137, and 6.2.7, p. 138 | Direct |
 | 63 | Tailoring changes how a step is done, never whether its question gets an answer | Course | [SEG] section 5, p. 53: tailoring is expected, and the plan records it | Partial. The rule in these words is ours |
-| 64 | Which courses each role takes in full, and which it only looks at | Course | The nine roles come from the SE Workbench lifecycle series | **Our choice.** Needs a check by people in each role |
+| 64 | Which courses each role takes in full, and which it only looks at | Course | The roles come from the SE Workbench lifecycle series | **Our choice.** Needs a check by people in each role |
 
 ## Finding the need, to the ASR
 
@@ -160,6 +160,13 @@ A course across all the reviews, asked for by the owner on 2026-12-29: the order
 | 119 | The end is designed in, from the PDR on | Course | [SEG] 7.7, p. 165: part of the allocated baseline at the PDR, refined at the CDR | Direct |
 | 120 | The last day has seven steps, and records are saved before data is wiped | Course | [SEG] 7.7, p. 166. [EDS] 3.1.3.5, p. 68: dispose by the rules, document lessons, archive data | Direct for the content. The order is **our choice** |
 | 121 | Five roles take the course in full: program manager, systems, test, safety and sustainment | Course | None | **Our choice** |
+
+## Design engineer roles
+
+| # | Decision | Decided by | Reference | Support |
+|---|---|---|---|---|
+| 122 | Mechanical, electrical and software are each a design engineer role. Harness and wiring is its own role | Owner, 2026-12-30, for the three roles | SE Workbench lifecycle series, version 0.2.0 | Direct for the three roles. Keeping harness as a tenth role is **our choice** |
+| 123 | All three design engineers take System requirements in full. Electrical also takes System functional review, because power and signals cross every part | Course | None | **Our choice.** Needs a check by people in each role |
 
 ## Technology readiness
 

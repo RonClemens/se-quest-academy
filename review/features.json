@@ -6,7 +6,7 @@
     {"id": "streak", "do": "Go back to Today and find your streak.", "see": "Days in a row, and your best run.", "at": "#view .card:nth-of-type(2) p.muted"}]},
  {"id": "program", "title": "The program", "what": "The whole life cycle on one page, from the first idea to the last day. Pick a role to see the path for that job.", "open": "#/program", "on": "program", "shot": [["click", "[data-role='software']"]],
   "steps": [
-    {"id": "open", "do": "Open Program from the menu.", "see": "Where everyone starts, nine roles, and five stages.", "at": "#nav a[href='#/program']"},
+    {"id": "open", "do": "Open Program from the menu.", "see": "Where everyone starts, ten roles, and five stages.", "at": "#nav a[href='#/program']"},
     {"id": "role", "do": "Pick your role.", "see": "Your path. It shows which courses to take all the way, and which ones just need a look.", "at": ".roles", "done": {"at": ".roles [aria-pressed='true']"}},
     {"id": "path", "do": "Read the path for a role you know well.", "see": "The right courses are marked Take it all. If not, press Problem and say which one should change.", "at": ".path", "needs": ["role"]},
     {"id": "stages", "do": "Scroll down through the five stages.", "see": "The reviews and courses in each stage. What is not written yet says Coming later.", "at": ".stages"},

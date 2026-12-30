@@ -8,7 +8,7 @@
   "concepts": [
     "sir-purpose"
   ],
-  "body": "Putting the parts together is not one person's job. Here is what each role brings.\n\n| Role | What it brings |\n| Program manager | The room, the money, and time for things to go wrong |\n| Systems engineer | The order of joining, and the call when two sides disagree |\n| Software engineer | Numbered builds that match each step |\n| Mechanical engineer | Parts that fit, and help when they don't |\n| Harness engineer | Cables that are checked before anyone plugs them in |\n| Test engineer | The checks for each step, the tools and the stand-ins |\n| Safety engineer | What must be safe before power goes on |\n| Sustainment engineer | A look at whether a mechanic can reach and swap each part |\n| Quality engineer | The build record, and the list of what does not match |\n\n## The short morning meeting\n\nEach day, stand by the bench for ten minutes:\n\n1. What is known good today?\n2. What is the one thing we add next?\n3. What is stopping us?\n\n> good: The harness engineer says, \"Cable 4 failed its check. Don't plug it in.\" It took ten seconds, and it saved the control box.\n\n> note: One person runs the bench each day. If everyone can change it, nobody knows what is on it.",
+  "body": "Putting the parts together is not one person's job. Here is what each role brings.\n\n| Role | What it brings |\n| Program manager | The room, the money, and time for things to go wrong |\n| Systems engineer | The order of joining, and the call when two sides disagree |\n| Software design engineer | Numbered builds that match each step |\n| Mechanical design engineer | Parts that fit, and help when they don't |\n| Electrical design engineer | Safe first power, and help when a signal looks wrong |\n| Harness engineer | Cables that are checked before anyone plugs them in |\n| Test engineer | The checks for each step, the tools and the stand-ins |\n| Safety engineer | What must be safe before power goes on |\n| Sustainment engineer | A look at whether a mechanic can reach and swap each part |\n| Quality engineer | The build record, and the list of what does not match |\n\n## The short morning meeting\n\nEach day, stand by the bench for ten minutes:\n\n1. What is known good today?\n2. What is the one thing we add next?\n3. What is stopping us?\n\n> good: The harness engineer says, \"Cable 4 failed its check. Don't plug it in.\" It took ten seconds, and it saved the control box.\n\n> note: One person runs the bench each day. If everyone can change it, nobody knows what is on it.",
   "steps": [
     {
       "type": "read",
@@ -71,7 +71,7 @@
     "origin": "New, written for the SIR course, with a fictional example. Topics compared with SoYouWantSETRs",
     "sources": [
       {
-        "citation": "SE Workbench lifecycle series, version 0.1.0 (the nine roles)",
+        "citation": "SE Workbench lifecycle series, version 0.2.0 (the ten roles)",
         "quote": false
       },
       {

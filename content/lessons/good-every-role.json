@@ -8,7 +8,7 @@
   "concepts": [
     "ready-to-use"
   ],
-  "body": "Each role has something to do at the trial, at the handover, and on the last day.\n\n| Role | The question to ask |\n| Program manager | Who says that it is ready to use, and who says that it's over? |\n| Systems engineer | Does it meet the need, or only the spec? |\n| Software engineer | Can users update it? How do we wipe it at the end? |\n| Mechanical engineer | Does it fit through the door, and does it come apart? |\n| Harness engineer | Does the plug match the socket at **that** site? |\n| Test engineer | Did we try it on a normal bad day? |\n| Safety engineer | Is it safe for a new person, and for the one who takes it apart? |\n| Sustainment engineer | Are people, parts and papers ready on the first day? |\n| Quality engineer | Do the papers match the stand we sent? |\n\n## On a small job\n\nYou may ask all nine yourself. Do it while you stand in the place where it will be used. You'll see things there that you won't see at your desk.\n\n> good: \"I sat in their chair. I couldn't see the screen.\"",
+  "body": "Each role has something to do at the trial, at the handover, and on the last day.\n\n| Role | The question to ask |\n| Program manager | Who says that it is ready to use, and who says that it's over? |\n| Systems engineer | Does it meet the need, or only the spec? |\n| Software design engineer | Can users update it? How do we wipe it at the end? |\n| Mechanical design engineer | Does it fit through the door, and does it come apart? |\n| Electrical design engineer | Is the power at the site the kind it needs? |\n| Harness engineer | Does the plug match the socket at **that** site? |\n| Test engineer | Did we try it on a normal bad day? |\n| Safety engineer | Is it safe for a new person, and for the one who takes it apart? |\n| Sustainment engineer | Are people, parts and papers ready on the first day? |\n| Quality engineer | Do the papers match the stand we sent? |\n\n## On a small job\n\nYou may ask all ten yourself. Do it while you stand in the place where it will be used. You'll see things there that you won't see at your desk.\n\n> good: \"I sat in their chair. I couldn't see the screen.\"",
   "steps": [
     {
       "type": "read",
@@ -71,7 +71,7 @@
     "origin": "New, written for the Into good hands course, with a fictional example",
     "sources": [
       {
-        "citation": "SE Workbench lifecycle series, version 0.1.0 (the nine roles)",
+        "citation": "SE Workbench lifecycle series, version 0.2.0 (the ten roles)",
         "quote": false
       },
       {

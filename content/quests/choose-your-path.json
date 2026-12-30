@@ -8,7 +8,7 @@
   "steps": [
     {
       "type": "read",
-      "text": "Meet the nine roles.",
+      "text": "Meet the ten roles.",
       "ref": "start-people"
     },
     {
@@ -33,7 +33,7 @@
     "origin": "New",
     "sources": [
       {
-        "citation": "SE Workbench lifecycle series, version 0.1.0 (the nine roles)",
+        "citation": "SE Workbench lifecycle series, version 0.2.0 (the ten roles)",
         "quote": false
       }
     ]
