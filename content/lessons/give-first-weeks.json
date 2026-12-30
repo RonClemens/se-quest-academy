@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "give-first-weeks",
+  "title": "The first weeks",
+  "group": "Hands",
+  "order": 11,
+  "minutes": 5,
+  "concepts": [
+    "ready-to-use"
+  ],
+  "body": "On the first day, everything is new, and everyone is slow. That's normal. Plan for it.\n\n## From old to new\n\nHow do you move from the old bench to the new stand?\n\n| Way | Good | Watch out |\n| All at once | Quick | If it fails, there is no way back |\n| Side by side for a while | Safe | Twice the work |\n| One shop at a time | You learn as you go | Two ways of working, for months |\n\n> good: \"Keep the old bench for two weeks. If the stand does 100 pumps with no trouble, the bench goes.\"\n\nDecide **before** you start what would make you go back.\n\n## Stay close\n\n1. Give them **one** name to call.\n2. Write down every problem, even the ones you fix on the spot.\n3. Tell them what you did about it.\n4. Pass what you learn to the next shop.\n\n> bad: \"Email the help desk. They answer in ten days.\"\n\nAfter ten days of silence, people stop asking. Then they put a cloth over it.\n\n## Then let go\n\nAt some point, the team that built it hands over to the team that keeps it running. Do it on purpose, with a list: open problems, papers, parts, and who to call.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "give-first-weeks"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What is good about running old and new side by side?",
+        "choices": [
+          "It's less work",
+          "There is a way back",
+          "It looks busy"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It costs more effort, and it buys safety."
+      },
+      {
+        "id": "q2",
+        "prompt": "When do you decide what would make you go back?",
+        "choices": [
+          "Before you start",
+          "After it fails",
+          "Never"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It is hard to think clearly in the middle of a mess."
+      },
+      {
+        "id": "q3",
+        "prompt": "People have stopped reporting problems. What might that mean?",
+        "choices": [
+          "There are none",
+          "They're happy",
+          "They gave up asking"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Go and look. Is there a cloth on it?"
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Into good hands course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.8, page 139 (transition)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, section 3.1.3.4, pages 56 to 57 (production and deployment)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "give-site",
+  "title": "Go and see the place",
+  "group": "Hands",
+  "order": 8,
+  "minutes": 4,
+  "concepts": [
+    "ready-to-use"
+  ],
+  "body": "\"The shop says it's ready.\" Did anyone look?\n\nGo there **early**, with a list. Early means that there is still time to move a wall.\n\n## What to look at\n\n1. **The way in.** Doors, corners, ramps, the elevator.\n2. **The spot.** Is there room to open the panel, and to walk around it?\n3. **The floor.** Can it hold 400 kg?\n4. **Power, air and drains.** Is it the right kind? Is it close enough?\n5. **What it touches.** The network, the crane, the bench next to it.\n6. **The people.** Who works here at night?\n\nTake photos. Write down who will fix each thing, and by when.\n\n> bad: \"Is your site ready?\" \"Yes.\" \"Great!\"\n\n> good: \"Can you send me a photo of the power socket, with the label showing?\"\n\n## Every place is different\n\nTwelve shops means twelve lists. Shop 7 is upstairs. Shop 9 has a low roof. Find the odd one first, because it needs the most time.\n\n> note: Doing the same thing 12 times? After the first one, fix your list. It will have missed something.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "give-site"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "When do you visit the site?",
+        "choices": [
+          "The day before",
+          "After the stand arrives",
+          "Early, while there is time to change things"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "You can't move a wall in a day."
+      },
+      {
+        "id": "q2",
+        "prompt": "The shop says, \"We're ready.\" What do you do?",
+        "choices": [
+          "Ask to see it",
+          "Send the truck",
+          "Call them back in June"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Ready means different things to different people."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which of the 12 shops do you look at first?",
+        "choices": [
+          "The closest",
+          "The one that is most different",
+          "The biggest"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The odd one needs the most time."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Into good hands course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.8, page 139 (transition)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.21 and Table 7-4, pages 187 to 188 (supportability)",
+        "quote": false
+      }
+    ]
+  }
+}

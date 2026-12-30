@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-give-no-one-to-call",
+  "title": "Boss: Ten days of silence",
+  "mode": "knockout",
+  "region": "hands",
+  "scenario": "In the first week, the shop sends three questions. The answers come after ten days. In the second week, they send one. In the third week, none. \"See?\" says the team. \"It's going great.\"",
+  "failureMode": {
+    "name": "No one stayed close after the handover",
+    "whyItFails": "The shop didn't run out of problems. It ran out of patience.",
+    "fix": "Give them one name to call in the first weeks. Answer quickly, and go and see for yourself."
+  },
+  "decoys": [
+    "ko-give-only-one-trained",
+    "ko-real-clean-room"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.8, page 139 (transition)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, section 3.1.3.4, pages 56 to 57 (production and deployment)",
+        "quote": false
+      }
+    ]
+  }
+}

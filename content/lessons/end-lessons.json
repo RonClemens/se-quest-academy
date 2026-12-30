@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "end-lessons",
+  "title": "Pass on what you learned",
+  "group": "Hands",
+  "order": 15,
+  "minutes": 4,
+  "concepts": [
+    "good-ending"
+  ],
+  "body": "The stand is gone. What it taught you should not go with it.\n\n## Write a lesson that someone can use\n\n| Weak | Strong |\n| \"Communicate better\" | \"Ask each shop for a photo of the power socket, four weeks before\" |\n| \"Testing took too long\" | \"Leave two weeks for doing tests again. We needed them on 9 of 12 stands\" |\n| \"The seal was bad\" | \"This seal fails after 500 hours above 80 degrees. Use the other one\" |\n\nA good lesson says **what happened, why, and what to do next time**.\n\n## Put it where people will trip over it\n\nA report in a drawer teaches no one. So put the lesson in the place where the next person will be working:\n\n- on the **checklist** that they'll use\n- in the **template** they'll start from\n- in the **requirement** they'll copy\n\n> bad: A 90-page file called \"Lessons Learned, FINAL, v3.\"\n\n> good: One new line on the site checklist.\n\n## Don't wait for the end\n\nPeople forget, and people leave. Take ten minutes after each big step: What went well? What hurt? What will we change on Monday?\n\n> note: The last stage of one system is the first stage of the next. Your lessons are its best starting point.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "end-lessons"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which lesson can someone use?",
+        "choices": [
+          "\"Communicate better\"",
+          "\"Leave two weeks for doing tests again\"",
+          "\"Try harder\""
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It says exactly what to do."
+      },
+      {
+        "id": "q2",
+        "prompt": "Where do you put a lesson?",
+        "choices": [
+          "In a drawer",
+          "In a long report",
+          "On the checklist the next person will use"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "They will find it without looking for it."
+      },
+      {
+        "id": "q3",
+        "prompt": "When do you collect lessons?",
+        "choices": [
+          "After each big step",
+          "Only at the very end",
+          "When someone asks"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "By the end, half of the people are gone."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Into good hands course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, section 3.1.3.5, pages 64 to 68 (operations, support and disposal)",
+        "quote": false
+      }
+    ]
+  }
+}

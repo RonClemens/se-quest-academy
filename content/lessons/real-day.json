@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "real-day",
+  "title": "Plan a real day",
+  "group": "Hands",
+  "order": 3,
+  "minutes": 5,
+  "concepts": [
+    "real-work"
+  ],
+  "body": "A test in the lab is neat and quiet. A shop is not. Plan the trial to look like a **normal bad day**.\n\n## Lab or life?\n\n| In the lab | In the shop |\n| One clean pump | Thirty, some of them rusty |\n| Bare hands | Oily gloves |\n| Silence | A radio, and a forklift |\n| The designer nearby | No one to ask |\n| An hour | A whole shift |\n\n## Tell a story, not a step\n\n> bad: \"Step 4: press START.\"\n\n> good: \"It's 3 o'clock. Six pumps are waiting, and the boss wants two of them by 4. Go.\"\n\nThe first one tests whether they can read. The second one tests the stand.\n\n## Say what good looks like, first\n\nBefore the day, agree with the users. \"Good\" might mean:\n\n- 30 pumps in one shift\n- no one has to call for help\n- no one goes back to the old bench\n\n> warn: A real day can bring real danger. Do the safety check before you let anyone near it. A trial is no excuse to skip it.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "real-day"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What should the trial look like?",
+        "choices": [
+          "A normal bad day",
+          "The best day ever",
+          "A quiet lab"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "If it works then, it will work on a good day, too."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which is the better task for a trial?",
+        "choices": [
+          "\"Press START\"",
+          "\"Read page 12\"",
+          "\"Six pumps are waiting. Go\""
+        ],
+        "answer": [
+          2
+        ],
+        "why": "It lets them do the job their own way."
+      },
+      {
+        "id": "q3",
+        "prompt": "When do you decide what \"good\" means?",
+        "choices": [
+          "After you see the results",
+          "Before the trial",
+          "Never"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Later, it is easy to talk yourself into a pass."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Into good hands course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.7, pages 138 to 139 (validation)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.3, pages 104 to 106 (technical assessment)",
+        "quote": false
+      }
+    ]
+  }
+}

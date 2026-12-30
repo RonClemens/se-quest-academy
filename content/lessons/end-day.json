@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "end-day",
+  "title": "The last day, in the right order",
+  "group": "Hands",
+  "order": 14,
+  "minutes": 5,
+  "concepts": [
+    "good-ending"
+  ],
+  "body": "Today, stand number 1 goes. Who does what, and what comes first?\n\n## The order matters\n\n1. **Check that no one needs it.** Has the work moved to the new one? Has everyone been told?\n2. **Save what you must keep.** Test records, repair history.\n3. **Make it safe.** Power off, and locked. Pressure out. Oil drained.\n4. **Remove what others must not have.** Wipe the data, or destroy the drive.\n5. **Reuse what you can.** Motors, sensors, steel.\n6. **Send the rest away** by the rules, and keep the receipt.\n7. **Close the books.** Take it off the lists, the bills and the service plan.\n\nSwap 2 and 4, and you wipe the only copy.\n\n> bad: \"Put it out behind the shop. Someone will take it.\"\n\nSomeone did. It still had the customer's test data in it.\n\n## Military equipment\n\nSome defense items must first be made unable to do their military job. This is called **demilitarization**. There are strict rules on what, how, and who may sign. Don't guess. Ask the office that is in charge of it.\n\n> note: Rules on waste and on data differ from place to place. Your safety office knows yours.",
+  "guidance": {
+    "topic": "How to retire a system",
+    "options": [
+      {
+        "name": "Your contract, the law, and your site's safety office",
+        "useWhen": "Always. Rules on waste and data differ from place to place"
+      },
+      {
+        "name": "DoDM 4160.21, Defense Materiel Disposition",
+        "useWhen": "Defense property that is no longer needed"
+      },
+      {
+        "name": "ISO/IEC/IEEE 15288, disposal",
+        "useWhen": "Work outside defense, or when your contract names it"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "end-day"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What comes first: save the records, or wipe the data?",
+        "choices": [
+          "Save the records",
+          "Wipe the data",
+          "It doesn't matter"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Wipe first, and the only copy is gone."
+      },
+      {
+        "id": "q2",
+        "prompt": "A stand is left behind the shop. What could go wrong?",
+        "choices": [
+          "Nothing",
+          "It could rain",
+          "Oil, sharp parts and data go to a stranger"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "It's still yours until you end it properly."
+      },
+      {
+        "id": "q3",
+        "prompt": "An item needs demilitarization. What do you do?",
+        "choices": [
+          "Break it with a hammer",
+          "Ask the office in charge",
+          "Hide it"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "There are strict rules, and someone must sign."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Into good hands course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.7, pages 165 to 166 (demilitarization and disposal)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, section 3.1.3.5, pages 64 to 68 (operations, support and disposal)",
+        "quote": false
+      }
+    ]
+  }
+}

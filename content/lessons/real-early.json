@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "real-early",
+  "title": "Don't wait for the real thing",
+  "group": "Hands",
+  "order": 5,
+  "minutes": 4,
+  "concepts": [
+    "real-work"
+  ],
+  "body": "If the first real user sees your system on the last day, you'll hear about the problems on the last day.\n\nYou can try the idea long before you have a machine.\n\n| When | What you show them | What you learn |\n| You have an idea | A story, or a sketch | Is this the right problem? |\n| You have a design | A cardboard box with buttons drawn on it | Can they reach it, and find it? |\n| You have a part | A screen that works, with fake numbers | Can they read it, with gloves on? |\n| You have a stand | The real thing, in a real shop | Can they do the job all day? |\n\nA cardboard panel costs an hour. Moving a button on it costs a minute. On twelve steel stands, it costs months.\n\n> good: \"Stand here. Pretend it's running. Now stop it, fast!\"\n\nThey reached for the wrong side. So the team moved the stop button, with a pen.\n\n> warn: Trying it early does not replace the final trial. A cardboard box can't show you what oil, heat and noise will do.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "real-early"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "When should a user first see your idea?",
+        "choices": [
+          "When it is finished",
+          "When it is paid for",
+          "While it is still a sketch"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "That is when a change costs a minute."
+      },
+      {
+        "id": "q2",
+        "prompt": "What can a cardboard panel show you?",
+        "choices": [
+          "If people can reach and find the buttons",
+          "If the motor is strong enough",
+          "If the oil leaks"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It's great for hands and eyes."
+      },
+      {
+        "id": "q3",
+        "prompt": "Do early trials replace the last one?",
+        "choices": [
+          "Yes",
+          "No, you still need the real thing in a real place",
+          "Only on Fridays"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Oil, heat and noise don't show up in cardboard."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Into good hands course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.7, pages 138 to 139 (validation)",
+        "quote": false
+      }
+    ]
+  }
+}

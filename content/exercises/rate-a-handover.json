@@ -1,0 +1,126 @@
+{
+  "kind": "exercise",
+  "id": "rate-a-handover",
+  "title": "Are they ready for Monday?",
+  "mode": "rate-items",
+  "region": "hands",
+  "scenario": "Six shops get a stand on Monday. Here is what each one says. Can you be sure that they're ready? If not, what is the gap?",
+  "criteria": [
+    {
+      "id": "sure",
+      "label": "Are you sure that it's ready?",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "id": "gap",
+      "label": "Where is the gap?",
+      "options": [
+        "People",
+        "Place",
+        "Parts",
+        "Papers",
+        "None"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "one",
+      "text": "\"Two of our four mechanics had the training. The other two work nights. The rest is all checked.\"",
+      "expert": {
+        "sure": "No",
+        "gap": "People"
+      },
+      "rationale": "Who will use it at night? Train them this week.",
+      "why": {
+        "sure": "Half of the users don't know it yet.",
+        "gap": "The night shift has had no training."
+      }
+    },
+    {
+      "id": "two",
+      "text": "\"Here are photos of the door, the floor and the socket. All four mechanics tested a pump last week. The spares and the manual for this version are here.\"",
+      "expert": {
+        "sure": "Yes",
+        "gap": "None"
+      },
+      "rationale": "That is what ready sounds like. They didn't tell you, they showed you.",
+      "why": {
+        "sure": "You can see each thing.",
+        "gap": "People, place, parts and papers are all covered."
+      }
+    },
+    {
+      "id": "three",
+      "text": "\"The power will be put in some time next month. The rest is all checked.\"",
+      "expert": {
+        "sure": "No",
+        "gap": "Place"
+      },
+      "rationale": "Without power, it's a very heavy table. Move the date.",
+      "why": {
+        "sure": "It can't be switched on.",
+        "gap": "The spot has no power yet."
+      }
+    },
+    {
+      "id": "four",
+      "text": "\"The manual shows a different panel from ours. The rest is all checked.\"",
+      "expert": {
+        "sure": "No",
+        "gap": "Papers"
+      },
+      "rationale": "Someone will press the wrong thing. Send the right version first.",
+      "why": {
+        "sure": "The manual is for another version.",
+        "gap": "The paper doesn't match the stand."
+      }
+    },
+    {
+      "id": "five",
+      "text": "\"The spare sensors come in June. The rest is all checked.\"",
+      "expert": {
+        "sure": "No",
+        "gap": "Parts"
+      },
+      "rationale": "Sensors fail most often. Can another shop lend you two?",
+      "why": {
+        "sure": "One failed sensor would stop the work.",
+        "gap": "The spares aren't there."
+      }
+    },
+    {
+      "id": "six",
+      "text": "\"The stand has to go upstairs. We haven't checked if the elevator can take it. The rest is all checked.\"",
+      "expert": {
+        "sure": "No",
+        "gap": "Place"
+      },
+      "rationale": "Look up 400 kg on the elevator's sign, today.",
+      "why": {
+        "sure": "Nobody knows if it can get to its spot.",
+        "gap": "The way in is part of the place."
+      }
+    }
+  ],
+  "xp": 60,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional statements",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.8, page 139 (transition)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.21 and Table 7-4, pages 187 to 188 (supportability)",
+        "quote": false
+      }
+    ]
+  }
+}

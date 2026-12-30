@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-give-only-one-trained",
+  "title": "Boss: One trained person",
+  "mode": "knockout",
+  "region": "hands",
+  "scenario": "The team trained one mechanic, back in March. The stand arrived in July. The mechanic remembers about half of it. In August, they move to another shop.",
+  "failureMode": {
+    "name": "Too few people were trained, and too early",
+    "whyItFails": "What one person half remembers can walk out of the door with them.",
+    "fix": "Train everyone who will use it and fix it, shortly before they start. Plan how new people will learn."
+  },
+  "decoys": [
+    "ko-give-door-too-small",
+    "ko-end-wiped-too-soon"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.9, page 168 (people are part of the system)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.21 and Table 7-4, pages 187 to 188 (supportability)",
+        "quote": false
+      }
+    ]
+  }
+}

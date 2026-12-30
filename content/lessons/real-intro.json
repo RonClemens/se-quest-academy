@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "real-intro",
+  "title": "It passed. So why does no one use it?",
+  "group": "Hands",
+  "order": 1,
+  "minutes": 4,
+  "concepts": [
+    "real-work"
+  ],
+  "body": "The Pump Test Stand passed every test. All 80 requirements have a tick next to them.\n\nThree weeks later, you visit the shop. The stand has a cloth over it. The mechanics are using the old bench.\n\n\"It's a great machine,\" one says. \"But it takes 20 minutes to set up. We test 30 pumps a day.\"\n\n## Two questions\n\n| Question | You check it against |\n| **Verification:** Did we build it right? | The requirements |\n| **Validation:** Did we build the right thing? | The real job |\n\nThe stand passed the first one, and failed the second. No requirement said how long the setup may take. Nobody had asked.\n\n> bad: \"It meets the spec. If they don't like it, that's their problem.\"\n\n> good: \"It meets the spec, and they can't use it. So the spec missed something.\"\n\n## This course has three parts\n\n1. **Try it** with real people.\n2. **Hand it over,** so that it works on the first day.\n3. **End it well,** when its time is up.",
+  "guidance": {
+    "topic": "How to try it with real users",
+    "options": [
+      {
+        "name": "Your program's test plan (TEMP)",
+        "useWhen": "Always. It says who runs the final trials, and how"
+      },
+      {
+        "name": "DoD Test and Evaluation Enterprise Guidebook",
+        "useWhen": "Defense programs. It covers trials by independent testers"
+      },
+      {
+        "name": "ISO/IEC/IEEE 15288, validation",
+        "useWhen": "Work outside defense, or when your contract names it"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "real-intro"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The stand passed every test, but no one can use it. What went wrong?",
+        "choices": [
+          "It was not tested enough",
+          "It was built right, but it's not the right thing",
+          "The mechanics are too picky"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The tests checked the requirements. One was missing."
+      },
+      {
+        "id": "q2",
+        "prompt": "What does validation check against?",
+        "choices": [
+          "The real job",
+          "The drawings",
+          "The budget"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Real people, doing real work."
+      },
+      {
+        "id": "q3",
+        "prompt": "What should you do when the spec missed something?",
+        "choices": [
+          "Hide it",
+          "Blame the user",
+          "Fix the spec, then the design"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "That way, the next stand gets it right, too."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Into good hands course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.7, pages 138 to 139 (validation)",
+        "quote": false
+      }
+    ]
+  }
+}

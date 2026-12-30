@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "end-design",
+  "title": "The end starts on the drawing board",
+  "group": "Hands",
+  "order": 13,
+  "minutes": 4,
+  "concepts": [
+    "good-ending"
+  ],
+  "body": "Eighteen years ago, someone chose a glue. It was cheap and quick. Today, two people in masks are cutting a stand apart by hand.\n\nThe last day is decided **early**, by people who will be long gone.\n\n## Ask while you design\n\n| Ask | A choice that helps |\n| How will it come apart? | Bolts, not glue |\n| What's in it that could hurt someone? | A safer oil, or a clear label |\n| Where will the data be? | One drive that slides out |\n| Who can use the parts again? | Standard motors |\n| What must no one else get? | Make it easy to remove and destroy |\n\n> good: \"This coating is a problem to throw away. Is there another one that works as well?\"\n\n## Write it down\n\nOn a defense program, the end is part of the design from the PDR on, with more detail at the CDR. It needs **requirements**, like everything else:\n\n> good: \"Two people can remove all oil in one hour, with common tools.\"\n\nKeep a list of everything harmful inside it, and where it is. In year 18, that list is worth gold.\n\n## On a small job\n\nAdd one line to your page: \"When we're done with it, we will...\"",
+  "guidance": {
+    "topic": "How to retire a system",
+    "options": [
+      {
+        "name": "Your contract, the law, and your site's safety office",
+        "useWhen": "Always. Rules on waste and data differ from place to place"
+      },
+      {
+        "name": "DoDM 4160.21, Defense Materiel Disposition",
+        "useWhen": "Defense property that is no longer needed"
+      },
+      {
+        "name": "ISO/IEC/IEEE 15288, disposal",
+        "useWhen": "Work outside defense, or when your contract names it"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "end-design"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "When do you plan the end?",
+        "choices": [
+          "In the last year",
+          "While you design it",
+          "After it breaks"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The glue was picked on the first drawing."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which choice makes the end easier?",
+        "choices": [
+          "Bolts",
+          "Glue",
+          "A sealed box"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "What goes together with bolts comes apart with a wrench."
+      },
+      {
+        "id": "q3",
+        "prompt": "What list will people thank you for in year 18?",
+        "choices": [
+          "The guest list",
+          "The price list",
+          "What is harmful inside it, and where"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "They can't be safe from something they don't know about."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Into good hands course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.7, pages 165 to 166 (demilitarization and disposal)",
+        "quote": false
+      },
+      {
+        "citation": "MIL-STD-882E, Change 1, section 1 (system safety covers disposal, too)",
+        "quote": false
+      }
+    ]
+  }
+}

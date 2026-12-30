@@ -1,0 +1,46 @@
+{
+  "kind": "quest",
+  "id": "last-day-plan",
+  "title": "Plan the last day",
+  "starter": false,
+  "region": "hands",
+  "why": "Everything ends. The good endings were planned.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "See how the end starts in the design.",
+      "ref": "end-design"
+    },
+    {
+      "type": "read",
+      "text": "Put the last day in order.",
+      "ref": "end-day"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the clean drive.",
+      "ref": "ko-end-wiped-too-soon"
+    },
+    {
+      "type": "reflect",
+      "text": "Pick something that you own. What is inside it that you'd have to take care of at the end?"
+    }
+  ],
+  "opensUp": [
+    "end-lessons",
+    "isr-aging-parts"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.7, pages 165 to 166 (demilitarization and disposal)",
+        "quote": false
+      }
+    ]
+  }
+}

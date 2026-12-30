@@ -59,7 +59,7 @@ Lesson `body` uses a small Markdown subset (`engine/markdown.js`), turned into p
 
 **The game board** (`engine/board.js` for the rules, `app/game-ui.js` for the screens, `app/art.js` for the pictures), modelled on the ipb_viz world map, quest tracker and starter quests:
 
-- The map has six course boards that belong to no single review (Base camp, Size, Team, Papers, Risk and Plan, `COURSES`), and every PKM review in order. Base camp holds the "Start here" course, the starter quests, and the idea cards. The idea cards are extra: they do not count toward clearing the board. A review with no content yet is in the clouds.
+- The map has seven course boards that belong to no single review (Base camp, Size, Team, Papers, Risk, Plan and Hands, `COURSES`), and every PKM review in order. Base camp holds the "Start here" course, the starter quests, and the idea cards. The idea cards are extra: they do not count toward clearing the board. A review with no content yet is in the clouds.
 - A review's board is built from the tracks: each tier is a stage, each step a space. Nothing about boards is written by hand, so new content appears on its own. A test checks that every item is on exactly one board.
 - The die moves the piece over open spaces of the current stage only, so a roll never skips ahead. Any space can also be tapped.
 - A boss battle has two rounds: what is wrong, then how to fix it. The wrong cards are the names and fixes of two other bosses of the same review (`decoys`). They are chosen by hand, because neither may also fit the story. Each wrong card takes a quarter off the prize, down to half.

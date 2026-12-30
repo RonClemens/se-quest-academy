@@ -1,0 +1,41 @@
+{
+  "kind": "quest",
+  "id": "monday-morning",
+  "title": "Monday morning",
+  "starter": false,
+  "region": "hands",
+  "why": "The truck comes on Monday. What will you wish you had checked?",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn the four things that must be ready.",
+      "ref": "give-intro"
+    },
+    {
+      "type": "exercise",
+      "text": "Judge six shops.",
+      "ref": "rate-a-handover"
+    },
+    {
+      "type": "reflect",
+      "text": "Think of something new that you were given at work. Which was missing: people, place, parts or papers?"
+    }
+  ],
+  "opensUp": [
+    "give-site",
+    "give-first-weeks"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.8, page 139 (transition)",
+        "quote": false
+      }
+    ]
+  }
+}

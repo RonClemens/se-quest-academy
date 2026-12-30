@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "end-intro",
+  "title": "Is it time?",
+  "group": "Hands",
+  "order": 12,
+  "minutes": 4,
+  "concepts": [
+    "good-ending"
+  ],
+  "body": "The stands are 18 years old. They still work, mostly. Is it time to stop?\n\nAge alone does not tell you. Look at the facts.\n\n| Ask | A bad sign |\n| Is it still safe? | Repairs no longer make it safe |\n| Does it still do the job? | Half of the new pumps don't fit |\n| What does it cost to keep? | More each year than the year before |\n| Can we still get parts? | We take them from another stand |\n\n## Four choices\n\n1. **Keep it** as it is.\n2. **Change it,** so it can do more, or last longer.\n3. **Replace it** with something new.\n4. **Stop,** because the job itself has gone away.\n\nIt's a fair choice, like any other. Set your rules first, and then compare.\n\n> bad: \"It's old. Let's buy a new one.\"\n\n> bad: \"We've always had it. Let's keep it.\"\n\n> good: \"Keeping it costs $90,000 a year, and it can't test the new pumps. Here are three choices.\"\n\n> warn: Don't switch off the old one until the new one works. If the job still has to be done, someone needs a stand that week, too.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "end-intro"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What tells you that it may be time to stop?",
+        "choices": [
+          "Its age",
+          "The color",
+          "The facts on safety, use, cost and parts"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Some old things work very well."
+      },
+      {
+        "id": "q2",
+        "prompt": "The job itself has gone away. What do you do?",
+        "choices": [
+          "Buy a new one",
+          "Stop",
+          "Paint it"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "You don't need a better way to do nothing."
+      },
+      {
+        "id": "q3",
+        "prompt": "When do you switch off the old one?",
+        "choices": [
+          "When the new one works",
+          "When the new one is ordered",
+          "Right now"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Don't leave a gap that someone falls into."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Into good hands course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, section 3.1.3.5, pages 64 to 68 (operations, support and disposal)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-end-gap-week",
+  "title": "Boss: The week with no stand",
+  "mode": "knockout",
+  "region": "hands",
+  "scenario": "The old stand is switched off on Friday. The new one arrives on Monday. It fails its first check. For five weeks, no one can test a pump.",
+  "failureMode": {
+    "name": "The old one went before the new one worked",
+    "whyItFails": "The job didn't stop, but the only way to do it did.",
+    "fix": "Run them side by side. Let the old one go only when the new one has proven itself, and decide in advance what would send you back."
+  },
+  "decoys": [
+    "ko-end-wiped-too-soon",
+    "ko-end-behind-the-shop"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.8, page 139 (transition)",
+        "quote": false
+      }
+    ]
+  }
+}

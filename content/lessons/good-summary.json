@@ -1,0 +1,87 @@
+{
+  "kind": "lesson",
+  "id": "good-summary",
+  "title": "Into good hands in seven points",
+  "group": "Hands",
+  "order": 17,
+  "minutes": 3,
+  "concepts": [
+    "real-work"
+  ],
+  "body": "## Try it\n\n1. **Passing every test is not enough.** Can real people do the real job?\n2. **Watch, and don't help.** The place where they stop is the place to fix.\n3. **Try early.** Cardboard is cheap.\n\n## Hand it over\n\n4. **People, place, parts, papers.** All four, on the first day.\n5. **Stay close for the first weeks.** Then hand over with a list.\n\n## End it well\n\n6. **Plan the end while you design.** Then do it in the right order.\n7. **Put each lesson where the next person will trip over it.**\n\n> good: Try this today. Watch someone use a thing that you made. Don't say a word for five minutes.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "good-summary"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which one do you save first on the last day?",
+        "choices": [
+          "The paint",
+          "The records",
+          "The box"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "You can't get them back later."
+      },
+      {
+        "id": "q2",
+        "prompt": "What must be ready on the first day?",
+        "choices": [
+          "People, place, parts and papers",
+          "A ribbon to cut",
+          "The next version"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "All four, or it sits in the hall."
+      },
+      {
+        "id": "q3",
+        "prompt": "Someone is stuck while they try your stand. What does that show you?",
+        "choices": [
+          "That they need training",
+          "That they're the wrong person",
+          "Where to fix it"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "They have just found it for you."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Into good hands course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.7, pages 138 to 139 (validation)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.8, page 139 (transition)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.7, pages 165 to 166 (demilitarization and disposal)",
+        "quote": false
+      }
+    ]
+  }
+}

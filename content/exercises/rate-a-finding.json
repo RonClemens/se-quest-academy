@@ -1,0 +1,120 @@
+{
+  "kind": "exercise",
+  "id": "rate-a-finding",
+  "title": "What kind of trouble is it?",
+  "mode": "rate-items",
+  "region": "hands",
+  "scenario": "The trial is over. Six notes are on the table. For each one, did the stand break a promise? And what should you do first?",
+  "criteria": [
+    {
+      "id": "spec",
+      "label": "Does it break a requirement we already have?",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "id": "next",
+      "label": "What do you do first?",
+      "options": [
+        "Fix it",
+        "Add a need",
+        "Note it"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "slow",
+      "text": "The shaft took 0.7 seconds to stop. The limit is 0.5.",
+      "expert": {
+        "spec": "Yes",
+        "next": "Fix it"
+      },
+      "rationale": "This is a safety limit. Stop the trial until it is fixed and tested again.",
+      "why": {
+        "spec": "0.7 is over the limit.",
+        "next": "We promised 0.5."
+      }
+    },
+    {
+      "id": "setup",
+      "text": "Setup takes 20 minutes, and the shop needs 5. No requirement mentions setup.",
+      "expert": {
+        "spec": "No",
+        "next": "Add a need"
+      },
+      "rationale": "The need was real, and nobody wrote it down. Start there, and then change the design.",
+      "why": {
+        "spec": "Nothing in the list covers setup.",
+        "next": "If you only fix this one stand, the next one will be slow, too."
+      }
+    },
+    {
+      "id": "blue",
+      "text": "\"I'd like it better in blue.\"",
+      "expert": {
+        "spec": "No",
+        "next": "Note it"
+      },
+      "rationale": "Thank them, and keep it on a list. It doesn't stop the job.",
+      "why": {
+        "spec": "No one promised a color.",
+        "next": "It is a wish, not a need."
+      }
+    },
+    {
+      "id": "read",
+      "text": "The numbers can't be read from 3 meters. The requirement says that they must be.",
+      "expert": {
+        "spec": "Yes",
+        "next": "Fix it"
+      },
+      "rationale": "We said that we would, and we didn't. How did it pass its test? Look at that, too.",
+      "why": {
+        "spec": "The requirement says 3 meters.",
+        "next": "We made a promise."
+      }
+    },
+    {
+      "id": "night",
+      "text": "At night, one person works alone, and the pump lift needs two. No requirement mentions this.",
+      "expert": {
+        "spec": "No",
+        "next": "Add a need"
+      },
+      "rationale": "The team had only ever visited by day. This could hurt someone, so do it soon.",
+      "why": {
+        "spec": "Nobody had asked about nights.",
+        "next": "The real job needs it to work with one person."
+      }
+    },
+    {
+      "id": "song",
+      "text": "\"The beep is the same as my phone.\" They laughed, and carried on.",
+      "expert": {
+        "spec": "No",
+        "next": "Note it"
+      },
+      "rationale": "It didn't slow anyone down. If others mix it up with a real alarm, look again.",
+      "why": {
+        "spec": "The beep does what was asked.",
+        "next": "It caused no trouble in the trial."
+      }
+    }
+  ],
+  "xp": 60,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional statements",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.7, pages 138 to 139 (validation)",
+        "quote": false
+      }
+    ]
+  }
+}

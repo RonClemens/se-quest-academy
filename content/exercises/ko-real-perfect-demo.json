@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-real-perfect-demo",
+  "title": "Boss: The perfect demo",
+  "mode": "knockout",
+  "region": "hands",
+  "scenario": "The lead engineer runs the trial. The lead engineer also uses the stand. It goes perfectly! In the shop, no one can get past the second screen.",
+  "failureMode": {
+    "name": "The designer tried it, not the user",
+    "whyItFails": "The lead knew every trick, and stepped around each problem without seeing it.",
+    "fix": "Ask people who will really use it, and some who have never seen it. Have someone from outside the team run the day."
+  },
+  "decoys": [
+    "ko-real-clean-room",
+    "ko-give-only-one-trained"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.7, pages 138 to 139 (validation)",
+        "quote": false
+      }
+    ]
+  }
+}

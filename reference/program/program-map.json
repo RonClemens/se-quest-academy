@@ -16,9 +16,15 @@
     "design-to-evidence",
     "build-and-join",
     "production-and-service",
+    "into-good-hands",
     "engineering-the-documentation"
   ],
   "basics": {
+    "into-good-hands": [
+      "real-intro",
+      "give-intro",
+      "end-design"
+    ],
     "big-jobs-small-jobs": [
       "size-intro",
       "size-paper",
@@ -124,14 +130,10 @@
       ],
       "courses": [
         "design-to-evidence",
-        "build-and-join"
+        "build-and-join",
+        "into-good-hands"
       ],
-      "planned": [
-        {
-          "title": "The right thing",
-          "about": "Trying it with real users, doing real work"
-        }
-      ]
+      "planned": []
     },
     {
       "id": "make",
@@ -144,14 +146,10 @@
         "setr-pca"
       ],
       "courses": [
-        "production-and-service"
+        "production-and-service",
+        "into-good-hands"
       ],
-      "planned": [
-        {
-          "title": "Hand it over",
-          "about": "Training, spares, manuals and the first day at work"
-        }
-      ]
+      "planned": []
     },
     {
       "id": "use",
@@ -163,14 +161,10 @@
         "setr-isr"
       ],
       "courses": [
-        "production-and-service"
+        "production-and-service",
+        "into-good-hands"
       ],
-      "planned": [
-        {
-          "title": "The last day",
-          "about": "Planning the end, retiring it safely, and passing on what you learned"
-        }
-      ]
+      "planned": []
     }
   ],
   "always": {
@@ -200,6 +194,7 @@
         "find-the-need",
         "system-requirements-review",
         "preliminary-design",
+        "into-good-hands",
         "engineering-the-documentation"
       ]
     },
@@ -219,6 +214,7 @@
         "design-to-evidence",
         "build-and-join",
         "production-and-service",
+        "into-good-hands",
         "engineering-the-documentation"
       ]
     },
@@ -277,7 +273,8 @@
         "system-requirements-review",
         "system-functional-review",
         "design-to-evidence",
-        "build-and-join"
+        "build-and-join",
+        "into-good-hands"
       ]
     },
     {
@@ -291,7 +288,8 @@
         "system-requirements-review",
         "preliminary-design",
         "design-to-evidence",
-        "production-and-service"
+        "production-and-service",
+        "into-good-hands"
       ]
     },
     {
@@ -306,6 +304,7 @@
         "system-requirements-review",
         "preliminary-design",
         "production-and-service",
+        "into-good-hands",
         "engineering-the-documentation"
       ]
     },

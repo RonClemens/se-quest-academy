@@ -1,0 +1,99 @@
+{
+  "kind": "track",
+  "id": "into-good-hands",
+  "title": "Into good hands",
+  "audience": "Everyone who makes something for someone else",
+  "role": "role-lse",
+  "tiers": [
+    {
+      "name": "Base: the right thing",
+      "steps": [
+        "real-intro",
+        "good-every-role"
+      ]
+    },
+    {
+      "name": "Tier 1: try it",
+      "steps": [
+        "real-users",
+        "real-day",
+        "real-watch",
+        "five-quiet-minutes",
+        "real-early",
+        "real-surprise",
+        "rate-a-finding"
+      ]
+    },
+    {
+      "name": "Tier 2: hand it over",
+      "steps": [
+        "give-intro",
+        "monday-morning",
+        "give-site",
+        "give-teach",
+        "give-kit",
+        "rate-a-handover",
+        "give-first-weeks"
+      ]
+    },
+    {
+      "name": "Tier 3: end it well",
+      "steps": [
+        "end-intro",
+        "end-design",
+        "end-day",
+        "last-day-plan",
+        "end-lessons"
+      ]
+    },
+    {
+      "name": "Tier 4: face the bosses",
+      "steps": [
+        "ko-real-perfect-demo",
+        "ko-real-clean-room",
+        "ko-real-train-it-away",
+        "ko-give-door-too-small",
+        "ko-give-only-one-trained",
+        "ko-give-no-one-to-call",
+        "ko-end-gap-week",
+        "ko-end-wiped-too-soon",
+        "ko-end-behind-the-shop",
+        "ko-end-lesson-drawer"
+      ]
+    },
+    {
+      "name": "Tier 5: take it with you",
+      "steps": [
+        "good-summary"
+      ]
+    }
+  ],
+  "capstone": {
+    "title": "From first try to last day",
+    "brief": "Pick something small that you made, or that your team made. A form or a tool is fine. Leave out anything private.\n\n1. Say what \"good\" looks like for the person who uses it. Do it before you start.\n2. Ask two people to use it for a real task. One of them should be new to it. Watch for five minutes, and don't help.\n3. Write down three things that you **saw**.\n4. Sort them: fix it, add a need, or note it.\n5. Change one thing, and ask the same people to try again.\n6. Write a list for handing it to someone else: people, place, parts, papers.\n7. Say how it should end. What must be saved, what must be wiped, and what can be used again?\n8. Write one lesson, and put it where the next person will find it. Where did you put it?"
+  },
+  "report": {
+    "codeEnabled": true,
+    "passMark": 0.8
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.7, pages 138 to 139 (validation)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.8, page 139 (transition)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.7, pages 165 to 166 (demilitarization and disposal)",
+        "quote": false
+      }
+    ]
+  }
+}

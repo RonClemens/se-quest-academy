@@ -102,7 +102,7 @@ export function createGame(api, events) {
   function viewMap() {
     const s = api.state(), nb = nextBoard(), map = el("div", { class: "board map" }, el("ol", { class: "track" }, boards.map(regionTile)));
     road(map, 150);
-    return el("div", {}, el("h2", {}, "World map"), el("p", {}, "Start at Base camp for the whole trip in about an hour. Then learn how much a small job needs, how to work as a team, how the papers grow up with the design, how to handle risk and choices, and how to plan and measure. Every other stop on the road is a review. Clear its board to win the region. Nothing is locked, so go where you like."),
+    return el("div", {}, el("h2", {}, "World map"), el("p", {}, "Start at Base camp for the whole trip in about an hour. Then learn how much a small job needs, how to work as a team, how the papers grow up with the design, how to handle risk and choices, how to plan and measure, and how to hand your work over. Every other stop on the road is a review. Clear its board to win the region. Nothing is locked, so go where you like."),
       el("div", { class: "row hud" }, el("a", { class: "btn big", href: hrefOf(nb) }, `Play: ${nb.abbr}`), pieces(s.piece)), map);
   }
   function pieces(cur) {

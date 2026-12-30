@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "good-every-role",
+  "title": "Every role, from trial to last day",
+  "group": "Hands",
+  "order": 16,
+  "minutes": 4,
+  "concepts": [
+    "ready-to-use"
+  ],
+  "body": "Each role has something to do at the trial, at the handover, and on the last day.\n\n| Role | The question to ask |\n| Program manager | Who says that it is ready to use, and who says that it's over? |\n| Systems engineer | Does it meet the need, or only the spec? |\n| Software engineer | Can users update it? How do we wipe it at the end? |\n| Mechanical engineer | Does it fit through the door, and does it come apart? |\n| Harness engineer | Does the plug match the socket at **that** site? |\n| Test engineer | Did we try it on a normal bad day? |\n| Safety engineer | Is it safe for a new person, and for the one who takes it apart? |\n| Sustainment engineer | Are people, parts and papers ready on the first day? |\n| Quality engineer | Do the papers match the stand we sent? |\n\n## On a small job\n\nYou may ask all nine yourself. Do it while you stand in the place where it will be used. You'll see things there that you won't see at your desk.\n\n> good: \"I sat in their chair. I couldn't see the screen.\"",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "good-every-role"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which question belongs to the systems engineer?",
+        "choices": [
+          "Does it meet the need, or only the spec?",
+          "What color is it?",
+          "Who will pay?"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Someone has to look past the list of ticks."
+      },
+      {
+        "id": "q2",
+        "prompt": "Who thinks about the person who takes it apart?",
+        "choices": [
+          "Nobody",
+          "Only the user",
+          "The safety engineer"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Safety lasts until the very end."
+      },
+      {
+        "id": "q3",
+        "prompt": "Where is the best place to ask these questions?",
+        "choices": [
+          "At your desk",
+          "Where it will be used",
+          "In the car"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Sit in their chair."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Into good hands course, with a fictional example",
+    "sources": [
+      {
+        "citation": "SE Workbench lifecycle series, version 0.1.0 (the nine roles)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.8, page 139 (transition)",
+        "quote": false
+      }
+    ]
+  }
+}

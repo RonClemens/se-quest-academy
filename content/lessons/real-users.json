@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "real-users",
+  "title": "Pick the right people",
+  "group": "Hands",
+  "order": 2,
+  "minutes": 4,
+  "concepts": [
+    "real-work"
+  ],
+  "body": "Who should try it? Not you. You know too much.\n\nYou know to press the green button twice. You know that the door sticks. You'll walk around each problem without seeing it.\n\n## Look for these people\n\n- someone who will **use** it every day\n- someone **new** to the job\n- someone who will **fix** it\n- someone tall, and someone short\n- someone who doesn't like it\n\nThe last one is a gift. They will tell you what the others are too polite to say.\n\n## Who runs the trial?\n\nOn big defense programs, people **outside the team** run the final trials. They have nothing to gain from a good grade.\n\nOn a small job, ask a friend from another team to run it. You sit in the back.\n\n> bad: \"Our best engineer tried it for an hour. It was perfect.\"\n\n> good: \"Four mechanics tried it. Two of them had never seen it before.\"\n\n> note: Your system is more than the machine. The people are part of it, and so is the training that they get.",
+  "guidance": {
+    "topic": "How to try it with real users",
+    "options": [
+      {
+        "name": "Your program's test plan (TEMP)",
+        "useWhen": "Always. It says who runs the final trials, and how"
+      },
+      {
+        "name": "DoD Test and Evaluation Enterprise Guidebook",
+        "useWhen": "Defense programs. It covers trials by independent testers"
+      },
+      {
+        "name": "ISO/IEC/IEEE 15288, validation",
+        "useWhen": "Work outside defense, or when your contract names it"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "real-users"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Why should the designer not be the one to try it?",
+        "choices": [
+          "They are too busy",
+          "They don't care",
+          "They know its tricks, and won't see the problems"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "You step over the hole that you know about."
+      },
+      {
+        "id": "q2",
+        "prompt": "Who is a good person to invite?",
+        "choices": [
+          "Someone who doesn't like it",
+          "Only people who love it",
+          "Only the boss"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "They will tell you the truth."
+      },
+      {
+        "id": "q3",
+        "prompt": "On a big defense program, who runs the final trials?",
+        "choices": [
+          "The design team",
+          "People from outside the team",
+          "The supplier"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "They have no reason to go easy on it."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Into good hands course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.7, pages 138 to 139 (validation)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.9, page 168 (people are part of the system)",
+        "quote": false
+      }
+    ]
+  }
+}

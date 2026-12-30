@@ -11,9 +11,9 @@
     {"id": "path", "do": "Read the path for a role you know well.", "see": "The right courses are marked Take it all. If not, press Problem and say which one should change.", "at": ".path", "needs": ["role"]},
     {"id": "stages", "do": "Scroll down through the five stages.", "see": "The reviews and courses in each stage. What is not written yet says Coming later.", "at": ".stages"},
     {"id": "next", "do": "Go back up and press Next on my path.", "see": "The next lesson on your path opens.", "at": "#path .btn", "then": "item", "needs": ["role"], "done": {"click": "#path .btn"}}]},
- {"id": "quests", "title": "World map", "what": "The whole course as a map. Most stops on the road are reviews. Six are not: Base camp, Size, Team, Papers, Risk and Plan. Each has its own game board.", "open": "#/quests", "on": "quests", "shot": [],
+ {"id": "quests", "title": "World map", "what": "The whole course as a map. Most stops on the road are reviews. Seven are not: Base camp, Size, Team, Papers, Risk, Plan and Hands. Each has its own game board.", "open": "#/quests", "on": "quests", "shot": [],
   "steps": [
-    {"id": "map", "do": "Open Map from the menu.", "see": "A road that starts at Base camp, then stops for Size, Team, Papers, Risk and Plan, and one for each review.", "at": "#nav a[href='#/quests']"},
+    {"id": "map", "do": "Open Map from the menu.", "see": "A road that starts at Base camp, then stops for Size, Team, Papers, Risk, Plan and Hands, and one for each review.", "at": "#nav a[href='#/quests']"},
     {"id": "piece", "do": "Pick a playing piece.", "see": "Your piece changes on the map.", "at": ".pieces", "done": {"click": ".pieces button"}},
     {"id": "enter", "do": "Tap the PDR.", "see": "The PDR board opens.", "at": ".region[href='#/board/setr-pdr']", "then": "board", "done": {"click": ".region[href='#/board/setr-pdr']"}},
     {"id": "list", "do": "Go back to the map and open Everything as a list.", "see": "Every lesson, quest and boss as plain links.", "at": "details.all summary", "done": {"click": "details.all summary"}}]},

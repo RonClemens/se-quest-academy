@@ -1,0 +1,87 @@
+{
+  "kind": "lesson",
+  "id": "give-teach",
+  "title": "Teach the job, not the buttons",
+  "group": "Hands",
+  "order": 9,
+  "minutes": 4,
+  "concepts": [
+    "ready-to-use"
+  ],
+  "body": "Nobody wants to learn a machine. They want to get the pump tested, and go home.\n\n> bad: \"This is the menu. It has 14 options. Option 1 is...\"\n\n> good: \"Here's a pump. Let's test it. What do you do first?\"\n\n## Four steps\n\n1. **Show** it once, at normal speed.\n2. **Do it together,** slowly.\n3. **Let them do it** while you watch.\n4. **Come back** in two weeks. See what stuck.\n\nIf they never get to step 3, you gave a speech.\n\n## Don't forget these\n\n- **The people who fix it.** They need more time than the people who use it.\n- **The bad day.** Practice the emergency stop. Practice a power cut.\n- **The new person.** Someone will start after you leave. Who teaches them?\n- **The timing.** Too early, and they forget. The week before is good.\n\n> note: Watch where people get stuck in training. If everyone gets stuck at the same place, the **stand** needs a fix, not the people.\n\n## On a small job\n\nAsk the user to teach it back to you. If they can, you're done.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "give-teach"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What should you teach?",
+        "choices": [
+          "Every menu",
+          "How to do the job",
+          "The history of pumps"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Start with a pump, not a menu."
+      },
+      {
+        "id": "q2",
+        "prompt": "When is a good time to train people?",
+        "choices": [
+          "The week before they start",
+          "A year before",
+          "After the first accident"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Fresh enough to remember, early enough to help."
+      },
+      {
+        "id": "q3",
+        "prompt": "Everyone gets stuck at the same step. What does that tell you?",
+        "choices": [
+          "They're not trying",
+          "You need a longer class",
+          "The stand may need a fix"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "When everyone trips, look at the floor."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Into good hands course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.9, page 168 (people are part of the system)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.21 and Table 7-4, pages 187 to 188 (supportability)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.8, page 139 (transition)",
+        "quote": false
+      }
+    ]
+  }
+}

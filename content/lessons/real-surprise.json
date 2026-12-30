@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "real-surprise",
+  "title": "What to do with a surprise",
+  "group": "Hands",
+  "order": 6,
+  "minutes": 5,
+  "concepts": [
+    "real-work"
+  ],
+  "body": "The trial is over. You have a list of 14 things. Not all of them are the same kind.\n\n## Sort them\n\n| What you saw | Where the trouble is | What to do |\n| It stopped too slowly, once | The stand does not do what we promised | Fix it, and test again |\n| Setup takes 20 minutes | We never asked for it to be quick | Add a requirement, then change the design |\n| Two people skipped step 6 | The step is easy to miss | Make it hard to miss. Training comes last |\n| \"I wish it were blue\" | A wish | Write it down. Maybe later |\n\nThe second row is the big one. Every test passed, and the need was still not met. Go back to the **need**, and start from there.\n\n> bad: \"We'll cover it in training.\"\n\nTraining is what people reach for when the design is hard to use. New people come, and tired people forget. Fix the design if you can.\n\n## Say it to the people who tried it\n\n> good: \"You told us that setup takes too long. Here's what we changed. Want to try it again?\"\n\nIf you never go back to them, they won't help you next time.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "real-surprise"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Setup is slow, but all the tests passed. Where do you start?",
+        "choices": [
+          "With training",
+          "With the need: add a requirement",
+          "With a new color"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "No one had asked for it to be quick."
+      },
+      {
+        "id": "q2",
+        "prompt": "People keep skipping step 6. What is the best fix?",
+        "choices": [
+          "Make the step hard to miss",
+          "Tell them to be careful",
+          "Add a page to the manual"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A good design does not depend on a good memory."
+      },
+      {
+        "id": "q3",
+        "prompt": "What do you owe the people who tried it?",
+        "choices": [
+          "Nothing",
+          "A gift",
+          "To tell them what you changed"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Then they will help you again."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Into good hands course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.7, pages 138 to 139 (validation)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.8, page 139 (transition)",
+        "quote": false
+      }
+    ]
+  }
+}

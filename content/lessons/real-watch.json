@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "real-watch",
+  "title": "Watch, and keep your hands in your pockets",
+  "group": "Hands",
+  "order": 4,
+  "minutes": 4,
+  "concepts": [
+    "real-work"
+  ],
+  "body": "A mechanic stands in front of the screen, and doesn't move. You know what to press. It hurts to watch.\n\n**Don't help.** Those ten seconds are the most useful thing you'll see today. No one will be there to help next month.\n\n## Look for these\n\n- They stop. What are they looking for?\n- They go back. What did they expect?\n- They make their own tool, or stick a note on the machine.\n- They say, \"Oh, I always do that.\"\n\nWrite down **what they did**. Your ideas about why can wait.\n\n> bad: \"The user was confused.\"\n\n> good: \"Pressed MENU four times. Then asked, 'Where is stop?'\"\n\n## Then ask\n\n1. \"What was the hardest part?\"\n2. \"What did you think would happen here?\"\n3. \"Would you use this tomorrow, if you had a choice?\"\n\nSay it at the start: **\"We're testing the stand, not you.\"** If they feel judged, they will hide the hard parts.\n\n> note: Do step in at once if someone could get hurt.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "real-watch"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A user is stuck. What do you do first?",
+        "choices": [
+          "Show them the button",
+          "Watch, and write down what they do",
+          "Tell them to read the manual"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "That moment shows you what to fix."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which note is better?",
+        "choices": [
+          "\"Pressed MENU four times\"",
+          "\"User was confused\"",
+          "\"User was slow\""
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Write what you saw, not what you think of it."
+      },
+      {
+        "id": "q3",
+        "prompt": "When do you step in at once?",
+        "choices": [
+          "When they're slow",
+          "When they complain",
+          "When someone could get hurt"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Safety comes before the trial."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Into good hands course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.7, pages 138 to 139 (validation)",
+        "quote": false
+      }
+    ]
+  }
+}

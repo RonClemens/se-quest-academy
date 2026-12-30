@@ -1,0 +1,48 @@
+{
+  "kind": "concept",
+  "id": "good-ending",
+  "title": "A good ending",
+  "summary": "Plan the end while you design. When the day comes, end it safely and pass on what you learned.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-asr",
+    "setr-srr",
+    "setr-sfr",
+    "setr-pdr",
+    "setr-cdr",
+    "setr-sir",
+    "setr-trr",
+    "setr-svr",
+    "setr-prr",
+    "setr-isr"
+  ],
+  "buildsOn": [
+    "ready-to-use"
+  ],
+  "glossary": [
+    {
+      "term": "Disposal",
+      "plain": "Reusing, giving away, selling or destroying what is no longer needed."
+    },
+    {
+      "term": "Demilitarization",
+      "plain": "Making a military item unable to do its military job."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Into good hands course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.7, pages 165 to 166 (demilitarization and disposal)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, section 3.1.3.5, pages 64 to 68 (operations, support and disposal)",
+        "quote": false
+      }
+    ]
+  }
+}

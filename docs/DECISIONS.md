@@ -146,6 +146,21 @@ A course across all the reviews, asked for by the owner on 2026-12-29: the order
 | 110 | Simple programs may be excused from the formal plan and schedule | Course | [IMS] 2.1, p. 4: the approval authority may waive them for less complex programs | Direct |
 | 111 | Every role takes both courses in full | Course | None | **Our choice** |
 
+## Into good hands
+
+| # | Decision | Decided by | Reference | Support |
+|---|---|---|---|---|
+| 112 | One course covers the trial with real users, the handover and the end. It shows up in three stages of the program | Course | [SEG] 6.2.7 and 6.2.8, pp. 138 to 139, and 7.7, pp. 165 to 166 | Direct for the topics. Putting them in one course is **our choice** |
+| 113 | Real users do the real job in real conditions, and people from outside the team run the final trials on big defense programs | Course | [SEG] 6.2.7, p. 138: operationally realistic conditions, typically independent testers, and end users take part | Direct |
+| 114 | Try it early, and again at the end | Course | [SEG] 6.2.7, p. 139: early validation with models and mockups, and final validation on a production-representative system | Direct |
+| 115 | A failed need goes back to the requirements. Training is the last answer to a design problem | Course | [882E] 4.3.4: procedures and training come last in the order of fixes for hazards | Partial. The standard says this about safety. Using it for ease of use is ours |
+| 116 | People, place, parts and papers are ready on the first day | Course | [SEG] 6.2.8, p. 139: training, support, spares, a prepared site and documents. Table 7-4, p. 188 | Direct for the content. Four groups are ours |
+| 117 | IOC means that the first group can use it. FOC means that everyone who should have it can | Course | [EDS] 3.1.3.4, pp. 56 to 57 names both | Partial. The plain meaning is ours. Each program defines its own |
+| 118 | Ways to move from old to new, and staying close in the first weeks | Course | [SEG] 6.2.8, p. 139: report and resolve deficiencies found in fielding | Partial. The three ways are **our choice**, from common practice |
+| 119 | The end is designed in, from the PDR on | Course | [SEG] 7.7, p. 165: part of the allocated baseline at the PDR, refined at the CDR | Direct |
+| 120 | The last day has seven steps, and records are saved before data is wiped | Course | [SEG] 7.7, p. 166. [EDS] 3.1.3.5, p. 68: dispose by the rules, document lessons, archive data | Direct for the content. The order is **our choice** |
+| 121 | Five roles take the course in full: program manager, systems, test, safety and sustainment | Course | None | **Our choice** |
+
 ## Technology readiness
 
 | # | Decision | Decided by | Reference | Support |

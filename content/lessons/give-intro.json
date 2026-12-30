@@ -1,0 +1,104 @@
+{
+  "kind": "lesson",
+  "id": "give-intro",
+  "title": "A box on a truck is not a gift",
+  "group": "Hands",
+  "order": 7,
+  "minutes": 5,
+  "concepts": [
+    "ready-to-use"
+  ],
+  "body": "Stand number 4 arrives on Monday. It is a very good stand.\n\n- The door is 5 centimeters too narrow.\n- The shop has the wrong kind of power.\n- The only person who was trained is on vacation.\n- The spare parts come in June.\n\nIt sits in the hall for two months.\n\n## Four things have to be ready\n\n| | Ask |\n| **People** | Who will use it and fix it? Have they been trained? |\n| **Place** | Does it fit? Is there power, light and a strong floor? |\n| **Parts** | Are the spares and the tools on the shelf? |\n| **Papers** | Do the manuals match **this** stand? |\n\nIf one is missing, you delivered a box, not a working stand.\n\n## Two big days\n\nDefense programs have names for two moments:\n\n- The first group **can use it for real**. (IOC)\n- **Everyone** who should have it can use it. (FOC)\n\nNeither one is the day that the truck came.\n\n> bad: \"All 12 delivered. We're done!\"\n\n> good: \"All 12 delivered. Nine are in use. Here's what the other three are waiting for.\"\n\n## On a small job\n\nWalk the path from the truck to the spot, with a tape measure. Then ask, \"What else do you need on the first day?\"",
+  "guidance": {
+    "topic": "How to plan the handover",
+    "options": [
+      {
+        "name": "Your contract and your sustainment plan (LCSP)",
+        "useWhen": "Always. They say what you owe the user"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook, sections 6.2.8 and 7.21",
+        "useWhen": "Defense work. It lists the kinds of support a user needs"
+      },
+      {
+        "name": "Your company's own delivery checklist",
+        "useWhen": "Small jobs with no formal plan"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "give-intro"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What four things must be ready?",
+        "choices": [
+          "People, place, parts and papers",
+          "Paint, power, price and plans",
+          "Trucks, boxes, tape and tools"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Miss one, and it sits in the hall."
+      },
+      {
+        "id": "q2",
+        "prompt": "All 12 stands were delivered, and 9 are in use. Are you done?",
+        "choices": [
+          "Yes",
+          "Yes, if they're paid for",
+          "No"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Count the ones that do the job."
+      },
+      {
+        "id": "q3",
+        "prompt": "What does the first big day, IOC, mean?",
+        "choices": [
+          "The truck left",
+          "The first group can use it for real",
+          "The bill was paid"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It's about use, not delivery."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Into good hands course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.8, page 139 (transition)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.21 and Table 7-4, pages 187 to 188 (supportability)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, section 3.1.3.4, pages 56 to 57 (production and deployment)",
+        "quote": false
+      }
+    ]
+  }
+}

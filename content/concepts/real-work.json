@@ -1,0 +1,44 @@
+{
+  "kind": "concept",
+  "id": "real-work",
+  "title": "Real people, real work",
+  "summary": "The last proof is a real user, doing the real job, in the real place.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-asr",
+    "setr-srr",
+    "setr-sfr",
+    "setr-pdr",
+    "setr-cdr",
+    "setr-sir",
+    "setr-trr",
+    "setr-svr",
+    "setr-prr",
+    "setr-isr"
+  ],
+  "buildsOn": [
+    "life-built-right"
+  ],
+  "glossary": [
+    {
+      "term": "Validation",
+      "plain": "Checking that you built the right thing."
+    },
+    {
+      "term": "Operational test",
+      "plain": "A trial by real users, in conditions like the real ones."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Into good hands course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.7, pages 138 to 139 (validation)",
+        "quote": false
+      }
+    ]
+  }
+}

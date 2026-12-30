@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-real-train-it-away",
+  "title": "Boss: We'll train them",
+  "mode": "knockout",
+  "region": "hands",
+  "scenario": "In the trial, eight out of ten people press the wrong button. \"No problem,\" says the lead. \"We'll cover it in training.\" The two buttons look the same, and they sit side by side.",
+  "failureMode": {
+    "name": "Training is used to cover up a bad design",
+    "whyItFails": "New people come, and tired people forget. The two buttons will still look the same.",
+    "fix": "Change the design so that the mistake is hard to make. Then try it again with the same people."
+  },
+  "decoys": [
+    "ko-give-door-too-small",
+    "ko-end-lesson-drawer"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.7, pages 138 to 139 (validation)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.9, page 168 (people are part of the system)",
+        "quote": false
+      }
+    ]
+  }
+}

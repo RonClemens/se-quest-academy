@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-give-door-too-small",
+  "title": "Boss: Stuck in the hall",
+  "mode": "knockout",
+  "region": "hands",
+  "scenario": "The truck is here! The stand is 5 centimeters wider than the door. The shop had said that it was ready. No one had asked what \"ready\" meant.",
+  "failureMode": {
+    "name": "No one went to look at the place",
+    "whyItFails": "The word \"ready\" was the only check. The wall can't be moved in an afternoon.",
+    "fix": "Visit early, with a list and a tape measure. Agree on who will fix each thing, and by when."
+  },
+  "decoys": [
+    "ko-give-no-one-to-call",
+    "ko-real-train-it-away"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.8, page 139 (transition)",
+        "quote": false
+      }
+    ]
+  }
+}

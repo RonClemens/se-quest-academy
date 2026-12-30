@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-end-behind-the-shop",
+  "title": "Boss: Out the back",
+  "mode": "knockout",
+  "region": "hands",
+  "scenario": "Stand number 1 is worn out. It goes behind the shop, next to the bins. A week later, it's gone. It still had oil in it, and a drive full of customers' test data.",
+  "failureMode": {
+    "name": "It was thrown out, not retired",
+    "whyItFails": "A stranger now has the data. The oil may be in the ground.",
+    "fix": "Follow the order: save the records, make it safe, wipe the data, reuse parts, send the rest away by the rules."
+  },
+  "decoys": [
+    "ko-end-gap-week",
+    "ko-end-lesson-drawer"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.7, pages 165 to 166 (demilitarization and disposal)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, section 3.1.3.5, pages 64 to 68 (operations, support and disposal)",
+        "quote": false
+      }
+    ]
+  }
+}

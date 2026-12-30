@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "give-kit",
+  "title": "Manuals and parts that really work",
+  "group": "Hands",
+  "order": 10,
+  "minutes": 4,
+  "concepts": [
+    "ready-to-use"
+  ],
+  "body": "Hand the manual to someone who has never changed a sensor. Give them the tools. Then don't say a word.\n\nIf they can do it, the manual works. If they ask you something, the manual is missing that line.\n\n## Check these, too\n\n| Look for | Because |\n| The manual fits **this** version | A photo of the old panel will send them the wrong way |\n| Each part has a number | \"The small round one\" is hard to order |\n| Special tools are in the box | One odd bolt can stop a repair |\n| The spares match your failure records | Stock what breaks, not what is cheap |\n| Someone has the drawings, and the right to use them | In year 15, you may need another maker |\n\n> bad: Forty spare knobs and no spare sensors.\n\n> good: \"Sensors fail most often. Each shop starts with two.\"\n\nOne thing is easy to forget. The papers have to reach the people who will **keep it running**, not only the people who bought it.\n\n> note: On a defense contract, most of these are listed as documents you owe. The course called Engineering the Documentation shows when each one is due.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "give-kit"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "How do you test a manual?",
+        "choices": [
+          "Count the pages",
+          "Ask the writer",
+          "Give it to someone new, and stay quiet"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "If they need you, it isn't finished."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which spares do you stock?",
+        "choices": [
+          "The ones that break",
+          "The cheapest ones",
+          "One of each"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Your failure records will tell you."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why might you need the drawings in year 15?",
+        "choices": [
+          "To hang on the wall",
+          "Someone else may have to make the part",
+          "To check the paint"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The first maker may be gone."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Into good hands course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.21 and Table 7-4, pages 187 to 188 (supportability)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.8, page 139 (transition)",
+        "quote": false
+      }
+    ]
+  }
+}
