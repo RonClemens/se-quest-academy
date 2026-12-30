@@ -9,7 +9,7 @@
     "lifecycle-roles",
     "asr-purpose"
   ],
-  "body": "It is early. Is there work for all nine roles? Yes. Turn the cards and see what each one can bring.\n\n| Role | What they bring to this stage |\n| Program manager and chief engineer | What we can spend, and who must agree |\n| Systems engineer | The big picture, the fair comparison and the early draft of the specification |\n| Software engineer | Which jobs software could do, and what it takes to keep it up to date |\n| Mechanical and drawings | Which choices could really be built |\n| Electrical and harness | What power and signals each choice needs |\n| Test and evaluation | How we would prove that each choice works |\n| Safety and reliability | Who could get hurt, and what would wear out |\n| Sustainment and manuals | What each choice costs to keep running |\n| Quality and configuration | Which version of the study is the real one |\n\n## Small jobs, big effect\n\nMost of these people are needed for hours, not months. One hour from a mechanic now can save a year later.\n\n> bad: \"We'll bring in the repair people when there is something to repair.\"\n\n> good: \"The repair lead looked at all four choices. Two of them need a crane. The shop has no crane.\"\n\n## People from outside, too\n\nUsers, sponsors and neighbors all have a seat at this table.",
+  "body": "It is early. Is there work for all ten roles? Yes. Turn the cards and see what each one can bring.\n\n| Role | What they bring to this stage |\n| Program manager and chief engineer | What we can spend, and who must agree |\n| Systems engineer | The big picture, the fair comparison and the early draft of the specification |\n| Software design engineer | Which jobs software could do, and what it takes to keep it up to date |\n| Mechanical design engineer | Which choices could really be built |\n| Electrical design engineer | What power each choice needs, and where it comes from |\n| Harness engineer | What has to connect to what, and how far apart they are |\n| Test and evaluation | How we would prove that each choice works |\n| Safety and reliability | Who could get hurt, and what would wear out |\n| Sustainment and manuals | What each choice costs to keep running |\n| Quality and configuration | Which version of the study is the real one |\n\n## Small jobs, big effect\n\nMost of these people are needed for hours, not months. One hour from a mechanic now can save a year later.\n\n> bad: \"We'll bring in the repair people when there is something to repair.\"\n\n> good: \"The repair lead looked at all four choices. Two of them need a crane. The shop has no crane.\"\n\n## People from outside, too\n\nUsers, sponsors and neighbors all have a seat at this table.",
   "steps": [
     {
       "type": "read",
@@ -72,7 +72,7 @@
     "origin": "New, written for the ASR course, with a fictional example",
     "sources": [
       {
-        "citation": "SE Workbench lifecycle series, version 0.1.0 (the nine roles)",
+        "citation": "SE Workbench lifecycle series, version 0.2.0 (the ten roles)",
         "quote": false
       },
       {

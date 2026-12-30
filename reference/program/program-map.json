@@ -220,7 +220,7 @@
     },
     {
       "id": "software",
-      "why": "Your work starts with clear requirements and ends with proof.",
+      "why": "You design the code. Your work starts with clear requirements and ends with proof.",
       "full": [
         "big-jobs-small-jobs",
         "working-as-one-team",
@@ -235,12 +235,29 @@
     },
     {
       "id": "mechanical",
-      "why": "You turn the design into parts that someone can build.",
+      "why": "You design the parts. Know the requirement behind each one, and who must build it.",
       "full": [
         "big-jobs-small-jobs",
         "working-as-one-team",
         "risk-and-choices",
         "plan-and-measure",
+        "system-requirements-review",
+        "preliminary-design",
+        "design-to-evidence",
+        "build-and-join",
+        "production-and-service"
+      ]
+    },
+    {
+      "id": "electrical",
+      "why": "You design the circuits and power. They touch every other part, so agree on the connections early.",
+      "full": [
+        "big-jobs-small-jobs",
+        "working-as-one-team",
+        "risk-and-choices",
+        "plan-and-measure",
+        "system-requirements-review",
+        "system-functional-review",
         "preliminary-design",
         "design-to-evidence",
         "build-and-join",
@@ -328,7 +345,7 @@
     "classification": "public",
     "contentVersion": "0.1.0",
     "pkmEntityModelVersion": "0.25.0",
-    "origin": "New. The nine roles come from the vendored lifecycle series",
+    "origin": "New. The ten roles come from the vendored lifecycle series",
     "sources": [
       {
         "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, pages 27, 34, 39, 45, 51, 56, 61 and 64 (what each phase is for, and the milestones between them)",
@@ -339,7 +356,7 @@
         "quote": false
       },
       {
-        "citation": "SE Workbench lifecycle series, version 0.1.0 (the nine roles)",
+        "citation": "SE Workbench lifecycle series, version 0.2.0 (the ten roles)",
         "quote": false
       }
     ]

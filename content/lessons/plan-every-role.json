@@ -8,7 +8,7 @@
   "concepts": [
     "plan-work-tree"
   ],
-  "body": "A plan made by one person has one person's blind spots. Each role knows something that the plan needs.\n\n| Role | What they add to the plan |\n| Program manager | The money, the dates that can't move, and who is waiting |\n| Systems engineer | How the pieces fit, and what gets checked when |\n| Software engineer | What can be tried early, and what needs the real hardware |\n| Mechanical engineer | Parts that take a long time to get |\n| Harness engineer | Cables that can't start until both ends are settled |\n| Test engineer | Time to set up, to test, and to test again |\n| Safety engineer | Checks that must come first, and who has to agree |\n| Sustainment engineer | Spares, manuals and training |\n| Quality engineer | Inspections, and time to fix what they find |\n\n## The person who does it makes the guess\n\n> bad: \"I told them it takes two weeks.\"\n\n> good: \"I asked them. It takes two weeks, if the panel is here.\"\n\nPeople keep a promise that they made. They don't feel bound by one that was made for them.\n\n> note: Do several of these jobs yourself? Then read down the list and ask yourself each one.",
+  "body": "A plan made by one person has one person's blind spots. Each role knows something that the plan needs.\n\n| Role | What they add to the plan |\n| Program manager | The money, the dates that can't move, and who is waiting |\n| Systems engineer | How the pieces fit, and what gets checked when |\n| Software design engineer | What can be tried early, and what needs the real hardware |\n| Mechanical design engineer | Parts that take a long time to get |\n| Electrical design engineer | Boards that may need a second try |\n| Harness engineer | Cables that can't start until both ends are settled |\n| Test engineer | Time to set up, to test, and to test again |\n| Safety engineer | Checks that must come first, and who has to agree |\n| Sustainment engineer | Spares, manuals and training |\n| Quality engineer | Inspections, and time to fix what they find |\n\n## The person who does it makes the guess\n\n> bad: \"I told them it takes two weeks.\"\n\n> good: \"I asked them. It takes two weeks, if the panel is here.\"\n\nPeople keep a promise that they made. They don't feel bound by one that was made for them.\n\n> note: Do several of these jobs yourself? Then read down the list and ask yourself each one.",
   "steps": [
     {
       "type": "read",
@@ -71,7 +71,7 @@
     "origin": "New, written for the Plan and measure course, with fictional examples and made-up numbers",
     "sources": [
       {
-        "citation": "SE Workbench lifecycle series, version 0.1.0 (the nine roles)",
+        "citation": "SE Workbench lifecycle series, version 0.2.0 (the ten roles)",
         "quote": false
       },
       {

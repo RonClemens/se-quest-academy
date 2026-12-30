@@ -1,4 +1,4 @@
-// Writes content/lessons/<event>-every-role.json: what each of the nine lifecycle-series roles makes, and needs from
+// Writes content/lessons/<event>-every-role.json: what each of the ten lifecycle-series roles makes, and needs from
 // others, at one review. The table is worked out by the SE Workbench's lifecycle engine from the vendored series and
 // CDRL path model (data-schema/vendored/se-workbench), the same source ipb_viz and SETR_Trng use, so the "every role"
 // view agrees across the apps. The match to PKM roles stays in data-schema/crosswalk/lifecycle-series.json; learners do not see it.
@@ -35,7 +35,7 @@ const LESSONS = {
     ["Why do so many roles need the system design description at the PDR?", ["Their own designs and analyses build on it", "It is the longest document", "It replaces their own documents"], 0, "Hardware, software, safety and sustainment all work from the same chosen design."],
     ["Safety's failure analysis is only a draft at the PDR. Who still needs it now?", ["Nobody until it is final", "Only the customer", "Sustainment, to start planning support and repair"], 2, "A first failure analysis already shows what will break and need support."]] },
   CDR: { title: "Every role at the CDR", order: 12, checks: [
-    ["At the CDR, which role finalizes the drawings and parts lists?", ["Test and evaluation", "Mechanical and drawings, with electrical and harness", "Sustainment"], 1, "The drawings are the build-to package. The designers who own them finalize them."],
+    ["At the CDR, which role finalizes the drawings and parts lists?", ["Test and evaluation", "The mechanical, electrical and harness engineers", "Sustainment"], 1, "The drawings are the build-to package. The designers who own them finalize them."],
     ["Why does sustainment take part in the CDR?", ["To write the test procedures", "To check the design can be supported: spares, tools, manuals", "They don't"], 1, "The design is about to be frozen. Support problems are cheaper to fix now."],
     ["What should a role do with its \"Needs\" column?", ["Ignore it until production", "Confirm each item is at the state it needs, and raise a finding if not", "Write the documents itself"], 1, "A mismatch between what one role makes and what another needs is a finding."]] },
   TRR: { title: "Every role at the TRR", order: 12, checks: [
@@ -77,11 +77,12 @@ function lesson(gateId) {
   const rows = S.personas.map((p) => { const v = L.personaAtGate(M, S, gateId, p.id); return `| ${plain(p.title)} | ${plain(cell(v.makes, gateId))} | ${plain(cell(v.needs, gateId))} |`; });
   const gaps = L.gaps(M, S).filter((x) => x.gate === gateId).map((x) => S.personas.find((p) => p.id === x.persona).title.toLowerCase());
   const body = [
-    `A review is not one team's event. This table shows what each of the nine roles in the lifecycle series makes at this review, and what it needs from the others. It is worked out from the same model the SE Workbench and the other training apps use, so they all show the same thing.`,
+    `A review is not one team's event. This table shows what each of the ten roles in the lifecycle series makes at this review, and what it needs from the others. It is worked out from the same model the SE Workbench and the other training apps use, so they all show the same thing.`,
     `> note: The question this review answers: ${g.question}`,
     `## Who makes what`,
     [`| Role | Makes | Needs from others |`, ...rows].join("\n"),
     `${g.events.length > 1 && gateId !== "SVR_FCA" ? "One table covers both reviews. It shows each document as it stands after the second one. " : ""}The words in brackets say how far along each document is: draft, final or update. A document with no word after it is needed later, or has no set stages.`,
+    `> note: Mechanical, electrical and harness engineers show the same list. They share one set of hardware papers, and each one writes their own part.`,
     gaps.length ? `> warn: In the model, ${gaps.join(" and ")} ${gaps.length > 1 ? "have" : "has"} nothing due at this review. That does not mean they can skip it. Check what they need, and invite them.` : null,
     `## How to use it`,
     `1. Before the review, each lead reads their "Needs" column and checks every item is ready.\n2. A mismatch between what one role makes and what another needs is a finding.\n3. Swap roles for an exercise: let someone from another team rate your work.`,
