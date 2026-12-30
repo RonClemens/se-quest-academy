@@ -1,0 +1,129 @@
+{
+  "kind": "exercise",
+  "id": "rate-a-first-try",
+  "title": "Is this one ready?",
+  "mode": "rate-items",
+  "region": "project",
+  "scenario": "Here are six first tries from another team. For each one: is it ready to agree on? If not, what is wrong?",
+  "criteria": [
+    {
+      "id": "ready",
+      "label": "Is it ready?",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "id": "gap",
+      "label": "What is wrong?",
+      "options": [
+        "No number",
+        "Two ideas",
+        "Says how",
+        "Nothing"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "The stand shall weigh no more than 400 kg.",
+      "expert": {
+        "ready": "Yes",
+        "gap": "Nothing"
+      },
+      "rationale": "One idea, one number, and a scale can check it.",
+      "why": {
+        "ready": "You could agree on it today.",
+        "gap": "It has all that it needs."
+      }
+    },
+    {
+      "id": "i2",
+      "text": "The stand shall be quick to clean.",
+      "expert": {
+        "ready": "No",
+        "gap": "No number"
+      },
+      "rationale": "Try \"one person shall clean it in 10 minutes or less\".",
+      "why": {
+        "ready": "Quick means something else to each reader.",
+        "gap": "How many minutes, and for whom?"
+      }
+    },
+    {
+      "id": "i3",
+      "text": "The stand shall test small pumps and print a label.",
+      "expert": {
+        "ready": "No",
+        "gap": "Two ideas"
+      },
+      "rationale": "Split it. It could pass one half and fail the other.",
+      "why": {
+        "ready": "You couldn't say pass or fail.",
+        "gap": "Testing and printing are two jobs."
+      }
+    },
+    {
+      "id": "i4",
+      "text": "The stand shall use a spring brake from last year's design.",
+      "expert": {
+        "ready": "No",
+        "gap": "Says how"
+      },
+      "rationale": "Say what it must do: stop within 0.5 seconds. Then let the engineers pick the brake.",
+      "why": {
+        "ready": "It picks the answer too early.",
+        "gap": "It names a part, and not a job."
+      }
+    },
+    {
+      "id": "i5",
+      "text": "The stand shall work from 5 to 40 degrees Celsius.",
+      "expert": {
+        "ready": "Yes",
+        "gap": "Nothing"
+      },
+      "rationale": "The shop gets cold, and you can test this in a cold room.",
+      "why": {
+        "ready": "Clear, and it comes from a real story.",
+        "gap": "Both ends have a number."
+      }
+    },
+    {
+      "id": "i6",
+      "text": "The stand shall make as little noise as possible.",
+      "expert": {
+        "ready": "No",
+        "gap": "No number"
+      },
+      "rationale": "You could always make it a bit quieter, so you'd never be done.",
+      "why": {
+        "ready": "There is no line to cross.",
+        "gap": "Pick a noise level, and say where you measure it."
+      }
+    }
+  ],
+  "xp": 60,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional statements",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.4, Table 5-2, pages 63 to 64",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, page 66 (a way to verify every requirement)",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81431, System/Subsystem Specification (SSS)",
+        "quote": false
+      }
+    ]
+  }
+}

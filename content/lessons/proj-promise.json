@@ -1,0 +1,158 @@
+{
+  "kind": "lesson",
+  "id": "proj-promise",
+  "title": "Chapter 2: the promise",
+  "group": "Project",
+  "order": 3,
+  "minutes": 8,
+  "concepts": [
+    "one-thread"
+  ],
+  "body": "You're going to build a stand. Now say what it must do.\n\nIn the end, the stand will have 80 requirements. You write the first six.\n\n## Start from the need\n\nThe project already holds one line: the need. It's the **parent**. Each requirement that you write must help to meet it. If it doesn't, why is it there?\n\n## What the shop told you\n\n- \"It has to stop **fast** if something breaks.\"\n- \"Two of us need to roll it in. Our floor holds 400 kilos.\"\n- \"It must be **easy** to use.\"\n- \"We do at least 8 pumps a day.\"\n- \"Tell us *why* a pump is bad.\"\n- \"It gets cold in here. Down to 5 degrees.\"\n\n## The surprise\n\nYou ask three people how fast \"fast\" is.\n\n- \"Right away.\"\n- \"A couple of seconds?\"\n- \"Before my hand gets there.\"\n\n> bad: The stand shall stop fast.\n\n> good: The stand shall stop within 0.5 seconds after someone presses the stop button.\n\nNow everyone can check it with the same clock.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "reflect",
+      "text": "Do your turn: in the Workbench, or on paper."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "proj-promise"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "\"The stand shall be easy to use.\" What's missing?",
+        "choices": [
+          "The word \"must\"",
+          "Something that you can check",
+          "The name of the supplier"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Easy for whom, and to do what? Try \"a new user shall finish a test in 20 minutes\"."
+      },
+      {
+        "id": "q2",
+        "prompt": "A requirement has no parent. What does that tell you?",
+        "choices": [
+          "Nobody can say why it's there",
+          "It is very important",
+          "It is finished"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It's an orphan. Find its parent, write the reason, or take it out."
+      },
+      {
+        "id": "q3",
+        "prompt": "When do you pick the way to check a requirement?",
+        "choices": [
+          "After the stand is built",
+          "Only if someone asks",
+          "Now, while you write it"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "If you can't think of a way to check it, it isn't clear yet."
+      }
+    ]
+  },
+  "work": {
+    "tab": "requirements",
+    "load": "pump-test-stand-start",
+    "check": "promise",
+    "task": [
+      "Press Add Requirement. Write \"The stand shall...\"",
+      "Under Parent requirement, pick the need.",
+      "Write six in all. One of them is the stop: within 0.5 seconds.",
+      "For the stop, press Add parameter. Enter the name Stop time, the value 0.5 and the unit seconds.",
+      "Plan a check for each one. Go to Guided Data Entry, then Verification. Press Add Verification Event, pick the requirement and the method, and leave the result at Pending."
+    ],
+    "paper": "Draw a table with four columns: the requirement, its parent, its number, and how you'll check it. Fill in six rows. Then ask a teammate to find a feel-good word.",
+    "answer": [
+      "The stand shall stop within 0.5 seconds after someone presses the stop button. Test.",
+      "The stand shall weigh no more than 400 kg. Inspection: put it on a scale.",
+      "A new user shall finish a pump test in 20 minutes or less. Demonstration.",
+      "The stand shall test at least 8 pumps in one work day. Test.",
+      "The stand shall name the faulty part when a pump fails. Test, with pumps that are known to be bad.",
+      "The stand shall work from 5 to 40 degrees Celsius. Test."
+    ],
+    "roles": [
+      {
+        "role": "pm",
+        "task": "Which of the six would cost the most to change later? Say why."
+      },
+      {
+        "role": "systems",
+        "task": "Read each one with its parent. Does it help to meet the need?"
+      },
+      {
+        "role": "software",
+        "task": "Which ones will need software? Mark them."
+      },
+      {
+        "role": "mechanical",
+        "task": "How will you share out the 400 kg? Name the three heaviest parts."
+      },
+      {
+        "role": "electrical",
+        "task": "What happens to a test if the power goes out? Write a requirement for that."
+      },
+      {
+        "role": "harness",
+        "task": "The floor gets wet. Write a requirement for the cables."
+      },
+      {
+        "role": "test",
+        "task": "Pick the hardest one to check. Describe the test in three lines."
+      },
+      {
+        "role": "safety",
+        "task": "What else could hurt someone? Write one more requirement."
+      },
+      {
+        "role": "sustainment",
+        "task": "Write one requirement about repairs. Who fixes it, and how long may it take?"
+      },
+      {
+        "role": "quality",
+        "task": "Look for two ideas in one sentence. Split what you find."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the One project course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.4, Table 5-2, pages 63 to 64",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, page 66 (a way to verify every requirement)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 113 (tracing both ways, and orphaned requirements)",
+        "quote": false
+      },
+      {
+        "citation": "DI-IPSC-81431, System/Subsystem Specification (SSS)",
+        "quote": false
+      }
+    ]
+  }
+}

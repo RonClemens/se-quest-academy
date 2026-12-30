@@ -1,6 +1,6 @@
 # One project, cradle to grave: the plan
 
-**Status: a plan for the owner to approve. Nothing here is built yet.**
+**Status: approved by the owner on 2026-12-30. Part A (chapters 1 to 4) is built. Parts B and C are not.**
 
 ## What the learner does
 
@@ -46,7 +46,7 @@ The check can see facts: every requirement has a parent, each one has a way to b
 
 - The export is a plain file with every record in it, so it can be checked.
 - Its review steps are SRR, SFR, SSR, PDR, CDR, TRR, SVR and PRR. It has none for ASR, SIR, PCA or ISR. Those chapters start in the academy. Adding them to the Workbench is a separate job.
-- **Loading a sample set replaces everything in the Workbench.** Someone with real work in it could lose that work. Chapter 1 must say "export your own work first", and the learner should use a separate browser profile.
+- **Loading a sample set replaces everything in the Workbench.** Someone with real work in it could lose that work. From version 1.52.0 the Workbench asks first, offers to save a file, and keeps one copy that can be put back. The course says to save first, too.
 - Missing fields in a loaded file are filled from the demo data. The new sample set must have every field, or demo text will appear in it.
 
 ## Build order

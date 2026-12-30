@@ -25,8 +25,10 @@ export const RISK = { id: "risk", abbr: "Risk", name: "Risk and choices" };
 export const PLAN = { id: "plan", abbr: "Plan", name: "Plan and measure" };
 /** The board for trying it with real users, handing it over and retiring it. */
 export const HANDS = { id: "hands", abbr: "Hands", name: "Into good hands" };
+/** The board for the one project that a learner carries through every stage. It uses what the other boards teach. */
+export const PROJECT = { id: "project", abbr: "Project", name: "One project, cradle to grave" };
 /** Boards that belong to no single review, in map order. They come before the reviews. */
-export const COURSES = [BASE, SIZE, TEAM, DOCS, RISK, PLAN, HANDS];
+export const COURSES = [BASE, SIZE, TEAM, DOCS, RISK, PLAN, HANDS, PROJECT];
 
 /** The map region a lesson, quest or exercise belongs to: its review, or a course board. An exercise that names neither is on the team board. */
 export const regionOf = (i, events) => i.setrEvent ?? i.region ?? COURSES.find(c => c.abbr === i.group)?.id ?? (i.kind === "exercise" ? TEAM.id : events.find(e => e.abbr === i.group)?.id);

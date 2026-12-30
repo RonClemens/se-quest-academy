@@ -168,6 +168,17 @@ A course across all the reviews, asked for by the owner on 2026-12-29: the order
 | 122 | Mechanical, electrical and software are each a design engineer role. Harness and wiring is its own role | Owner, 2026-12-30, for the three roles | SE Workbench lifecycle series, version 0.2.0 | Direct for the three roles. Keeping harness as a tenth role is **our choice** |
 | 123 | All three design engineers take System requirements in full. Electrical also takes System functional review, because power and signals cross every part | Course | None | **Our choice.** Needs a check by people in each role |
 
+## One project, chapters 1 to 4
+
+| # | Decision | Decided by | Reference | Support |
+|---|---|---|---|---|
+| 124 | One made-up project runs through every stage. Learners make real items in the SE Workbench, or do it on paper | Owner, 2026-12-30 | `docs/ONE-PROJECT-PLAN.md` | Direct |
+| 125 | Every role takes this course in full, and each chapter has one task for each role | Course | None | **Our choice** |
+| 126 | Requirements need a parent, a number and a way to check them from the start | Course | [SEG] 5.4, Table 5-2, pp. 63 to 64; 5.5, p. 66; p. 113 (orphans) | Direct for the parent and the check. Doing it on the first day is ours |
+| 127 | Each connection names one owner, written in its description | Course | [SEG] pp. 132 to 133 and 5.6, pp. 69 and 75 | Partial. The Workbench has no owner field for a connection, so the words "Owner:" are **our choice** |
+| 128 | The 0.5 seconds is split between software, electrical and mechanical, and one person watches the sum | Course | [SEG] 6.1.3, pp. 107 to 112 (measures and margin); pp. 132 to 133 (giving functions to parts) | Partial. The numbers are fictional. 0.4 for the brake matches the bench test in Start here |
+| 129 | The file check looks at facts only, runs in the page and keeps nothing | Course | None | **Our choice**, so that a learner's file can't leave the computer |
+
 ## Technology readiness
 
 | # | Decision | Decided by | Reference | Support |

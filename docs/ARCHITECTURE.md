@@ -59,7 +59,7 @@ Lesson `body` uses a small Markdown subset (`engine/markdown.js`), turned into p
 
 **The game board** (`engine/board.js` for the rules, `app/game-ui.js` for the screens, `app/art.js` for the pictures), modelled on the ipb_viz world map, quest tracker and starter quests:
 
-- The map has seven course boards that belong to no single review (Base camp, Size, Team, Papers, Risk, Plan and Hands, `COURSES`), and every PKM review in order. Base camp holds the "Start here" course, the starter quests, and the idea cards. The idea cards are extra: they do not count toward clearing the board. A review with no content yet is in the clouds.
+- The map has eight course boards that belong to no single review (Base camp, Size, Team, Papers, Risk, Plan, Hands and Project, `COURSES`), and every PKM review in order. Base camp holds the "Start here" course, the starter quests, and the idea cards. The idea cards are extra: they do not count toward clearing the board. A review with no content yet is in the clouds.
 - A review's board is built from the tracks: each tier is a stage, each step a space. Nothing about boards is written by hand, so new content appears on its own. A test checks that every item is on exactly one board.
 - The die moves the piece over open spaces of the current stage only, so a roll never skips ahead. Any space can also be tapped.
 - A boss battle has two rounds: what is wrong, then how to fix it. The wrong cards are the names and fixes of two other bosses of the same review (`decoys`). They are chosen by hand, because neither may also fit the story. Each wrong card takes a quarter off the prize, down to half.
@@ -76,7 +76,11 @@ Saved progress uses an append-only slot registry (`content/_slots.json`) so a lo
 
 ## 5. Arena link to the Workbench
 
-A concept can carry an `arena` task: Workbench page, a starter pack (`baseline-a-quickstart`, `fully-populated-example`), plain instructions, and optional declarative `verify` checks. A learner could export their Workbench data and upload it for the checks to run in the browser. This is a design idea only. I have not confirmed the Workbench export format is stable enough to check against.
+- **Practice.** A concept can carry an `arena` task: a Workbench page, a starter pack and plain instructions. It is text only.
+- **The project.** A lesson can carry a `work` block (`$defs/work` in the schema): the task, a paper version, one good answer, a task for each role, and the name of a check. `app/workshop.js` shows it as the "Your turn" card. The course "One project, cradle to grave" uses it. Its plan is `docs/ONE-PROJECT-PLAN.md`.
+- **The check.** The learner exports their data in the Workbench and chooses the file here. `engine/work-check.js` reads it in the page. The file is not stored or sent, and the page's policy blocks outside connections. The checks look at facts (a parent, a number, a planned check), and say that they can't judge the words. `tests/fixtures/pump-project.json` came out of the real Workbench, so a change in its export shows up as a failed test once the fixture is made again.
+- **What the check relies on in the Workbench:** starter pack `pump-test-stand-start` with the requirement id `pump-need`, the role ids `role-software-design`, `role-electrical` and `role-mechanical`, and the fields `parentRequirementId`, `ownerRoleId`, `typeDetails.performanceParameters`, `verificationEvents[].method`, and `interfaces[].scope` and `description`.
+- **Links.** Shipped files name no outside address. `node tools/build.mjs --workbench <https address>` adds "Open it now" links for one deployment. They use the Workbench's own `?tab=` and `?starterPack=`. Only the first Workbench chapter loads the pack, because loading it again would replace the learner's work.
 
 ## 6. Delivery and LMS (Moodle on AppStream)
 
@@ -92,5 +96,5 @@ A concept can carry an `arena` task: Workbench page, a starter pack (`baseline-a
 
 1. Foundation. Done so far: skeleton, schema, boundary check, CI, minimal engine (XP, levels, starter quests, tracks, badges, daily challenges, streaks, rate-items and knockout exercises), browser and SCORM storage, SCORM 1.2 and 2004 packager, headless-browser smoke test. The SRR, SFR, SSR, PDR, CDR, TRR and SVR/FCA courses are migrated (`docs/SRR-MIGRATION.md`, `docs/SFR-MIGRATION.md`, `docs/SSR-MIGRATION.md`, `docs/PDR-MIGRATION.md`, `docs/CDR-TRR-SVR-MIGRATION.md`). The PRR, PCA and ISR courses are new (`docs/PRR-PCA-ISR-COURSES.md`). The Team course keeps the lasting ideas from IPPDTraining (`docs/IPPD-MIGRATION.md`); its map region is `program`. Still to do: subject-matter review of them, and a trial on the target Moodle.
 2. Content migration: SoYouWantSETRs reference data, first track and capstone.
-3. Arena integration with the Workbench.
+3. Arena integration with the Workbench: started. Chapters 1 to 4 of One project work end to end.
 4. LMS testing, remaining tracks, daily challenges, level card, optional ipb_viz side quest.

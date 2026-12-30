@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-proj-sum",
+  "title": "Boss: Everyone passed, and it failed",
+  "mode": "knockout",
+  "region": "project",
+  "scenario": "The software takes 0.2 seconds, as promised. The power is off in 0.1, as promised. The brake takes 0.4, as promised. The stand takes 0.7 seconds to stop. The limit was 0.5.",
+  "failureMode": {
+    "name": "Nobody added up the shares",
+    "whyItFails": "Each engineer met their own number. The numbers never fit inside the limit.",
+    "fix": "Split the limit first, name one person to watch the sum, and add it up each time that a share changes."
+  },
+  "decoys": [
+    "ko-proj-signal",
+    "ko-proj-fast"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, pages 132 to 133 (functional architecture)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.3, pages 111 to 112, and Figure 6-6 (contingency and margin)",
+        "quote": false
+      }
+    ]
+  }
+}

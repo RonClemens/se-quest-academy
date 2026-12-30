@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-proj-crane",
+  "title": "Boss: It won't fit in the shop",
+  "mode": "knockout",
+  "region": "project",
+  "scenario": "The bought stand arrives. It's the best one in the catalog! It weighs two tons. The truck driver asks, \"Where's your crane?\" The shop doesn't have one.",
+  "failureMode": {
+    "name": "The choice was made before anyone looked at the shop",
+    "whyItFails": "The catalog shows what a thing can do. It doesn't show what your shop can lift.",
+    "fix": "Visit the shop, and make \"we can move it\" a must-have before you score the choices."
+  },
+  "decoys": [
+    "ko-proj-fast",
+    "ko-proj-signal"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.3, pages 58 to 61, and Table 5-1, page 60 (the Alternative Systems Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.1, pages 128 to 130 (finding out what everyone needs)",
+        "quote": false
+      }
+    ]
+  }
+}

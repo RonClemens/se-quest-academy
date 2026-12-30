@@ -12,3 +12,4 @@ export * from "./program.js";
 export * from "./cards.js";
 export * from "./cdrl.js";
 export * from "./dids.js";
+export * from "./work-check.js";

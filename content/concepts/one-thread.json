@@ -1,0 +1,44 @@
+{
+  "kind": "concept",
+  "id": "one-thread",
+  "title": "One thread, first idea to last day",
+  "summary": "What you make in one stage is what you work with in the next. A weak start comes back later.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-asr",
+    "setr-srr",
+    "setr-sfr",
+    "setr-pdr",
+    "setr-cdr",
+    "setr-sir",
+    "setr-trr",
+    "setr-svr",
+    "setr-prr",
+    "setr-isr"
+  ],
+  "buildsOn": [
+    "life-whole-system"
+  ],
+  "glossary": [
+    {
+      "term": "Trace",
+      "plain": "The line from a need, to a requirement, to the part that meets it, to the proof."
+    },
+    {
+      "term": "Orphan",
+      "plain": "A requirement with no parent and no written reason."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the One project course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 113 (tracing both ways, and orphaned requirements)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,587 @@
+{
+ "_comment": "Chapters 2 to 4 of One project, made by clicking through the SE Workbench 1.52.0 and exported there. Only the lists the check reads. Fictional.",
+ "programs": [
+  {
+   "id": "pump-program",
+   "name": "Pump Shops Program",
+   "description": "Made up for training. Twelve shops repair pumps, and each one needs a way to test a pump before it goes back.",
+   "createdAt": "2026-12-30T00:00:00.000Z",
+   "updatedAt": "2026-12-30T00:00:00.000Z"
+  }
+ ],
+ "projects": [
+  {
+   "id": "pump-project",
+   "name": "Pump Test Stand",
+   "description": "Made up for training. A stand that tests a repaired pump and stops within 0.5 seconds when someone presses the stop button.",
+   "programId": "pump-program",
+   "orgStructure": {
+    "ceLseConsolidated": false
+   },
+   "decompositionLevelsUsed": [
+    "System",
+    "Subsystem",
+    "CI"
+   ],
+   "ciDesignationLevels": [
+    "CI"
+   ],
+   "pathway": null,
+   "applicableFunctionalAreaIds": [
+    "system-safety",
+    "sustainability",
+    "cm-plm",
+    "system-buildup-vv",
+    "data-process-risk",
+    "systems-engineering",
+    "technical-authority"
+   ],
+   "createdAt": "2026-12-30T00:00:00.000Z",
+   "updatedAt": "2026-12-30T00:00:00.000Z"
+  }
+ ],
+ "baselines": [
+  {
+   "id": "PUMP-STAND",
+   "name": "Pump Test Stand",
+   "baselineType": "Product",
+   "projectId": "pump-project",
+   "establishedAtMilestoneId": null,
+   "createdAt": "2026-12-30T00:00:00.000Z",
+   "updatedAt": "2026-12-30T00:00:00.000Z"
+  }
+ ],
+ "logicalSubsystems": [
+  {
+   "id": "fe32c3ac-015c-431f-93a3-92d6a4a603b3",
+   "name": "Test Control",
+   "description": "Run the test, and decide pass or fail",
+   "baselineId": "PUMP-STAND",
+   "projectId": "project-001",
+   "createdAt": "2026-12-30T14:25:43.131Z",
+   "updatedAt": "2026-12-30T14:25:43.131Z",
+   "source": "Proposed"
+  },
+  {
+   "id": "0c0777c2-8c29-46f1-a9ba-c4c5304c9869",
+   "name": "Drive",
+   "description": "Spin the pump at the speed asked for",
+   "baselineId": "PUMP-STAND",
+   "projectId": "project-001",
+   "createdAt": "2026-12-30T14:25:43.215Z",
+   "updatedAt": "2026-12-30T14:25:43.215Z",
+   "source": "Proposed"
+  },
+  {
+   "id": "942525c6-395c-4fa9-9be0-d1355e6d2b7a",
+   "name": "Measurement",
+   "description": "Read speed, pressure and flow",
+   "baselineId": "PUMP-STAND",
+   "projectId": "project-001",
+   "createdAt": "2026-12-30T14:25:43.298Z",
+   "updatedAt": "2026-12-30T14:25:43.298Z",
+   "source": "Proposed"
+  },
+  {
+   "id": "6d4aad77-4d01-45b6-a79d-18c2bd723e7d",
+   "name": "Safety Stop",
+   "description": "Stop everything, no matter what",
+   "baselineId": "PUMP-STAND",
+   "projectId": "project-001",
+   "createdAt": "2026-12-30T14:25:43.398Z",
+   "updatedAt": "2026-12-30T14:25:43.398Z",
+   "source": "Proposed"
+  }
+ ],
+ "interfaces": [
+  {
+   "id": "1772e366-c7b0-4926-a48d-bc46e041cfa1",
+   "scope": "subsystem",
+   "aId": "6d4aad77-4d01-45b6-a79d-18c2bd723e7d",
+   "bId": "0c0777c2-8c29-46f1-a9ba-c4c5304c9869",
+   "description": "The stop signal cuts the motor power. Owner: Safety Stop",
+   "createdAt": "2026-12-30T14:25:43.549Z",
+   "updatedAt": "2026-12-30T14:25:43.549Z"
+  },
+  {
+   "id": "2d06c09e-b74c-4119-9b7b-957dc14aa747",
+   "scope": "subsystem",
+   "aId": "0c0777c2-8c29-46f1-a9ba-c4c5304c9869",
+   "bId": "942525c6-395c-4fa9-9be0-d1355e6d2b7a",
+   "description": "The turning shaft, so its speed can be read. Owner: Measurement",
+   "createdAt": "2026-12-30T14:25:43.632Z",
+   "updatedAt": "2026-12-30T14:25:43.632Z"
+  },
+  {
+   "id": "35a2bff8-0ec4-4634-94f5-7d96933270de",
+   "scope": "subsystem",
+   "aId": "942525c6-395c-4fa9-9be0-d1355e6d2b7a",
+   "bId": "fe32c3ac-015c-431f-93a3-92d6a4a603b3",
+   "description": "Speed, pressure and flow. Owner: Test Control",
+   "createdAt": "2026-12-30T14:25:43.717Z",
+   "updatedAt": "2026-12-30T14:25:43.717Z"
+  }
+ ],
+ "requirements": [
+  {
+   "id": "pump-need",
+   "baselineId": "PUMP-STAND",
+   "statement": "The need: the shop can tell if a repaired pump is safe before it goes back to work.",
+   "satisfiedByCiIds": [],
+   "parentRequirementId": null,
+   "sourceSpecificationId": null,
+   "sourceSpecSection": null,
+   "isDerived": false,
+   "isAllocated": false,
+   "requirementType": "functionalPerformance",
+   "typeDetails": {
+    "behaviorDescription": "This is the parent of the requirements you write.",
+    "performanceParameters": []
+   },
+   "createdAt": "2026-12-30T00:00:00.000Z",
+   "updatedAt": "2026-12-30T00:00:00.000Z"
+  },
+  {
+   "id": "d875806a-cfd8-4b2d-aef1-447c41640977",
+   "baselineId": "PUMP-STAND",
+   "statement": "The stand shall stop within 0.5 seconds after someone presses the stop button.",
+   "satisfiedByCiIds": [],
+   "parentRequirementId": "pump-need",
+   "sourceSpecificationId": null,
+   "sourceSpecSection": null,
+   "isDerived": false,
+   "isAllocated": false,
+   "requirementType": "functionalPerformance",
+   "typeDetails": {
+    "behaviorDescription": "",
+    "performanceParameters": [
+     {
+      "metricName": "Stop time",
+      "targetValue": "0.5",
+      "unit": "seconds",
+      "thresholdOrObjective": "Threshold"
+     }
+    ]
+   },
+   "createdAt": "2026-12-30T14:25:41.934Z",
+   "updatedAt": "2026-12-30T14:25:41.934Z"
+  },
+  {
+   "id": "cb9abe84-c633-4df6-ac14-23444a99d67a",
+   "baselineId": "PUMP-STAND",
+   "statement": "The stand shall weigh no more than 400 kg.",
+   "satisfiedByCiIds": [],
+   "parentRequirementId": "pump-need",
+   "sourceSpecificationId": null,
+   "sourceSpecSection": null,
+   "isDerived": false,
+   "isAllocated": false,
+   "requirementType": "functionalPerformance",
+   "typeDetails": {
+    "behaviorDescription": "",
+    "performanceParameters": []
+   },
+   "createdAt": "2026-12-30T14:25:42.032Z",
+   "updatedAt": "2026-12-30T14:25:42.032Z"
+  },
+  {
+   "id": "958f33b1-b74a-403e-b2f3-9fa5510a41f1",
+   "baselineId": "PUMP-STAND",
+   "statement": "A new user shall finish a pump test in 20 minutes or less.",
+   "satisfiedByCiIds": [],
+   "parentRequirementId": "pump-need",
+   "sourceSpecificationId": null,
+   "sourceSpecSection": null,
+   "isDerived": false,
+   "isAllocated": false,
+   "requirementType": "functionalPerformance",
+   "typeDetails": {
+    "behaviorDescription": "",
+    "performanceParameters": []
+   },
+   "createdAt": "2026-12-30T14:25:42.115Z",
+   "updatedAt": "2026-12-30T14:25:42.115Z"
+  },
+  {
+   "id": "806a4805-0527-4cba-9bb7-a9a73fe9390b",
+   "baselineId": "PUMP-STAND",
+   "statement": "The stand shall test at least 8 pumps in one work day.",
+   "satisfiedByCiIds": [],
+   "parentRequirementId": "pump-need",
+   "sourceSpecificationId": null,
+   "sourceSpecSection": null,
+   "isDerived": false,
+   "isAllocated": false,
+   "requirementType": "functionalPerformance",
+   "typeDetails": {
+    "behaviorDescription": "",
+    "performanceParameters": []
+   },
+   "createdAt": "2026-12-30T14:25:42.198Z",
+   "updatedAt": "2026-12-30T14:25:42.198Z"
+  },
+  {
+   "id": "ff576d27-9be1-4006-8f89-269db6fccfe9",
+   "baselineId": "PUMP-STAND",
+   "statement": "The stand shall name the faulty part when a pump fails.",
+   "satisfiedByCiIds": [],
+   "parentRequirementId": "pump-need",
+   "sourceSpecificationId": null,
+   "sourceSpecSection": null,
+   "isDerived": false,
+   "isAllocated": false,
+   "requirementType": "functionalPerformance",
+   "typeDetails": {
+    "behaviorDescription": "",
+    "performanceParameters": []
+   },
+   "createdAt": "2026-12-30T14:25:42.283Z",
+   "updatedAt": "2026-12-30T14:25:42.283Z"
+  },
+  {
+   "id": "dc1c911e-468b-42cb-b8e4-35056debe629",
+   "baselineId": "PUMP-STAND",
+   "statement": "The stand shall work from 5 to 40 degrees Celsius.",
+   "satisfiedByCiIds": [],
+   "parentRequirementId": "pump-need",
+   "sourceSpecificationId": null,
+   "sourceSpecSection": null,
+   "isDerived": false,
+   "isAllocated": false,
+   "requirementType": "functionalPerformance",
+   "typeDetails": {
+    "behaviorDescription": "",
+    "performanceParameters": []
+   },
+   "createdAt": "2026-12-30T14:25:42.382Z",
+   "updatedAt": "2026-12-30T14:25:42.382Z"
+  },
+  {
+   "id": "abd940de-1ed6-4e61-8c9e-4ad61e3b7e20",
+   "baselineId": "PUMP-STAND",
+   "statement": "The software shall send the stop signal within 0.05 seconds after the button is pressed.",
+   "satisfiedByCiIds": [],
+   "parentRequirementId": "d875806a-cfd8-4b2d-aef1-447c41640977",
+   "sourceSpecificationId": null,
+   "sourceSpecSection": null,
+   "isDerived": false,
+   "isAllocated": false,
+   "requirementType": "functionalPerformance",
+   "typeDetails": {
+    "behaviorDescription": "",
+    "performanceParameters": [
+     {
+      "metricName": "Stop time",
+      "targetValue": "0.05",
+      "unit": "seconds",
+      "thresholdOrObjective": "Threshold"
+     }
+    ]
+   },
+   "createdAt": "2026-12-30T14:25:44.015Z",
+   "updatedAt": "2026-12-30T14:25:44.015Z",
+   "ownerRoleId": "role-software-design"
+  },
+  {
+   "id": "e3fd535c-c942-4a15-82b6-b3b8d8a703d1",
+   "baselineId": "PUMP-STAND",
+   "statement": "The motor power shall be off within 0.05 seconds after the stop signal.",
+   "satisfiedByCiIds": [],
+   "parentRequirementId": "d875806a-cfd8-4b2d-aef1-447c41640977",
+   "sourceSpecificationId": null,
+   "sourceSpecSection": null,
+   "isDerived": false,
+   "isAllocated": false,
+   "requirementType": "functionalPerformance",
+   "typeDetails": {
+    "behaviorDescription": "",
+    "performanceParameters": [
+     {
+      "metricName": "Stop time",
+      "targetValue": "0.05",
+      "unit": "seconds",
+      "thresholdOrObjective": "Threshold"
+     }
+    ]
+   },
+   "createdAt": "2026-12-30T14:25:44.181Z",
+   "updatedAt": "2026-12-30T14:25:44.181Z",
+   "ownerRoleId": "role-electrical"
+  },
+  {
+   "id": "4a08b1d5-ed4e-48e1-b6da-5b077bd48cc6",
+   "baselineId": "PUMP-STAND",
+   "statement": "The brake shall stop the shaft within 0.4 seconds after the power is off.",
+   "satisfiedByCiIds": [],
+   "parentRequirementId": "d875806a-cfd8-4b2d-aef1-447c41640977",
+   "sourceSpecificationId": null,
+   "sourceSpecSection": null,
+   "isDerived": false,
+   "isAllocated": false,
+   "requirementType": "functionalPerformance",
+   "typeDetails": {
+    "behaviorDescription": "",
+    "performanceParameters": [
+     {
+      "metricName": "Stop time",
+      "targetValue": "0.4",
+      "unit": "seconds",
+      "thresholdOrObjective": "Threshold"
+     }
+    ]
+   },
+   "createdAt": "2026-12-30T14:25:44.348Z",
+   "updatedAt": "2026-12-30T14:25:44.348Z",
+   "ownerRoleId": "role-mechanical"
+  },
+  {
+   "id": "3ea62676-76eb-4842-960b-2582c3e392a5",
+   "baselineId": "PUMP-STAND",
+   "statement": "The software shall read the stop button at least 100 times a second.",
+   "satisfiedByCiIds": [],
+   "parentRequirementId": "abd940de-1ed6-4e61-8c9e-4ad61e3b7e20",
+   "sourceSpecificationId": null,
+   "sourceSpecSection": null,
+   "isDerived": false,
+   "isAllocated": false,
+   "requirementType": "functionalPerformance",
+   "typeDetails": {
+    "behaviorDescription": "",
+    "performanceParameters": []
+   },
+   "createdAt": "2026-12-30T14:25:44.432Z",
+   "updatedAt": "2026-12-30T14:25:44.432Z"
+  },
+  {
+   "id": "aa83c500-6b05-45d9-ab5a-5b7c0630a551",
+   "baselineId": "PUMP-STAND",
+   "statement": "The software shall send the stop signal before it does any other task.",
+   "satisfiedByCiIds": [],
+   "parentRequirementId": "abd940de-1ed6-4e61-8c9e-4ad61e3b7e20",
+   "sourceSpecificationId": null,
+   "sourceSpecSection": null,
+   "isDerived": false,
+   "isAllocated": false,
+   "requirementType": "functionalPerformance",
+   "typeDetails": {
+    "behaviorDescription": "",
+    "performanceParameters": []
+   },
+   "createdAt": "2026-12-30T14:25:44.514Z",
+   "updatedAt": "2026-12-30T14:25:44.514Z"
+  }
+ ],
+ "verificationEvents": [
+  {
+   "id": "4da35516-912d-449e-8b08-ad4a68eabd76",
+   "requirementId": "d875806a-cfd8-4b2d-aef1-447c41640977",
+   "method": "Test",
+   "result": "Pending",
+   "evidenceSummary": "",
+   "eventDate": null,
+   "createdAt": "2026-12-30T14:25:42.548Z",
+   "updatedAt": "2026-12-30T14:25:42.548Z"
+  },
+  {
+   "id": "5a890ac9-9909-45e2-99e8-0e69fc4bd964",
+   "requirementId": "cb9abe84-c633-4df6-ac14-23444a99d67a",
+   "method": "Test",
+   "result": "Pending",
+   "evidenceSummary": "",
+   "eventDate": null,
+   "createdAt": "2026-12-30T14:25:42.632Z",
+   "updatedAt": "2026-12-30T14:25:42.632Z"
+  },
+  {
+   "id": "0153a6b3-4fcf-4e58-967e-56b37bb7fd99",
+   "requirementId": "958f33b1-b74a-403e-b2f3-9fa5510a41f1",
+   "method": "Test",
+   "result": "Pending",
+   "evidenceSummary": "",
+   "eventDate": null,
+   "createdAt": "2026-12-30T14:25:42.715Z",
+   "updatedAt": "2026-12-30T14:25:42.715Z"
+  },
+  {
+   "id": "8bbf1f13-7454-4e0c-b518-36e5063f0fc0",
+   "requirementId": "806a4805-0527-4cba-9bb7-a9a73fe9390b",
+   "method": "Test",
+   "result": "Pending",
+   "evidenceSummary": "",
+   "eventDate": null,
+   "createdAt": "2026-12-30T14:25:42.782Z",
+   "updatedAt": "2026-12-30T14:25:42.782Z"
+  },
+  {
+   "id": "d44ae6a7-3dc3-4033-9e7b-ed025af9c16f",
+   "requirementId": "ff576d27-9be1-4006-8f89-269db6fccfe9",
+   "method": "Test",
+   "result": "Pending",
+   "evidenceSummary": "",
+   "eventDate": null,
+   "createdAt": "2026-12-30T14:25:42.849Z",
+   "updatedAt": "2026-12-30T14:25:42.849Z"
+  },
+  {
+   "id": "9e48953e-77fb-4e02-8425-77f12652e172",
+   "requirementId": "dc1c911e-468b-42cb-b8e4-35056debe629",
+   "method": "Test",
+   "result": "Pending",
+   "evidenceSummary": "",
+   "eventDate": null,
+   "createdAt": "2026-12-30T14:25:42.932Z",
+   "updatedAt": "2026-12-30T14:25:42.932Z"
+  },
+  {
+   "id": "bb4ad6aa-7aa3-4f8e-a8e4-3c1039d5324c",
+   "requirementId": "abd940de-1ed6-4e61-8c9e-4ad61e3b7e20",
+   "method": "Test",
+   "result": "Pending",
+   "evidenceSummary": "",
+   "eventDate": null,
+   "createdAt": "2026-12-30T14:25:44.665Z",
+   "updatedAt": "2026-12-30T14:25:44.665Z"
+  },
+  {
+   "id": "22a33daa-fa26-4df8-89a9-bc3ee9b8748b",
+   "requirementId": "e3fd535c-c942-4a15-82b6-b3b8d8a703d1",
+   "method": "Test",
+   "result": "Pending",
+   "evidenceSummary": "",
+   "eventDate": null,
+   "createdAt": "2026-12-30T14:25:44.748Z",
+   "updatedAt": "2026-12-30T14:25:44.748Z"
+  },
+  {
+   "id": "62ea333d-9073-46ad-b19a-7c8b7d26b70d",
+   "requirementId": "4a08b1d5-ed4e-48e1-b6da-5b077bd48cc6",
+   "method": "Test",
+   "result": "Pending",
+   "evidenceSummary": "",
+   "eventDate": null,
+   "createdAt": "2026-12-30T14:25:44.814Z",
+   "updatedAt": "2026-12-30T14:25:44.814Z"
+  },
+  {
+   "id": "e96692cd-5d17-49cb-a179-b17bd0843c1c",
+   "requirementId": "3ea62676-76eb-4842-960b-2582c3e392a5",
+   "method": "Test",
+   "result": "Pending",
+   "evidenceSummary": "",
+   "eventDate": null,
+   "createdAt": "2026-12-30T14:25:44.882Z",
+   "updatedAt": "2026-12-30T14:25:44.882Z"
+  },
+  {
+   "id": "7f0cd2b9-4fa8-435b-92f0-532c8b40b995",
+   "requirementId": "aa83c500-6b05-45d9-ab5a-5b7c0630a551",
+   "method": "Test",
+   "result": "Pending",
+   "evidenceSummary": "",
+   "eventDate": null,
+   "createdAt": "2026-12-30T14:25:44.966Z",
+   "updatedAt": "2026-12-30T14:25:44.966Z"
+  }
+ ],
+ "roles": [
+  {
+   "id": "role-lse",
+   "projectId": "pump-project",
+   "name": "Lead Systems Engineer",
+   "authorityDescription": null,
+   "isDefault": true,
+   "createdAt": "2026-12-30T00:00:00.000Z",
+   "updatedAt": "2026-12-30T00:00:00.000Z"
+  },
+  {
+   "id": "role-cm",
+   "projectId": "pump-project",
+   "name": "CM Lead",
+   "authorityDescription": null,
+   "isDefault": true,
+   "createdAt": "2026-12-30T00:00:00.000Z",
+   "updatedAt": "2026-12-30T00:00:00.000Z"
+  },
+  {
+   "id": "role-sw",
+   "projectId": "pump-project",
+   "name": "Software Lead",
+   "authorityDescription": null,
+   "isDefault": true,
+   "createdAt": "2026-12-30T00:00:00.000Z",
+   "updatedAt": "2026-12-30T00:00:00.000Z"
+  },
+  {
+   "id": "role-safety",
+   "projectId": "pump-project",
+   "name": "Safety Lead",
+   "authorityDescription": null,
+   "isDefault": true,
+   "createdAt": "2026-12-30T00:00:00.000Z",
+   "updatedAt": "2026-12-30T00:00:00.000Z"
+  },
+  {
+   "id": "role-pm",
+   "projectId": "pump-project",
+   "name": "Program Manager",
+   "authorityDescription": null,
+   "isDefault": true,
+   "createdAt": "2026-12-30T00:00:00.000Z",
+   "updatedAt": "2026-12-30T00:00:00.000Z"
+  },
+  {
+   "id": "role-ce",
+   "projectId": "pump-project",
+   "name": "Chief Engineer",
+   "authorityDescription": null,
+   "isDefault": true,
+   "createdAt": "2026-12-30T00:00:00.000Z",
+   "updatedAt": "2026-12-30T00:00:00.000Z"
+  },
+  {
+   "id": "role-ipt-lead",
+   "projectId": "pump-project",
+   "name": "IPT Lead",
+   "authorityDescription": null,
+   "isDefault": true,
+   "createdAt": "2026-12-30T00:00:00.000Z",
+   "updatedAt": "2026-12-30T00:00:00.000Z"
+  },
+  {
+   "id": "role-mechanical",
+   "projectId": "pump-project",
+   "name": "Mechanical design engineer",
+   "authorityDescription": null,
+   "isDefault": false,
+   "createdAt": "2026-12-30T00:00:00.000Z",
+   "updatedAt": "2026-12-30T00:00:00.000Z"
+  },
+  {
+   "id": "role-electrical",
+   "projectId": "pump-project",
+   "name": "Electrical design engineer",
+   "authorityDescription": null,
+   "isDefault": false,
+   "createdAt": "2026-12-30T00:00:00.000Z",
+   "updatedAt": "2026-12-30T00:00:00.000Z"
+  },
+  {
+   "id": "role-software-design",
+   "projectId": "pump-project",
+   "name": "Software design engineer",
+   "authorityDescription": null,
+   "isDefault": false,
+   "createdAt": "2026-12-30T00:00:00.000Z",
+   "updatedAt": "2026-12-30T00:00:00.000Z"
+  },
+  {
+   "id": "role-test",
+   "projectId": "pump-project",
+   "name": "Test engineer",
+   "authorityDescription": null,
+   "isDefault": false,
+   "createdAt": "2026-12-30T00:00:00.000Z",
+   "updatedAt": "2026-12-30T00:00:00.000Z"
+  }
+ ]
+}

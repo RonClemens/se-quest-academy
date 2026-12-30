@@ -1,0 +1,49 @@
+{
+  "kind": "quest",
+  "id": "first-six-promises",
+  "title": "The first six promises",
+  "starter": false,
+  "region": "project",
+  "why": "A phone call became a project. Can you turn it into six promises that anyone can check?",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Take the call.",
+      "ref": "proj-complaint"
+    },
+    {
+      "type": "read",
+      "text": "Write your first six requirements.",
+      "ref": "proj-promise"
+    },
+    {
+      "type": "exercise",
+      "text": "Judge another team's first tries.",
+      "ref": "rate-a-first-try"
+    },
+    {
+      "type": "reflect",
+      "text": "Read your six out loud to someone who wasn't there. What did they ask?"
+    }
+  ],
+  "opensUp": [
+    "proj-jobs"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.4, Table 5-2, pages 63 to 64",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.1, pages 128 to 130 (finding out what everyone needs)",
+        "quote": false
+      }
+    ]
+  }
+}

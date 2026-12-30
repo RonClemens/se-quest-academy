@@ -130,3 +130,6 @@ select { font:inherit; padding:.25rem; }
 .stages { list-style:none; margin:0; padding:0; } .stages > li { border-left:6px solid #d99a00; } .bigq { font-size:1.15rem; font-weight:600; } .gates { list-style:none; margin:0 0 1rem; padding:0; display:flex; flex-wrap:wrap; gap:.5rem; }
 .gates .btn { min-height:2.75rem; display:grid; place-items:center; } .soon { display:grid; place-items:center; min-height:2.75rem; padding:.1rem .8rem; border:2px dashed #7c8798; border-radius:.5rem; color:var(--muted); font-weight:700; line-height:1.1; } .soon small { font-weight:400; }
 .program .plain > li { margin-bottom:.7rem; }
+
+.work-save { border-left:4px solid #d99a00; background:#fffdf6; padding:.6rem .8rem; } .work-check, .work-role { border:1px solid #cfd8e3; border-radius:.6rem; padding:.1rem 1rem .6rem; margin:1rem 0; } .work-role { background:#f1f6fc; }
+.work-file { max-width:100%; min-height:2.75rem; } .work-rows { list-style:none; padding:0; } .work-rows li { padding:.35rem .6rem; margin:.3rem 0; border-left:4px solid #1d6b3a; overflow-wrap:anywhere; } .work-rows .todo { border-color:#d99a00; background:#fffdf6; } .dcard.work h4 { margin:.7rem 0 .3rem; } .dcard.work details { margin:.7rem 0; }

@@ -100,6 +100,11 @@ for (const { d } of docs.filter(x => x.d.kind === "program")) {
 const tabs = JSON.parse(readFileSync("data-schema/workbench-tabs.json", "utf8")).tabs;
 const problem = (d, m) => { bad++; console.error(`${d.id}: ${m}`); };
 for (const { d } of docs) {
+  if (d.work) {   // a chapter's tasks name tabs and roles that exist, and every role has a task
+    if (d.work.tab && !(d.work.tab in tabs)) problem(d, `unknown Workbench tab ${d.work.tab}`);
+    if (d.work.check && !d.work.tab) problem(d, "a check needs a Workbench tab");
+    if (d.work.roles && JSON.stringify(d.work.roles.map(r => r.role).sort()) !== JSON.stringify([...roles].sort())) problem(d, "one task for each role");
+  }
   for (const a of [d.arena, d.capstone?.arena]) if (a?.app === "se-workbench" && !(a.route in tabs)) problem(d, `unknown Workbench tab ${a.route}`);
   for (const s of Array.isArray(d.steps) ? d.steps : []) if (s.ref && !ids.has(s.ref)) problem(d, `step points to unknown id ${s.ref}`);
   for (const q of d.check?.questions ?? []) if (q.answer.some(a => a >= q.choices.length)) problem(d, `question ${q.id} has an answer that is not a choice`);

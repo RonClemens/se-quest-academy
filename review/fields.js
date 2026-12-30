@@ -10,6 +10,7 @@ const LABELS = [
   [/^check\/questions\/(\d+)\/prompt$/, "Question #"], [/^check\/questions\/(\d+)\/why$/, "Question #, the reason shown"], [/^check\/questions\/(\d+)\/choices\/(\d+)$/, "Question #, choice #"],
   [/^guidance\/topic$/, "Guides, topic"], [/^guidance\/options\/(\d+)\/name$/, "Guide #"], [/^guidance\/options\/(\d+)\/useWhen$/, "Guide #, when it applies"],
   [/^steps\/(\d+)\/text$/, "Step #"], [/^glossary\/(\d+)\/term$/, "Term #"], [/^glossary\/(\d+)\/plain$/, "Term #, meaning"], [/^arena\/instruction$/, "Workbench practice"],
+  [/^work\/task\/(\d+)$/, "Your turn, step #"], [/^work\/paper$/, "Your turn, on paper"], [/^work\/answer\/(\d+)$/, "Good answer #"], [/^work\/roles\/(\d+)\/task$/, "Role task #"],
   [/^criteria\/(\d+)\/label$/, "Rating question #"], [/^items\/(\d+)\/text$/, "Statement #"], [/^items\/(\d+)\/rationale$/, "Statement #, comment"], [/^items\/(\d+)\/rewrite$/, "Statement #, better version"],
   [/^items\/(\d+)\/why\/(.+)$/, "Statement #, reason: $"], [/^keyQuestions\/(\d+)$/, "Key question #"], [/^entryCriteria\/(\d+)$/, "Ready to start #"], [/^exitCriteria\/(\d+)$/, "Done when #"], [/^artifacts\/(\d+)$/, "Document #"],
   [/^tiers\/(\d+)\/name$/, "Tier # name"], [/^capstone\/title$/, "Capstone title"], [/^capstone\/arena\/instruction$/, "Capstone Workbench practice"]

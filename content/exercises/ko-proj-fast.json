@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-proj-fast",
+  "title": "Boss: How fast is fast?",
+  "mode": "knockout",
+  "region": "project",
+  "scenario": "The requirement says, \"The stand shall stop fast.\" The team builds a stop that takes two seconds. The customer says, \"That's not fast!\" The team says, \"It is to us.\"",
+  "failureMode": {
+    "name": "The requirement has no number",
+    "whyItFails": "Both sides read the same word, and each saw something different. There was nothing to measure.",
+    "fix": "Agree on a number and a way to check it, like \"within 0.5 seconds after the button is pressed\"."
+  },
+  "decoys": [
+    "ko-proj-sum",
+    "ko-proj-crane"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.4, Table 5-2, pages 63 to 64",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.5, page 66 (a way to verify every requirement)",
+        "quote": false
+      }
+    ]
+  }
+}

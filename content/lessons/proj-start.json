@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "proj-start",
+  "title": "Your project",
+  "group": "Project",
+  "order": 1,
+  "minutes": 4,
+  "concepts": [
+    "one-thread"
+  ],
+  "body": "You have the job. Twelve shops repair pumps. They need a stand that can test one.\n\nYou will take it from the first complaint to the last day.\n\n## How it works\n\nEach chapter has four steps:\n\n1. **A story.** Something happens.\n2. **Your turn.** You make a real piece of the project.\n3. **A surprise.** Something goes wrong. It always does.\n4. **A question or two.** Then you move on.\n\nWhat you make in one chapter is what you use in the next. A weak requirement in chapter 2 will find you again later.\n\n## Where you work\n\nSome chapters happen here. Others use the **SE Workbench**, a tool for requirements, items and connections. No Workbench? Each chapter has a paper version.\n\n## Save your work\n\n> warn: Loading the project replaces **everything** in the Workbench. Got your own work in there? Save it to a file first.\n\nEnd each chapter with **Export JSON**. That file is your saved copy. It's also what this app checks.\n\n> good: One file for each chapter. If chapter 4 goes wrong, go back to the file from chapter 3.\n\n> note: The project is made up. Never put real program data in it. Chapters 1 to 4 are ready, and the rest are on the way.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "proj-start"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "You are about to load the project in the Workbench. Your own work is in there. What do you do first?",
+        "choices": [
+          "Save your work to a file",
+          "Load it, because the Workbench mixes the two",
+          "Close the Workbench and open it again"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Loading a project replaces everything. The app keeps one copy, but a file is the safe choice."
+      },
+      {
+        "id": "q2",
+        "prompt": "What should you do at the end of each chapter?",
+        "choices": [
+          "Delete the old file",
+          "Start the project again",
+          "Export, and keep the file"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The file is your saved copy, and it's what gets checked."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why does a weak requirement in chapter 2 matter later?",
+        "choices": [
+          "It doesn't, because each chapter is new",
+          "Later chapters are built on it",
+          "The computer won't let you go on"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The same requirement gets split, built and tested. Its problems come along."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the One project course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 113 (tracing both ways, and orphaned requirements)",
+        "quote": false
+      }
+    ]
+  }
+}

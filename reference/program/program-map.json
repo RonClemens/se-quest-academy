@@ -17,9 +17,13 @@
     "build-and-join",
     "production-and-service",
     "into-good-hands",
-    "engineering-the-documentation"
+    "engineering-the-documentation",
+    "one-project"
   ],
   "basics": {
+    "one-project": [
+      "proj-start"
+    ],
     "into-good-hands": [
       "real-intro",
       "give-intro",
@@ -173,12 +177,13 @@
       "working-as-one-team",
       "risk-and-choices",
       "plan-and-measure",
-      "engineering-the-documentation"
+      "engineering-the-documentation",
+      "one-project"
     ],
     "planned": [
       {
-        "title": "One project, cradle to grave",
-        "about": "Take the Pump Test Stand through every stage yourself"
+        "title": "One project, chapters 5 to 10",
+        "about": "Design it, build it, prove it, hand it over, and end it well"
       }
     ]
   },
@@ -195,7 +200,8 @@
         "system-requirements-review",
         "preliminary-design",
         "into-good-hands",
-        "engineering-the-documentation"
+        "engineering-the-documentation",
+        "one-project"
       ]
     },
     {
@@ -215,7 +221,8 @@
         "build-and-join",
         "production-and-service",
         "into-good-hands",
-        "engineering-the-documentation"
+        "engineering-the-documentation",
+        "one-project"
       ]
     },
     {
@@ -230,7 +237,8 @@
         "software-requirements",
         "preliminary-design",
         "design-to-evidence",
-        "build-and-join"
+        "build-and-join",
+        "one-project"
       ]
     },
     {
@@ -245,7 +253,8 @@
         "preliminary-design",
         "design-to-evidence",
         "build-and-join",
-        "production-and-service"
+        "production-and-service",
+        "one-project"
       ]
     },
     {
@@ -261,7 +270,8 @@
         "preliminary-design",
         "design-to-evidence",
         "build-and-join",
-        "production-and-service"
+        "production-and-service",
+        "one-project"
       ]
     },
     {
@@ -276,7 +286,8 @@
         "preliminary-design",
         "design-to-evidence",
         "build-and-join",
-        "production-and-service"
+        "production-and-service",
+        "one-project"
       ]
     },
     {
@@ -291,7 +302,8 @@
         "system-functional-review",
         "design-to-evidence",
         "build-and-join",
-        "into-good-hands"
+        "into-good-hands",
+        "one-project"
       ]
     },
     {
@@ -306,7 +318,8 @@
         "preliminary-design",
         "design-to-evidence",
         "production-and-service",
-        "into-good-hands"
+        "into-good-hands",
+        "one-project"
       ]
     },
     {
@@ -322,7 +335,8 @@
         "preliminary-design",
         "production-and-service",
         "into-good-hands",
-        "engineering-the-documentation"
+        "engineering-the-documentation",
+        "one-project"
       ]
     },
     {
@@ -337,7 +351,8 @@
         "design-to-evidence",
         "build-and-join",
         "production-and-service",
-        "engineering-the-documentation"
+        "engineering-the-documentation",
+        "one-project"
       ]
     }
   ],

@@ -4,6 +4,7 @@ import {
   parseBlocks, parseInline, completeItem, lmsSummary, allBadges, earnedBadges, streakInfo, trackCode, isoToday, createScormStorage, createBrowserStorage, createMemoryStorage
 } from "./engine/index.js";
 import { createGame } from "./game-ui.js";
+import { createWorkshop } from "./workshop.js";
 import { createDeck } from "./deck.js";
 import { createJudge } from "./judge.js";
 import { createDocuments } from "./documents.js";
@@ -102,7 +103,8 @@ const game = createGame({
   itemLink: id => itemLink(id), doneTag: id => doneTag(id), bestAfterNote: id => bestAfterNote(id)
 }, bundle.pkmSetrEvents);
 
-const deck = createDeck({ el, T, blocks, catalog, passMark: config.passMark, finish, guidance, sources, itemLink: id => itemLink(id), doneTag: id => doneTag(id), bestAfterNote: id => bestAfterNote(id) });
+const workshop = createWorkshop({ el, T, tabs: bundle.workbenchTabs, url: bundle.workbenchUrl, roles: bundle.roles, state: () => state });
+const deck = createDeck({ work: l => workshop.card(l), el, T, blocks, catalog, passMark: config.passMark, finish, guidance, sources, itemLink: id => itemLink(id), doneTag: id => doneTag(id), bestAfterNote: id => bestAfterNote(id) });
 const documents = createDocuments({ el, cdrls: bundle.cdrls, toast, framed: !!window.SEQA_REVIEW }   /* the review host blocks print and downloads */ );
 const programPage = createProgram({ el, T, catalog, program: bundle.program, roles: bundle.roles, events: bundle.pkmSetrEvents, state: () => state, update: patch => { state = { ...state, ...patch }; save(); }, render: () => render(), itemLink: id => itemLink(id), doneTag: id => doneTag(id), game });
 const judge = createJudge({ el, T, finish, doneTag: id => doneTag(id) });

@@ -1,0 +1,150 @@
+{
+  "kind": "lesson",
+  "id": "proj-complaint",
+  "title": "Chapter 1: the complaint",
+  "group": "Project",
+  "order": 2,
+  "minutes": 6,
+  "concepts": [
+    "one-thread"
+  ],
+  "body": "Monday, 8 a.m. The phone rings.\n\n\"Two people got hurt last year. The pumps looked fine when they left the shop!\"\n\n## What you find out\n\nYou ask around. Here is what people tell you:\n\n- Pumps are checked by eye.\n- 1 in 10 fails in its first week.\n- Forty pumps came back last year.\n- The shop wants to test at least 8 pumps a day.\n\n## Four choices\n\n| Choice | What you learn |\n| Keep going | Costs nothing today. People still get hurt |\n| Send pumps out | Safe. Each pump is gone for three weeks |\n| Buy a stand | Quick to get. It weighs two tons |\n| Build a stand | Fits the shop. Takes the longest |\n\n## The boss has a favorite\n\n\"Buy the big one! It has the best screen.\"\n\nIt's a nice screen. Then you walk through the shop with a tape measure.\n\n> bad: \"The boss likes it, so let's write the reasons.\"\n\n> good: \"Let's agree on what matters. Then we score all four.\"",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "reflect",
+      "text": "Do your turn: in the Workbench, or on paper."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "proj-complaint"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What is the need?",
+        "choices": [
+          "The shop needs a test stand",
+          "The shop can't tell if a repaired pump is safe",
+          "The shop needs a better screen"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The other two are answers. A need has no product in it."
+      },
+      {
+        "id": "q2",
+        "prompt": "The bought stand weighs two tons. Whom do you ask about that?",
+        "choices": [
+          "The people who work in the shop",
+          "The company that sells it",
+          "Only the boss"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "They know the floor, the door and what they have to lift with."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why keep \"keep going\" on the list?",
+        "choices": [
+          "To make the list longer",
+          "Because it is the cheapest",
+          "It shows what doing nothing costs"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Without it, you can't say what the change is worth."
+      }
+    ]
+  },
+  "work": {
+    "task": [
+      "Write the need in one sentence. Leave out any product.",
+      "Pick three things that matter most. Give each one a must-have.",
+      "Score the four choices against them.",
+      "Pick one. Write why in two sentences.",
+      "Write what would change your mind."
+    ],
+    "paper": "This chapter is all on paper or in your notes. Keep the page. Chapter 2 starts from your need.",
+    "answer": [
+      "The need: the shop can tell if a repaired pump is safe before it goes back to work.",
+      "The must-haves: catch 9 of 10 bad pumps, test 8 pumps a day, and nobody gets hurt.",
+      "Sending pumps out fails \"8 a day\". Keeping going fails \"nobody gets hurt\".",
+      "The bought stand needs a crane, and the shop has none.",
+      "Our pick: build one. It meets all three. We'd change our mind if a smaller stand came up for sale."
+    ],
+    "roles": [
+      {
+        "role": "pm",
+        "task": "What can we spend, and who has to say yes? Write two names."
+      },
+      {
+        "role": "systems",
+        "task": "Check the need sentence. Is there a product hiding in it?"
+      },
+      {
+        "role": "software",
+        "task": "Which choices need software? Who would keep it up to date for ten years?"
+      },
+      {
+        "role": "mechanical",
+        "task": "How big is the door, and how strong is the floor? Say how you'd find out."
+      },
+      {
+        "role": "electrical",
+        "task": "How much power does each choice need, and does the shop have it?"
+      },
+      {
+        "role": "harness",
+        "task": "Which choices need new cables run across the shop? Where would people trip?"
+      },
+      {
+        "role": "test",
+        "task": "How would you prove that a choice catches 9 of 10 bad pumps?"
+      },
+      {
+        "role": "safety",
+        "task": "For each choice, write the worst thing that could happen to a person."
+      },
+      {
+        "role": "sustainment",
+        "task": "What does each choice cost after year one? Think of parts, repairs and training."
+      },
+      {
+        "role": "quality",
+        "task": "Where will you keep the scores, so that you can show them in a year?"
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the One project course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.3, pages 58 to 61, and Table 5-1, page 60 (the Alternative Systems Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.1, pages 128 to 130 (finding out what everyone needs)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.2, pages 102 to 104 (making a decision you can explain)",
+        "quote": false
+      }
+    ]
+  }
+}

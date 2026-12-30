@@ -1,0 +1,70 @@
+{
+  "kind": "track",
+  "id": "one-project",
+  "title": "One project, cradle to grave",
+  "audience": "Everyone. It uses what the other courses teach, so take Start here first. Chapters 1 to 4 are ready.",
+  "role": "role-lse",
+  "tiers": [
+    {
+      "name": "Chapter 1: the complaint",
+      "steps": [
+        "proj-start",
+        "proj-complaint",
+        "ko-proj-crane"
+      ]
+    },
+    {
+      "name": "Chapter 2: the promise",
+      "steps": [
+        "proj-promise",
+        "ko-proj-fast",
+        "rate-a-first-try",
+        "first-six-promises"
+      ]
+    },
+    {
+      "name": "Chapter 3: the jobs",
+      "steps": [
+        "proj-jobs",
+        "ko-proj-signal"
+      ]
+    },
+    {
+      "name": "Chapter 4: the shares",
+      "steps": [
+        "proj-shares",
+        "proj-half-second",
+        "ko-proj-sum",
+        "split-the-second"
+      ]
+    }
+  ],
+  "capstone": {
+    "title": "Hold your first review",
+    "brief": "Show your work so far to two people. One of them should be from another trade.\n\n1. Read the need out loud. Ask them to say it back in their own words.\n2. Show your six requirements. Let them pick any one, and trace it up to the need.\n3. Ask them to pick a requirement and find a feel-good word in it.\n4. Show the groups. Ask, \"Who owns the stop signal?\" They should find it in ten seconds.\n5. Show the three shares, and add them up.\n6. Write down each thing that they find. Give each one an owner.\n7. Fix what you can, and export your file again.\n8. Decide: are you ready to start the design? Say why in two sentences."
+  },
+  "report": {
+    "codeEnabled": true,
+    "passMark": 0.8
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.4, Table 5-2, pages 63 to 64",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, pages 132 to 133 (functional architecture)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.2, pages 102 to 104 (making a decision you can explain)",
+        "quote": false
+      }
+    ]
+  }
+}

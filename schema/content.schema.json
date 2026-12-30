@@ -475,6 +475,9 @@
               }
             }
           }
+        },
+        "work": {
+          "$ref": "#/$defs/work"
         }
       }
     },
@@ -1311,6 +1314,70 @@
         }
       },
       "description": "The program map: the five stages of the life cycle, the courses in each, and a path for each role. One document."
+    },
+    "work": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task",
+        "answer"
+      ],
+      "description": "A project chapter's own work: done in the SE Workbench or on paper. app/workshop.js shows it.",
+      "properties": {
+        "task": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "tab": {
+          "type": "string",
+          "description": "A key in data-schema/workbench-tabs.json."
+        },
+        "load": {
+          "type": "string",
+          "description": "Workbench starter pack to load first. Only the first Workbench chapter has one: loading it again replaces the learner's work."
+        },
+        "check": {
+          "enum": [
+            "promise",
+            "jobs",
+            "shares"
+          ],
+          "description": "The check in engine/work-check.js for an exported Workbench file."
+        },
+        "paper": {
+          "$ref": "#/$defs/text"
+        },
+        "answer": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "roles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "task"
+            ],
+            "properties": {
+              "role": {
+                "type": "string"
+              },
+              "task": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

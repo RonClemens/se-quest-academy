@@ -2,6 +2,7 @@
 // Bundles content + engine + app into dist/ as plain static files (no server-side code, no outside hosts).
 //   node tools/build.mjs [--overlay path/to/overlay.json] [--track track-id]
 // --track makes a build for one course: the LMS hears "completed" when that track is done. All content stays in.
+// --workbench <https address> adds "Open it now" links to the SE Workbench. Without it the page names no outside address.
 //   node tools/build.mjs --review   writes dist-review/ instead: the app plus the Guide / Test panel (review/). For reviewers only, never for an LMS.
 // dist/ works from a static server, from a SCORM/HTML5 package, and (content.js is a classic script) from file://.
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, readdirSync, statSync, existsSync } from "node:fs";
@@ -70,6 +71,12 @@ function main() {
   if (t > 0) {
     bundle.lmsTrack = process.argv[t + 1];
     if (!bundle.tracks.some(x => x.id === bundle.lmsTrack)) { console.error(`unknown track "${bundle.lmsTrack}". Tracks: ${bundle.tracks.map(x => x.id).join(", ")}`); process.exit(2); }
+  }
+  const w = process.argv.indexOf("--workbench");
+  if (w > 0) {
+    let url = null; try { url = new URL(process.argv[w + 1]); } catch { /* checked below */ }
+    if (url?.protocol !== "https:" || url.search || url.hash) { console.error("--workbench needs a plain https address"); process.exit(2); }
+    bundle.workbenchUrl = url.href;
   }
   writeFileSync(join(dist, "content.js"), "window.SEQA_CONTENT = " + JSON.stringify(bundle) + ";\n");
   const i = process.argv.indexOf("--overlay");

@@ -1,0 +1,148 @@
+{
+  "kind": "lesson",
+  "id": "proj-jobs",
+  "title": "Chapter 3: the jobs",
+  "group": "Project",
+  "order": 4,
+  "minutes": 8,
+  "concepts": [
+    "one-thread"
+  ],
+  "body": "You know what the stand must do. Now, who does what?\n\nDon't think of parts yet. Think of **jobs**. Then give each job to a group.\n\n## Some groups for the stand\n\n| Group | Its job |\n| Test Control | Run the test, and decide pass or fail |\n| Drive | Spin the pump |\n| Measurement | Read speed, pressure and flow |\n| Safety Stop | Stop everything, no matter what |\n\nYou can add more. Holding the pump is a job, too.\n\n## Where they touch\n\nDrive spins the pump. Measurement reads it. So something crosses between them. That's a **connection**, and each one needs an owner.\n\n## The surprise\n\nAt the meeting, you ask, \"Who sends the stop signal to the motor?\"\n\n- Test Control says, \"Safety Stop does that.\"\n- Safety Stop says, \"We thought that was Drive.\"\n- Drive says, \"We just wait for it.\"\n\nThree smart teams. No signal.\n\n> good: \"Safety Stop owns it. The signal goes from Safety Stop to Drive. Let's write it down before lunch.\"",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "reflect",
+      "text": "Do your turn: in the Workbench, or on paper."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "proj-jobs"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Three teams each think that another team has the stop signal. What went wrong?",
+        "choices": [
+          "The teams are lazy",
+          "The signal is too hard to build",
+          "Nobody was named as the owner"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "It's nobody's fault, and it happens all the time. Name one owner for each connection."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which one is a job, and not a part?",
+        "choices": [
+          "Hold the pump",
+          "A steel clamp",
+          "A 5 kW motor"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The job stays the same, even if you change the part."
+      },
+      {
+        "id": "q3",
+        "prompt": "A group has no connections at all. What should you do?",
+        "choices": [
+          "Leave it. It's independent",
+          "Ask if something is missing",
+          "Delete the group"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Almost everything takes something in or hands something on. Look again."
+      }
+    ]
+  },
+  "work": {
+    "tab": "subsystems",
+    "check": "jobs",
+    "task": [
+      "Add at least four groups in Subsystems. For each one, write its job in the description.",
+      "Open the N² Diagram. Click the square where two groups meet.",
+      "Write what crosses there: power, a signal, a force or data. Then write \"Owner:\" and one group.",
+      "Make at least three connections. Leave no group on its own.",
+      "Make sure that one of them carries the stop signal."
+    ],
+    "paper": "Write each group on a sticky note. Put the notes in a circle. Draw a line for each thing that crosses, and write the owner on the line. Is there a line for the stop signal?",
+    "answer": [
+      "Safety Stop to Drive: the stop signal cuts the motor power. Owner: Safety Stop.",
+      "Drive to Measurement: the turning shaft, so that its speed can be read. Owner: Measurement.",
+      "Measurement to Test Control: speed, pressure and flow, ten times a second. Owner: Test Control.",
+      "Test Control to Drive: the speed that the test asks for. Owner: Test Control.",
+      "Every group has at least one line, and the stop signal has one owner."
+    ],
+    "roles": [
+      {
+        "role": "pm",
+        "task": "Which group is one person deep? What if that person is sick?"
+      },
+      {
+        "role": "systems",
+        "task": "Read the six requirements from chapter 2. Does each one have a group?"
+      },
+      {
+        "role": "software",
+        "task": "List what Test Control must hear, and from whom."
+      },
+      {
+        "role": "mechanical",
+        "task": "Which connections carry a force? Name each one."
+      },
+      {
+        "role": "electrical",
+        "task": "Which connections carry power? How much, roughly?"
+      },
+      {
+        "role": "harness",
+        "task": "Pick one connection. Where would the cable run, and what could cut it?"
+      },
+      {
+        "role": "test",
+        "task": "Which connection would you test first? Say why."
+      },
+      {
+        "role": "safety",
+        "task": "If Test Control freezes, does the stop still work? Follow the line."
+      },
+      {
+        "role": "sustainment",
+        "task": "Which group will need repairs the most? Can someone reach it?"
+      },
+      {
+        "role": "quality",
+        "task": "Is each group's name the same everywhere? Find one that isn't."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the One project course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, pages 132 to 133 (functional architecture)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.6, pages 69 and 75 (interfaces at the Preliminary Design Review)",
+        "quote": false
+      }
+    ]
+  }
+}

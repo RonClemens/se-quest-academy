@@ -41,6 +41,7 @@ export function createDeck(api) {
     const qs = l.check?.questions ?? [], read = lessonCards(l.body).map(c => ({ kind: "read", ...c }));
     if (!read.length) read.push({ kind: "read", blocks: [] });
     if (l.guidance) read.push({ kind: "guide" });
+    if (l.work) read.push({ kind: "work" });
     const quiz = qs.map((q, n) => ({ kind: "quiz", q, n })), cards = [...read, ...quiz, { kind: "end" }], end = cards.length - 1;
     place.i = Math.min(place.i, end);
     const extra = l.steps.filter(s => s.ref && s.ref !== l.id && api.catalog.get(s.ref));
@@ -67,6 +68,7 @@ export function createDeck(api) {
     function face(c, i) {
       if (c.kind === "read") return [i ? null : [l.minutes ? el("p", { class: "muted" }, `${l.minutes} min`) : null, api.bestAfterNote(l.id)], show(c.blocks, place.tiles)];
       if (c.kind === "guide") return api.guidance(l);
+      if (c.kind === "work") return api.work(l);
       if (c.kind === "quiz") {
         const a = place.ans[c.n], q = c.q, ok = q.answer.includes(a), ask = [el("p", { class: "tag" }, `Question ${c.n + 1} of ${qs.length}`), el("h3", { class: "prompt" }, T(q.prompt))];
         if (a === undefined) return [ask, el("div", { class: "choices" }, q.choices.map((t, k) => el("button", { class: "choice", onclick: () => { place.ans[c.n] = k; go(i, "over"); } }, T(t))))];

@@ -1,0 +1,87 @@
+{
+  "kind": "lesson",
+  "id": "proj-half-second",
+  "title": "Three engineers, one half second",
+  "group": "Project",
+  "order": 6,
+  "minutes": 5,
+  "concepts": [
+    "share-a-limit"
+  ],
+  "body": "Three design engineers sit at one table. They have 0.5 seconds to share.\n\n## What each one can change\n\n| Engineer | To get faster | What it costs |\n| Software | Do the stop before anything else | The screen may skip a beat |\n| Electrical | Use a faster switch | A better part, and more money |\n| Mechanical | Use a stronger spring | More weight, and a harder jolt |\n\n## A gift for someone else\n\nWatch what happens to the 400 kilos if the brake gets heavier. Watch what happens to the shaft if it stops with a jolt.\n\nA change that helps you can land on someone else's desk. So say it out loud, before you make it.\n\n> bad: \"I fixed my part. It's 0.3 now!\"\n\n> good: \"I can do 0.3, but it adds 15 kilos. Who has room for that?\"\n\n## Keep a little back\n\nIf the shares use up all 0.5, one bad day breaks the promise. Try to keep some free. That's your **margin**.\n\n> good: 0.05 for software, 0.05 for electrical, 0.35 for the brake. That leaves 0.05 for surprises.\n\n> note: Everyone owns their share. One person watches the sum. On most teams, that's the systems engineer.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "proj-half-second"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The brake can stop in 0.3 seconds, but it adds 15 kilos. Who needs to hear about it?",
+        "choices": [
+          "Nobody. It's faster",
+          "Everyone who shares the 400 kilos",
+          "Only the software engineer"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The time got better, and the weight got worse. Both are promises."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why leave 0.05 seconds free?",
+        "choices": [
+          "To make the math easier",
+          "Because the customer asked",
+          "For the surprises that you can't see yet"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Parts wear, and guesses are wrong now and then. Margin keeps the promise anyway."
+      },
+      {
+        "id": "q3",
+        "prompt": "Who watches the sum?",
+        "choices": [
+          "One named person, often the systems engineer",
+          "Whoever has time",
+          "Nobody, because each share is owned"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Each owner sees one share. Someone has to add them up each time that one changes."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the One project course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.3, pages 111 to 112, and Figure 6-6 (contingency and margin)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.3, pages 107 to 111 (technical performance measures)",
+        "quote": false
+      },
+      {
+        "citation": "SE Workbench lifecycle series, version 0.2.0 (the ten roles)",
+        "quote": false
+      }
+    ]
+  }
+}
