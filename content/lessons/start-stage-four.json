@@ -1,0 +1,104 @@
+{
+  "kind": "lesson",
+  "id": "start-stage-four",
+  "title": "Make and hand over",
+  "group": "Base camp",
+  "order": 7,
+  "minutes": 5,
+  "concepts": [
+    "life-five-stages"
+  ],
+  "body": "One stand works. The shops need twelve. Building one is not the same as building twelve.\n\n## Two checks before the big batch\n\n| Review | It asks |\n| **PRR** | Is the shop ready to make them, the same way every time? |\n| **PCA** | Does the real stand match its papers? |\n\nThe PRR opens the door to this stage, so it is usually held just before the stage starts.\n\n> bad: \"Ana knows how to line up the shaft. Just ask Ana.\"\n\n> good: \"Step 14 says how to line up the shaft, with a picture and a check.\"\n\nWhat if Ana is on vacation? The steps must be good enough for anyone trained to do the job.\n\n## Hand over more than a box\n\nA stand on a truck is not yet a capability. The shop also needs:\n\n- people who are **trained**\n- **manuals** that match the stand\n- **spare parts** and tools\n- power, space and a safe floor\n- someone to **call** for help\n\n> good: \"The stand arrives Monday. Training was last week, and the spares are on the shelf.\"\n\n> note: A small first batch is common. You learn from it before you make the rest.",
+  "guidance": {
+    "topic": "Which reviews and steps you follow",
+    "options": [
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It says which reviews you hold, and when"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook",
+        "useWhen": "Defense work. Guidance on each review and process"
+      },
+      {
+        "name": "DoD Engineering of Defense Systems Guidebook",
+        "useWhen": "Defense work. Guidance for each acquisition pathway and phase"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "start-stage-four"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does the PRR ask?",
+        "choices": [
+          "Is the shop ready to make them, the same way every time?",
+          "Do we understand the need?",
+          "Is the software written?"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Making one good unit does not prove you can make twelve."
+      },
+      {
+        "id": "q2",
+        "prompt": "The stand arrives, but nobody can run it. What was missing?",
+        "choices": [
+          "A stronger motor",
+          "Another review",
+          "Training"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Handing over means the users are ready, too."
+      },
+      {
+        "id": "q3",
+        "prompt": "The real stand has a bolt that is not on the drawing. Which check finds that?",
+        "choices": [
+          "The SRR",
+          "The PCA",
+          "The ASR"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The PCA puts a real unit next to its papers."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Start here course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.8, page 139 (handing over)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, pages 27, 34, 39, 45, 51, 56, 61 and 64 (what each phase is for, and the milestones between them)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, sections 5.9 and 5.10, pages 83 to 86 (ready to make it, and matching its papers)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "start-habits",
+  "title": "Eight habits that hold it together",
+  "group": "Base camp",
+  "order": 10,
+  "minutes": 6,
+  "concepts": [
+    "life-whole-system"
+  ],
+  "body": "The five stages come one after another. These habits run through **all** of them. Turn over each card.\n\n| Habit | What you do | What goes wrong without it |\n| Plan | Decide who does what, and in what order | Two people do the same job, and one job gets missed |\n| Decide | Compare the choices fairly, and write down why | You have the same argument every month |\n| Measure | Check your progress with real numbers | \"Almost done\" lasts for a year |\n| Manage requirements | Tie each one to a need and to a check | You build things nobody asked for |\n| Manage risk | Ask what could go wrong, and act early | Every problem is a surprise |\n| Control changes | Agree on a change before you make it | Two teams build two versions |\n| Manage data | Keep each fact in one trusted place | Nobody knows which file is right |\n| Manage connections | Agree on what passes between the parts | Good parts that do not fit |\n\n## You use them already\n\nThink about planning a trip. You make a plan. You compare hotels. You check the weather and pack a raincoat. You tell everyone when the time changes.\n\nIt is the same habit with a bigger bag.\n\n> note: The official name is the eight **technical management processes**. There are eight **technical processes**, too. They are the steps around the V.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "start-habits"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "\"What if the only supplier closes?\" Which habit is that?",
+        "choices": [
+          "Manage data",
+          "Manage risk",
+          "Measure"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Ask what could go wrong while you can still do something."
+      },
+      {
+        "id": "q2",
+        "prompt": "The team has the same argument every month. Which habit would help the most?",
+        "choices": [
+          "Compare the choices, and write down why you chose",
+          "Buy a bigger table",
+          "Hold more meetings"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A written reason ends the argument, or shows what has changed."
+      },
+      {
+        "id": "q3",
+        "prompt": "When do you use these habits?",
+        "choices": [
+          "Only in stage 1",
+          "Only at reviews",
+          "In every stage"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "They run the whole way, from cradle to grave."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Start here course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, sections 6.1.1 to 6.1.8, pages 94 to 128 (the eight management processes)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6, pages 90 to 91 (the 16 processes, scaled to the program)",
+        "quote": false
+      }
+    ]
+  }
+}

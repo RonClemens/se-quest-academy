@@ -33,6 +33,8 @@ export function loadBundle() {
     concepts: of("concept"), lessons: of("lesson").sort((a, b) => seq(a) - seq(b) || (a.order ?? 999) - (b.order ?? 999)), quests: of("quest"), exercises: of("exercise"), tracks: of("track"),
     setrReference: of("setr-event"),
     cdrls: buildCdrls(),
+    program: of("program")[0],
+    roles: read("data-schema/vendored/se-workbench/series.json").personas.map(({ id, title, who }) => ({ id, title, who })),
     pkmSetrEvents: pkm.events,
     workbenchTabs: read("data-schema/workbench-tabs.json").tabs,
     config: read("engine/config.json"),

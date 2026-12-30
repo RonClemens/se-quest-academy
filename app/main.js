@@ -7,6 +7,7 @@ import { createGame } from "./game-ui.js";
 import { createDeck } from "./deck.js";
 import { createJudge } from "./judge.js";
 import { createDocuments } from "./documents.js";
+import { createProgram } from "./program.js";
 import { createDidLinks } from "./did-links.js";
 
 const bundle = window.SEQA_CONTENT;
@@ -86,7 +87,7 @@ function renderChip() {
   bar.firstChild.style.width = (lv.span ? Math.round((lv.into / lv.span) * 100) : 100) + "%";
   chip.replaceChildren(el("span", {}, `Level ${lv.level} ${lv.title}`), bar, el("span", {}, `${xp} XP`));
 }
-const NAV = [["today", "Today"], ["quests", "Map"], ["tracks", "Tracks"], ["reference", "Reference"], ["badges", "Badges"], ["settings", "Settings"]];
+const NAV = [["today", "Today"], ["program", "Program"], ["quests", "Map"], ["tracks", "Tracks"], ["reference", "Reference"], ["badges", "Badges"], ["settings", "Settings"]];
 function renderNav(route) {
   const section = route[0] === "item" || route[0] === "board" ? "quests" : route[0] === "track" ? "tracks" : route[0] === "documents" ? "reference" : route[0];
   document.getElementById("nav").replaceChildren(...NAV.map(([k, label]) => el("a", { href: "#/" + k, "aria-current": k === section ? "page" : null }, label)));
@@ -103,6 +104,7 @@ const game = createGame({
 
 const deck = createDeck({ el, T, blocks, catalog, passMark: config.passMark, finish, guidance, sources, itemLink: id => itemLink(id), doneTag: id => doneTag(id), bestAfterNote: id => bestAfterNote(id) });
 const documents = createDocuments({ el, cdrls: bundle.cdrls, toast, framed: !!window.SEQA_REVIEW }   /* the review host blocks print and downloads */ );
+const programPage = createProgram({ el, T, catalog, program: bundle.program, roles: bundle.roles, events: bundle.pkmSetrEvents, state: () => state, update: patch => { state = { ...state, ...patch }; save(); }, render: () => render(), itemLink: id => itemLink(id), doneTag: id => doneTag(id), game });
 const judge = createJudge({ el, T, finish, doneTag: id => doneTag(id) });
 
 // ---------- views ----------
@@ -115,7 +117,7 @@ function viewToday() {
   return el("div", {},
     el("h2", {}, "Today"),
     el("div", { class: "card turn" }, game.myPiece(), el("div", {}, el("h3", {}, "Your turn"), el("p", {}, `Your piece is ready. Next stop: ${game.nextBoard().abbr}.`),
-      el("div", { class: "row" }, link(game.hrefOf(game.nextBoard()), "Play", "btn big"), link("#/quests", "See the world map")))),
+      el("div", { class: "row" }, link(game.hrefOf(game.nextBoard()), "Play", "btn big"), link("#/quests", "See the world map"), link("#/program", "See the whole program")))),
     el("div", { class: "card" }, el("h3", {}, "Daily challenges"),
       el("p", { class: "muted" }, `Streak: ${s.current} day(s). Best: ${s.best}. Same three all day, new ones tomorrow.`),
       el("ul", { class: "plain" }, ch.map(c => el("li", {}, `${c.label}: `, itemLink(c.id), " ", doneTag(c.id))))),
@@ -251,7 +253,7 @@ function viewItem(id) {
 function render() {
   const route = (location.hash.replace(/^#\//, "") || "today").split("/");
   renderChip(); renderNav(route);
-  const views = { today: viewToday, quests: viewQuests, tracks: viewTracks, reference: viewReference, badges: viewBadges, settings: viewSettings, documents: () => documents.view(route[1]) };
+  const views = { today: viewToday, program: programPage.view, quests: viewQuests, tracks: viewTracks, reference: viewReference, badges: viewBadges, settings: viewSettings, documents: () => documents.view(route[1]) };
   const v = route[0] === "item" ? [catalog.get(route[1]) ? game.tracker(route[1]) : null, viewItem(route[1])] : route[0] === "board" ? game.viewBoard(route[1]) ?? notFound() : route[0] === "track" ? viewTrack(route[1]) : (views[route[0]] ?? notFound)();
   const main = document.getElementById("view");
   game.closePop(false);

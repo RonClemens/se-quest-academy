@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "start-what-is-se",
+  "title": "What is systems engineering?",
+  "group": "Base camp",
+  "order": 1,
+  "minutes": 5,
+  "concepts": [
+    "life-whole-system"
+  ],
+  "body": "A repair shop needs a stand to test pumps. It hires the best people it can find.\n\nThe motor expert buys a strong motor. The frame expert builds a light frame. The software expert writes fast code.\n\nThey put it together. The strong motor shakes the light frame to pieces.\n\nEvery **part** was good. The **system** failed.\n\n## A system is more than its parts\n\nA system is a set of parts that work together to do a job. No part can do that job alone.\n\nIt also includes what keeps it going: the tools, the spare parts, the manuals and the training.\n\n## So what is systems engineering?\n\nIt is the work of making the whole thing succeed, from the first idea to the last day.\n\nIt keeps three things in balance:\n\n- **Cost:** what we can spend\n- **Schedule:** how long we have\n- **Performance:** how well it must work\n\nAnd it watches the **risk** in all three.\n\n> bad: \"My part works. The rest is not my problem.\"\n\n> good: \"My motor shakes at full speed. Who owns the frame? Let's talk today.\"\n\n## Is this only for systems engineers?\n\nNo. Every expert does some of it, each time they ask, \"What does my choice do to yours?\"",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "start-what-is-se"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Every part passed its own test, but the stand fell apart. What went wrong?",
+        "choices": [
+          "The parts were too cheap",
+          "Nobody checked how they work together",
+          "The tests were too short"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A system can fail even when every part is good."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which three things must stay in balance?",
+        "choices": [
+          "Cost, schedule and performance",
+          "Motors, frames and code",
+          "Meetings, papers and reviews"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Push one, and the other two move. Risk runs through all three."
+      },
+      {
+        "id": "q3",
+        "prompt": "Who does systems engineering?",
+        "choices": [
+          "Only the chief engineer",
+          "Only people with it in their job title",
+          "Everyone, each time they think about how their work affects others"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "One person leads it. Everybody does some of it."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Start here course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 1.2, pages 3 to 4 (what systems engineering is)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 1.1, pages 1 to 2 (cost, schedule, performance and risk)",
+        "quote": false
+      }
+    ]
+  }
+}

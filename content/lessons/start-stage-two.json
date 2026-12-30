@@ -1,0 +1,105 @@
+{
+  "kind": "lesson",
+  "id": "start-stage-two",
+  "title": "Define and design",
+  "group": "Base camp",
+  "order": 5,
+  "minutes": 6,
+  "concepts": [
+    "life-five-stages",
+    "life-the-v"
+  ],
+  "body": "The shop will build its own stand. Now the team turns the need into a design it can trust.\n\n## Four reviews, four questions\n\n| Review | It asks |\n| **SRR** | Do we agree on what the system must do? |\n| **SFR** | Do we know which jobs that takes, and who owns each one? |\n| **SSR** | Do we know what the software must do? |\n| **PDR** | Can this design work? |\n\nNotice the order. **What** comes before **how**.\n\n## One need, four steps\n\n- **Need:** nobody gets hurt when a pump breaks.\n- **SRR:** the stand shall stop the shaft within 0.5 seconds.\n- **SFR:** the Safety Stop group owns the stop.\n- **PDR:** a spring brake and a stop command do it together.\n\n## Try the scary parts first\n\nIs any part of the idea brand new? Test it now, with a small model. Do not wait.\n\n> bad: \"The new brake will probably be fine.\"\n\n> good: \"We built one brake on a bench. It stopped in 0.4 seconds. Now we trust it.\"\n\nThat is why this stage has \"risk reduction\" in its official name.",
+  "guidance": {
+    "topic": "Which reviews and steps you follow",
+    "options": [
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It says which reviews you hold, and when"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook",
+        "useWhen": "Defense work. Guidance on each review and process"
+      },
+      {
+        "name": "DoD Engineering of Defense Systems Guidebook",
+        "useWhen": "Defense work. Guidance for each acquisition pathway and phase"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "start-stage-two"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which question comes first?",
+        "choices": [
+          "How will we build it?",
+          "How many will we make?",
+          "What must it do?"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Agree on what, then work out how."
+      },
+      {
+        "id": "q2",
+        "prompt": "Your design needs a brake that nobody has ever made. When do you try it out?",
+        "choices": [
+          "In this stage, with a small model",
+          "After the first stand is built",
+          "When users complain"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A surprise is cheapest now."
+      },
+      {
+        "id": "q3",
+        "prompt": "What does the PDR ask?",
+        "choices": [
+          "Are the users trained?",
+          "Can this design work?",
+          "Is the need real?"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "After it, teams go off to do the detailed design."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Start here course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, pages 27, 34, 39, 45, 51, 56, 61 and 64 (what each phase is for, and the milestones between them)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5, pages 50 to 53 (what reviews are for, and fitting them to the program)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 1.4, pages 6 to 7 (the V diagram and what happens along it)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -6,7 +6,7 @@
 export const list = x => x == null ? [] : Array.isArray(x) ? x : [x];
 
 export const PAGES = {
-  today: "the Today page", quests: "the world map", board: "a game board", quest: "a quest", lesson: "a lesson", concept: "an idea card", boss: "a boss battle",
+  today: "the Today page", program: "the Program page", quests: "the world map", board: "a game board", quest: "a quest", lesson: "a lesson", concept: "an idea card", boss: "a boss battle",
   judge: "a judge's table", guidance: "a lesson with the card Your contract decides", tracks: "Tracks", track: "a track", badges: "Badges", reference: "Reference", documents: "Documents for each review", settings: "Settings", item: "a lesson, quest or boss"
 };
 /** Every name that fits a page. An item page is "item", its own kind, and "guidance" when it lists more than one guide. */

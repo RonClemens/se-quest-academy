@@ -1,0 +1,28 @@
+{
+  "kind": "concept",
+  "id": "life-the-v",
+  "title": "Down one side, up the other",
+  "summary": "On the way down you break the job into parts. On the way up you join the parts and check each promise.",
+  "area": "systems-engineering",
+  "buildsOn": [
+    "life-five-stages"
+  ],
+  "glossary": [
+    {
+      "term": "The V",
+      "plain": "A picture of the work: define and design going down, join and prove going up."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Start here course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 1.4, pages 6 to 7 (the V diagram and what happens along it)",
+        "quote": false
+      }
+    ]
+  }
+}

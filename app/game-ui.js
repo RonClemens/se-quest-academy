@@ -1,6 +1,6 @@
 // The game: a world map, a board for each review, the die, boss battles, quests that tick themselves, and the card you win.
 // Rules live in engine/board.js. `api` is what main.js lends: el, T, catalog, state(), update(patch), finish(id, score), render(), itemLink, bestAfterNote.
-import { buildBoards, boardSteps, boardProgress, currentStage, nextSpace, pieceAt, rollPath } from "./engine/index.js";
+import { buildBoards, hasOpenCore, boardSteps, boardProgress, currentStage, nextSpace, pieceAt, rollPath } from "./engine/index.js";
 import { icon, die, piece, monster, svg, PIECES } from "./art.js";
 
 const KIND = {
@@ -97,12 +97,12 @@ export function createGame(api, events) {
   function meter(p) { const f = el("span", { class: "fill" }); f.style.width = `${p.total ? Math.round(p.done / p.total * 100) : 0}%`; return f; }
   const nextBoard = () => {
     const s = api.state(), tr = s.track && catalog.get(s.track), n = tr && catalog.nextStep(tr, s.done), last = homeOf(s.at);
-    return (n && homeOf(n)) || (last && nextSpace(last, s.done) ? last : boards.find(b => nextSpace(b, s.done))) || boards[0];
+    return (n && homeOf(n)) || (last && hasOpenCore(last, s.done) ? last : boards.find(b => hasOpenCore(b, s.done))) || boards[0];
   };
   function viewMap() {
     const s = api.state(), nb = nextBoard(), map = el("div", { class: "board map" }, el("ol", { class: "track" }, boards.map(regionTile)));
     road(map, 150);
-    return el("div", {}, el("h2", {}, "World map"), el("p", {}, "Start at Base camp, then learn to work as a team and how the papers grow up with the design. Every other stop on the road is a review. Clear its board to win the region. Nothing is locked, so go where you like."),
+    return el("div", {}, el("h2", {}, "World map"), el("p", {}, "Start at Base camp for the whole trip in about an hour. Then learn to work as a team and how the papers grow up with the design. Every other stop on the road is a review. Clear its board to win the region. Nothing is locked, so go where you like."),
       el("div", { class: "row hud" }, el("a", { class: "btn big", href: hrefOf(nb) }, `Play: ${nb.abbr}`), pieces(s.piece)), map);
   }
   function pieces(cur) {
@@ -142,7 +142,7 @@ export function createGame(api, events) {
       el("div", { class: "hud sticky" }, el("div", { class: "row" }, roll, next ? el("button", { class: "secondary", onclick: () => { put(next); spaceCard(next); } }, "Next space") : null, el("span", { class: "stars" }, icon("star"), `${p.done} of ${p.total}`)), said),
       board,
       el("div", { class: "goal card" }, icon("flag"), el("div", {}, el("h3", {}, p.cleared ? "Region won!" : "The goal"),
-        el("p", {}, p.cleared ? "You cleared every space on this board." : `Clear all ${p.total} spaces to win this region.`),
+        el("p", {}, p.cleared ? "You cleared every space on this board." : `Clear all ${p.total} spaces to win this region.${b.stages.some(s => s.extra) ? " The idea cards are extra." : ""}`),
         el("div", { class: "row" }, cap ? el("a", { class: "btn secondary", href: "#/track/" + cap.id }, "Final challenge: " + T(cap.capstone.title)) : null, after ? el("a", { class: "btn" + (p.cleared ? "" : " secondary"), href: hrefOf(after) }, "Go to " + after.abbr) : null))));
   }
 
@@ -201,5 +201,5 @@ export function createGame(api, events) {
     const b = homeOf(id);
     return b ? el("p", { class: "crumb" }, el("a", { href: "#/quests" }, "World map"), " › ", el("a", { href: hrefOf(b) }, b.abbr + (b === boards[0] ? "" : " board"))) : null;
   }
-  return { viewMap, viewBoard, viewBoss, viewQuest, tracker, winCard, closePop, nextBoard, hrefOf, myPiece: () => piece(api.state().piece) };
+  return { boards, viewMap, viewBoard, viewBoss, viewQuest, tracker, winCard, closePop, nextBoard, hrefOf, myPiece: () => piece(api.state().piece) };
 }

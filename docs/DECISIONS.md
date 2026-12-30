@@ -61,6 +61,19 @@ A course across all the reviews, asked for by the owner on 2026-12-29: the order
 | 55 | The draft software product specification (SPS) is due at the **SVR/FCA** (was the CDR) | Recommended by the course, 2026-12-29 | MIL-STD-498, 5.13: the source files and the "as built" design are prepared for handover. Read only as search extracts of public copies | Partial. No source names a review, so this is **our choice** |
 | 56 | When a program differs from the usual timing, write down why. The contract wins | Owner, 2026-12-29 | Workbench decision 98: each change needs a reason from a list | Owner's direction |
 
+## The whole life cycle
+
+| # | Decision | Decided by | Reference | Support |
+|---|---|---|---|---|
+| 57 | The first audience is new engineers from every discipline. Each role then gets its own path | Owner, 2026-12-30 | | Owner's direction |
+| 58 | The defense (DoD) way is the main path, with notes where another standard differs | Owner, 2026-12-30 | [SEG] section 6, p. 91: ISO/IEC/IEEE 15288 covers conception, development, production, use, support and retirement. Adopted, not mandatory | Owner's direction. Direct for the 15288 words |
+| 59 | Five stages, each matched to one official phase | Course | [EDS] pp. 27, 34, 45, 56 and 64: MSA, TMRR, EMD, P&D and O&S. Pp. 39, 51 and 61: Milestones A, B and C open the second, third and fourth | Direct for the phases. The plain names are **our choice** |
+| 60 | The PDR is shown in stage 2 (TMRR) | Course | [SEG] p. 68: Milestone B normally needs a PDR first. The vendored lifecycle series lists the PDR under EMD, so the two differ | Direct |
+| 61 | The PRR is shown in stage 4, as the door to it. The lesson says it is usually held just before the stage starts | Course | [SEG] 5.9, p. 83: it decides if the program is ready to enter low-rate production. The lifecycle series lists it under P&D | Partial. Where it sits on the map is ours |
+| 62 | Verification is "built right". Validation is "the right thing" | Course | [SEG] 6.2.6, p. 137, and 6.2.7, p. 138 | Direct |
+| 63 | Tailoring changes how a step is done, never whether its question gets an answer | Course | [SEG] section 5, p. 53: tailoring is expected, and the plan records it | Partial. The rule in these words is ours |
+| 64 | Which courses each role takes in full, and which it only looks at | Course | The nine roles come from the SE Workbench lifecycle series | **Our choice.** Needs a check by people in each role |
+
 ## Technology readiness
 
 | # | Decision | Decided by | Reference | Support |

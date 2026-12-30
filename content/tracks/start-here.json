@@ -1,0 +1,76 @@
+{
+  "kind": "track",
+  "id": "start-here",
+  "title": "Start here: the whole life cycle",
+  "audience": "Everyone new to the program, from any discipline. It walks the whole road, from the first idea to the last day, in about an hour.",
+  "role": "role-lse",
+  "tiers": [
+    {
+      "name": "Module 1: see the whole road",
+      "steps": [
+        "start-what-is-se",
+        "start-whole-life",
+        "start-the-v"
+      ]
+    },
+    {
+      "name": "Module 2: walk the five stages",
+      "steps": [
+        "start-stage-one",
+        "start-stage-two",
+        "start-stage-three",
+        "start-stage-four",
+        "start-stage-five"
+      ]
+    },
+    {
+      "name": "Module 3: how the work is run",
+      "steps": [
+        "start-reviews",
+        "start-habits",
+        "start-people",
+        "start-tailor"
+      ]
+    },
+    {
+      "name": "Module 4: show what you know",
+      "steps": [
+        "rate-where-it-belongs",
+        "ko-start-answer-first",
+        "ko-start-big-bang",
+        "ko-start-gone-home"
+      ]
+    },
+    {
+      "name": "Module 5: choose your path",
+      "steps": [
+        "choose-your-path",
+        "start-summary"
+      ]
+    }
+  ],
+  "capstone": {
+    "title": "Draw the whole road",
+    "brief": "Pick something people use every day, like a bus, a bike or a coffee machine.\n\n1. Draw the five stages on one page.\n2. For each stage, write the big question, and one answer for your system.\n3. Name three people with different needs. One of them must repair it.\n4. Write one promise it must keep, and how you would check it.\n5. Say how it could be built right and still be the wrong thing.\n6. Say how it should end its life, and one choice in the design that makes that easier.\n7. Explain your page to someone in three minutes."
+  },
+  "report": {
+    "codeEnabled": true,
+    "passMark": 0.8
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, pages 27, 34, 39, 45, 51, 56, 61 and 64 (what each phase is for, and the milestones between them)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 1.4, pages 6 to 7 (the V diagram and what happens along it)",
+        "quote": false
+      }
+    ]
+  }
+}

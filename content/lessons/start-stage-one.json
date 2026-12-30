@@ -1,0 +1,105 @@
+{
+  "kind": "lesson",
+  "id": "start-stage-one",
+  "title": "Find the need",
+  "group": "Base camp",
+  "order": 4,
+  "minutes": 5,
+  "concepts": [
+    "life-whole-system",
+    "life-five-stages"
+  ],
+  "body": "Our story starts in a pump shop. Repaired pumps go back out, and some of them fail the next day. Someone could get hurt.\n\n## Ask before you answer\n\n> bad: \"We need a test stand with a 50 horsepower motor.\"\n\n> good: \"We need to know that a repaired pump is safe before it leaves.\"\n\nThe first one is an answer. The second is the **need**. Start with the need, because there may be a better answer.\n\n## Who has a need?\n\nNot only the person who pushes the button.\n\n- The operator who runs the tests\n- The mechanic who fixes the stand\n- The trainer who teaches new people\n- The safety team\n- The people who pay for it\n\n## Look at more than one answer\n\n| Choice | Good | Bad |\n| Send pumps to another shop | No building | Slow |\n| Buy a stand from a store | Quick | Does not fit two of the pumps |\n| Build our own stand | Fits every pump | Costs more, takes longer |\n\nThe team compares them fairly, and writes down why it chose one. Here they pick **build our own**.\n\n## The review here\n\nThe **Alternative Systems Review** (ASR) asks: do we understand the need, and is this the right kind of answer?\n\n> note: A full course on this stage is still to come.",
+  "guidance": {
+    "topic": "Which reviews and steps you follow",
+    "options": [
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It says which reviews you hold, and when"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook",
+        "useWhen": "Defense work. Guidance on each review and process"
+      },
+      {
+        "name": "DoD Engineering of Defense Systems Guidebook",
+        "useWhen": "Defense work. Guidance for each acquisition pathway and phase"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "start-stage-one"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which one is a need, not an answer?",
+        "choices": [
+          "Buy a bigger motor",
+          "Know that a repaired pump is safe before it leaves",
+          "Use a touch screen"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A need says what must be true. It leaves the answer open."
+      },
+      {
+        "id": "q2",
+        "prompt": "Who counts as a user?",
+        "choices": [
+          "Only the operator",
+          "Only the person who pays",
+          "Operators, mechanics and trainers, too"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Anyone who runs, fixes or teaches the system has needs."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why look at more than one answer?",
+        "choices": [
+          "The first idea may not be the best one",
+          "The rules ask for exactly three",
+          "To use up the time"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Compare fairly, then write down why you chose."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Start here course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.3, page 58 (the Alternative Systems Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 3 (who counts as an end user)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, pages 27, 34, 39, 45, 51, 56, 61 and 64 (what each phase is for, and the milestones between them)",
+        "quote": false
+      }
+    ]
+  }
+}

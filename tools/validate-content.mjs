@@ -10,7 +10,7 @@ const schema = JSON.parse(readFileSync("schema/content.schema.json", "utf8"));
 const ajv = new Ajv2020({ allErrors: true, strict: false });
 addFormats(ajv);
 ajv.addSchema(schema);
-const DEF = { concept: "concept", lesson: "lesson", quest: "quest", exercise: "exercise", track: "track", "setr-event": "setrEvent", "did-catalog": "didCatalog", overlay: "overlay" };
+const DEF = { concept: "concept", lesson: "lesson", quest: "quest", exercise: "exercise", track: "track", "setr-event": "setrEvent", "did-catalog": "didCatalog", program: "program", overlay: "overlay" };
 // Validate against the one definition the document's `kind` names, so errors are readable.
 function validate(d) {
   const def = DEF[d?.kind];
@@ -83,6 +83,17 @@ for (const { d } of docs) {
   if (d.kind === "setr-event" && !pkmEvents.has(d.id)) { bad++; console.error(`setr-event ${d.id} is not in the vendored PKM setr-events.json`); }
   for (const e of d.setrEvents ?? []) if (!pkmEvents.has(e)) { bad++; console.error(`unknown PKM SETR event ${e} in ${d.id}`); }
   if (d.kind === "exercise" && d.setrEvent && !pkmEvents.has(d.setrEvent)) { bad++; console.error(`unknown PKM SETR event ${d.setrEvent} in exercise ${d.id}`); }
+}
+
+// The program map names courses, lessons, reviews and roles that exist, and leaves out no course and no role
+const roles = JSON.parse(readFileSync("data-schema/vendored/se-workbench/series.json", "utf8")).personas.map(p => p.id);
+for (const { d } of docs.filter(x => x.d.kind === "program")) {
+  const kind = id => docs.find(x => x.d.id === id)?.d.kind, bad1 = m => { bad++; console.error(`${d.id}: ${m}`); }, tracks = docs.filter(x => x.d.kind === "track").map(x => x.d.id), rest = tracks.filter(t => t !== d.start).sort();
+  for (const [what, list] of [["order", d.order], ["basics", Object.keys(d.basics)], ["stages and always", [...new Set([...d.stages.flatMap(s => s.courses), ...d.always.courses])]]]) if (JSON.stringify([...list].sort()) !== JSON.stringify(rest)) bad1(`${what} must name every course except ${d.start}, once`);
+  for (const [t, list] of Object.entries(d.basics)) for (const l of list) if (kind(l) !== "lesson" || !docs.find(x => x.d.id === t)?.d.tiers.some(x => x.steps.includes(l))) bad1(`${l} is not a lesson of ${t}`);
+  if (JSON.stringify([...d.stages.flatMap(s => s.reviews)].sort()) !== JSON.stringify([...pkmEvents].sort())) bad1("the stages must hold every review once");
+  if (JSON.stringify(d.paths.map(p => p.id).sort()) !== JSON.stringify([...roles].sort())) bad1("one path for each role");
+  for (const p of d.paths) for (const t of p.full) if (!rest.includes(t)) bad1(`path ${p.id}: unknown course ${t}`);
 }
 
 // Things the JSON Schema cannot say

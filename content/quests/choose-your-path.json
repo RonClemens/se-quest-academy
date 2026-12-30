@@ -1,0 +1,41 @@
+{
+  "kind": "quest",
+  "id": "choose-your-path",
+  "title": "Choose your path",
+  "starter": false,
+  "region": "foundations",
+  "why": "See which courses fit your job, and where you fit in the team.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Meet the nine roles.",
+      "ref": "start-people"
+    },
+    {
+      "type": "reflect",
+      "text": "Open Program in the menu. Pick the role closest to your own work, and look at your path."
+    },
+    {
+      "type": "reflect",
+      "text": "Pick a role you work with, too. Which course do you both take all the way?"
+    }
+  ],
+  "opensUp": [
+    "team-intro",
+    "srr-intro",
+    "docs-intro"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "SE Workbench lifecycle series, version 0.1.0 (the nine roles)",
+        "quote": false
+      }
+    ]
+  }
+}

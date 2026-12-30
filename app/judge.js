@@ -43,7 +43,7 @@ export function createJudge(api) {
       const it = itemAt(i), mine = place.marks[it.id], over = place.over.has(it.id);
       const top = [el("p", { class: "tag" }, `Statement ${i} of ${x.items.length}`), el("p", { class: "statement" }, T(it.text))];
       if (!over) return [top, x.criteria.map(c => el("div", { class: "ask", role: "group", "aria-label": T(c.label) }, el("span", { class: "asklabel" }, T(c.label)),
-        el("span", { class: "stamps" }, options(c).map((o, k) => el("button", { class: `stamp s${k === options(c).length - 1 ? "no" : k ? "mid" : "yes"}`, "aria-pressed": String(mine[c.id] === o), onclick: e => {
+        el("span", { class: "stamps" + (options(c).length > 3 ? " many" : "") }, options(c).map((o, k) => el("button", { class: `stamp s${options(c).length > 3 ? "any" : k === options(c).length - 1 ? "no" : k ? "mid" : "yes"}`, "aria-pressed": String(mine[c.id] === o), onclick: e => {
           mine[c.id] = o; for (const b of e.currentTarget.parentElement.children) b.setAttribute("aria-pressed", String(b === e.currentTarget)); buttons();
         } }, T(o))))))];
       const n = hits(it);

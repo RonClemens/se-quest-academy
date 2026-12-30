@@ -1,0 +1,32 @@
+{
+  "kind": "concept",
+  "id": "life-built-right",
+  "title": "Built right, and the right thing",
+  "summary": "Verification asks if you built it correctly. Validation asks if it solves the real problem. You need both.",
+  "area": "systems-engineering",
+  "buildsOn": [
+    "life-the-v"
+  ],
+  "glossary": [
+    {
+      "term": "Verification",
+      "plain": "Proof that it meets the written requirements."
+    },
+    {
+      "term": "Validation",
+      "plain": "Proof that it does the job for real users, in the real place."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Start here course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, sections 6.2.6 and 6.2.7, pages 137 to 139 (built correctly, and the right solution)",
+        "quote": false
+      }
+    ]
+  }
+}

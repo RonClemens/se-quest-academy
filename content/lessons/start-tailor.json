@@ -1,0 +1,104 @@
+{
+  "kind": "lesson",
+  "id": "start-tailor",
+  "title": "Same road, different speeds",
+  "group": "Base camp",
+  "order": 12,
+  "minutes": 5,
+  "concepts": [
+    "life-fit-the-road"
+  ],
+  "body": "Does every project need every review and every paper? No.\n\n## Three projects\n\n| Project | What fits |\n| A brand new vehicle | The full road, with every review |\n| A phone app for the shop | Short cycles, with something new to try every few weeks |\n| An urgent fix for people in danger | The shortest safe road |\n\nFitting the steps to the job is called **tailoring**.\n\n## Six official routes\n\nDefense programs pick one of six **pathways**. For example, there is one for urgent needs, one for software, and one for big, new systems. This program follows the last kind, called **Major Capability Acquisition**, because it shows you every step.\n\n## Tailor on purpose\n\n> bad: \"We skipped the test review. We ran out of time.\"\n\n> good: \"We joined two small reviews into one. The plan says why, and who agreed.\"\n\nThe first one is just skipping. The second one is tailoring.\n\n> warn: You can change **how** you do a step. The question behind it still needs an answer. Is it safe? Does it work? Do we agree?\n\n## Who decides?\n\nYour program's plan and your contract say which steps apply. When this program and your contract differ, **follow your contract**.",
+  "guidance": {
+    "topic": "Which reviews and steps you follow",
+    "options": [
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It says which reviews you hold, and when"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook",
+        "useWhen": "Defense work. Guidance on each review and process"
+      },
+      {
+        "name": "DoD Engineering of Defense Systems Guidebook",
+        "useWhen": "Defense work. Guidance for each acquisition pathway and phase"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "start-tailor"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What is tailoring?",
+        "choices": [
+          "Skipping steps when you are late",
+          "Using every step every time",
+          "Fitting the steps to the job, and writing down why"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The reason in writing makes the difference."
+      },
+      {
+        "id": "q2",
+        "prompt": "This program shows every review. Your contract asks for four. Which do you follow?",
+        "choices": [
+          "Your contract",
+          "This program",
+          "The longer list"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The contract and the approved plan decide."
+      },
+      {
+        "id": "q3",
+        "prompt": "You join two reviews into one. What must still happen?",
+        "choices": [
+          "Nothing, the second one is gone",
+          "The questions from both still get answers",
+          "Both dates must stay the same"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "You can move a question. You can't ignore it."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Start here course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 1, page 1 (the six acquisition pathways)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5, pages 50 to 53 (what reviews are for, and fitting them to the program)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6, pages 90 to 91 (the 16 processes, scaled to the program)",
+        "quote": false
+      }
+    ]
+  }
+}

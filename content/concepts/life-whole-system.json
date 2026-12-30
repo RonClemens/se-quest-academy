@@ -1,0 +1,30 @@
+{
+  "kind": "concept",
+  "id": "life-whole-system",
+  "title": "See the whole system, for its whole life",
+  "summary": "Every part has an expert. Someone must make the parts work together, from the first idea to the last day.",
+  "area": "systems-engineering",
+  "buildsOn": [],
+  "glossary": [
+    {
+      "term": "System",
+      "plain": "Parts that work together to do a job no part can do alone."
+    },
+    {
+      "term": "Life cycle",
+      "plain": "Everything from the first idea to getting rid of it."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Start here course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 1.2, pages 3 to 4 (what systems engineering is)",
+        "quote": false
+      }
+    ]
+  }
+}

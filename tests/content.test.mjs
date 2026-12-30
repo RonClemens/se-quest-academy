@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { loadBundle } from "../tools/build.mjs";
-import { lessonCards, wordsOf, buildBoards, boardSteps, buildCatalog, newState, withDone, encodeCompact, decodeCompact, parseBlocks, parseInline, scoreRate, lmsSummary } from "../engine/index.js";
+import { lessonCards, wordsOf, buildBoards, boardSteps, boardProgress, hasOpenCore, courseFacts, rolePath, hoursText, buildCatalog, newState, withDone, encodeCompact, decodeCompact, parseBlocks, parseInline, scoreRate, lmsSummary } from "../engine/index.js";
 
 const bundle = loadBundle();
 const catalog = buildCatalog(bundle, bundle.config);
@@ -30,7 +30,7 @@ test("right answers are not always in the same place", () => {
 
 test("lessons come in review order, one course after another", () => {
   const groups = bundle.lessons.map(l => l.group);
-  assert.deepEqual(groups.filter((g, i) => g !== groups[i - 1]), ["Team", "Papers", "SRR", "SFR", "SSR", "PDR", "CDR", "TRR", "SVR", "PRR", "PCA", "ISR"]);
+  assert.deepEqual(groups.filter((g, i) => g !== groups[i - 1]), ["Base camp", "Team", "Papers", "SRR", "SFR", "SSR", "PDR", "CDR", "TRR", "SVR", "PRR", "PCA", "ISR"]);
 });
 
 test("LMS completion: a one-course package completes on its own track only", () => {
@@ -57,7 +57,7 @@ test("the expert key scores full marks", () => {
 });
 
 test("a finished course fits in SCORM 1.2 suspend_data", () => {
-  let s = { ...newState(), days: Array.from({ length: 60 }, (_, i) => 20000 + i * 2), name: "N".repeat(40), piece: 5, at: bundle.slots.at(-1), track: bundle.slots.at(-1) };   // as full as it gets
+  let s = { ...newState(), days: Array.from({ length: 60 }, (_, i) => 20000 + i * 2), name: "N".repeat(40), piece: 5, role: "sustainment", at: bundle.slots.at(-1), track: bundle.slots.at(-1) };   // as full as it gets
   for (const id of bundle.slots) s = withDone(s, id, 0.87);
   const text = encodeCompact(s, bundle.slots);
   assert.ok(text.length < 4096 / 2, String(text.length));   // room for as much again
@@ -69,7 +69,7 @@ test("game boards: every playable item is on exactly one board, and no space is 
   assert.equal(new Set(all).size, all.length);
   for (const k of ["concept", "lesson", "quest", "exercise"]) for (const d of catalog.list[k]) assert.ok(all.includes(d.id), `${d.id} is on no board`);
   assert.deepEqual(boards.filter(b => b.stages.length).map(b => b.abbr), ["Base camp", "Team", "Papers", "SRR", "SFR", "SSR", "PDR", "CDR", "TRR", "SVR", "PRR", "PCA", "ISR"].map(a => boards.find(b => b.abbr.startsWith(a)).abbr));
-  assert.deepEqual(boards.map(b => b.capstone).filter(Boolean), ["working-as-one-team", "engineering-the-documentation", "system-requirements-review", "system-functional-review", "software-requirements", "preliminary-design", "design-to-evidence", "production-and-service"]);
+  assert.deepEqual(boards.map(b => b.capstone).filter(Boolean), ["start-here", "working-as-one-team", "engineering-the-documentation", "system-requirements-review", "system-functional-review", "software-requirements", "preliminary-design", "design-to-evidence", "production-and-service"]);
 });
 
 test("lesson cards: no text is lost, and no card is a wall of text", () => {
@@ -88,4 +88,25 @@ test("Engineering the Documentation: the lessons use the shared purposes word fo
   const reach = id => bundle.cdrls.rows.find(r => r.id === id).reach;
   assert.ok(text.includes(`**${reach("SSS")}** of the other ${Object.keys(P).length - 1}`));
   for (const [name, id] of [["System specification", "SSS"], ["Interface requirements", "IRS"], ["System design description", "SSDD"], ["Software requirements", "SRS"], ["Software design", "SDD"]]) assert.ok(text.includes(`| ${name} | ${reach(id)} |`), name);
+});
+
+test("the program map: every role has a whole path, and the hours add up from the lessons", () => {
+  const P = bundle.program, every = [P.start, ...P.order], none = newState().done;
+  assert.deepEqual([...every].sort(), bundle.tracks.map(t => t.id).sort());
+  for (const r of bundle.roles) {
+    const p = rolePath(catalog, P, r.id, none);
+    assert.deepEqual(p.courses.map(c => c.id), every, r.id);
+    assert.equal(p.next, catalog.trackSteps(catalog.get(P.start))[0]);
+    for (const c of p.courses) assert.equal(c.total, (c.full ? catalog.trackSteps(c.track) : P.basics[c.id]).length);
+  }
+  assert.equal(rolePath(catalog, P, "nobody", none), null);
+  assert.equal(every.reduce((n, id) => n + courseFacts(catalog, P, id, none).minutes, 0), bundle.lessons.reduce((n, l) => n + l.minutes, 0));   // no lesson is in two courses or in none
+  assert.deepEqual([[45, "45 minutes"], [60, "1 hour"], [69, "1 hour"], [95, "1.5 hours"]].map(([m]) => hoursText(m)), ["45 minutes", "1 hour", "1 hour", "1.5 hours"]);
+});
+
+test("base camp: the idea cards are extra, and never hold anyone there", () => {
+  const base = buildBoards(catalog, bundle.pkmSetrEvents)[0], extra = base.stages.at(-1);
+  assert.ok(extra.extra && extra.steps.length === catalog.list.concept.length);
+  const done = Object.fromEntries(base.stages.filter(s => !s.extra).flatMap(s => s.steps).map(s => [s, 1]));
+  assert.equal(hasOpenCore(base, done), false); assert.equal(boardProgress(base, done).cleared, true); assert.equal(hasOpenCore(base, {}), true);
 });

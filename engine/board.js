@@ -11,18 +11,20 @@ function inOrder(concepts) {
   return out;
 }
 
+/** The first board: the whole life cycle in one trip, then the idea cards. */
+export const BASE = { id: "foundations", abbr: "Base camp", name: "Start here" };
 /** The board for how a team works, which belongs to no single review. */
 export const TEAM = { id: "program", abbr: "Team", name: "Working as one team" };
 /** The board for how the contract documents (CDRLs) grow up with the design. It runs across every review. */
 export const DOCS = { id: "documentation", abbr: "Papers", name: "Engineering the Documentation" };
 /** Boards that belong to no single review, in map order. They come before the reviews. */
-export const COURSES = [TEAM, DOCS];
+export const COURSES = [BASE, TEAM, DOCS];
 
 /** The map region a lesson, quest or exercise belongs to: its review, or a course board. An exercise that names neither is on the team board. */
 export const regionOf = (i, events) => i.setrEvent ?? i.region ?? COURSES.find(c => c.abbr === i.group)?.id ?? (i.kind === "exercise" ? TEAM.id : events.find(e => e.abbr === i.group)?.id);
 
 /**
- * One board per region of the map, in map order: base camp, the course boards, then every review in the usual order.
+ * One board per region of the map, in map order: the course boards (base camp first), then every review in the usual order.
  * A review with no content yet has no stages. Returns [{ id, abbr, name, stages: [{ name, steps }], capstone }].
  */
 export function buildBoards(catalog, events) {
@@ -30,21 +32,26 @@ export function buildBoards(catalog, events) {
   const reviews = [...COURSES, ...[...events].sort((a, b) => a.sequence - b.sequence)].map(ev => {
     const stages = [], tracks = [];
     for (const t of catalog.list.track) for (const tier of t.tiers) {
-      const steps = tier.steps.filter(s => eventOf(catalog.get(s)) === ev.id);
+      const steps = tier.steps.filter(s => eventOf(catalog.get(s)) === ev.id && !catalog.get(s).starter);
       if (steps.length) { stages.push({ name: stageName(tier.name), steps }); tracks.push(t); }
     }
     // The capstone is the goal of the track's last board.
     const t = tracks.at(-1), last = t && eventOf(catalog.get(catalog.trackSteps(t).at(-1))) === ev.id;
     return { id: ev.id, abbr: ev.abbr, name: ev.name, stages, capstone: last ? t.id : null };
   });
-  return [{ id: "foundations", abbr: "Base camp", name: "Start here", capstone: null,
-    stages: [{ name: "Start here", steps: catalog.starters.map(q => q.id) }, { name: "Idea cards", steps: inOrder(catalog.list.concept) }] }, ...reviews];
+  // Idea cards are extra: the lessons teach the same ideas, so they never hold anyone at base camp.
+  const [base, ...rest] = reviews;
+  return [{ ...base, stages: [...base.stages, { name: "Starter quests", steps: catalog.starters.map(q => q.id) }, { name: "Idea cards", steps: inOrder(catalog.list.concept), extra: true }] }, ...rest];
 }
+
+/** True while a stage that is not an extra still has an open space. */
+export const hasOpenCore = (b, done) => b.stages.some(s => !s.extra && s.steps.some(x => done[x] === undefined));
 
 export const boardSteps = b => b.stages.flatMap(s => s.steps);
 
+/** Extra stages (the idea cards) do not count toward clearing a board. */
 export function boardProgress(b, done) {
-  const steps = boardSteps(b), n = steps.filter(s => done[s] !== undefined).length;
+  const steps = b.stages.filter(s => !s.extra).flatMap(s => s.steps), n = steps.filter(s => done[s] !== undefined).length;
   return { done: n, total: steps.length, cleared: steps.length > 0 && n === steps.length };
 }
 

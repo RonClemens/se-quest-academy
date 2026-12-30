@@ -1,0 +1,104 @@
+{
+  "kind": "lesson",
+  "id": "start-stage-three",
+  "title": "Build and prove",
+  "group": "Base camp",
+  "order": 6,
+  "minutes": 6,
+  "concepts": [
+    "life-built-right"
+  ],
+  "body": "The design can work. Now finish it, build it, and prove it.\n\n## Four stops\n\n| Review | It asks |\n| **CDR** | Is the design finished enough to build? |\n| **SIR** | Are the parts ready to be put together? |\n| **TRR** | Are we ready to test? |\n| **SVR** | Does it meet every requirement? |\n\n## Put it together in steps\n\n> bad: The team bolts everything together on Friday and turns it on. Nothing happens. Which of 200 parts is wrong?\n\n> good: Power first. Check. Then the motor. Check. Then the brake. Check.\n\nWhen something fails, you know where to look.\n\n## Two different questions\n\nThis is one of the biggest ideas in the whole program.\n\n- **Verification:** did we build it **right**? Check it against the requirements.\n- **Validation:** did we build the **right thing**? Check it with real users, doing real work.\n\n## You can pass one and fail the other\n\nThe stand meets all 80 requirements. Then a real operator tries it, wearing gloves. They can't press the tiny buttons.\n\nIt was built right. It was not the right thing. So let users try models early, not only at the end.",
+  "guidance": {
+    "topic": "Which reviews and steps you follow",
+    "options": [
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It says which reviews you hold, and when"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook",
+        "useWhen": "Defense work. Guidance on each review and process"
+      },
+      {
+        "name": "DoD Engineering of Defense Systems Guidebook",
+        "useWhen": "Defense work. Guidance for each acquisition pathway and phase"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "start-stage-three"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Why put the system together in steps?",
+        "choices": [
+          "It looks better",
+          "When something fails, you know where to look",
+          "It uses fewer parts"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "One new thing at a time makes problems easy to find."
+      },
+      {
+        "id": "q2",
+        "prompt": "The stand meets every requirement, but operators can't use it with gloves on. Which check failed?",
+        "choices": [
+          "Validation",
+          "Verification",
+          "Neither one"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It was built right, but it was not the right thing."
+      },
+      {
+        "id": "q3",
+        "prompt": "What does the CDR ask?",
+        "choices": [
+          "Do we understand the need?",
+          "Is it time to retire it?",
+          "Is the design finished enough to build?"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "After the CDR, people cut metal and write the final code."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Start here course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.5, page 136 (putting a system together step by step)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, sections 6.2.6 and 6.2.7, pages 137 to 139 (built correctly, and the right solution)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5, pages 50 to 53 (what reviews are for, and fitting them to the program)",
+        "quote": false
+      }
+    ]
+  }
+}

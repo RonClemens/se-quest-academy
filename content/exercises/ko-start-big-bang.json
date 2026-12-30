@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-start-big-bang",
+  "title": "Boss: The big switch",
+  "mode": "knockout",
+  "region": "foundations",
+  "scenario": "Every part of the stand passed its own test. On Friday the team bolts all 200 parts together and turns it on. Nothing moves. By Monday they have taken half of it apart, and they still don't know where the fault is.",
+  "failureMode": {
+    "name": "Everything was joined at once",
+    "whyItFails": "With 200 new connections, the fault could be in any of them. Each guess costs a day.",
+    "fix": "Join a few parts, check them, and then add the next few."
+  },
+  "decoys": [
+    "ko-start-answer-first",
+    "ko-start-gone-home"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.5, page 136 (putting a system together step by step)",
+        "quote": false
+      }
+    ]
+  }
+}

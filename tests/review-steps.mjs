@@ -36,6 +36,10 @@ const runs = {
     if (shots) await t.p.screenshot({ path: shots + "/st-1.png" });
     await t.take("streak"); await t.on(); await t.open("streak"); await t.outlined("#view .card:nth-of-type(2) p.muted"); assert.match(t.p.url(), /#\/today$/);
   },
+  async program() {
+    const t = await start("program"); await t.p.click("#nav a[href='#/program']"); await t.on(); await t.works("open"); await t.locked("role"); await t.first("path", /Pick your role/); await t.p.click("[data-role='test']"); await t.open("role"); await t.works("role"); await t.open("path"); await t.works("path"); await t.works("stages");
+    await t.locked("next"); await t.p.click("#path .btn"); await t.on(); await t.now("next"); await t.open("next");
+  },
   async quests() {
     const t = await start("quests"); await t.p.click("#nav a[href='#/quests']"); await t.on(); await t.works("map"); await t.locked("piece"); await t.p.click(".pieces button >> nth=2"); await t.now("piece"); await t.open("piece"); await t.works("piece");
     await t.p.click(".region[href='#/board/setr-pdr']"); await t.on(); await t.now("enter"); await t.open("enter"); await t.works("enter"); await t.first("list", /Open the world map/); await t.take("list"); await t.outlined("details.all summary"); await t.locked("list"); await t.p.click("details.all summary"); await t.open("list");

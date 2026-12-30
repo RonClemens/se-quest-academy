@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "start-stage-five",
+  "title": "Use, support and retire",
+  "group": "Base camp",
+  "order": 8,
+  "minutes": 6,
+  "concepts": [
+    "life-five-stages"
+  ],
+  "body": "The stands go to work. This is the longest stage, and the reason for all the others.\n\n## Keep listening\n\nUsers tell you what really happens.\n\n- Which part breaks the most?\n- What do people do that you never planned for?\n- Which part will the maker stop selling?\n\nThe **In-Service Review** (ISR) asks these again and again, for as long as the system is used.\n\n> bad: \"We shipped it. We're done.\"\n\n> good: \"Three shops report the same leaky seal. Let's find out why.\"\n\n## Some changes start the V again\n\nA big change needs new requirements, a new design and new tests. It is a small trip around the same road.\n\n## The last day\n\nOne day the stand is worn out. Ending it well takes a plan.\n\n1. Drain the oil and remove anything harmful.\n2. Wipe the stored data.\n3. Reuse or recycle what you can.\n4. Keep the records someone may need.\n5. Write down what you learned.\n\n## Plan the end at the beginning\n\nCould you take it apart safely? That was decided back in stage 2, when someone picked the materials.\n\n> good: \"This glue can't be removed without toxic fumes. Let's use bolts.\"",
+  "guidance": {
+    "topic": "Which reviews and steps you follow",
+    "options": [
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It says which reviews you hold, and when"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook",
+        "useWhen": "Defense work. Guidance on each review and process"
+      },
+      {
+        "name": "DoD Engineering of Defense Systems Guidebook",
+        "useWhen": "Defense work. Guidance for each acquisition pathway and phase"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "start-stage-five"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which stage usually lasts the longest?",
+        "choices": [
+          "Finding the need",
+          "Using and supporting it",
+          "Building the first one"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Most of a system's life is spent at work."
+      },
+      {
+        "id": "q2",
+        "prompt": "When do you decide how easy the system will be to retire?",
+        "choices": [
+          "On the last day",
+          "At the first repair",
+          "During design, when you pick materials"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "By the last day, it is too late to choose bolts over glue."
+      },
+      {
+        "id": "q3",
+        "prompt": "Three shops report the same broken seal. What is the best first step?",
+        "choices": [
+          "Find out why",
+          "Send more seals and move on",
+          "Wait for a fourth report"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "New seals will leak, too, until you fix the cause."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Start here course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, pages 27, 34, 39, 45, 51, 56, 61 and 64 (what each phase is for, and the milestones between them)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.7, pages 165 to 166 (disposal is part of the design)",
+        "quote": false
+      }
+    ]
+  }
+}

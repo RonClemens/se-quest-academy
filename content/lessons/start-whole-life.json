@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "start-whole-life",
+  "title": "From first idea to last day",
+  "group": "Base camp",
+  "order": 2,
+  "minutes": 6,
+  "concepts": [
+    "life-five-stages"
+  ],
+  "body": "A system has a life, like a person. It starts as an idea. It grows up, goes to work, gets old, and retires.\n\n## Five stages\n\n| Stage | The big question |\n| 1. Find the need | What problem are we solving, and what is the best kind of answer? |\n| 2. Define and design | What must it do, and can this design work? |\n| 3. Build and prove | Did we finish the design, build it, and show that it works? |\n| 4. Make and hand over | Can we make more of them, and are the users ready? |\n| 5. Use, support and retire | Is it still doing its job, and how do we end it safely? |\n\nPeople call this **cradle to grave**.\n\n## The official names\n\nBig defense programs use longer names for the same five stages. You will hear them at work.\n\n| Stage | Official phase |\n| 1 | Materiel Solution Analysis (MSA) |\n| 2 | Technology Maturation and Risk Reduction (TMRR) |\n| 3 | Engineering and Manufacturing Development (EMD) |\n| 4 | Production and Deployment (P&D) |\n| 5 | Operations and Support (O&S) |\n\nAt three points a leader decides if the program may go on. **Milestone A** opens stage 2. **Milestone B** opens stage 3. **Milestone C** opens stage 4.\n\n> note: Outside defense, many companies use a standard called ISO/IEC/IEEE 15288. Its words are conception, development, production, use, support and retirement. The names differ. The life is the same.\n\n## The longest stage is the last one\n\nA test stand may take three years to build. It may then work for twenty.\n\n> warn: Choices in stages 1 and 2 are cheap to make. Living with them is not. Think about stage 5 from the very first day.",
+  "guidance": {
+    "topic": "Which reviews and steps you follow",
+    "options": [
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It says which reviews you hold, and when"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook",
+        "useWhen": "Defense work. Guidance on each review and process"
+      },
+      {
+        "name": "DoD Engineering of Defense Systems Guidebook",
+        "useWhen": "Defense work. Guidance for each acquisition pathway and phase"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "start-whole-life"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does \"cradle to grave\" mean?",
+        "choices": [
+          "From the first review to the last",
+          "From the first idea to retirement",
+          "From the drawing to the first test"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It is the whole life of the system."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which decision opens the stage where you finish the design, build it and prove it?",
+        "choices": [
+          "Milestone C",
+          "Milestone A",
+          "Milestone B"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Milestone B opens Engineering and Manufacturing Development."
+      },
+      {
+        "id": "q3",
+        "prompt": "When should you first think about repairs and retirement?",
+        "choices": [
+          "At the very start",
+          "After the first unit is built",
+          "When the first part breaks"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Early choices decide how hard the system is to repair and to retire."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Start here course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, pages 27, 34, 39, 45, 51, 56, 61 and 64 (what each phase is for, and the milestones between them)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6, page 91 (ISO/IEC/IEEE 15288 and its life cycle words)",
+        "quote": false
+      }
+    ]
+  }
+}

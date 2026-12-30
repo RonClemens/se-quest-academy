@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "start-the-v",
+  "title": "Down one side, up the other",
+  "group": "Base camp",
+  "order": 3,
+  "minutes": 5,
+  "concepts": [
+    "life-the-v"
+  ],
+  "body": "Engineers like to draw the work as a big letter **V**.\n\n## Going down: break it into parts\n\n1. What does the user need?\n2. What must the system do?\n3. Which part does each job?\n4. How is each part made?\n\nAt the bottom, you build the parts.\n\n## Going up: join and prove\n\n1. Does each part do its job?\n2. Do the parts work together?\n3. Does the system meet its requirements?\n4. Does it solve the user's problem?\n\n## Each side matches the other\n\nLook straight across the V. Every promise on the left has a check on the right.\n\n| Going down you say | Going up you check |\n| The user needs safe, quick pump tests | Real users test real pumps |\n| The stand stops within 0.5 seconds | A test of the whole stand |\n| The brake holds the shaft | A test of the brake |\n\n> bad: \"We'll work out how to test it later.\"\n\n> good: \"Here is the requirement, and here is how we will check it.\"\n\n> note: The real road is not one smooth line. You will loop back when you learn something new. That is normal.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "start-the-v"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What happens on the way down the V?",
+        "choices": [
+          "You break the job into smaller parts",
+          "You join the parts",
+          "You train the users"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Down is define and design. Up is join and prove."
+      },
+      {
+        "id": "q2",
+        "prompt": "You write a requirement. What should you decide at the same time?",
+        "choices": [
+          "Who will repair it",
+          "What color it is",
+          "How you will check it"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Every promise on the left needs a check on the right."
+      },
+      {
+        "id": "q3",
+        "prompt": "A test shows that a requirement was wrong. What do you do?",
+        "choices": [
+          "Hide it. The V only goes one way",
+          "Loop back and fix it",
+          "Start a new project"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Looping back is normal. Do it early, while it is cheap."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Start here course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 1.4, pages 6 to 7 (the V diagram and what happens along it)",
+        "quote": false
+      }
+    ]
+  }
+}

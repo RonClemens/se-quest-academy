@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-start-answer-first",
+  "title": "Boss: The shiny answer",
+  "mode": "knockout",
+  "region": "foundations",
+  "scenario": "On day one, the boss shows a photo of a huge test stand. \"Build this,\" they say. A year later it stands in the shop. It can't hold the two pumps that fail the most. Nobody had asked which pumps those were.",
+  "failureMode": {
+    "name": "The team started with an answer, not a need",
+    "whyItFails": "Nobody checked what the shop really had to do. A fine machine for the wrong job is still the wrong machine.",
+    "fix": "Ask the users what must be true when the job is done. Then compare more than one answer."
+  },
+  "decoys": [
+    "ko-start-big-bang",
+    "ko-start-gone-home"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.3, page 58 (the Alternative Systems Review)",
+        "quote": false
+      }
+    ]
+  }
+}

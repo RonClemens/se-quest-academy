@@ -1129,6 +1129,188 @@
         }
       },
       "description": "Data Item Descriptions (DIDs) for the documents in the vendored SE Workbench CDRL model, with a web check of each. When each is due comes from the model, not from here."
+    },
+    "program": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "title",
+        "start",
+        "order",
+        "basics",
+        "stages",
+        "always",
+        "paths",
+        "meta"
+      ],
+      "properties": {
+        "kind": {
+          "const": "program"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "start": {
+          "$ref": "#/$defs/id",
+          "description": "The course everyone takes first."
+        },
+        "order": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "Every other course, in the order to take them."
+        },
+        "basics": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "description": "Course id -> the lessons to look at when the course is not on your path in full."
+        },
+        "stages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "phase",
+              "question",
+              "make",
+              "reviews",
+              "courses",
+              "planned"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "name": {
+                "$ref": "#/$defs/text"
+              },
+              "phase": {
+                "$ref": "#/$defs/text"
+              },
+              "question": {
+                "$ref": "#/$defs/text"
+              },
+              "make": {
+                "$ref": "#/$defs/text"
+              },
+              "reviews": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/id"
+                }
+              },
+              "courses": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/id"
+                }
+              },
+              "planned": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "title",
+                    "about"
+                  ],
+                  "properties": {
+                    "title": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "about": {
+                      "$ref": "#/$defs/text"
+                    }
+                  }
+                },
+                "description": "Courses that are not written yet. Shown as coming later."
+              }
+            }
+          }
+        },
+        "always": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "courses",
+            "planned"
+          ],
+          "properties": {
+            "courses": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              }
+            },
+            "planned": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "title",
+                  "about"
+                ],
+                "properties": {
+                  "title": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "about": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              },
+              "description": "Courses that are not written yet. Shown as coming later."
+            }
+          }
+        },
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "why",
+              "full"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id",
+                "description": "A role id from the vendored lifecycle series."
+              },
+              "why": {
+                "$ref": "#/$defs/text"
+              },
+              "full": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/id"
+                }
+              }
+            }
+          }
+        },
+        "meta": {
+          "$ref": "#/$defs/meta"
+        }
+      },
+      "description": "The program map: the five stages of the life cycle, the courses in each, and a path for each role. One document."
     }
   }
 }

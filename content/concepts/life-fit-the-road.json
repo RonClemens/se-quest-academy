@@ -1,0 +1,36 @@
+{
+  "kind": "concept",
+  "id": "life-fit-the-road",
+  "title": "Fit the road to the job",
+  "summary": "A small, urgent job and a big, new one do not need the same steps. Choose on purpose, and write down why.",
+  "area": "systems-engineering",
+  "buildsOn": [
+    "life-five-stages"
+  ],
+  "glossary": [
+    {
+      "term": "Tailoring",
+      "plain": "Fitting the steps to the job, and writing down why."
+    },
+    {
+      "term": "Pathway",
+      "plain": "One of the official routes for buying or building something for defense."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Start here course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 1, page 1 (the six acquisition pathways)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5, pages 50 to 53 (what reviews are for, and fitting them to the program)",
+        "quote": false
+      }
+    ]
+  }
+}

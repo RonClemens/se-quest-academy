@@ -59,12 +59,14 @@ Lesson `body` uses a small Markdown subset (`engine/markdown.js`), turned into p
 
 **The game board** (`engine/board.js` for the rules, `app/game-ui.js` for the screens, `app/art.js` for the pictures), modelled on the ipb_viz world map, quest tracker and starter quests:
 
-- The map has base camp, two course boards that belong to no single review (Team and Papers, `COURSES`), and every PKM review in order. A review with no content yet is in the clouds.
+- The map has three course boards that belong to no single review (Base camp, Team and Papers, `COURSES`), and every PKM review in order. Base camp holds the "Start here" course, the starter quests, and the idea cards. The idea cards are extra: they do not count toward clearing the board. A review with no content yet is in the clouds.
 - A review's board is built from the tracks: each tier is a stage, each step a space. Nothing about boards is written by hand, so new content appears on its own. A test checks that every item is on exactly one board.
 - The die moves the piece over open spaces of the current stage only, so a roll never skips ahead. Any space can also be tapped.
 - A boss battle has two rounds: what is wrong, then how to fix it. The wrong cards are the names and fixes of two other bosses of the same review (`decoys`). They are chosen by hand, because neither may also fit the story. Each wrong card takes a quarter off the prize, down to half.
 - A quest step that points to a page ticks itself when that page is done. The rest are ticked by hand.
 - The piece and where it stands are saved with progress (`p` and `w` in the compact form).
+
+**The program page** (`reference/program/program-map.json` for the words, `engine/program.js` for the rules, `app/program.js` for the screen): the five stages of the life cycle, the courses and reviews in each, what is still to come, and one path for each of the nine roles in the vendored lifecycle series. A path takes some courses in full and only the `basics` lessons of the rest. The validator fails if a course, review or role is left out. When a new course is written, add its track to `order`, `basics`, a stage and the paths, and take its line out of `planned`. Hours are added up from the lessons' `minutes`. The picked role is saved with progress (`r`).
 
 **Lesson cards** (`engine/cards.js` for the split, `app/deck.js` for the screen): a lesson's `body` is cut into cards when it is shown, so authors write one text. Each `##` heading starts a card, and a section over about 75 words goes on over more cards. A table with more than six rows becomes tiles to turn over. Each quiz question is its own card. It turns over to show the answer and the reason, and missed cards can be played again. "See it as one page" shows all the reading at once. A `rate-items` exercise is a judge's table (`app/judge.js`): each statement is a card to stamp, then turn over to see the expert's answer. The score counts when the last card is turned. The place in a deck is kept for the visit only. It is not saved with progress.
 

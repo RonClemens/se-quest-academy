@@ -1,0 +1,104 @@
+{
+  "kind": "lesson",
+  "id": "start-reviews",
+  "title": "What a review is for",
+  "group": "Base camp",
+  "order": 9,
+  "minutes": 5,
+  "concepts": [
+    "life-five-stages"
+  ],
+  "body": "You have met twelve reviews on this road. What are they all for?\n\nA review is a **stop and look** before the next step costs more.\n\n## A gate, not a party\n\n> bad: \"The review is on Tuesday, so we'll be ready on Tuesday.\"\n\n> good: \"We are ready, so let's hold the review.\"\n\nThe date does not make you ready. The work does.\n\n## Two lists\n\n- **To start:** what must be true before you hold it. No draft? No review.\n- **To finish:** what must be true before you move on. Open problems? Not done yet.\n\n## Three locks\n\nAs you go, you lock what you agreed on. Each lock is called a **baseline**.\n\n| Lock | It holds | Set at |\n| Functional | What the system must do | SFR |\n| Allocated | What each part must do | PDR |\n| Product | How to build it | First at the CDR, final at the PCA |\n\nLocked does not mean frozen forever. It means you change it **together**, on purpose, and tell everyone.\n\n> note: You do not have to be the boss to speak up. If something is not ready, say so. That is what the review is for.",
+  "guidance": {
+    "topic": "Which reviews and steps you follow",
+    "options": [
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It says which reviews you hold, and when"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook",
+        "useWhen": "Defense work. Guidance on each review and process"
+      },
+      {
+        "name": "DoD Engineering of Defense Systems Guidebook",
+        "useWhen": "Defense work. Guidance for each acquisition pathway and phase"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "start-reviews"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "When is it time to hold a review?",
+        "choices": [
+          "When the calendar says so",
+          "When the work is ready",
+          "When everyone is free"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A review held too early turns into a list of things nobody has done."
+      },
+      {
+        "id": "q2",
+        "prompt": "What is a baseline?",
+        "choices": [
+          "An agreed version that only changes on purpose",
+          "The first idea",
+          "The lowest price"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Everyone builds on it, so everyone must know when it changes."
+      },
+      {
+        "id": "q3",
+        "prompt": "What does the first lock hold?",
+        "choices": [
+          "How to build it",
+          "What each part must do",
+          "What the system must do"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "First what the system does, then each part, then how to build it."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Start here course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5, pages 50 to 53 (what reviews are for, and fitting them to the program)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.2, page 58 (not calling a review complete too early)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, pages 2 and 53 (the three baselines)",
+        "quote": false
+      }
+    ]
+  }
+}

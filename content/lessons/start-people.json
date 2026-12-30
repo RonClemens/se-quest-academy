@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "start-people",
+  "title": "Who does what?",
+  "group": "Base camp",
+  "order": 11,
+  "minutes": 5,
+  "concepts": [
+    "life-whole-system"
+  ],
+  "body": "Nobody builds a system alone. Here are nine roles you will meet. Turn over the cards, and look for yours.\n\n| Role | What they do | What they ask |\n| Program manager and chief engineer | Run the program. Watch cost, time and risk | Can we afford this, and is it worth it? |\n| Systems engineer | Owns the requirements and how the parts fit | What does this change do to everything else? |\n| Software engineer | Designs, writes and tests the code | What must the code do, and how fast? |\n| Mechanical and drawings | Designs the physical parts | Will it hold, and can someone build it? |\n| Electrical and harness | Designs the boards and cables | What power and signals cross here? |\n| Test and evaluation | Plans and runs the tests | How will we prove it? |\n| Safety and reliability | Looks for harm and for weak spots | How could this hurt someone, or break? |\n| Sustainment and manuals | Plans the repairs, spares and manuals | Can someone fix this in the rain? |\n| Quality and configuration | Checks the work and controls the versions | Which version is this, and is it right? |\n\n## Every role, every stage\n\n> bad: \"Testing joins in stage 3.\"\n\n> good: \"The tester is here in stage 2. They just found a requirement nobody can test.\"\n\nA person who joins late can only find problems. A person who joins early can prevent them.\n\n> note: On a small team, one person may wear three of these hats. That is fine, if everyone knows who has which hat.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "start-people"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "When should the tester join the team?",
+        "choices": [
+          "When the first unit is built",
+          "Early, while requirements are being written",
+          "After the last review"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "They will spot requirements that nobody can test."
+      },
+      {
+        "id": "q2",
+        "prompt": "Who asks, \"What does this change do to everything else?\"",
+        "choices": [
+          "The systems engineer",
+          "The supplier",
+          "The trainer"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It is the main question of the job. Anyone else may ask it, too."
+      },
+      {
+        "id": "q3",
+        "prompt": "One person has three roles on a small team. Is that a problem?",
+        "choices": [
+          "Yes, it is never allowed",
+          "Yes, unless they are the boss",
+          "No, if everyone knows who has which role"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The roles matter more than the number of people."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Start here course, with a fictional example",
+    "sources": [
+      {
+        "citation": "SE Workbench lifecycle series, version 0.1.0 (the nine roles)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 1.2, pages 3 to 4 (what systems engineering is)",
+        "quote": false
+      }
+    ]
+  }
+}
