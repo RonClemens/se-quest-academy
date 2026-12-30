@@ -8,7 +8,7 @@
   "concepts": [
     "sir-purpose"
   ],
-  "body": "The drawings are done. The parts of the Pump Test Stand arrive one by one: a motor cabinet, a brake, a box of sensors, two computers. Everyone wants to bolt them together today.\n\nThe **System Integration Review** (SIR) asks: **are we ready to put the whole system together?**\n\n## Four things must be ready\n\n1. **The parts.** Each one works on its own.\n2. **The plan.** We know what joins first, and what \"good\" looks like.\n3. **The place.** The lab, the tools and the power are ready.\n4. **The people.** They know the steps, and who can say stop.\n\n## Not every program holds one\n\nNASA has a review with this name. The DoD guidebooks used in this course do not list it. They do ask for the same work: join the parts in stages, with a plan.\n\n> note: Your program's plan decides if you hold an SIR. If you don't, ask its questions anyway. They fit well in a team check before joining starts.\n\n## It is not the test review\n\nThe SIR comes before the parts are joined. The Test Readiness Review (TRR) comes later, before formal testing starts.",
+  "body": "The drawings are done. The parts of the Pump Test Stand arrive one by one: a motor cabinet, a brake, a box of sensors, two computers. Everyone wants to bolt them together today.\n\nThe **System Integration Review** (SIR) asks: **are we ready to put the whole system together?**\n\n## Four things must be ready\n\n1. **The parts.** Each one works on its own.\n2. **The plan.** We know what joins first, and what \"good\" looks like.\n3. **The place.** The lab, the tools and the power are ready.\n4. **The people.** They know the steps, and who can say stop.\n\n## Not every program holds one\n\nNASA has a review with this name. The DoD guidebooks used in this course do not list it. They do ask for the same work: join the parts in stages, with a plan.\n\n> note: Your program's plan decides if you hold an SIR. If you don't, ask its questions anyway. They fit well in a team check before joining starts.\n\n## It is not the test review\n\nThe SIR comes before the parts are joined. The Test Readiness Review (TRR) comes later, before formal testing starts.\n\n## On a small job\n\nLay all the parts on one table before you join them. Check each plug and each hole by hand.",
   "guidance": {
     "topic": "Whether to hold this review",
     "options": [
@@ -97,6 +97,10 @@
       },
       {
         "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, section 3.1.3.3, pages 45 to 53 (build, integrate and test, and the reviews usually held)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 96 (scale the work to the size and complexity)",
         "quote": false
       }
     ]

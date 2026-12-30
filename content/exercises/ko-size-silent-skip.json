@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-size-silent-skip",
+  "title": "Boss: The silent skip",
+  "mode": "knockout",
+  "region": "size",
+  "scenario": "The team skipped the load test, to save a day. They told nobody. The user asks, \"How much weight did you test it with?\" The room goes quiet.",
+  "failureMode": {
+    "name": "A step was dropped, and no one agreed to it",
+    "whyItFails": "The user trusted a check that never took place. Now they don't know what else is missing.",
+    "fix": "Tell them today, and run the test. Next time, write down what you want to leave out and why, and get a yes first."
+  },
+  "decoys": [
+    "ko-size-short-lift",
+    "ko-size-in-one-head"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5, pages 50 to 55 (choosing and tailoring the reviews)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 1.5, page 10 (every program has its own best structure)",
+        "quote": false
+      }
+    ]
+  }
+}

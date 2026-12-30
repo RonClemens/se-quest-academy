@@ -8,7 +8,7 @@
   "concepts": [
     "prr-purpose"
   ],
-  "body": "The Production Readiness Review (PRR) asks: **can we build it again and again, and get it right each time?**\n\nEvery review before this one looked at the system. This one looks at the **shop that will build it**.\n\n## One good cake\n\nYou baked one great cake. Now a school wants 200 by Friday. The recipe is fine. But do you have enough ovens? Does your helper know the recipe? Who checks each cake? The PRR asks those questions about your system.\n\n## The example\n\nOne **Pump Test Stand** passed all its tests. Now 12 repair shops each want one.\n\n| Batch | Stands | Why |\n| First, small batch | 3 | Learn to build it well |\n| Main batch | 9 | Build at the full pace |\n\nMany programs do the same. The small batch is called **low-rate production**. The main batch is **full-rate production**.\n\n> warn: The stand that passed was built by the people who designed it. They knew every trick. The next 12 will be built by people who only have the instructions.",
+  "body": "The Production Readiness Review (PRR) asks: **can we build it again and again, and get it right each time?**\n\nEvery review before this one looked at the system. This one looks at the **shop that will build it**.\n\n## One good cake\n\nYou baked one great cake. Now a school wants 200 by Friday. The recipe is fine. But do you have enough ovens? Does your helper know the recipe? Who checks each cake? The PRR asks those questions about your system.\n\n## The example\n\nOne **Pump Test Stand** passed all its tests. Now 12 repair shops each want one.\n\n| Batch | Stands | Why |\n| First, small batch | 3 | Learn to build it well |\n| Main batch | 9 | Build at the full pace |\n\nMany programs do the same. The small batch is called **low-rate production**. The main batch is **full-rate production**.\n\n> warn: The stand that passed was built by the people who designed it. They knew every trick. The next 12 will be built by people who only have the instructions.\n\n## On a small job\n\nIf you will make more than one, ask someone else to build the second one from your notes. Watch, and don't help.",
   "guidance": {
     "topic": "How to run technical reviews",
     "options": [
@@ -89,6 +89,10 @@
     "sources": [
       {
         "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.9, pages 83 to 86 (Production Readiness Review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 96 (scale the work to the size and complexity)",
         "quote": false
       }
     ]

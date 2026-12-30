@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "size-four-stops",
+  "title": "Four stops, not twelve",
+  "group": "Size",
+  "order": 5,
+  "minutes": 5,
+  "concepts": [
+    "size-same-questions"
+  ],
+  "body": "A big defense program may stop for twelve reviews. The cart needs fewer. But it still needs to stop and look **before the next step costs more**.\n\n| Stop | Ask | On a big job |\n| 1. Before you design | Is this the right problem? Do we agree on the \"musts\"? | ASR, SRR, SFR |\n| 2. Before you buy | Will the idea work? Can we build it? | SSR, PDR, CDR |\n| 3. Before you test | Does it fit together? Is it safe to try? | SIR, TRR |\n| 4. Before you hand it over | Does it work? Does the drawing match? | SVR, PRR, PCA |\n\nAfter that, call the user now and then. Ask how it is going. On a big job, that is the ISR.\n\n## One hour, three rules\n\n1. Someone who **is not on the team** comes to look.\n2. Bring the real thing: the page, the sketch, the part.\n3. End with a yes, a no, or a list with names.\n\n> good: \"Before we cut any steel, let's get the stand team here for an hour.\"\n\n> warn: These four are our own way to group the reviews. They are a starting point for a small job. If your contract names its reviews, hold those, or ask to join some of them.",
+  "guidance": {
+    "topic": "How much process to use",
+    "options": [
+      {
+        "name": "Your contract and your program's plan",
+        "useWhen": "Always. They say what you must do, and who can agree to do less"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook",
+        "useWhen": "Defense work of any size. It asks you to fit the work to the program"
+      },
+      {
+        "name": "ISO/IEC 29110",
+        "useWhen": "A company, team or project of up to 25 people that wants a small, ready-made set of steps"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "size-four-stops"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "When do you stop and look?",
+        "choices": [
+          "Every Friday",
+          "When the boss asks",
+          "Before the next step costs more"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "A stop is cheap. Steel is not."
+      },
+      {
+        "id": "q2",
+        "prompt": "Who should be at the stop?",
+        "choices": [
+          "Someone from outside the team, too",
+          "Only the people who drew it",
+          "Nobody"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "New eyes see what tired eyes miss."
+      },
+      {
+        "id": "q3",
+        "prompt": "Your contract names six reviews. What do you do?",
+        "choices": [
+          "Use these four",
+          "Hold the six, or ask to join some of them",
+          "Hold none"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The contract comes first."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Big jobs, small jobs course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 5, pages 50 to 55 (choosing and tailoring the reviews)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 1.5, page 10 (every program has its own best structure)",
+        "quote": false
+      }
+    ]
+  }
+}

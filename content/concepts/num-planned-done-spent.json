@@ -1,0 +1,44 @@
+{
+  "kind": "concept",
+  "id": "num-planned-done-spent",
+  "title": "Planned, done, spent",
+  "summary": "Compare what you planned to finish, what you did finish, and what it cost.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-asr",
+    "setr-srr",
+    "setr-sfr",
+    "setr-pdr",
+    "setr-cdr",
+    "setr-sir",
+    "setr-trr",
+    "setr-svr",
+    "setr-prr",
+    "setr-isr"
+  ],
+  "buildsOn": [
+    "plan-work-tree"
+  ],
+  "glossary": [
+    {
+      "term": "Earned value",
+      "plain": "What the finished work was worth in the plan."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Plan and measure course, with fictional examples and made-up numbers",
+    "sources": [
+      {
+        "citation": "DoD Integrated Master Plan and Integrated Master Schedule Preparation and Use Guide, May 2023, Change 1, section 5.3.1, page 30 (earned value for a work package)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, pages 99 to 101 (integrated master schedule)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "kind": "concept",
+  "id": "plan-three-guesses",
+  "title": "Three guesses",
+  "summary": "Ask for a best, a likely and a worst case. One guess hides the risk.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-asr",
+    "setr-srr",
+    "setr-sfr",
+    "setr-pdr",
+    "setr-cdr",
+    "setr-sir",
+    "setr-trr",
+    "setr-svr",
+    "setr-prr",
+    "setr-isr"
+  ],
+  "buildsOn": [
+    "plan-longest-path"
+  ],
+  "glossary": [
+    {
+      "term": "Estimate",
+      "plain": "A careful guess, with a reason."
+    },
+    {
+      "term": "Margin",
+      "plain": "Room you keep on purpose."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Plan and measure course, with fictional examples and made-up numbers",
+    "sources": [
+      {
+        "citation": "DoD Integrated Master Plan and Integrated Master Schedule Preparation and Use Guide, May 2023, Change 1, section 5.3.5, pages 36 to 37 (ways to estimate a task)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 101 (schedule risk assessment)",
+        "quote": false
+      }
+    ]
+  }
+}

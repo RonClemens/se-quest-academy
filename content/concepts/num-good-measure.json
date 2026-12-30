@@ -1,0 +1,48 @@
+{
+  "kind": "concept",
+  "id": "num-good-measure",
+  "title": "A number worth watching",
+  "summary": "A good measure can be counted, has a plan to compare it to, and tells you when to act.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-asr",
+    "setr-srr",
+    "setr-sfr",
+    "setr-pdr",
+    "setr-cdr",
+    "setr-sir",
+    "setr-trr",
+    "setr-svr",
+    "setr-prr",
+    "setr-isr"
+  ],
+  "buildsOn": [
+    "risk-size"
+  ],
+  "glossary": [
+    {
+      "term": "Technical performance measure (TPM)",
+      "plain": "A number you track over time to see if the design will meet its goal."
+    },
+    {
+      "term": "Threshold",
+      "plain": "The line you must not cross."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Plan and measure course, with fictional examples and made-up numbers",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.3, pages 107 to 111 (technical performance measures)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.3, pages 111 to 112, and Figure 6-6 (contingency and margin)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-size-one-more-please",
+  "title": "Boss: Just one more, please",
+  "mode": "knockout",
+  "region": "size",
+  "scenario": "It was a one-off, so nobody kept the drawing. Now three other shops have seen the cart. \"We want one too!\" The team takes the cart apart to find out how they made it.",
+  "failureMode": {
+    "name": "Nothing was kept, because it was \"just a one-off\"",
+    "whyItFails": "Good one-offs get copied. Without the drawing, each new one is a guess.",
+    "fix": "Before you hand it over, make the drawing match what you built. Store it where others can find it."
+  },
+  "decoys": [
+    "ko-size-cheap-is-safe",
+    "ko-size-short-lift"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 1.5, page 10 (every program has its own best structure)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "kind": "exercise",
+  "id": "rate-the-size",
+  "title": "How much care does it need?",
+  "mode": "rate-items",
+  "region": "size",
+  "scenario": "Six small jobs came in this week. Each one costs less than $500. Look for the signs. Then pick how much care it needs. If the answer to either of the first two is yes, it needs more than a page.",
+  "criteria": [
+    {
+      "id": "hurt",
+      "label": "Could someone get badly hurt?",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "id": "touch",
+      "label": "Does it have to fit something you don't own?",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "id": "care",
+      "label": "How much care?",
+      "options": [
+        "A page",
+        "More"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "sign",
+      "text": "A sign for the break room that says, \"Please wash your cup.\"",
+      "expert": {
+        "hurt": "No",
+        "touch": "No",
+        "care": "A page"
+      },
+      "rationale": "Even a page is a lot. Ask who it is for, and hang it up.",
+      "why": {
+        "hurt": "It is a sign.",
+        "touch": "It just needs a wall.",
+        "care": "Nothing here needs more."
+      }
+    },
+    {
+      "id": "hook",
+      "text": "A hook that holds a motor over the workbench.",
+      "expert": {
+        "hurt": "Yes",
+        "touch": "No",
+        "care": "More"
+      },
+      "rationale": "It is a cheap part with a heavy job. Work out the load, test it, and mark the limit on it.",
+      "why": {
+        "hurt": "A motor could fall on someone.",
+        "touch": "The hook, the bench and the motor are all yours.",
+        "care": "People work under it."
+      }
+    },
+    {
+      "id": "cable",
+      "text": "A cable that joins your box to another team's computer.",
+      "expert": {
+        "hurt": "No",
+        "touch": "Yes",
+        "care": "More"
+      },
+      "rationale": "Call the other team first. Write down which pin does what, and both sign it.",
+      "why": {
+        "hurt": "It carries a small signal. It won't hurt anyone.",
+        "touch": "The other end belongs to someone else.",
+        "care": "Half of it is not yours to decide."
+      }
+    },
+    {
+      "id": "bin",
+      "text": "A set of bins to sort bolts on your own shelf.",
+      "expert": {
+        "hurt": "No",
+        "touch": "No",
+        "care": "A page"
+      },
+      "rationale": "Try it with one bin, and see if you like it.",
+      "why": {
+        "hurt": "They are small bins.",
+        "touch": "It is your own shelf.",
+        "care": "You can change it any day."
+      }
+    },
+    {
+      "id": "guard",
+      "text": "A cover for a spinning belt on a customer's machine.",
+      "expert": {
+        "hurt": "Yes",
+        "touch": "Yes",
+        "care": "More"
+      },
+      "rationale": "Both signs at once. Get a safety look, and go and measure the real machine.",
+      "why": {
+        "hurt": "A belt can grab a sleeve.",
+        "touch": "The machine is theirs.",
+        "care": "It keeps hands out of a belt."
+      }
+    },
+    {
+      "id": "sheet",
+      "text": "A spreadsheet that counts how many pens you have left.",
+      "expert": {
+        "hurt": "No",
+        "touch": "No",
+        "care": "A page"
+      },
+      "rationale": "Say who uses it, and keep one copy. That is plenty.",
+      "why": {
+        "hurt": "They are pens.",
+        "touch": "You own the pens, and the sheet.",
+        "care": "If it is wrong, you buy more pens."
+      }
+    }
+  ],
+  "xp": 60,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional statements",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 1.5, page 10 (every program has its own best structure)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 96 (scale the work to the size and complexity)",
+        "quote": false
+      }
+    ]
+  }
+}

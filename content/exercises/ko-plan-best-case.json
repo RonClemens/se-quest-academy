@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-plan-best-case",
+  "title": "Boss: Sunny every day",
+  "mode": "knockout",
+  "region": "plan",
+  "scenario": "Each team was asked, \"How fast could you do it?\" Every answer went into the plan. Nobody asked what might slow them down. In week 3, it rains.",
+  "failureMode": {
+    "name": "Every guess is a best case",
+    "whyItFails": "For the plan to work, everything has to go right every time. It never does.",
+    "fix": "Ask for the best, the likely and the worst. Plan with all three, and keep some room where people can see it."
+  },
+  "decoys": [
+    "ko-plan-forgotten-work",
+    "ko-num-lone-dot"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Integrated Master Plan and Integrated Master Schedule Preparation and Use Guide, May 2023, Change 1, section 5.3.5, pages 36 to 37 (ways to estimate a task)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 101 (schedule risk assessment)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "plan-break-down",
+  "title": "Break down the thing",
+  "group": "Plan",
+  "order": 2,
+  "minutes": 5,
+  "concepts": [
+    "plan-work-tree"
+  ],
+  "body": "\"Build a test stand\" is too big to plan. So break it into pieces, until each one is small enough for one person to own.\n\n## Break down the thing, not the days\n\n- Pump Test Stand\n- Drive: motor, brake, control code\n- Safety Stop: overspeed trip, stop button\n- Measurement: sensors, recorder\n- What goes with it: training, spares, manual, testing\n\nThis tree is called a **work breakdown structure**, or WBS.\n\n> bad: \"Phase 1, Phase 2, Phase 3.\"\n\n> good: \"The brake. The brake's test. The brake's spare parts.\"\n\n## Two checks\n\n1. **Is it all there?** Add up the pieces. Do you get the whole job, with the testing and the manual?\n2. **Is it there only once?** If two pieces share the same work, two teams will do it. Or neither will.\n\nMost forgotten work is at the edges: joining, testing, training, shipping.\n\n## On a small job\n\nThe cart's tree has six lines: frame, wheels, lift, load test, drawing, and \"show the mechanics how.\" Each line has a name next to it. That's all.\n\n> note: Defense programs use MIL-STD-881 to set up this tree. Your contract will say so.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "plan-break-down"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What do you break down?",
+        "choices": [
+          "The calendar",
+          "The team",
+          "The thing you must deliver"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Name what you will have, not only what you will do."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which work is forgotten most often?",
+        "choices": [
+          "Joining, testing and training",
+          "The main part",
+          "The fun part"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Look hard at the edges."
+      },
+      {
+        "id": "q3",
+        "prompt": "Two pieces of the tree share the same work. What could happen?",
+        "choices": [
+          "It goes faster",
+          "Two teams do it, or neither does",
+          "Nothing"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Each piece of work needs one home."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Plan and measure course, with fictional examples and made-up numbers",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, pages 97 to 99 (work breakdown structure)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "cost-earned",
+  "title": "Planned, done, spent",
+  "group": "Plan",
+  "order": 10,
+  "minutes": 6,
+  "concepts": [
+    "num-planned-done-spent"
+  ],
+  "body": "\"We've spent half the money, so we're half done.\" Are you?\n\n## Ten cables\n\nEach cable should take 10 hours. That makes 100 hours in all. It's Friday.\n\n| Question | Cables | Hours |\n| What did we **plan** to have done? | 6 | 60 |\n| What **did** we finish? | 4 | 40 |\n| What did we **spend**? | | 50 |\n\nThe middle row is the trick. Four finished cables are **worth** 40 hours, because that is what the plan gave them. This is called **earned value**.\n\n## Read it\n\n- Done is less than planned: 40 against 60. You are **behind**.\n- Done is less than spent: 40 against 50. It **costs more** than you thought.\n\nAt this rate, each cable takes 12.5 hours. All ten will take **125**, not 100.\n\nYou know this after four cables. That's early enough to ask why.\n\n> warn: Only count a cable when it is **finished and checked**. \"Almost done\" is worth zero.\n\n## On a small job\n\nYou don't need special software. Draw two columns: \"finished\" and \"hours.\" Look at them each Friday. That is enough to see trouble coming.\n\n> note: On large defense contracts, there is a formal system for this, with its own rules. Your contract will say if you need it.",
+  "guidance": {
+    "topic": "How to track cost and schedule together",
+    "options": [
+      {
+        "name": "Your contract",
+        "useWhen": "Always. It says if you owe formal earned value reports"
+      },
+      {
+        "name": "DoD Earned Value Management System Interpretation Guide",
+        "useWhen": "Large defense contracts that ask for a formal system"
+      },
+      {
+        "name": "A finished-and-hours list",
+        "useWhen": "Small jobs with no formal rule"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "cost-earned"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "You spent half the money. What do you know?",
+        "choices": [
+          "You are half done",
+          "You are ahead",
+          "Only that the money is spent"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Look at what you finished."
+      },
+      {
+        "id": "q2",
+        "prompt": "You planned 5 cables and finished 3, at 10 hours each. What is the finished work worth?",
+        "choices": [
+          "30 hours",
+          "50 hours",
+          "It depends on what you spent"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Worth comes from the plan, not from the bill."
+      },
+      {
+        "id": "q3",
+        "prompt": "One more cable is 90 percent done. How much does it count?",
+        "choices": [
+          "9 hours",
+          "Nothing yet",
+          "10 hours"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Count it when it is finished and checked."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Plan and measure course, with fictional examples and made-up numbers",
+    "sources": [
+      {
+        "citation": "DoD Integrated Master Plan and Integrated Master Schedule Preparation and Use Guide, May 2023, Change 1, section 5.3.1, page 30 (earned value for a work package)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, pages 99 to 101 (integrated master schedule)",
+        "quote": false
+      }
+    ]
+  }
+}

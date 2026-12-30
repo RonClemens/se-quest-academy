@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "plan-events",
+  "title": "Plan by events, not by dates",
+  "group": "Plan",
+  "order": 3,
+  "minutes": 5,
+  "concepts": [
+    "plan-work-tree"
+  ],
+  "body": "\"We'll be ready on June 1.\" Ready for what? How will anyone know?\n\nBefore you write a date, write down **what will be true**.\n\n## Three levels\n\n| Level | Example |\n| **Event:** a big moment | Ready to test |\n| **What must be finished** | The Safety Stop is joined and checked |\n| **How we know** | It stopped the shaft within 0.5 seconds, 50 times out of 50 |\n\nThe date comes last. You work it out from the tasks.\n\nOn a big defense job, this is the **Integrated Master Plan**, or IMP. It has no days in it. The calendar goes in the **Integrated Master Schedule**, or IMS.\n\n> bad: \"The test review is on June 1, ready or not.\"\n\n> good: \"We hold the test review when the Safety Stop has passed 50 stops. We think that will be June 1.\"\n\n## On a small job\n\nWrite three or four events on the wall. Under each, write one line that starts with \"We know, because...\"\n\n- **Ready to buy:** we know, because the stand team agreed on the clamp height.\n- **Ready to hand over:** we know, because two mechanics loaded five pumps.\n\n> note: Some dates are real, like a ship that leaves in July. Then ask what can be true by July, and say so early.",
+  "guidance": {
+    "topic": "How to build a schedule",
+    "options": [
+      {
+        "name": "Your contract and your program's own steps",
+        "useWhen": "Always. They say which plans you owe, and in what form"
+      },
+      {
+        "name": "DoD Integrated Master Plan and Integrated Master Schedule Preparation and Use Guide",
+        "useWhen": "Defense programs. It is guidance, and simple programs may be excused"
+      },
+      {
+        "name": "GAO Schedule Assessment Guide",
+        "useWhen": "When you want to check how healthy a schedule is, on any kind of work"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "plan-events"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What do you write first?",
+        "choices": [
+          "What will be true",
+          "The date",
+          "The cost"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The date comes from the work."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which is the best \"how we know\"?",
+        "choices": [
+          "The team feels ready",
+          "It is June 1",
+          "It stopped in time, 50 times out of 50"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Anyone can check it."
+      },
+      {
+        "id": "q3",
+        "prompt": "The ship leaves in July, and that can't change. What do you do?",
+        "choices": [
+          "Pretend it will be fine",
+          "Ask what can be true by July, and say so early",
+          "Skip the plan"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A fixed date changes what you can promise."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Plan and measure course, with fictional examples and made-up numbers",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 99 (integrated master plan)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Integrated Master Plan and Integrated Master Schedule Preparation and Use Guide, May 2023, Change 1, section 6.6, pages 49 to 50 (events, accomplishments, criteria and tasks)",
+        "quote": false
+      }
+    ]
+  }
+}

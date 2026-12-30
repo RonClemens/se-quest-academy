@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "size-talk",
+  "title": "Talk with a doubter",
+  "group": "Size",
+  "order": 9,
+  "minutes": 4,
+  "concepts": [
+    "size-by-risk"
+  ],
+  "body": "Someone on your team thinks this is a waste of time. Good! Doubters often care the most about getting work done. So do you.\n\n| They say | You could say |\n| \"We're too small\" | \"Right. So let's use one page\" |\n| \"We don't have time\" | \"How long did we spend on fixes last time?\" |\n| \"It's just paper\" | \"Which line on this page don't we need?\" |\n| \"I've got it all in my head\" | \"Great. Can I write it down while you talk?\" |\n| \"It's a one-off\" | \"Who will fix it in five years?\" |\n\n## Three things that work\n\n1. **Start with their pain,** not with your process. \"What slowed you down last time?\"\n2. **Do one thing.** Try the page on the next job. Leave the rest alone.\n3. **Let them cut.** If a line helps nobody, take it off.\n\n> bad: \"The guidebook says we have to.\"\n\n> good: \"Last time, we built the lift twice. Can I have an hour on Monday, so we only build this one once?\"\n\n> warn: Listen as well. If your process really does slow them down and helps no one, they are right. Change it.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "size-talk"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "\"It's just paper,\" says a teammate. What is a good answer?",
+        "choices": [
+          "\"Which line don't we need?\"",
+          "\"Those are the rules\"",
+          "\"You're wrong\""
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Let them cut. What is left will be theirs."
+      },
+      {
+        "id": "q2",
+        "prompt": "Where do you start with a doubter?",
+        "choices": [
+          "With a long slide show",
+          "With your process",
+          "With what slowed them down last time"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Fix a pain that they already feel."
+      },
+      {
+        "id": "q3",
+        "prompt": "They show you that one step helps nobody. What do you do?",
+        "choices": [
+          "Keep it anyway",
+          "Take it off",
+          "Add two more"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A good doubter makes the process better."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Big jobs, small jobs course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6, page 90 (how deep and how wide to go depends on the program and its risk)",
+        "quote": false
+      }
+    ]
+  }
+}

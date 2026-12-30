@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "cost-guess",
+  "title": "Where a price comes from",
+  "group": "Plan",
+  "order": 9,
+  "minutes": 5,
+  "concepts": [
+    "plan-three-guesses"
+  ],
+  "body": "\"What will it cost?\" Someone will ask on the first day. You will know the least on that day.\n\n## Three ways to work it out\n\n| Way | When | The cart |\n| **Like the last one** | Early on, when you know little | \"The tool cart cost $3,000. This one lifts, so say $4,500\" |\n| **So much for each** | You have facts from past work | \"Welds take half an hour each, and it has 30\" |\n| **Add up the pieces** | You have a design | Every part and every hour, on a list |\n\nUse two ways, and compare them.\n\n## Say how sure you are\n\n> bad: \"It will cost $4,512.\"\n\n> good: \"About $4,500. It could be $4,000 to $7,000. The lift is the big question.\"\n\nA range is not weak. It tells people what you know, and what you don't.\n\n## People forget these\n\n- joining and testing\n- doing something twice\n- training and spare parts\n- the years **after** you hand it over\n\n## Keep your reasons\n\nWrite down what you left out, and where each number came from. When the price changes, you can say why.\n\n> note: Big programs have people whose whole job is cost. They can only be as good as what you tell them. If the design changes, let them know.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "cost-guess"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "When do you know the least about cost?",
+        "choices": [
+          "At the end",
+          "On the first day",
+          "In the middle"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "So give a range, and make it smaller as you learn."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why is \"$4,512\" a poor early answer?",
+        "choices": [
+          "It sounds much more sure than you are",
+          "It is too high",
+          "It is an even number"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Four exact digits on a guess will fool people."
+      },
+      {
+        "id": "q3",
+        "prompt": "What do people often forget to count?",
+        "choices": [
+          "The main part",
+          "The name",
+          "Testing, training and spares"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Look at the edges of the tree."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Plan and measure course, with fictional examples and made-up numbers",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, pages 94 to 97 (technical planning)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Integrated Master Plan and Integrated Master Schedule Preparation and Use Guide, May 2023, Change 1, section 5.3.5, pages 36 to 37 (ways to estimate a task)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "kind": "lesson",
+  "id": "size-big",
+  "title": "Why big jobs need more",
+  "group": "Size",
+  "order": 7,
+  "minutes": 5,
+  "concepts": [
+    "size-by-risk"
+  ],
+  "body": "Now turn it around. If one page works so well, why don't big programs use one?\n\n## Count the talks\n\nOn a team of three, there are 3 pairs of people. Everyone can talk to everyone at lunch.\n\n| People | Pairs |\n| 3 | 3 |\n| 10 | 45 |\n| 30 | 435 |\n| 100 | 4,950 |\n\nNobody can have 4,950 talks. So a big team has to **write things down**. A document is a talk with someone you will never meet.\n\n## It is also about time\n\nA big system may take ten years to build, and thirty more to use. Most of the people who wrote the first page will be gone. The reasons have to outlast them.\n\n## Two ways to get it wrong\n\n> bad: A cart with a 200-page plan. Nobody reads it, and the cart is late.\n\n> bad: A ship with a one-page plan. A hundred teams make a hundred guesses.\n\n> good: Just enough, so the next person can do their job without guessing.\n\n> note: Moving from small jobs to big ones, or back? Your good questions come with you. Only the amount of paper changes.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "size-big"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Why do big teams write more down?",
+        "choices": [
+          "They like paper",
+          "No one can talk to everyone",
+          "They have more printers"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "With 100 people, there are 4,950 pairs."
+      },
+      {
+        "id": "q2",
+        "prompt": "How many pairs are there in a team of 10?",
+        "choices": [
+          "10",
+          "20",
+          "45"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Each of the 10 can talk to 9 others. That counts each pair twice, so 90 becomes 45."
+      },
+      {
+        "id": "q3",
+        "prompt": "How much paper is enough?",
+        "choices": [
+          "Enough that the next person does not have to guess",
+          "As much as you can",
+          "None"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Write for the person who was not there."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Big jobs, small jobs course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 96 (scale the work to the size and complexity)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6, page 90 (how deep and how wide to go depends on the program and its risk)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 4.1.2, page 43 (a small program may use one team)",
+        "quote": false
+      }
+    ]
+  }
+}

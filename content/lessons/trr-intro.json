@@ -8,7 +8,7 @@
   "concepts": [
     "test-readiness"
   ],
-  "body": "The Test Readiness Review (TRR) asks one question: **are we ready to start formal testing?**\n\nIt does not review the design. It reviews whether the tests will produce **evidence that counts**.\n\n## Formal runs are evidence\n\nA formal test run is watched, recorded and credited against requirements. A run on an unready setup is worse than wasted time. Its results may be thrown out, and its failures may be impossible to explain.\n\n## Not a formality\n\nUnder schedule pressure, a TRR can turn into a briefing before testing that will happen anyway. The board's job is to say \"not yet\" when the answer is not yet.\n\n> warn: Two weeks of delay at the TRR is cheaper than a failed or thrown-out test campaign.\n\n## The example\n\nThe Pump Test Stand from the CDR course is now built. Before qualification, its Overspeed Trip, Sensor Unit and four software items must be tested formally.",
+  "body": "The Test Readiness Review (TRR) asks one question: **are we ready to start formal testing?**\n\nIt does not review the design. It reviews whether the tests will produce **evidence that counts**.\n\n## Formal runs are evidence\n\nA formal test run is watched, recorded and credited against requirements. A run on an unready setup is worse than wasted time. Its results may be thrown out, and its failures may be impossible to explain.\n\n## Not a formality\n\nUnder schedule pressure, a TRR can turn into a briefing before testing that will happen anyway. The board's job is to say \"not yet\" when the answer is not yet.\n\n> warn: Two weeks of delay at the TRR is cheaper than a failed or thrown-out test campaign.\n\n## The example\n\nThe Pump Test Stand from the CDR course is now built. Before qualification, its Overspeed Trip, Sensor Unit and four software items must be tested formally.\n\n## On a small job\n\nWrite down what \"pass\" means **before** you turn it on. Then check the tools, and check that it is safe to try.",
   "guidance": {
     "topic": "How to run technical reviews",
     "options": [
@@ -89,6 +89,10 @@
     "sources": [
       {
         "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, entrance and exit criteria",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 96 (scale the work to the size and complexity)",
         "quote": false
       }
     ]

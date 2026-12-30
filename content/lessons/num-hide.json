@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "num-hide",
+  "title": "Numbers that hide the truth",
+  "group": "Plan",
+  "order": 14,
+  "minutes": 5,
+  "concepts": [
+    "num-good-measure"
+  ],
+  "body": "Nobody has to lie for a number to fool you. Here are five that do.\n\n| It says | What it may hide | Ask |\n| \"On average, it stops in 0.4 seconds\" | Three stops took 0.7 | \"What was the worst one?\" |\n| \"95% of the tests pass\" | The last 5% is the Safety Stop | \"Which ones failed?\" |\n| \"It's all green\" | One part under it is red | \"Can I see the next level?\" |\n| \"80% done\" | It was 80% last month, too | \"What is finished and checked?\" |\n| \"No problems reported\" | Nobody was asked | \"Who did you ask?\" |\n\n## The watermelon\n\nGreen on the outside, red on the inside. A chart gets like this when people are afraid. Each level makes it a little greener on the way up.\n\n> bad: \"I don't want to see red on my charts.\"\n\n> good: \"Thanks for showing me the red. What do you need?\"\n\nIf red gets people into trouble, you won't see red. You will still have the problem.\n\n## Watch what you reward\n\nCount the drawings that people finish, and you'll get many drawings. Some of them will be bad. Ask how people might win at your number **without** doing the job.\n\n**On a small job,** you can skip the chart. Walk over and look at the part.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "num-hide"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "\"On average, it stops in 0.4 seconds.\" What do you ask?",
+        "choices": [
+          "\"What was the worst one?\"",
+          "\"Can you round it?\"",
+          "Nothing"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Averages hide the bad days."
+      },
+      {
+        "id": "q2",
+        "prompt": "What is a watermelon chart?",
+        "choices": [
+          "A chart about food",
+          "A chart that is always red",
+          "Green on the outside, red on the inside"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Ask to see the next level down."
+      },
+      {
+        "id": "q3",
+        "prompt": "You want to see real problems. What do you do when someone shows you red?",
+        "choices": [
+          "Ask who is to blame",
+          "Thank them, and ask what they need",
+          "Ask them to fix the chart"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "What you do the first time decides if there is a second."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Plan and measure course, with fictional examples and made-up numbers",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.3, pages 107 to 111 (technical performance measures)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.3, pages 104 to 106 (technical assessment)",
+        "quote": false
+      }
+    ]
+  }
+}

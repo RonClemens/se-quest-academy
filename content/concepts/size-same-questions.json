@@ -1,0 +1,44 @@
+{
+  "kind": "concept",
+  "id": "size-same-questions",
+  "title": "Same questions, smaller paper",
+  "summary": "A small job asks the same questions as a big one. The answers just take up less room.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-asr",
+    "setr-srr",
+    "setr-sfr",
+    "setr-pdr",
+    "setr-cdr",
+    "setr-sir",
+    "setr-trr",
+    "setr-svr",
+    "setr-prr",
+    "setr-isr"
+  ],
+  "buildsOn": [
+    "life-fit-the-road"
+  ],
+  "glossary": [
+    {
+      "term": "Tailoring",
+      "plain": "Fitting the steps to the job, on purpose, and saying why."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Big jobs, small jobs course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6, page 90 (how deep and how wide to go depends on the program and its risk)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 96 (scale the work to the size and complexity)",
+        "quote": false
+      }
+    ]
+  }
+}

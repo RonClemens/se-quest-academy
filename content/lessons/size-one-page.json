@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "size-one-page",
+  "title": "The one-page plan",
+  "group": "Size",
+  "order": 4,
+  "minutes": 6,
+  "concepts": [
+    "size-same-questions"
+  ],
+  "body": "This is all the plan the cart needed.\n\n| Line | The cart |\n| **Who needs it, and why?** | Mechanics. They lift pumps by hand, and it hurts their backs |\n| **It must** | Lift 40 kg to 95 cm. Weigh 30 kg or less. Fit the door |\n| **It touches** | The shelf, the door and the stand's clamp. Ask the stand team |\n| **It won't** | Go outside |\n| **Worries** | 1. The clamp height may change. 2. The lift may drop |\n| **We'll know it works when** | Two mechanics load five pumps, with no help |\n| **Who decides** | The shop lead |\n| **Who keeps it** | The tool room has the drawing |\n\n## How to use it\n\n1. Fill it in **together**. It takes about an hour.\n2. Put a question mark on what you don't know. Go and find out.\n3. Hang it where you work.\n4. When something changes, change the page, and tell the others.\n\n> good: \"The clamp is at 90. Let's ask for 95, so we have room.\"\n\n> warn: A page can be too short, too. If someone could get hurt, one line that says \"be careful\" is not a safety plan.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "size-one-page"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which line would have saved the first cart?",
+        "choices": [
+          "It won't",
+          "It touches",
+          "Who keeps it"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "\"The stand's clamp. Ask the stand team.\""
+      },
+      {
+        "id": "q2",
+        "prompt": "You don't know an answer. What do you write?",
+        "choices": [
+          "A question mark, and then you go and find out",
+          "A guess, with no mark",
+          "Nothing"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A question mark is honest, and it is a job to do."
+      },
+      {
+        "id": "q3",
+        "prompt": "Who should fill in the page?",
+        "choices": [
+          "The boss, alone",
+          "The newest person",
+          "The team, together"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Each person knows something that the others don't."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Big jobs, small jobs course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 96 (scale the work to the size and complexity)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, pages 94 to 97 (technical planning)",
+        "quote": false
+      }
+    ]
+  }
+}

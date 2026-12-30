@@ -1,0 +1,44 @@
+{
+  "kind": "concept",
+  "id": "plan-longest-path",
+  "title": "The longest path",
+  "summary": "The longest chain of tasks sets the end date. Work on that one first.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-asr",
+    "setr-srr",
+    "setr-sfr",
+    "setr-pdr",
+    "setr-cdr",
+    "setr-sir",
+    "setr-trr",
+    "setr-svr",
+    "setr-prr",
+    "setr-isr"
+  ],
+  "buildsOn": [
+    "plan-work-tree"
+  ],
+  "glossary": [
+    {
+      "term": "Critical path",
+      "plain": "The longest chain of tasks from now to the end."
+    },
+    {
+      "term": "Slack",
+      "plain": "How long a task can slip before the end moves."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Plan and measure course, with fictional examples and made-up numbers",
+    "sources": [
+      {
+        "citation": "DoD Integrated Master Plan and Integrated Master Schedule Preparation and Use Guide, May 2023, Change 1, section 5.3.9, pages 42 to 43 (the critical path)",
+        "quote": false
+      }
+    ]
+  }
+}

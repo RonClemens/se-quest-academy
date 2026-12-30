@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-num-watermelon",
+  "title": "Boss: The watermelon",
+  "mode": "knockout",
+  "region": "plan",
+  "scenario": "The top chart is green. The one under it is green, too. A new leader walks down to the shop floor. Three of the nine parts are in a red box. \"We were told not to send red upstairs.\"",
+  "failureMode": {
+    "name": "The bad news was painted over on its way up",
+    "whyItFails": "The people who could help don't know that help is needed.",
+    "fix": "Look at the next level down. When someone shows you red, thank them, and ask what they need."
+  },
+  "decoys": [
+    "ko-num-too-many",
+    "ko-num-spent-is-done"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.3, pages 104 to 106 (technical assessment)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.3, pages 107 to 111 (technical performance measures)",
+        "quote": false
+      }
+    ]
+  }
+}

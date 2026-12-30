@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-num-spent-is-done",
+  "title": "Boss: Half the money",
+  "mode": "knockout",
+  "region": "plan",
+  "scenario": "\"We've used half the hours, so we're halfway.\" The leader is happy. There are ten cables to make. Two are finished.",
+  "failureMode": {
+    "name": "They counted what was spent, not what was finished",
+    "whyItFails": "Spending is not progress. At this rate, the money will run out long before the cables are done.",
+    "fix": "Count the cables that are finished and checked. Compare that with the plan, and with the hours you used."
+  },
+  "decoys": [
+    "ko-num-lone-dot",
+    "ko-plan-date-first"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Integrated Master Plan and Integrated Master Schedule Preparation and Use Guide, May 2023, Change 1, section 5.3.1, page 30 (earned value for a work package)",
+        "quote": false
+      }
+    ]
+  }
+}

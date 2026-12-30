@@ -1,0 +1,99 @@
+{
+  "kind": "track",
+  "id": "plan-and-measure",
+  "title": "Plan and measure",
+  "audience": "Everyone, on big jobs and small ones",
+  "role": "role-lse",
+  "tiers": [
+    {
+      "name": "Base: three questions",
+      "steps": [
+        "plan-intro",
+        "plan-every-role"
+      ]
+    },
+    {
+      "name": "Tier 1: make a plan",
+      "steps": [
+        "plan-break-down",
+        "plan-events",
+        "rate-a-plan-line",
+        "plan-order"
+      ]
+    },
+    {
+      "name": "Tier 2: make it real",
+      "steps": [
+        "plan-longest",
+        "find-the-longest-chain",
+        "plan-how-long",
+        "plan-room",
+        "plan-late",
+        "plan-small",
+        "hour-at-the-wall"
+      ]
+    },
+    {
+      "name": "Tier 3: follow the money",
+      "steps": [
+        "cost-guess",
+        "cost-earned"
+      ]
+    },
+    {
+      "name": "Tier 4: numbers that tell the truth",
+      "steps": [
+        "num-pick",
+        "rate-a-measure",
+        "one-honest-number",
+        "num-trend",
+        "num-room",
+        "num-hide",
+        "num-act"
+      ]
+    },
+    {
+      "name": "Tier 5: face the bosses",
+      "steps": [
+        "ko-plan-forgotten-work",
+        "ko-plan-date-first",
+        "ko-plan-wrong-rescue",
+        "ko-plan-best-case",
+        "ko-num-spent-is-done",
+        "ko-num-lone-dot",
+        "ko-num-too-many",
+        "ko-num-watermelon"
+      ]
+    },
+    {
+      "name": "Tier 6: take it with you",
+      "steps": [
+        "plan-summary"
+      ]
+    }
+  ],
+  "capstone": {
+    "title": "Plan it, and watch one number",
+    "brief": "Pick a real job that will take a few weeks. A small one is fine. Leave out anything private.\n\n1. Break it into six to twelve pieces. Check the edges: joining, testing, training.\n2. Write two events. For each, finish the line, \"We know, because...\"\n3. Put the pieces in order, and draw the links.\n4. Guess each one three ways: best, likely and worst.\n5. Find the longest chain. How long is it? What is next longest?\n6. Leave some room, in one place, with a label.\n7. Pick one number to watch. Write the plan for it, the line, and what you will do if it crosses the line.\n8. Show it to someone who does the work. What did they add?\n9. If the job were ten times bigger, what would you need to add? If it were ten times smaller, what could you drop?"
+  },
+  "report": {
+    "codeEnabled": true,
+    "passMark": 0.8
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, pages 94 to 97 (technical planning)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.3, pages 107 to 111 (technical performance measures)",
+        "quote": false
+      }
+    ]
+  }
+}

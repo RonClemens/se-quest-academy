@@ -1,0 +1,139 @@
+{
+  "kind": "exercise",
+  "id": "rate-a-measure",
+  "title": "Is it worth watching?",
+  "mode": "rate-items",
+  "region": "plan",
+  "scenario": "The team has six ideas for numbers to track on the Pump Test Stand. Judge each one. A good number passes all three.",
+  "criteria": [
+    {
+      "id": "count",
+      "label": "Can you count it or measure it?",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "id": "plan",
+      "label": "Does it say what you expect?",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "id": "act",
+      "label": "Would you act on it?",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "stop",
+      "text": "The slowest stop this week, against the limit of 0.5 seconds.",
+      "expert": {
+        "count": "Yes",
+        "plan": "Yes",
+        "act": "Yes"
+      },
+      "rationale": "A great one. It even looks at the worst stop, not the average.",
+      "why": {
+        "count": "Use a timer.",
+        "plan": "0.5 seconds or less.",
+        "act": "If it goes over, the test stops."
+      }
+    },
+    {
+      "id": "mood",
+      "text": "How well the team works together.",
+      "expert": {
+        "count": "No",
+        "plan": "No",
+        "act": "Yes"
+      },
+      "rationale": "It matters a lot. But talk with people. Don't put it on a chart.",
+      "why": {
+        "count": "Two people would give two answers.",
+        "plan": "It doesn't say what you expect.",
+        "act": "If people are unhappy, you should do something."
+      }
+    },
+    {
+      "id": "mail",
+      "text": "Emails sent each week. We expect 200.",
+      "expert": {
+        "count": "Yes",
+        "plan": "Yes",
+        "act": "No"
+      },
+      "rationale": "Easy to count, and no use to anyone. Drop it.",
+      "why": {
+        "count": "The computer can count them.",
+        "plan": "200 a week.",
+        "act": "What would you do if there were 210?"
+      }
+    },
+    {
+      "id": "draw",
+      "text": "Drawings that are finished and checked, against the number we planned for this week.",
+      "expert": {
+        "count": "Yes",
+        "plan": "Yes",
+        "act": "Yes"
+      },
+      "rationale": "It warns you early. Fewer drawings now means late parts next month.",
+      "why": {
+        "count": "Count the ones that are checked.",
+        "plan": "The plan has a number for each week.",
+        "act": "If you fall behind, you can find out what is stuck."
+      }
+    },
+    {
+      "id": "weight",
+      "text": "The weight of the stand.",
+      "expert": {
+        "count": "Yes",
+        "plan": "No",
+        "act": "Yes"
+      },
+      "rationale": "Better: \"The weight of the stand, against the plan for this month and the 400 kg limit.\"",
+      "why": {
+        "count": "Use a scale, or add up the parts.",
+        "plan": "It gives no plan and no limit.",
+        "act": "Too heavy would be a real problem."
+      }
+    },
+    {
+      "id": "qual",
+      "text": "Good quality.",
+      "expert": {
+        "count": "No",
+        "plan": "No",
+        "act": "Yes"
+      },
+      "rationale": "Better: \"Welds that have to be done again, out of every 100. We expect 2 or fewer.\"",
+      "why": {
+        "count": "Good to whom?",
+        "plan": "It doesn't say what you expect.",
+        "act": "Everyone wants to fix bad quality. First, find a way to see it."
+      }
+    }
+  ],
+  "xp": 60,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional statements",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.3, pages 107 to 111 (technical performance measures)",
+        "quote": false
+      }
+    ]
+  }
+}

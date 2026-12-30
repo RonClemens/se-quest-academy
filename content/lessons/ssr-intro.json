@@ -8,7 +8,7 @@
   "concepts": [
     "ssr-purpose"
   ],
-  "body": "The Software Specification Review (SSR) asks one question: **did the software team understand what the system needs?** It asks before software design goes deeper.\n\nAt the review before it, the System Functional Review (SFR), the team settled what each part of the system does. The SSR checks that the software part of that was turned into good software requirements.\n\n## It is a handoff\n\nSystems engineers hand over the functions. Software engineers hand back requirements. Both groups need to be in the room, because each one can see mistakes the other cannot.\n\n## It is not a design review\n\nNobody should be choosing algorithms or code structure here. That comes at the Preliminary Design Review (PDR). If a requirement names a method, it is a design choice in the wrong place.\n\n> bad: The Drive Control Software shall use a PID loop to control pump speed.\n\n> good: The Drive Control Software shall hold pump speed within 2% of the commanded speed.\n\nThe first names a method. The second names a result you can measure.\n\n## The example in this course\n\nWe use a made-up system, the **Pump Test Stand**. It spins a pump, measures it, and decides if it passes. Its software has four parts:\n\n| Part | What it does |\n| Drive Control Software (DCS) | Runs the motor that spins the pump |\n| Test Control Software (TCS) | Takes operator commands and runs the test |\n| Data Recording Software (DRS) | Records and reduces the measurements |\n| Fault Detection Software (FDS) | Spots faults in the test stand |\n\n> note: Spinning a pump too fast can burst it. Keep that in mind. It makes the Drive Control Software the one to worry about.",
+  "body": "The Software Specification Review (SSR) asks one question: **did the software team understand what the system needs?** It asks before software design goes deeper.\n\nAt the review before it, the System Functional Review (SFR), the team settled what each part of the system does. The SSR checks that the software part of that was turned into good software requirements.\n\n## It is a handoff\n\nSystems engineers hand over the functions. Software engineers hand back requirements. Both groups need to be in the room, because each one can see mistakes the other cannot.\n\n## It is not a design review\n\nNobody should be choosing algorithms or code structure here. That comes at the Preliminary Design Review (PDR). If a requirement names a method, it is a design choice in the wrong place.\n\n> bad: The Drive Control Software shall use a PID loop to control pump speed.\n\n> good: The Drive Control Software shall hold pump speed within 2% of the commanded speed.\n\nThe first names a method. The second names a result you can measure.\n\n## The example in this course\n\nWe use a made-up system, the **Pump Test Stand**. It spins a pump, measures it, and decides if it passes. Its software has four parts:\n\n| Part | What it does |\n| Drive Control Software (DCS) | Runs the motor that spins the pump |\n| Test Control Software (TCS) | Takes operator commands and runs the test |\n| Data Recording Software (DRS) | Records and reduces the measurements |\n| Fault Detection Software (FDS) | Spots faults in the test stand |\n\n> note: Spinning a pump too fast can burst it. Keep that in mind. It makes the Drive Control Software the one to worry about.\n\n## On a small job\n\nEven a small script needs a few lines: what goes in, what comes out, and what it does when the input is wrong.",
   "steps": [
     {
       "type": "read",
@@ -76,6 +76,10 @@
       },
       {
         "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, SSR / PDR entrance and exit criteria",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 96 (scale the work to the size and complexity)",
         "quote": false
       }
     ]

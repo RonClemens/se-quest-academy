@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "plan-longest",
+  "title": "Find the longest path",
+  "group": "Plan",
+  "order": 5,
+  "minutes": 6,
+  "concepts": [
+    "plan-longest-path"
+  ],
+  "body": "How long will it all take? Add up the weeks along **each** chain.\n\n| Chain | Weeks |\n| Cabinet, D, E, F | 6 + 2 + 3 + 2 = **13** |\n| Code, D, E, F | 5 + 2 + 3 + 2 = 12 |\n| Frame, E, F | 4 + 3 + 2 = 9 |\n\nThe longest chain sets the end date: **13 weeks**. It is called the **critical path**.\n\n## Slack\n\nThe frame has 13 minus 9, so 4 weeks to spare. That is its **slack**. It can slip a little, and no one will care.\n\nThe cabinet has none. If it slips by a day, the end slips by a day.\n\n## Where should you help?\n\n> bad: \"The frame team is behind. Send everyone!\"\n\n> good: \"The frame has four weeks to spare. Let's help the cabinet.\"\n\n## Watch it move\n\nSay you cut the cabinet from 6 weeks to 4. Did you save two weeks?\n\nNo. Now the **code** chain is the longest, at 12 weeks. You saved **one**. The longest path can move, so look again after each change.\n\n## On a small job\n\nUse the notes on your wall. Mark the longest chain in red. Each morning, ask, \"Is anything red stuck?\"",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "plan-longest"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What sets the end date?",
+        "choices": [
+          "The longest chain",
+          "The task that costs the most",
+          "The number of tasks"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Everything else has time to spare."
+      },
+      {
+        "id": "q2",
+        "prompt": "The frame has 4 weeks of slack, and it is 1 week late. What happens to the end date?",
+        "choices": [
+          "It slips 1 week",
+          "It slips 4 weeks",
+          "Nothing"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "It still has 3 weeks to spare."
+      },
+      {
+        "id": "q3",
+        "prompt": "You cut 2 weeks from the longest chain, but save only 1. Why?",
+        "choices": [
+          "You added wrong",
+          "Another chain is now the longest",
+          "Someone went home"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Look for the new longest path each time."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Plan and measure course, with fictional examples and made-up numbers",
+    "sources": [
+      {
+        "citation": "DoD Integrated Master Plan and Integrated Master Schedule Preparation and Use Guide, May 2023, Change 1, section 5.3.9, pages 42 to 43 (the critical path)",
+        "quote": false
+      }
+    ]
+  }
+}

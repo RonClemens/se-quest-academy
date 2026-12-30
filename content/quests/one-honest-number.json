@@ -1,0 +1,41 @@
+{
+  "kind": "quest",
+  "id": "one-honest-number",
+  "title": "One honest number",
+  "starter": false,
+  "region": "plan",
+  "why": "One number you act on is better than fifty you ignore.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn to pick a few.",
+      "ref": "num-pick"
+    },
+    {
+      "type": "exercise",
+      "text": "Judge six ideas for numbers.",
+      "ref": "rate-a-measure"
+    },
+    {
+      "type": "reflect",
+      "text": "Pick one number for your own work. What will you do when it crosses the line?"
+    }
+  ],
+  "opensUp": [
+    "num-trend",
+    "num-hide"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.3, pages 107 to 111 (technical performance measures)",
+        "quote": false
+      }
+    ]
+  }
+}

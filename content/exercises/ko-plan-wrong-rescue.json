@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-plan-wrong-rescue",
+  "title": "Boss: The wrong rescue",
+  "mode": "knockout",
+  "region": "plan",
+  "scenario": "The frame team is one week behind, so six people are sent to help. The frame had four weeks to spare. The control cabinet had none. It is waiting for one person, who is now helping with the frame.",
+  "failureMode": {
+    "name": "The help went to a task with time to spare",
+    "whyItFails": "The frame could have been late, and no one would have cared. Now the cabinet slips, and the end date with it.",
+    "fix": "Find the longest chain, and put your help there. Let the tasks with slack be a little late."
+  },
+  "decoys": [
+    "ko-plan-forgotten-work",
+    "ko-plan-date-first"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Integrated Master Plan and Integrated Master Schedule Preparation and Use Guide, May 2023, Change 1, section 5.3.9, pages 42 to 43 (the critical path)",
+        "quote": false
+      }
+    ]
+  }
+}

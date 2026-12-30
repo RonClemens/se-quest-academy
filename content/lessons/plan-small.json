@@ -1,0 +1,87 @@
+{
+  "kind": "lesson",
+  "id": "plan-small",
+  "title": "A whole plan on one wall",
+  "group": "Plan",
+  "order": 16,
+  "minutes": 4,
+  "concepts": [
+    "plan-longest-path"
+  ],
+  "body": "Here is the cart's whole plan. It took the three of them one hour.\n\n1. They wrote **six pieces** on sticky notes: frame, wheels, lift, load test, drawing, \"show the mechanics.\"\n2. They put the notes **in order**, and drew lines between them.\n3. For each note, they asked, \"What could make this take twice as long?\" The lift had one supplier. They called a second one that day.\n4. They marked the **longest chain** in red. It went through the lift.\n5. They added up to nine weeks, and kept **one week free**.\n6. They picked **one number**: the weight. They wrote it on the wall every Friday.\n\n## What did it get them?\n\n- They ordered the lift first, not last.\n- They saw the weight climbing in week 6, not in week 10.\n- When the wheels came late, nobody lost any sleep. The wheels had slack.\n\n> good: Five minutes, every morning, at the wall: \"What's red? What's stuck? Who needs help?\"\n\n## When the wall is not enough\n\nYou need more when other teams wait for you, when the work goes on for many months, or when no one can see all of it at once. Then move to a linked schedule. The thinking is the same.\n\n> note: Defense rules allow this, too. Simple programs can ask to be excused from the formal plan and schedule. The right person has to agree.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "plan-small"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Why did they order the lift first?",
+        "choices": [
+          "It was on the longest chain",
+          "It was the cheapest",
+          "It was the heaviest"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The longest chain gets the first look."
+      },
+      {
+        "id": "q2",
+        "prompt": "The wheels came late. Why did nobody worry?",
+        "choices": [
+          "Nobody noticed",
+          "Carts don't need wheels",
+          "They had slack"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "They knew, because they had drawn the chain."
+      },
+      {
+        "id": "q3",
+        "prompt": "When do you need more than a wall?",
+        "choices": [
+          "Never",
+          "When other teams wait for you, or no one can see it all",
+          "When you have a printer"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Grow the plan when the job grows."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Plan and measure course, with fictional examples and made-up numbers",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 96 (scale the work to the size and complexity)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Integrated Master Plan and Integrated Master Schedule Preparation and Use Guide, May 2023, Change 1, section 2.1, page 4 (less complex programs)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 4.1.2, page 43 (a small program may use one team)",
+        "quote": false
+      }
+    ]
+  }
+}

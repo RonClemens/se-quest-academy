@@ -1,0 +1,87 @@
+{
+  "kind": "lesson",
+  "id": "plan-every-role",
+  "title": "What each role adds",
+  "group": "Plan",
+  "order": 17,
+  "minutes": 4,
+  "concepts": [
+    "plan-work-tree"
+  ],
+  "body": "A plan made by one person has one person's blind spots. Each role knows something that the plan needs.\n\n| Role | What they add to the plan |\n| Program manager | The money, the dates that can't move, and who is waiting |\n| Systems engineer | How the pieces fit, and what gets checked when |\n| Software engineer | What can be tried early, and what needs the real hardware |\n| Mechanical engineer | Parts that take a long time to get |\n| Harness engineer | Cables that can't start until both ends are settled |\n| Test engineer | Time to set up, to test, and to test again |\n| Safety engineer | Checks that must come first, and who has to agree |\n| Sustainment engineer | Spares, manuals and training |\n| Quality engineer | Inspections, and time to fix what they find |\n\n## The person who does it makes the guess\n\n> bad: \"I told them it takes two weeks.\"\n\n> good: \"I asked them. It takes two weeks, if the panel is here.\"\n\nPeople keep a promise that they made. They don't feel bound by one that was made for them.\n\n> note: Do several of these jobs yourself? Then read down the list and ask yourself each one.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "plan-every-role"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Who should guess how long a task takes?",
+        "choices": [
+          "The boss",
+          "The person who will do it",
+          "The customer"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "They know what is hard about it."
+      },
+      {
+        "id": "q2",
+        "prompt": "What might the test engineer add?",
+        "choices": [
+          "Time to test again",
+          "A new color",
+          "Fewer tasks"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Things fail. A plan with one try is a wish."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why ask every role?",
+        "choices": [
+          "To be polite",
+          "To fill the room",
+          "Each one sees work that the others forget"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The missing work is the work that makes you late."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Plan and measure course, with fictional examples and made-up numbers",
+    "sources": [
+      {
+        "citation": "SE Workbench lifecycle series, version 0.1.0 (the nine roles)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, pages 94 to 97 (technical planning)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Integrated Master Plan and Integrated Master Schedule Preparation and Use Guide, May 2023, Change 1, section 5.3.5, pages 36 to 37 (ways to estimate a task)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "size-proof",
+  "title": "Does it pay on a small job?",
+  "group": "Size",
+  "order": 8,
+  "minutes": 5,
+  "concepts": [
+    "size-by-risk"
+  ],
+  "body": "A fair question! Let's not oversell it.\n\n## What one study found\n\nIn 2008, three researchers looked at **161 software projects**. Some had done very little early design work and risk work. Others had been very careful.\n\nThey took out the other things that change cost. Then they compared the two kinds.\n\n| Size of project | Cost difference |\n| Small | 18% |\n| Very large | 92% |\n\n## What that tells us\n\n- On a big job, skipping the early work is a disaster.\n- On a small job, the gap is much smaller. But it is **not zero**.\n\nSo the skeptic is half right. A small job does not need big-job effort. It does need some.\n\n## What it does not tell us\n\nThese were **software** projects. A cart is not software. And the study is about averages. Your job is not an average.\n\n> good: \"On jobs like ours, it may save us some money. An hour is a cheap bet.\"\n\n> bad: \"Studies prove we need more paper.\"\n\n## Get your own number\n\nThink of your last three small jobs. What had to be done twice? How many hours did it take? Which question would have caught it?\n\nThose hours are the best proof you will ever have, because they are **yours**.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "size-proof"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What did the study find for small projects?",
+        "choices": [
+          "No difference at all",
+          "A difference, but much smaller than on big projects",
+          "A bigger difference than on big ones"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "18 percent is not 92. It is not zero, either."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why should you be careful with this study?",
+        "choices": [
+          "It was about software, and about averages",
+          "It was about carts",
+          "It was too long"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Say what a study covers, and what it doesn't."
+      },
+      {
+        "id": "q3",
+        "prompt": "What is the best proof for your own team?",
+        "choices": [
+          "A poster",
+          "A famous quote",
+          "The hours you spent doing work twice"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "No one can say, \"That's not us.\""
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Big jobs, small jobs course, with a fictional example",
+    "sources": [
+      {
+        "citation": "Boehm, Valerdi and Honour, \"The ROI of Systems Engineering: Some Quantitative Results for Software-Intensive Systems,\" Systems Engineering, volume 11, number 3, pages 221 to 234, 2008 (the summary only)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "size-every-role",
+  "title": "Every role on a small job",
+  "group": "Size",
+  "order": 10,
+  "minutes": 3,
+  "concepts": [
+    "size-same-questions"
+  ],
+  "body": "On a big program, each role is a person, or a whole team. On a small job, one person may wear four hats.\n\nThe hats don't go away. Somebody has to ask each question.\n\n| Role | The question to ask, even on a small job |\n| Program manager | Who decides, and what can we spend? |\n| Systems engineer | What does it touch, and what did we miss? |\n| Software engineer | Which version is on it right now? |\n| Mechanical engineer | Can someone else build it from this drawing? |\n| Harness engineer | Which plug goes where, and is it marked? |\n| Test engineer | How will we know that it works? |\n| Safety engineer | How could this hurt someone? |\n| Sustainment engineer | Who will fix it, and with what parts? |\n| Quality engineer | Does what we built match what we drew? |\n\n## Try this\n\nTake your one page. Read the nine questions out loud. Which one makes the room go quiet? Start there.\n\n> good: \"None of us does safety. Can we borrow someone for an hour?\"\n\n> warn: Don't check your own work alone. Even on a team of two, swap.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "size-every-role"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "One person has four hats. What happens to the other questions?",
+        "choices": [
+          "They go away",
+          "Somebody still has to ask them",
+          "They wait for the next job"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The hats stay, even when the team is small."
+      },
+      {
+        "id": "q2",
+        "prompt": "Nobody on the team does safety. What do you do?",
+        "choices": [
+          "Borrow someone for an hour",
+          "Skip it",
+          "Write \"be careful\""
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A small team can borrow what it doesn't have."
+      },
+      {
+        "id": "q3",
+        "prompt": "On a team of two, who checks your drawing?",
+        "choices": [
+          "You do",
+          "Nobody",
+          "The other person"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "You see what you meant to draw. They see what you drew."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Big jobs, small jobs course, with a fictional example",
+    "sources": [
+      {
+        "citation": "SE Workbench lifecycle series, version 0.1.0 (the nine roles)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 4.1.2, page 43 (a small program may use one team)",
+        "quote": false
+      }
+    ]
+  }
+}

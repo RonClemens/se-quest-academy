@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-num-lone-dot",
+  "title": "Boss: Under the limit",
+  "mode": "knockout",
+  "region": "plan",
+  "scenario": "\"The cart is 27 kilos. The limit is 30. Next topic!\" Two weeks ago, it was 24.5. Two weeks before that, it was 22.",
+  "failureMode": {
+    "name": "They looked at one number, not at where it is going",
+    "whyItFails": "It climbs 2.5 kilos every two weeks. A month from now, it will be over the limit, and much harder to fix.",
+    "fix": "Show the last few numbers next to the plan and the limit. Act while it is still climbing."
+  },
+  "decoys": [
+    "ko-num-watermelon",
+    "ko-plan-wrong-rescue"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.3, pages 107 to 111 (technical performance measures)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.3, pages 111 to 112, and Figure 6-6 (contingency and margin)",
+        "quote": false
+      }
+    ]
+  }
+}

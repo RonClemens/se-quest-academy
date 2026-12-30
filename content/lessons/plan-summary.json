@@ -1,0 +1,87 @@
+{
+  "kind": "lesson",
+  "id": "plan-summary",
+  "title": "Plan and measure in eight points",
+  "group": "Plan",
+  "order": 18,
+  "minutes": 3,
+  "concepts": [
+    "plan-work-tree"
+  ],
+  "body": "## The plan\n\n1. **Break down the thing,** not the days. Look for work at the edges.\n2. **Say what will be true** before you say when.\n3. **Find the longest chain,** and help there first.\n4. **Ask for three guesses.** The worst one shows you the risk.\n\n## The numbers\n\n5. **Planned, done, spent.** Count only what is finished and checked.\n6. **Pick a few** that you would act on.\n7. **Look at the trend,** and leave room for a guess.\n8. **Decide early** what you will do when a number crosses the line.\n\n## Big or small\n\nThe big job uses software, and a room full of people. The small job uses a wall, and an hour. They ask the same eight things.\n\n> good: Try this today. Take the job in front of you. What is the longest chain? Is anyone working on the first thing in it?",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "plan-summary"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Where do you help first?",
+        "choices": [
+          "Where people shout the loudest",
+          "On the easiest task",
+          "On the longest chain"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "That is what sets the end date."
+      },
+      {
+        "id": "q2",
+        "prompt": "What counts as done?",
+        "choices": [
+          "Finished and checked",
+          "Almost finished",
+          "Started"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The last bit is often the hard bit."
+      },
+      {
+        "id": "q3",
+        "prompt": "How does a small job differ from a big one here?",
+        "choices": [
+          "It asks other questions",
+          "It uses simpler tools for the same questions",
+          "It needs no plan"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A wall and an hour can do it."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Plan and measure course, with fictional examples and made-up numbers",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, pages 94 to 97 (technical planning)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.3, pages 107 to 111 (technical performance measures)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 96 (scale the work to the size and complexity)",
+        "quote": false
+      }
+    ]
+  }
+}

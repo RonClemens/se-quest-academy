@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "plan-order",
+  "title": "What has to come first?",
+  "group": "Plan",
+  "order": 4,
+  "minutes": 4,
+  "concepts": [
+    "plan-longest-path"
+  ],
+  "body": "You can't paint a wall that isn't there. Some tasks have to wait for others.\n\nFor each task, ask two things:\n\n1. What must be **finished** before this can start?\n2. Who is **waiting** for this?\n\n## The last part of the stand\n\n| Task | Weeks | Waits for |\n| A. Frame | 4 | Nothing |\n| B. Control cabinet | 6 | Nothing |\n| C. Control code | 5 | Nothing |\n| D. Put the code in the cabinet | 2 | B and C |\n| E. Join it to the frame | 3 | A and D |\n| F. Check it all | 2 | E |\n\nNow it is more than a list. It is a **chain**. If B slips, you can see who gets hurt.\n\n> bad: A list of dates, with no links. When one task slips, nobody knows what else moves.\n\n> good: \"The cabinet is late, so D has to wait. Let's tell the people on D today.\"\n\n## On a small job\n\nWrite each task on a sticky note. Put the notes on a wall, from left to right. Draw a line from each note to the one that waits for it. It takes twenty minutes.\n\n> note: A task that waits for nothing, and that nobody waits for, looks odd. Did you miss a line? Or is it work that nobody needs?",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "plan-order"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Why do you link tasks?",
+        "choices": [
+          "It looks nice",
+          "To see what else moves when one slips",
+          "To make the list longer"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Without links, every delay is a surprise."
+      },
+      {
+        "id": "q2",
+        "prompt": "Task D waits for B and C. C is done. Can D start?",
+        "choices": [
+          "Yes",
+          "Only on Monday",
+          "No, B has to be done, too"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "It needs both."
+      },
+      {
+        "id": "q3",
+        "prompt": "Nobody is waiting for a task. What do you ask?",
+        "choices": [
+          "Did we miss a link, or does nobody need it?",
+          "Who is the slowest?",
+          "Can we do it twice?"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Either way, you learn something."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Plan and measure course, with fictional examples and made-up numbers",
+    "sources": [
+      {
+        "citation": "DoD Integrated Master Plan and Integrated Master Schedule Preparation and Use Guide, May 2023, Change 1, section 5.3.8, pages 38 to 41 (which task comes first)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, pages 99 to 101 (integrated master schedule)",
+        "quote": false
+      }
+    ]
+  }
+}

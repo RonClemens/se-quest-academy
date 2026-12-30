@@ -1,0 +1,41 @@
+{
+  "kind": "quest",
+  "id": "hour-at-the-wall",
+  "title": "An hour at the wall",
+  "starter": false,
+  "region": "plan",
+  "why": "Three people, some sticky notes, and one hour.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "See a whole plan on one wall.",
+      "ref": "plan-small"
+    },
+    {
+      "type": "exercise",
+      "text": "Judge six lines on the wall.",
+      "ref": "rate-a-plan-line"
+    },
+    {
+      "type": "reflect",
+      "text": "What could make your current task take twice as long?"
+    }
+  ],
+  "opensUp": [
+    "plan-room",
+    "size-one-page"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 96 (scale the work to the size and complexity)",
+        "quote": false
+      }
+    ]
+  }
+}

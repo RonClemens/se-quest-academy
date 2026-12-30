@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "plan-how-long",
+  "title": "Ask for three guesses",
+  "group": "Plan",
+  "order": 6,
+  "minutes": 5,
+  "concepts": [
+    "plan-three-guesses"
+  ],
+  "body": "\"How long will the cabinet take?\"\n\n\"Six weeks.\" That sounds sure. But is it?\n\n## Ask three times\n\n| Guess | Weeks |\n| **Best:** it all goes right | 4 |\n| **Likely:** a normal month | 6 |\n| **Worst:** the parts come late | 14 |\n\nNow you know much more. The bad case is **very** bad. Why? \"There's only one supplier for the panel.\" You have just found a risk.\n\n## Make one number\n\nPeople often count the likely guess four times:\n\n(4 + 6 + 6 + 6 + 6 + 14) ÷ 6 = **7 weeks**\n\nSo plan for 7, not 6. And do something about that supplier.\n\n## Other ways to guess\n\n- **Like last time:** \"The last cabinet took seven weeks.\"\n- **Count and multiply:** \"Forty wires, at a quarter of an hour each.\"\n\nUse two ways. If they don't agree, find out why.\n\n> bad: \"Your guess is too long. Say four.\"\n\n> good: \"What would have to be true for it to take four?\"\n\n## On a small job\n\nAsk, \"What could make this take twice as long?\" That one question does most of the work.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "plan-how-long"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Why ask for a worst case?",
+        "choices": [
+          "To scare people",
+          "To find the risks",
+          "To get more money"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The reason for the bad case is the thing to fix."
+      },
+      {
+        "id": "q2",
+        "prompt": "The guesses are 2, 3 and 10. Count the middle one four times. What do you get?",
+        "choices": [
+          "3",
+          "5",
+          "4"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "2 + 3 + 3 + 3 + 3 + 10 is 24. Divide by 6."
+      },
+      {
+        "id": "q3",
+        "prompt": "Someone's guess is longer than you hoped. What do you say?",
+        "choices": [
+          "\"What makes it that long?\"",
+          "\"Say a smaller number\"",
+          "\"You're too slow\""
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Push down on the number, and you only hide the truth."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Plan and measure course, with fictional examples and made-up numbers",
+    "sources": [
+      {
+        "citation": "DoD Integrated Master Plan and Integrated Master Schedule Preparation and Use Guide, May 2023, Change 1, section 5.3.5, pages 36 to 37 (ways to estimate a task)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 101 (schedule risk assessment)",
+        "quote": false
+      }
+    ]
+  }
+}

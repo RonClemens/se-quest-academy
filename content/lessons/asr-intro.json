@@ -8,7 +8,7 @@
   "concepts": [
     "asr-purpose"
   ],
-  "body": "A repair shop wants to stop sending out bad pumps. Someone says, \"Let's build a test stand!\" Is that the right answer?\n\nThe **Alternative Systems Review** (ASR) is where the team finds out. It asks: **do we understand the need, and did we pick the right kind of answer?**\n\n## Three things it checks\n\n1. The need is real, and it is still true today.\n2. More than one answer got a fair look.\n3. The chosen answer can work, for a price we can pay.\n\n## What it does not check\n\nNo one has designed anything yet. If people argue about motor sizes, they have gone too far.\n\n> bad: \"Slide 4 shows the wiring.\"\n\n> good: \"Slide 4 shows the four choices, and why we picked this one.\"\n\n## It comes before the builder\n\nOn defense work, the ASR is a talk between the people who will use the system and the people who will buy it. They are both in the government. No company has a contract to develop it yet.\n\nThe next review, the SRR, brings in the builder.\n\n> note: The ASR is a **best practice**. Not every program holds one. The questions still need answers.",
+  "body": "A repair shop wants to stop sending out bad pumps. Someone says, \"Let's build a test stand!\" Is that the right answer?\n\nThe **Alternative Systems Review** (ASR) is where the team finds out. It asks: **do we understand the need, and did we pick the right kind of answer?**\n\n## Three things it checks\n\n1. The need is real, and it is still true today.\n2. More than one answer got a fair look.\n3. The chosen answer can work, for a price we can pay.\n\n## What it does not check\n\nNo one has designed anything yet. If people argue about motor sizes, they have gone too far.\n\n> bad: \"Slide 4 shows the wiring.\"\n\n> good: \"Slide 4 shows the four choices, and why we picked this one.\"\n\n## It comes before the builder\n\nOn defense work, the ASR is a talk between the people who will use the system and the people who will buy it. They are both in the government. No company has a contract to develop it yet.\n\nThe next review, the SRR, brings in the builder.\n\n> note: The ASR is a **best practice**. Not every program holds one. The questions still need answers.\n\n## On a small job\n\nAsk three people who will use it what bothers them today. Then compare at least two ideas, and one of them can be \"buy it.\" An hour may be enough.",
   "guidance": {
     "topic": "How this review is run",
     "options": [
@@ -97,6 +97,10 @@
       },
       {
         "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, Figure 3-1, page 22 (the ASR is a best practice review)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 96 (scale the work to the size and complexity)",
         "quote": false
       }
     ]

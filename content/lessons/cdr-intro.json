@@ -8,7 +8,7 @@
   "concepts": [
     "build-to-package"
   ],
-  "body": "The Critical Design Review (CDR) asks one question: **is the detailed design ready to build?**\n\nAt the Preliminary Design Review (PDR), the team showed a design approach that could meet the requirements. Since then they have worked out every detail. The CDR checks that detail before money is spent on making parts.\n\n## From \"design-to\" to \"build-to\"\n\nAt the PDR, the design said *what* each part must do. At the CDR, the drawings and code designs say *exactly how* to make it. A shop or a programmer should be able to work from them without asking the designer.\n\n> bad: The bracket shall be strong enough to hold the motor.\n\n> good: Drawing PFX-104 rev B: bracket, 6061-T6 aluminium, thickness 12 mm, holes per view A, inspect per note 4.\n\nThe first is still a requirement. The second is a build-to instruction.\n\n## The example in this course\n\nWe keep using the made-up **Pump Test Stand** from the SSR course. At the CDR, its hardware joins the software:\n\n| Part | Kind | What it does |\n| Motor Drive Cabinet (MDC) | Hardware | Powers and controls the motor |\n| Pump Fixture (PFX) | Hardware | Holds the pump and couples it to the motor |\n| Sensor Unit (SNU) | Hardware | Measures speed, pressure, flow and vibration |\n| Overspeed Trip (OST) | Hardware | Cuts motor power if the speed goes too high |\n| Test stand harness | Hardware | The cables between all of the above |\n| Drive Control, Test Control, Data Recording, Fault Detection | Software | The four software items from the SSR course |\n\n> note: The Overspeed Trip is the part to watch. If it fails, a pump could burst.",
+  "body": "The Critical Design Review (CDR) asks one question: **is the detailed design ready to build?**\n\nAt the Preliminary Design Review (PDR), the team showed a design approach that could meet the requirements. Since then they have worked out every detail. The CDR checks that detail before money is spent on making parts.\n\n## From \"design-to\" to \"build-to\"\n\nAt the PDR, the design said *what* each part must do. At the CDR, the drawings and code designs say *exactly how* to make it. A shop or a programmer should be able to work from them without asking the designer.\n\n> bad: The bracket shall be strong enough to hold the motor.\n\n> good: Drawing PFX-104 rev B: bracket, 6061-T6 aluminium, thickness 12 mm, holes per view A, inspect per note 4.\n\nThe first is still a requirement. The second is a build-to instruction.\n\n## The example in this course\n\nWe keep using the made-up **Pump Test Stand** from the SSR course. At the CDR, its hardware joins the software:\n\n| Part | Kind | What it does |\n| Motor Drive Cabinet (MDC) | Hardware | Powers and controls the motor |\n| Pump Fixture (PFX) | Hardware | Holds the pump and couples it to the motor |\n| Sensor Unit (SNU) | Hardware | Measures speed, pressure, flow and vibration |\n| Overspeed Trip (OST) | Hardware | Cuts motor power if the speed goes too high |\n| Test stand harness | Hardware | The cables between all of the above |\n| Drive Control, Test Control, Data Recording, Fault Detection | Software | The four software items from the SSR course |\n\n> note: The Overspeed Trip is the part to watch. If it fails, a pump could burst.\n\n## On a small job\n\nHand your drawing to the person who will build it, and stay quiet. Each question they ask is something the drawing left out.",
   "guidance": {
     "topic": "How to run technical reviews",
     "options": [
@@ -89,6 +89,10 @@
     "sources": [
       {
         "citation": "NAVSEA Technical Review Manual (TRM) v3.0, Appendix B, entrance and exit criteria",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 96 (scale the work to the size and complexity)",
         "quote": false
       }
     ]

@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "size-intro",
+  "title": "\"It's too small for all that\"",
+  "group": "Size",
+  "order": 1,
+  "minutes": 4,
+  "concepts": [
+    "size-same-questions"
+  ],
+  "body": "The shop needs a cart. It will carry a pump from the shelf, and lift it up to the test stand.\n\nThe job has three people and ten weeks. \"This is a **cart**,\" says one of them. \"We don't need systems engineering. Let's just build it.\"\n\n## Ten weeks later\n\nThe cart is beautiful. It rolls like a dream.\n\nIt lifts the pump to 80 centimeters. The clamp on the stand is at 90.\n\n## What went wrong?\n\nNobody was lazy. Nobody was bad at the job. There was one question that no one asked: **how high is the clamp?**\n\nIt would have taken two minutes with a tape measure. The new lift takes three weeks.\n\n> bad: \"It's too small for systems engineering.\"\n\n> good: \"It's small, so ours fits on one page.\"\n\n## What this course is for\n\nSystems engineering is not a pile of paper. It is a set of good questions, asked early enough to help. This course shows you how to ask them on a job of any size.\n\n> note: The cart is made up. You may know one like it.",
+  "guidance": {
+    "topic": "How much process to use",
+    "options": [
+      {
+        "name": "Your contract and your program's plan",
+        "useWhen": "Always. They say what you must do, and who can agree to do less"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook",
+        "useWhen": "Defense work of any size. It asks you to fit the work to the program"
+      },
+      {
+        "name": "ISO/IEC 29110",
+        "useWhen": "A company, team or project of up to 25 people that wants a small, ready-made set of steps"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "size-intro"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What would have saved the cart?",
+        "choices": [
+          "A 200-page plan",
+          "One question, asked early",
+          "A better welder"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The answer was one tape measure away."
+      },
+      {
+        "id": "q2",
+        "prompt": "What is systems engineering, really?",
+        "choices": [
+          "Good questions, asked early enough to help",
+          "A pile of paper",
+          "Something only big programs do"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The paper is just where the answers are kept."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why did the small mistake hurt so much?",
+        "choices": [
+          "Carts are hard",
+          "The team was lazy",
+          "Three weeks is a lot of a ten-week job"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "A small job has less time to recover."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Big jobs, small jobs course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 1.2, page 3 (what systems engineering is)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6, page 90 (how deep and how wide to go depends on the program and its risk)",
+        "quote": false
+      }
+    ]
+  }
+}

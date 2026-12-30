@@ -9,7 +9,7 @@
     "verification-evidence",
     "configuration-audit"
   ],
-  "body": "The System Verification Review (SVR) asks: **does the built system meet every requirement, with evidence?**\n\nIt is also called the **Functional Configuration Audit (FCA)**. In this course they are **one review with two names**, written SVR/FCA.\n\n## What happens in it\n\n| | Item by item | The whole system |\n| Asks | Does this item do what its specification says? | Does the system meet every requirement? Is it ready for production? |\n| Looks at | The evidence behind each requirement | Results for every item, system evidence, open items, risks |\n| Produces | A signed audit record for each item | A decision to move toward production |\n\n> note: Some guides use \"FCA\" only for the item-by-item part, and may hold it earlier. The DoD guidebook covers both as one event. Your plan decides.\n\n## Function first, then build\n\nThe SVR/FCA checks what an item **does**. The Physical Configuration Audit, at the next review, checks what it **is** against its drawings.\n\n> warn: \"98% verified\" tells the board nothing about whether each closure can be trusted. This course is about that.",
+  "body": "The System Verification Review (SVR) asks: **does the built system meet every requirement, with evidence?**\n\nIt is also called the **Functional Configuration Audit (FCA)**. In this course they are **one review with two names**, written SVR/FCA.\n\n## What happens in it\n\n| | Item by item | The whole system |\n| Asks | Does this item do what its specification says? | Does the system meet every requirement? Is it ready for production? |\n| Looks at | The evidence behind each requirement | Results for every item, system evidence, open items, risks |\n| Produces | A signed audit record for each item | A decision to move toward production |\n\n> note: Some guides use \"FCA\" only for the item-by-item part, and may hold it earlier. The DoD guidebook covers both as one event. Your plan decides.\n\n## Function first, then build\n\nThe SVR/FCA checks what an item **does**. The Physical Configuration Audit, at the next review, checks what it **is** against its drawings.\n\n> warn: \"98% verified\" tells the board nothing about whether each closure can be trusted. This course is about that.\n\n## On a small job\n\nTake your list of \"musts\" and tick them off one by one. Next to each tick, write how you know.",
   "guidance": {
     "topic": "How to run technical reviews",
     "options": [
@@ -90,6 +90,10 @@
     "sources": [
       {
         "citation": "DoD Systems Engineering Guidebook, September 2026, section 5.8, page 81 (SVR/FCA as one event)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 96 (scale the work to the size and complexity)",
         "quote": false
       }
     ]

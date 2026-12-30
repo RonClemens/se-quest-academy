@@ -1,0 +1,87 @@
+{
+  "kind": "lesson",
+  "id": "size-when-more",
+  "title": "When a small job is not simple",
+  "group": "Size",
+  "order": 6,
+  "minutes": 5,
+  "concepts": [
+    "size-by-risk"
+  ],
+  "body": "A bolt costs one dollar. If it holds up a bridge, it is not a small job.\n\n**Price does not tell you how careful to be. Risk does.**\n\n## Six signs that you need more\n\n| Sign | Example |\n| Someone could get hurt | The lift could drop a pump on a foot |\n| It touches things you don't own | The cart must meet the stand's clamp |\n| It is new to you | Nobody here has built a lift |\n| You will make many | One cart is easy to fix. Forty are not |\n| It must last for years | Who will have the drawing in 2040? |\n| It is hard to undo | The hole in the hull is cut only once |\n\n## Spend your care where the sign is\n\nYou don't need more of **everything**. The wheels of the cart are plain. A page is enough. The lift could hurt someone, so the lift gets a real safety look, a real test, and a second pair of eyes.\n\n> bad: \"It's cheap, so it's low risk.\"\n\n> good: \"It's cheap. But it hangs over someone's feet, so let's test the lift with extra weight.\"\n\n> warn: Small jobs grow. If you see a new sign, look at your page again.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "size-when-more"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What tells you how careful to be?",
+        "choices": [
+          "The price",
+          "The risk",
+          "The number of pages"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A one-dollar part can hurt someone."
+      },
+      {
+        "id": "q2",
+        "prompt": "The lift is risky, and the wheels are plain. What do you do?",
+        "choices": [
+          "Give more care to the lift",
+          "Give more care to everything",
+          "Give less care to everything"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Put the care where the sign is."
+      },
+      {
+        "id": "q3",
+        "prompt": "Your one cart turns into an order for forty. What now?",
+        "choices": [
+          "Nothing changes",
+          "Just work faster",
+          "Look at the page again. That is a new sign"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "A small mistake, times forty, is a big one."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Big jobs, small jobs course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 1.5, page 10 (every program has its own best structure)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6, page 90 (how deep and how wide to go depends on the program and its risk)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 96 (scale the work to the size and complexity)",
+        "quote": false
+      }
+    ]
+  }
+}

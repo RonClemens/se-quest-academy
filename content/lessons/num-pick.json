@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "num-pick",
+  "title": "Pick a few good numbers",
+  "group": "Plan",
+  "order": 11,
+  "minutes": 5,
+  "concepts": [
+    "num-good-measure"
+  ],
+  "body": "A car has hundreds of parts. The dashboard shows you about six numbers. Why those? Because you would **do something** if they changed.\n\n## Four tests\n\n| Ask | Good | Not so good |\n| Can we count it? | Weight in kilograms | \"Quality\" |\n| Do we check it often? | Every two weeks | Once, at the end |\n| Do we have a plan to compare it to? | 27 kg by week 6 | \"Low\" |\n| Does it matter? | Too heavy, and it can't be pushed | Number of emails |\n\nIf a number fails one of these tests, fix it or drop it.\n\n## Look ahead, not back\n\nSome numbers tell you what **happened**. Others tell you what is **coming**.\n\n- \"We were late\" looks back.\n- \"Five of twelve drawings are waiting for an answer\" looks ahead.\n\nYou want some of the second kind.\n\n## How many?\n\n> bad: 50 charts, and nobody looks at them.\n\n> good: Five numbers, and each has a name next to it.\n\nOn a big job, each level has its own few. A leader sees the weight of the whole stand. The frame team sees the weight of the frame.\n\n**On a small job**, one or two will do. For the cart, it was the weight.",
+  "guidance": {
+    "topic": "How to choose measures",
+    "options": [
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always, if you have one. It lists the measures you agreed on"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook, section 6.1.3",
+        "useWhen": "Defense work. It lists core measures, and shows how to leave room for a guess"
+      },
+      {
+        "name": "ISO/IEC/IEEE 15939",
+        "useWhen": "Work outside defense, or when your contract names it"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "num-pick"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Why does a number belong on the dashboard?",
+        "choices": [
+          "It is easy to get",
+          "It looks good",
+          "You would do something if it changed"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "If nothing would change, don't track it."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which number looks ahead?",
+        "choices": [
+          "How many drawings are waiting for an answer",
+          "How late we were last year",
+          "What we spent in May"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It warns you about next month."
+      },
+      {
+        "id": "q3",
+        "prompt": "How many numbers does a three-person job need?",
+        "choices": [
+          "50",
+          "One or two",
+          "None"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Pick the one that worries you most."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Plan and measure course, with fictional examples and made-up numbers",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.3, pages 107 to 111 (technical performance measures)",
+        "quote": false
+      }
+    ]
+  }
+}

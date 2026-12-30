@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-size-in-one-head",
+  "title": "Boss: All in one head",
+  "mode": "knockout",
+  "region": "size",
+  "scenario": "\"Ask Sam. Sam knows the settings.\" Sam built the lift, and Sam fixes it. In March, Sam takes a new job in another city. In April, the lift jams.",
+  "failureMode": {
+    "name": "Only one person knows how it works",
+    "whyItFails": "When that person leaves, so does everything they know. The team has to start over.",
+    "fix": "Write the settings and the reasons on the page while they are still here. Have someone else follow it once."
+  },
+  "decoys": [
+    "ko-size-short-lift",
+    "ko-size-big-binder"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 96 (scale the work to the size and complexity)",
+        "quote": false
+      }
+    ]
+  }
+}

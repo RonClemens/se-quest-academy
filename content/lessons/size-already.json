@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "size-already",
+  "title": "You already do it",
+  "group": "Size",
+  "order": 2,
+  "minutes": 4,
+  "concepts": [
+    "size-same-questions"
+  ],
+  "body": "Think of the best small-shop engineer you know. Watch them for a day.\n\n| What they do | What it is called |\n| Ask, \"What do you need it for?\" | Finding the need |\n| Write \"must fit the door\" on the board | A requirement |\n| Sketch two ways to do it | Comparing choices |\n| Call the person with the other half | Managing an interface |\n| Say, \"I'm worried about that weld\" | Managing risk |\n| Try it before handing it over | Verification |\n| Let the user try it | Validation |\n\nGood engineers have always done this. Systems engineering gave it names.\n\n## So what does it add?\n\nThree things:\n\n1. **You do it every time,** not just on a good day.\n2. **You write it down,** so it is there when you are not.\n3. **You do it early,** while a change is still cheap.\n\n> bad: \"Sam knows how it works.\" And Sam is on vacation.\n\n> good: \"It's on the page by the door. Sam wrote it, and I can follow it.\"\n\n> note: If someone says, \"We don't do systems engineering here,\" ask how they work. They may already do half of it.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "size-already"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "\"Must fit the door\" is written on the board. What is it?",
+        "choices": [
+          "A risk",
+          "A design",
+          "A requirement"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "It says what must be true, not how to do it."
+      },
+      {
+        "id": "q2",
+        "prompt": "Letting the user try the cart is called what?",
+        "choices": [
+          "Validation",
+          "Tailoring",
+          "A baseline"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It asks, \"Did we build the right thing?\""
+      },
+      {
+        "id": "q3",
+        "prompt": "What does systems engineering add to good habits?",
+        "choices": [
+          "More meetings",
+          "You do them early, every time, and write them down",
+          "Longer words"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A habit you can count on beats a good day."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Big jobs, small jobs course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 1.2, page 3 (what systems engineering is)",
+        "quote": false
+      }
+    ]
+  }
+}

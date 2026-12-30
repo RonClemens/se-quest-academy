@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-plan-forgotten-work",
+  "title": "Boss: The missing weeks",
+  "mode": "knockout",
+  "region": "plan",
+  "scenario": "The plan has the frame, the motor and the code. It adds up to the day the shop needs it. A new engineer asks, \"When do we join them? When do we test?\" Someone looks at the wall for a long time.",
+  "failureMode": {
+    "name": "Work is missing from the plan",
+    "whyItFails": "Joining and testing take weeks. The end date was never real.",
+    "fix": "Walk the tree again, with every role. Add the work at the edges, such as joining, testing and training. Then work out the date again."
+  },
+  "decoys": [
+    "ko-plan-wrong-rescue",
+    "ko-num-spent-is-done"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, pages 97 to 99 (work breakdown structure)",
+        "quote": false
+      }
+    ]
+  }
+}

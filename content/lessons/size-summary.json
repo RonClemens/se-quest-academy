@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "size-summary",
+  "title": "Big jobs, small jobs in six points",
+  "group": "Size",
+  "order": 11,
+  "minutes": 3,
+  "concepts": [
+    "size-same-questions"
+  ],
+  "body": "## Six things to keep\n\n1. **Good questions, asked early.** That is systems engineering.\n2. **The questions stay. The paper shrinks.**\n3. **One page is enough for many small jobs.** Fill it in together.\n4. **Stop and look before the next step costs more.**\n5. **Risk tells you how careful to be.** Price does not.\n6. **Write for the person who was not there.**\n\n## On the rest of the road\n\nThis program follows a big defense job, because it shows you every step. As you go, look for the part called **On a small job**. Each review has one.\n\n> good: Try this today. Pick the smallest thing on your desk. Who touches it next, and what will they need to know?",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "size-summary"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What stays the same on every job?",
+        "choices": [
+          "The questions",
+          "The number of papers",
+          "The number of reviews"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Big or small, someone needs the answers."
+      },
+      {
+        "id": "q2",
+        "prompt": "What sets how careful you must be?",
+        "choices": [
+          "The price",
+          "The size of the team",
+          "What could go wrong"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Follow the risk."
+      },
+      {
+        "id": "q3",
+        "prompt": "Who do you write for?",
+        "choices": [
+          "Yourself",
+          "The person who was not there",
+          "The file cabinet"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "That could be you, five years from now."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Big jobs, small jobs course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6, page 90 (how deep and how wide to go depends on the program and its risk)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 96 (scale the work to the size and complexity)",
+        "quote": false
+      }
+    ]
+  }
+}

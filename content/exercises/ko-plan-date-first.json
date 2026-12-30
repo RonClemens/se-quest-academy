@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-plan-date-first",
+  "title": "Boss: Ready or not",
+  "mode": "knockout",
+  "region": "plan",
+  "scenario": "The review is on June 1, because it was always on June 1. The Safety Stop has not been joined yet. \"We'll hold it anyway. We can't miss the date.\"",
+  "failureMode": {
+    "name": "The date is in charge, not the work",
+    "whyItFails": "People will look at something that isn't there. They'll have to come back and do it again.",
+    "fix": "Write down what must be true to hold it. Hold the review when it is true, and tell people early if that moves."
+  },
+  "decoys": [
+    "ko-plan-best-case",
+    "ko-num-too-many"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 99 (integrated master plan)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Integrated Master Plan and Integrated Master Schedule Preparation and Use Guide, May 2023, Change 1, section 6.6, pages 49 to 50 (events, accomplishments, criteria and tasks)",
+        "quote": false
+      }
+    ]
+  }
+}

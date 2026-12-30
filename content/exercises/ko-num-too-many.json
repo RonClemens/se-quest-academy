@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-num-too-many",
+  "title": "Boss: The wall of charts",
+  "mode": "knockout",
+  "region": "plan",
+  "scenario": "The team makes 50 charts every month. It takes two people a week. In the meeting, they click through all 50. Nobody asks a question. Nobody does anything.",
+  "failureMode": {
+    "name": "They track numbers that no one would act on",
+    "whyItFails": "The one chart that matters is lost among the other 49.",
+    "fix": "Ask of each chart, \"What would we do if this changed?\" Keep the few that have an answer, and drop the rest."
+  },
+  "decoys": [
+    "ko-plan-best-case",
+    "ko-num-watermelon"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.3, pages 107 to 111 (technical performance measures)",
+        "quote": false
+      }
+    ]
+  }
+}

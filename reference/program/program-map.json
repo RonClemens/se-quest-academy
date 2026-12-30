@@ -4,8 +4,10 @@
   "title": "From the first idea to the last day",
   "start": "start-here",
   "order": [
+    "big-jobs-small-jobs",
     "working-as-one-team",
     "risk-and-choices",
+    "plan-and-measure",
     "find-the-need",
     "system-requirements-review",
     "system-functional-review",
@@ -17,6 +19,16 @@
     "engineering-the-documentation"
   ],
   "basics": {
+    "big-jobs-small-jobs": [
+      "size-intro",
+      "size-paper",
+      "size-when-more"
+    ],
+    "plan-and-measure": [
+      "plan-intro",
+      "plan-longest",
+      "num-pick"
+    ],
     "risk-and-choices": [
       "risk-intro",
       "risk-say-it",
@@ -163,15 +175,13 @@
   ],
   "always": {
     "courses": [
+      "big-jobs-small-jobs",
       "working-as-one-team",
       "risk-and-choices",
+      "plan-and-measure",
       "engineering-the-documentation"
     ],
     "planned": [
-      {
-        "title": "Plan and measure",
-        "about": "Schedules, cost and numbers that tell the truth"
-      },
       {
         "title": "One project, cradle to grave",
         "about": "Take the Pump Test Stand through every stage yourself"
@@ -183,8 +193,10 @@
       "id": "pm",
       "why": "You decide when to go on, so know the start, the big design gate and the papers.",
       "full": [
+        "big-jobs-small-jobs",
         "working-as-one-team",
         "risk-and-choices",
+        "plan-and-measure",
         "find-the-need",
         "system-requirements-review",
         "preliminary-design",
@@ -195,8 +207,10 @@
       "id": "systems",
       "why": "You join everything together, so you walk the whole road.",
       "full": [
+        "big-jobs-small-jobs",
         "working-as-one-team",
         "risk-and-choices",
+        "plan-and-measure",
         "find-the-need",
         "system-requirements-review",
         "system-functional-review",
@@ -212,8 +226,10 @@
       "id": "software",
       "why": "Your work starts with clear requirements and ends with proof.",
       "full": [
+        "big-jobs-small-jobs",
         "working-as-one-team",
         "risk-and-choices",
+        "plan-and-measure",
         "system-requirements-review",
         "software-requirements",
         "preliminary-design",
@@ -225,8 +241,10 @@
       "id": "mechanical",
       "why": "You turn the design into parts that someone can build.",
       "full": [
+        "big-jobs-small-jobs",
         "working-as-one-team",
         "risk-and-choices",
+        "plan-and-measure",
         "preliminary-design",
         "design-to-evidence",
         "build-and-join",
@@ -237,8 +255,10 @@
       "id": "harness",
       "why": "You live at the connections, so learn how they are found and agreed.",
       "full": [
+        "big-jobs-small-jobs",
         "working-as-one-team",
         "risk-and-choices",
+        "plan-and-measure",
         "system-functional-review",
         "preliminary-design",
         "design-to-evidence",
@@ -250,8 +270,10 @@
       "id": "test",
       "why": "You prove the promises, so be there when they are written.",
       "full": [
+        "big-jobs-small-jobs",
         "working-as-one-team",
         "risk-and-choices",
+        "plan-and-measure",
         "system-requirements-review",
         "system-functional-review",
         "design-to-evidence",
@@ -262,8 +284,10 @@
       "id": "safety",
       "why": "You ask what could go wrong, from the first requirement to the last repair.",
       "full": [
+        "big-jobs-small-jobs",
         "working-as-one-team",
         "risk-and-choices",
+        "plan-and-measure",
         "system-requirements-review",
         "preliminary-design",
         "design-to-evidence",
@@ -274,8 +298,10 @@
       "id": "sustainment",
       "why": "You keep it working for years, so shape it early.",
       "full": [
+        "big-jobs-small-jobs",
         "working-as-one-team",
         "risk-and-choices",
+        "plan-and-measure",
         "find-the-need",
         "system-requirements-review",
         "preliminary-design",
@@ -287,8 +313,10 @@
       "id": "quality",
       "why": "You keep every version right, so know the papers and the audits.",
       "full": [
+        "big-jobs-small-jobs",
         "working-as-one-team",
         "risk-and-choices",
+        "plan-and-measure",
         "preliminary-design",
         "design-to-evidence",
         "build-and-join",

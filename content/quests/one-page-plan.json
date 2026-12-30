@@ -1,0 +1,41 @@
+{
+  "kind": "quest",
+  "id": "one-page-plan",
+  "title": "One page, one hour",
+  "starter": false,
+  "region": "size",
+  "why": "The best plan for a small job is the one people read.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Look at the one-page plan.",
+      "ref": "size-one-page"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the cart that came up short.",
+      "ref": "ko-size-short-lift"
+    },
+    {
+      "type": "reflect",
+      "text": "Pick a small job you have now. Fill in one line: \"It touches ___.\" Who should you call?"
+    }
+  ],
+  "opensUp": [
+    "size-four-stops",
+    "size-when-more"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 96 (scale the work to the size and complexity)",
+        "quote": false
+      }
+    ]
+  }
+}

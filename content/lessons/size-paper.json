@@ -1,0 +1,104 @@
+{
+  "kind": "lesson",
+  "id": "size-paper",
+  "title": "The questions stay. The paper shrinks",
+  "group": "Size",
+  "order": 3,
+  "minutes": 5,
+  "concepts": [
+    "size-same-questions"
+  ],
+  "body": "Here is the same work on two jobs.\n\n| Question | Big job | Small job |\n| What must it do? | A long specification | Five to ten lines |\n| Who connects to whom? | A document for each connection | One sketch, with names |\n| What could go wrong? | A risk list and a board | The top three, on the page |\n| Which version is right? | A change board | One folder, and a date on each file |\n| Does it work? | A test plan and a report | A checklist with results |\n| May we go on? | A formal review | One hour, with the right people |\n\nLook down the first column. **Not one question goes away.**\n\n## What you may drop\n\n- papers that nobody will read\n- meetings that decide nothing\n- steps that answer a question you don't have\n\n## What you may not drop\n\n- the answer itself\n- anything that keeps people safe\n- anything that your contract asks for, until the right person agrees\n\n> bad: \"We're small, so we skipped the test.\"\n\n> good: \"We're small, so our test is ten checks on one page. Here are the results.\"\n\n> note: Less paper has to be a **choice**. Write one line that says what you left out and why.",
+  "guidance": {
+    "topic": "How much process to use",
+    "options": [
+      {
+        "name": "Your contract and your program's plan",
+        "useWhen": "Always. They say what you must do, and who can agree to do less"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook",
+        "useWhen": "Defense work of any size. It asks you to fit the work to the program"
+      },
+      {
+        "name": "ISO/IEC 29110",
+        "useWhen": "A company, team or project of up to 25 people that wants a small, ready-made set of steps"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "size-paper"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What happens to the questions on a small job?",
+        "choices": [
+          "They stay, and the answers get shorter",
+          "Most of them go away",
+          "They are saved for later"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A small job can still fail for the same reasons."
+      },
+      {
+        "id": "q2",
+        "prompt": "What may you drop?",
+        "choices": [
+          "The safety check",
+          "A report that nobody will read",
+          "The test"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Drop the paper that helps no one."
+      },
+      {
+        "id": "q3",
+        "prompt": "Your contract asks for a paper you don't need. What do you do?",
+        "choices": [
+          "Skip it, and say nothing",
+          "Write it badly",
+          "Ask the right person to agree to drop it"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Tailoring is agreed. Skipping is not."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Big jobs, small jobs course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 96 (scale the work to the size and complexity)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 1.5, page 10 (every program has its own best structure)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6, page 90 (how deep and how wide to go depends on the program and its risk)",
+        "quote": false
+      }
+    ]
+  }
+}

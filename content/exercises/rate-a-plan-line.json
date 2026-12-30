@@ -1,0 +1,143 @@
+{
+  "kind": "exercise",
+  "id": "rate-a-plan-line",
+  "title": "Would this line work?",
+  "mode": "rate-items",
+  "region": "plan",
+  "scenario": "Someone put six lines on the planning wall. Judge each one before the team starts work.",
+  "criteria": [
+    {
+      "id": "done",
+      "label": "Can you tell when it's done?",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "id": "owner",
+      "label": "Does it have one owner?",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "id": "size",
+      "label": "Does it say how long?",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "trip",
+      "text": "Overspeed trip passes 20 test runs. Owner: the safety engineer. Two weeks.",
+      "expert": {
+        "done": "Yes",
+        "owner": "Yes",
+        "size": "Yes"
+      },
+      "rationale": "This one is ready for the wall.",
+      "why": {
+        "done": "20 runs, all passed.",
+        "owner": "One role, and one person has it.",
+        "size": "Two weeks."
+      }
+    },
+    {
+      "id": "work",
+      "text": "Work on the brake. Owner: the mechanical engineer. All spring.",
+      "expert": {
+        "done": "No",
+        "owner": "Yes",
+        "size": "No"
+      },
+      "rationale": "Better: \"The brake stops the shaft within 0.5 seconds. Owner: the mechanical engineer. Four weeks.\"",
+      "why": {
+        "done": "You can work on a brake forever.",
+        "owner": "The mechanical engineer has it.",
+        "size": "\"All spring\" is a season, not a guess about this task."
+      }
+    },
+    {
+      "id": "wire",
+      "text": "All ten cables made and checked. Owner: the harness team and the shop. Three weeks.",
+      "expert": {
+        "done": "Yes",
+        "owner": "No",
+        "size": "Yes"
+      },
+      "rationale": "Pick one name. The other can help.",
+      "why": {
+        "done": "Ten cables, all checked.",
+        "owner": "Two owners is no owner.",
+        "size": "Three weeks."
+      }
+    },
+    {
+      "id": "man",
+      "text": "The manual. Owner: the sustainment engineer. One week.",
+      "expert": {
+        "done": "No",
+        "owner": "Yes",
+        "size": "Yes"
+      },
+      "rationale": "Better: \"A new mechanic can change a sensor using only the manual.\"",
+      "why": {
+        "done": "A draft? A final? It doesn't say.",
+        "owner": "The sustainment engineer has it.",
+        "size": "One week."
+      }
+    },
+    {
+      "id": "tria",
+      "text": "Two mechanics each load five pumps with no help. Owner: the test engineer.",
+      "expert": {
+        "done": "Yes",
+        "owner": "Yes",
+        "size": "No"
+      },
+      "rationale": "Nearly there. Ask the test engineer for three guesses.",
+      "why": {
+        "done": "Two people, five pumps, no help.",
+        "owner": "The test engineer has it.",
+        "size": "It gives no time."
+      }
+    },
+    {
+      "id": "fix",
+      "text": "Fix what we find in the test.",
+      "expert": {
+        "done": "No",
+        "owner": "No",
+        "size": "No"
+      },
+      "rationale": "It's good that someone thought of it! Leave some time for it, with a label and an owner.",
+      "why": {
+        "done": "Which fixes? How many?",
+        "owner": "No name is on it.",
+        "size": "It gives no time."
+      }
+    }
+  ],
+  "xp": 60,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional statements",
+    "sources": [
+      {
+        "citation": "DoD Integrated Master Plan and Integrated Master Schedule Preparation and Use Guide, May 2023, Change 1, section 6.6, pages 49 to 50 (events, accomplishments, criteria and tasks)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Integrated Master Plan and Integrated Master Schedule Preparation and Use Guide, May 2023, Change 1, section 5.3.5, pages 36 to 37 (ways to estimate a task)",
+        "quote": false
+      }
+    ]
+  }
+}

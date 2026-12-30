@@ -1,0 +1,87 @@
+{
+  "kind": "lesson",
+  "id": "plan-room",
+  "title": "Leave some room, and say so",
+  "group": "Plan",
+  "order": 7,
+  "minutes": 5,
+  "concepts": [
+    "plan-three-guesses"
+  ],
+  "body": "Your bus takes 20 minutes. The show starts at 7:00. Do you leave at 6:40?\n\nOf course not. You leave some room.\n\n## Three ways to leave room\n\n| Way | What happens |\n| Leave none | The first bad day makes you late |\n| Hide a bit in every task | Each task grows to fill it, and nobody sees it |\n| Keep it in **one place**, with a label | Everyone can see how much is left |\n\nPut the room before the big event, and label it \"room, 2 weeks.\" When you use some, write down why.\n\n> bad: \"I added a few days to each one. Don't tell anyone.\"\n\n> good: \"We had two weeks of room. The late panel used one. We have one left.\"\n\n## Fast is not free\n\nSometimes you have to start a task before the one ahead of it is done. For example, you order the panel before the drawing is final. That can save weeks. It is also a **risk**. Put it on the risk list.\n\n## On a small job\n\nTen weeks of work, and ten weeks until it's due? Then you're already late. Keep one week free, or make the job smaller.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "plan-room"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Where should you keep your spare time?",
+        "choices": [
+          "In one place, with a label",
+          "Hidden in each task",
+          "Nowhere"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Room that people can see is room you can manage."
+      },
+      {
+        "id": "q2",
+        "prompt": "You order the panel before the drawing is final. What is that?",
+        "choices": [
+          "Cheating",
+          "A free win",
+          "A risk, so write it down"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "It may be a good bet. It is still a bet."
+      },
+      {
+        "id": "q3",
+        "prompt": "The plan has 10 weeks of work, and 10 weeks to do it. What now?",
+        "choices": [
+          "Great, it fits",
+          "Make the job smaller, or find some room",
+          "Hope"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Something always takes longer than you think."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Plan and measure course, with fictional examples and made-up numbers",
+    "sources": [
+      {
+        "citation": "DoD Integrated Master Plan and Integrated Master Schedule Preparation and Use Guide, May 2023, Change 1, section 7, pages 52 to 57 (schedule risk)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Integrated Master Plan and Integrated Master Schedule Preparation and Use Guide, May 2023, Change 1, section 5.3.9, pages 42 to 43 (the critical path)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 101 (schedule risk assessment)",
+        "quote": false
+      }
+    ]
+  }
+}

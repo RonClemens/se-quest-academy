@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-size-big-binder",
+  "title": "Boss: The big binder",
+  "mode": "knockout",
+  "region": "size",
+  "scenario": "For a three-person cart, the lead copies the plan from a ship program. It has 200 pages. The team fills in forms for five weeks. No one has drawn a wheel yet. No one has read page 9.",
+  "failureMode": {
+    "name": "The process is far too big for the job",
+    "whyItFails": "It eats half the time, and it answers questions that the cart doesn't have.",
+    "fix": "Keep the questions, and shrink the answers to a page. Say what you left out and why."
+  },
+  "decoys": [
+    "ko-size-cheap-is-safe",
+    "ko-size-in-one-head"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 96 (scale the work to the size and complexity)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6, page 90 (how deep and how wide to go depends on the program and its risk)",
+        "quote": false
+      }
+    ]
+  }
+}

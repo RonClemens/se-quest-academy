@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-size-cheap-is-safe",
+  "title": "Boss: Only a dollar",
+  "mode": "knockout",
+  "region": "size",
+  "scenario": "The lift hangs from a pin that costs one dollar. \"It's a cheap part. Any pin will do.\" It is swapped for one from a drawer. Next week, a pump drops near someone's foot.",
+  "failureMode": {
+    "name": "The price was used to judge the risk",
+    "whyItFails": "The pin holds up 40 kilograms over people's feet. What it costs has nothing to do with it.",
+    "fix": "Ask what happens if it breaks. If someone could get hurt, pick it with care, test it, and mark it."
+  },
+  "decoys": [
+    "ko-size-one-more-please",
+    "ko-size-big-binder"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 1.5, page 10 (every program has its own best structure)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6, page 90 (how deep and how wide to go depends on the program and its risk)",
+        "quote": false
+      }
+    ]
+  }
+}

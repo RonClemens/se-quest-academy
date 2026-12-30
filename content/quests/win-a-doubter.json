@@ -1,0 +1,41 @@
+{
+  "kind": "quest",
+  "id": "win-a-doubter",
+  "title": "Win over a doubter",
+  "starter": false,
+  "region": "size",
+  "why": "You can't make people care. You can ask what slowed them down.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Look at what one study found.",
+      "ref": "size-proof"
+    },
+    {
+      "type": "read",
+      "text": "Learn to talk with a doubter.",
+      "ref": "size-talk"
+    },
+    {
+      "type": "reflect",
+      "text": "What had to be done twice on your last small job? How many hours did it take?"
+    }
+  ],
+  "opensUp": [
+    "size-every-role",
+    "size-one-page"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "Boehm, Valerdi and Honour, \"The ROI of Systems Engineering: Some Quantitative Results for Software-Intensive Systems,\" Systems Engineering, volume 11, number 3, pages 221 to 234, 2008 (the summary only)",
+        "quote": false
+      }
+    ]
+  }
+}

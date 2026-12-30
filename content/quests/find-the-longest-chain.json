@@ -1,0 +1,46 @@
+{
+  "kind": "quest",
+  "id": "find-the-longest-chain",
+  "title": "Find the longest chain",
+  "starter": false,
+  "region": "plan",
+  "why": "Most people work on the loudest task. You will work on the right one.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn to put tasks in order.",
+      "ref": "plan-order"
+    },
+    {
+      "type": "read",
+      "text": "Learn to find the longest path.",
+      "ref": "plan-longest"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the wrong rescue.",
+      "ref": "ko-plan-wrong-rescue"
+    },
+    {
+      "type": "reflect",
+      "text": "Think of your current job. What is the longest chain? What is the first thing in it?"
+    }
+  ],
+  "opensUp": [
+    "plan-how-long",
+    "plan-late"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Integrated Master Plan and Integrated Master Schedule Preparation and Use Guide, May 2023, Change 1, section 5.3.9, pages 42 to 43 (the critical path)",
+        "quote": false
+      }
+    ]
+  }
+}

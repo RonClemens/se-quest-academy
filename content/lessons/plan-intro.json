@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "plan-intro",
+  "title": "Three questions for any plan",
+  "group": "Plan",
+  "order": 1,
+  "minutes": 4,
+  "concepts": [
+    "plan-work-tree"
+  ],
+  "body": "Two friends cook dinner for ten people. One has a list. The other has a feeling.\n\nAt seven o'clock, one table is ready. At the other, the rice is not on yet, and the oven is full.\n\n## What a plan answers\n\n1. **What** do we have to make?\n2. **When** does each piece have to happen?\n3. **How will we know** if we are on track?\n\nA plan is not a promise that nothing will go wrong. It is a way to **notice early** when something does.\n\n## Two jobs, one idea\n\n| | On a big job | On a small job |\n| What? | A tree with hundreds of pieces | A list on one page |\n| When? | A linked schedule, in special software | Sticky notes on a wall |\n| On track? | A set of measures, checked each month | One or two numbers, checked each week |\n\nThis course uses two made-up jobs. The **Pump Test Stand** is the big one. The **pump cart** is the small one, with three people and ten weeks.\n\n> bad: \"We don't need a plan. We're only three people.\"\n\n> good: \"We're only three people, so we have no one to spare. What comes first?\"",
+  "guidance": {
+    "topic": "How to build a schedule",
+    "options": [
+      {
+        "name": "Your contract and your program's own steps",
+        "useWhen": "Always. They say which plans you owe, and in what form"
+      },
+      {
+        "name": "DoD Integrated Master Plan and Integrated Master Schedule Preparation and Use Guide",
+        "useWhen": "Defense programs. It is guidance, and simple programs may be excused"
+      },
+      {
+        "name": "GAO Schedule Assessment Guide",
+        "useWhen": "When you want to check how healthy a schedule is, on any kind of work"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "plan-intro"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What is a plan for?",
+        "choices": [
+          "To notice early when something goes wrong",
+          "To promise that nothing will go wrong",
+          "To please the boss"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Early is when you can still do something."
+      },
+      {
+        "id": "q2",
+        "prompt": "What does a three-person job need?",
+        "choices": [
+          "No plan",
+          "The same plan as a ship",
+          "A small plan"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Sticky notes can be enough."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which question is part of a plan?",
+        "choices": [
+          "Who is to blame?",
+          "How will we know if we are on track?",
+          "What color is it?"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "What, when, and how will we know."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Plan and measure course, with fictional examples and made-up numbers",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, pages 94 to 97 (technical planning)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 96 (scale the work to the size and complexity)",
+        "quote": false
+      }
+    ]
+  }
+}

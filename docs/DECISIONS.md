@@ -120,6 +120,32 @@ A course across all the reviews, asked for by the owner on 2026-12-29: the order
 | 94 | Musts are checked before anything is scored. A win by one point is a tie | Course | None found in the guidebooks we opened | **Our choice.** Common practice |
 | 95 | Every role takes this course in full | Course | [RIO] 2.2, p. 9: people should name risks at any time in the life cycle | **Our choice** |
 
+## Big jobs, small jobs
+
+| # | Decision | Decided by | Reference | Support |
+|---|---|---|---|---|
+| 96 | The program gives a view for large and small programs. A short course comes right after Start here, and the first lesson of each review has a part called "On a small job" | Owner, 2026-12-30: many people do not see the value on smaller products | [SEG] 1.5, p. 10: every program has its own best structure. 6, p. 90: how deep and wide to go depends on the program and its risk | Direct for fitting the work to the job. The tips in each review are **our choice** |
+| 97 | The questions stay, and the paper shrinks | Course | [SEG] 6.1.1, p. 96: scale the processes to scope and complexity, and get approval for tailoring with a reason. 6, p. 90: the processes apply to all pathways to some degree | Partial. "Not one question goes away" is our wording |
+| 98 | Risk sets how careful to be, not price | Course | [SEG] 1.5, p. 10 names complexity and risk among the factors | Partial. It also names acquisition category, which follows cost. The six signs are **our choice** |
+| 99 | The one-page plan has eight lines, and a small job has four stops | Course | [SEG] 5, pp. 50 to 55: choose and tailor the reviews | **Our choice.** The lesson says that the contract comes first |
+| 100 | The case for small jobs is told honestly: 18% on small projects, 92% on very large ones | Course | [BVH], summary only | Partial. We read the summary through web search, not the paper. It covers 161 **software** projects, and the lesson says so |
+| 101 | ISO/IEC 29110 is offered as a choice for up to 25 people | Course | Public summaries. The standard was not opened | Partial |
+
+## Plan and measure
+
+| # | Decision | Decided by | Reference | Support |
+|---|---|---|---|---|
+| 102 | Break down the product, not the calendar | Course | [SEG] 6.1.1, pp. 97 to 98: product-oriented, no overlap, outcomes and not actions | Direct |
+| 103 | Say what will be true first. The date comes last | Course | [SEG] p. 99: the master plan is driven by events. [IMS] 6.6, pp. 49 to 50: events, accomplishments, criteria, tasks | Direct |
+| 104 | The longest chain sets the end date, and it can move | Course | [IMS] 5.3.9, pp. 42 to 43 | Direct |
+| 105 | Three guesses, joined by counting the likely one four times | Course | [IMS] 5.3.5.2, p. 36: three-point estimate with a weighted average. [SEG] p. 101: best, worst and most likely | Direct for three guesses. The guide gives no weights; four times is the usual PERT formula |
+| 106 | Spare time is kept in one place, with a label | Course | None found in the pages we opened | **Our choice.** Common practice |
+| 107 | Finished work counts at its planned value, and only when it is finished and checked | Course | [IMS] 5.3.1, p. 30: each work package has an earned value method | Partial. "Almost done is worth zero" is one of several methods, and **our choice** |
+| 108 | A good measure can be counted, is checked often, has a plan, and matters to a risk | Course | [SEG] 6.1.3, p. 111: quantifiable, routine, controlled, risk relevant | Direct |
+| 109 | Room for a guess gets smaller as you learn: 15, 10, 4 and 0 percent | Course | [SEG] Figure 6-6, p. 112. It also has a 7 percent step that the lesson leaves out | Direct. The guidebook calls these example values |
+| 110 | Simple programs may be excused from the formal plan and schedule | Course | [IMS] 2.1, p. 4: the approval authority may waive them for less complex programs | Direct |
+| 111 | Every role takes both courses in full | Course | None | **Our choice** |
+
 ## Technology readiness
 
 | # | Decision | Decided by | Reference | Support |
@@ -193,6 +219,8 @@ A course across all the reviews, asked for by the owner on 2026-12-29: the order
 | [TRA] | [Technology Readiness Assessment Guidebook, October 2026](https://www.cto.mil/wp-content/uploads/2026/12/TRA-Guidebook-2026.pdf) | Opened |
 | [EDS] | [Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024](https://www.cto.mil/wp-content/uploads/2024/10/Eng-Def-Sys-Change2-7October2024-v3.pdf) | Opened, 2026-12-29 |
 | [RIO] | [Risk, Issue, and Opportunity Management Guide for Defense Acquisition Programs, September 2023, Change 2.2, December 2023](https://www.cto.mil/wp-content/uploads/2024/05/RIO-2023-2-2.pdf). Public release | Opened, 2026-12-30 |
+| [IMS] | [Integrated Master Plan and Integrated Master Schedule Preparation and Use Guide, May 2023, Change 1, October 2024](https://www.cto.mil/wp-content/uploads/2024/10/IMP-IMS-Guide-May2023-C1-Oct2024.pdf). Public release | Opened, 2026-12-30 |
+| [BVH] | Boehm, Valerdi and Honour, "The ROI of Systems Engineering: Some Quantitative Results for Software-Intensive Systems," *Systems Engineering* 11(3), pp. 221 to 234, 2008 | **Not opened.** Summary seen through web search |
 | [61B] | [MIL-HDBK-61B, Change 1](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=202239), Configuration Management Guidance, 15 August 2025. Active. Guidance only | Opened |
 | [882E] | [MIL-STD-882E, Change 1](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=36027), System Safety, 27 September 2023. Active | Opened |
 | [1521B] | [MIL-STD-1521B](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=36945), Technical Reviews and Audits, 4 June 1985. **Cancelled 10 April 1995** | Opened, a poor scan |

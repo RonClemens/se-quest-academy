@@ -8,7 +8,7 @@
   "concepts": [
     "pca-purpose"
   ],
-  "body": "The Physical Configuration Audit (PCA) asks: **is the thing we built the same as the thing on paper?**\n\n## Building blocks\n\nYou build a model from a kit. The instructions show a red block. You used a blue one, because the red one was missing. The model looks great. But the next person who follows the instructions will build something different from yours.\n\nThe PCA finds the blue blocks.\n\n## Two audits, two questions\n\n| | FCA (part of the SVR/FCA) | PCA |\n| Asks | Does it **do** what it should? | **Is** it what the papers say? |\n| Compares | Test results with requirements | A real unit with its drawings |\n| Finds | Missing proof | Wrong parts and wrong papers |\n\n## Why it matters\n\nSomeone will repair a stand years from now. They will order parts from the drawing. If the drawing is wrong, the part will not fit.\n\n> warn: \"It works, so the drawing must be right\" is not true. A stand can work well and still not match a single page.",
+  "body": "The Physical Configuration Audit (PCA) asks: **is the thing we built the same as the thing on paper?**\n\n## Building blocks\n\nYou build a model from a kit. The instructions show a red block. You used a blue one, because the red one was missing. The model looks great. But the next person who follows the instructions will build something different from yours.\n\nThe PCA finds the blue blocks.\n\n## Two audits, two questions\n\n| | FCA (part of the SVR/FCA) | PCA |\n| Asks | Does it **do** what it should? | **Is** it what the papers say? |\n| Compares | Test results with requirements | A real unit with its drawings |\n| Finds | Missing proof | Wrong parts and wrong papers |\n\n## Why it matters\n\nSomeone will repair a stand years from now. They will order parts from the drawing. If the drawing is wrong, the part will not fit.\n\n> warn: \"It works, so the drawing must be right\" is not true. A stand can work well and still not match a single page.\n\n## On a small job\n\nPut the drawing next to the real thing. Do they match? Fix the drawing before you hand it over.",
   "guidance": {
     "topic": "How to run a configuration audit",
     "options": [
@@ -93,6 +93,10 @@
       },
       {
         "citation": "MIL-HDBK-61B, Change 1, Configuration Management Guidance, section 8.2, pages 43 to 46 (audits)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 96 (scale the work to the size and complexity)",
         "quote": false
       }
     ]

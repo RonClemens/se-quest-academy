@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-size-short-lift",
+  "title": "Boss: Ten centimeters short",
+  "mode": "knockout",
+  "region": "size",
+  "scenario": "The cart took ten weeks. It is light, strong and quiet. On the first day, a mechanic rolls it up to the stand. The pump stops 10 centimeters below the clamp.",
+  "failureMode": {
+    "name": "No one asked about the thing it has to meet",
+    "whyItFails": "The cart works alone, but its job is to meet the clamp. No one had looked at the clamp.",
+    "fix": "List everything it touches. Go and measure each one, and talk to its owner, before you design."
+  },
+  "decoys": [
+    "ko-size-in-one-head",
+    "ko-size-one-more-please"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 1.2, page 3 (what systems engineering is)",
+        "quote": false
+      }
+    ]
+  }
+}

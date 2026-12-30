@@ -53,7 +53,7 @@ assert.equal(await xp(), 40);
 
 const lesson = JSON.parse(readFileSync("content/lessons/ssr-intro.json", "utf8"));
 const rate = JSON.parse(readFileSync("content/exercises/rate-a-software-requirement.json", "utf8"));
-const tracks = ["start-here", "risk-and-choices", "find-the-need", "build-and-join", "software-requirements", "preliminary-design", "engineering-the-documentation", "design-to-evidence", "system-requirements-review", "system-functional-review", "production-and-service", "working-as-one-team"].map(id => JSON.parse(readFileSync(`content/tracks/${id}.json`, "utf8")));
+const tracks = ["start-here", "big-jobs-small-jobs", "plan-and-measure", "risk-and-choices", "find-the-need", "build-and-join", "software-requirements", "preliminary-design", "engineering-the-documentation", "design-to-evidence", "system-requirements-review", "system-functional-review", "production-and-service", "working-as-one-team"].map(id => JSON.parse(readFileSync(`content/tracks/${id}.json`, "utf8")));
 const shown = ".dcard:not([hidden])";
 // Play a lesson's quiz from its first card. `wrong` is how many questions to miss.
 const answer = async (l, wrong = 0) => {
@@ -66,14 +66,14 @@ const answer = async (l, wrong = 0) => {
 
 // 3. lesson: cards turn, a missed quiz card comes back alone, and passing wins the prize
 await page.goto(base + "#/item/ssr-intro"); await page.waitForSelector(".deck");
-assert.equal(await page.$$eval(shown, x => x.length), 1); await expectText(".where", /Card 1 of 9/); assert.equal(await page.isDisabled(".decknav button:has-text('Back')"), true);
-const first = await page.textContent(shown); await page.click(".decknav button:has-text('Next')"); await expectText(".where", /Card 2 of 9/); assert.notEqual(await page.textContent(shown), first);
-await page.keyboard.press("ArrowRight"); await expectText(".where", /Card 3 of 9/); await page.keyboard.press("ArrowLeft"); await page.click(".decknav button:has-text('Back')"); await expectText(".where", /Card 1 of 9/);
+assert.equal(await page.$$eval(shown, x => x.length), 1); await expectText(".where", /Card 1 of 10/); assert.equal(await page.isDisabled(".decknav button:has-text('Back')"), true);
+const first = await page.textContent(shown); await page.click(".decknav button:has-text('Next')"); await expectText(".where", /Card 2 of 10/); assert.notEqual(await page.textContent(shown), first);
+await page.keyboard.press("ArrowRight"); await expectText(".where", /Card 3 of 10/); await page.keyboard.press("ArrowLeft"); await page.click(".decknav button:has-text('Back')"); await expectText(".where", /Card 1 of 10/);
 await page.click("text=See it as one page"); assert.equal(await page.$$eval("main table tbody tr", r => r.filter(x => x.getClientRects().length).length), 4); assert.ok(await page.$(".callout.good")); assert.equal(await page.$$eval(".dcard.read", x => x.filter(y => y.hidden).length), 0); await page.click("text=See it as cards");
 await answer(lesson, 1); await expectText("#result", /2 of 3 right. Not yet/); assert.equal(await xp(), 40);
 await page.click("text=Play missed cards"); await expectText(shown, /Question 1 of 3/); await page.click(`${shown} .choice >> nth=${lesson.check.questions[0].answer[0]}`); await page.click("text=See my score");
 await expectText("#result", /3 of 3 right. Passed/); await expectText(".popcard", /\+20 XP/); assert.equal(await xp(), 60);
-await page.goto(base + "#/today"); await page.goto(base + "#/item/ssr-intro"); await expectText(".where", /Card 1 of 9/);
+await page.goto(base + "#/today"); await page.goto(base + "#/item/ssr-intro"); await expectText(".where", /Card 1 of 10/);
 // 3b. a role table is tiles that turn over; extra practice is offered at the end
 await page.goto(base + "#/item/pdr-every-role"); await page.click(".decknav button:has-text('Next')"); assert.equal(await page.$$eval(`${shown} .flip`, x => x.length), 9);
 assert.equal(await page.isVisible(`${shown} .flip .back`), false); await page.click(`${shown} .flip >> nth=0`); await page.waitForSelector(`${shown} .flip >> nth=0 >> .back`, { state: "visible" }); assert.equal(await page.isVisible(`${shown} .flip >> nth=1 >> .back`), false);
@@ -124,11 +124,11 @@ assert.equal(before, 90); // 20 quest + 20 two concepts + 20 lesson + 0 all-wron
 await go("#/program"); await expectText("main h2", /The program/); assert.equal(await page.$$eval(".stages > li", x => x.length), 5); assert.equal(await page.$$eval(".roles button", x => x.length), 9);
 assert.equal(await page.$$eval(".gates > li", x => x.length), 12); assert.equal(await page.$$eval(".gates .soon", x => x.length), 0);
 await page.click('[data-role="software"]'); await expectText(".rolename", /Software engineer/); assert.equal(await page.$$eval(".path > li", x => x.length), tracks.length);
-await page.reload(); await expectText(".rolename", /Software engineer/); assert.equal(await page.$$eval(".tag.whole", x => x.length), 8);
+await page.reload(); await expectText(".rolename", /Software engineer/); assert.equal(await page.$$eval(".tag.whole", x => x.length), 10);
 await page.click('#path a:has-text("Next on my path")'); await expectText("main h2", /What is systems engineering/);
 
 // 6b. map and board: the die moves the piece to an open space of the stage and opens its card; the piece stays there
-await page.goto(base + "#/quests"); await expectText("main h2", /World map/); assert.equal(await page.$$eval(".region", x => x.length), 16); assert.equal(await page.$$eval(".region:not(.fog)", x => x.length), 16);
+await page.goto(base + "#/quests"); await expectText("main h2", /World map/); assert.equal(await page.$$eval(".region", x => x.length), 18); assert.equal(await page.$$eval(".region:not(.fog)", x => x.length), 18);
 await page.click('.pieces button[aria-label="Fox"]'); await page.waitForSelector('.pieces button[aria-label="Fox"][aria-pressed="true"]');
 await page.click('.region[href="#/board/setr-pdr"]'); await expectText("main h2", /PDR/); assert.equal(await page.$$eval(".board .space", x => x.length), 29);
 for (let i = 0; i < 3; i++) {
@@ -159,7 +159,7 @@ for (const id of track.tiers.flatMap(t => t.steps)) {
     const x = JSON.parse(readFileSync(`content/exercises/${id}.json`, "utf8")), n = x.items.length * x.criteria.length;
     await judge(x, (it, c) => it.expert[c.id]); await expectText("#result", new RegExp(`Head judge.*${n} of ${n}`, "s"));
   }
-  else if (/^(start|risk|choice|asr|team|docs|srr|sfr|prr|pca|isr|ssr|pdr|cdr|sir|trr|svr)-/.test(id)) { await answer(JSON.parse(readFileSync(`content/lessons/${id}.json`, "utf8"))); await expectText("#result", /Passed/); }
+  else if (/^(start|risk|choice|size|plan|cost|num|asr|team|docs|srr|sfr|prr|pca|isr|ssr|pdr|cdr|sir|trr|svr)-/.test(id)) { await answer(JSON.parse(readFileSync(`content/lessons/${id}.json`, "utf8"))); await expectText("#result", /Passed/); }
   else {   // a quest: its pages tick themselves; the rest are ticked by hand
     for (const s of JSON.parse(readFileSync(`content/quests/${id}.json`, "utf8")).steps.filter(s => s.ref && /^ko-/.test(s.ref))) { await fight(s.ref); }
     for (const s of JSON.parse(readFileSync(`content/quests/${id}.json`, "utf8")).steps.filter(s => s.ref && /^rate-|^requirements-|^interface-|^system-requirements$|^function-allocation$|^n2-diagram$|^physical-audit$|^connection-ownership$/.test(s.ref))) { await page.goto(base + "#/item/" + s.ref); if (await page.$("main .tag.done")) continue; if (await page.$("text=I've got it")) await page.click("text=I've got it"); else await judge(JSON.parse(readFileSync(`content/exercises/${s.ref}.json`, "utf8")), (it, c) => it.expert[c.id]); }

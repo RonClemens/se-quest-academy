@@ -1,0 +1,83 @@
+{
+  "kind": "track",
+  "id": "big-jobs-small-jobs",
+  "title": "Big jobs, small jobs",
+  "audience": "Everyone, and most of all people who work on small products",
+  "role": "role-lse",
+  "tiers": [
+    {
+      "name": "Base: is it worth it?",
+      "steps": [
+        "size-intro",
+        "size-already"
+      ]
+    },
+    {
+      "name": "Tier 1: make it fit",
+      "steps": [
+        "size-paper",
+        "size-one-page",
+        "one-page-plan",
+        "size-four-stops"
+      ]
+    },
+    {
+      "name": "Tier 2: how much is enough",
+      "steps": [
+        "size-when-more",
+        "rate-the-size",
+        "size-big"
+      ]
+    },
+    {
+      "name": "Tier 3: bring others along",
+      "steps": [
+        "size-proof",
+        "size-talk",
+        "win-a-doubter",
+        "size-every-role"
+      ]
+    },
+    {
+      "name": "Tier 4: face the bosses",
+      "steps": [
+        "ko-size-short-lift",
+        "ko-size-big-binder",
+        "ko-size-in-one-head",
+        "ko-size-one-more-please",
+        "ko-size-cheap-is-safe",
+        "ko-size-silent-skip"
+      ]
+    },
+    {
+      "name": "Tier 5: take it with you",
+      "steps": [
+        "size-summary"
+      ]
+    }
+  ],
+  "capstone": {
+    "title": "Your own one-page plan",
+    "brief": "Pick a real small job. It should take a few people no more than a few weeks. Leave out anything private.\n\n1. Fill in the eight lines of the one-page plan. Do it with at least one other person.\n2. Put a question mark on each thing you don't know. Find out two of them.\n3. Go and look at one thing that it touches. Write down what you learned.\n4. Check the six signs. Which part needs more care, and what will you do for it?\n5. Pick your stops. Say who will come to look, from outside the team.\n6. Write one line that says what you left out, and why.\n7. Give the page to someone who was not there. Can they tell you what you are building, and how you will know it works?"
+  },
+  "report": {
+    "codeEnabled": true,
+    "passMark": 0.8
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 96 (scale the work to the size and complexity)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 1.5, page 10 (every program has its own best structure)",
+        "quote": false
+      }
+    ]
+  }
+}

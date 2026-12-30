@@ -1,0 +1,87 @@
+{
+  "kind": "lesson",
+  "id": "plan-late",
+  "title": "When you are late",
+  "group": "Plan",
+  "order": 8,
+  "minutes": 5,
+  "concepts": [
+    "plan-longest-path"
+  ],
+  "body": "It will happen. The panel is three weeks late, and it is on the longest path. What now?\n\n## First, tell people\n\nBad news gets worse with age. Say what happened, what it does to the end date, and when you'll have a plan.\n\n## Then look at your choices\n\n| Choice | What to watch for |\n| Do two things at once | You may have to redo one |\n| Add people | New people need help first, so it may slow you down |\n| Do less | Ask the user what can wait |\n| Buy it ready-made | Does it fit? Who will fix it? |\n| Move the date | Who else is waiting for you? |\n\n## One thing you don't cut\n\n> bad: \"Let's skip the testing. That saves three weeks.\"\n\n> good: \"Let's leave the remote display for later. That saves three weeks, and the test stays.\"\n\nWhen a job runs late, the test is often next in line, because it comes last. That is just when you need it most.\n\n## Save the old plan\n\nKeep a copy of the plan you agreed on. That copy is called a **baseline**. Then you can see how far you moved, and learn from it. Don't quietly change the dates to match what happened.\n\n## On a small job\n\nCall the person who is waiting. \"It will be a week late. Do you want it all then, or half of it on Friday?\"",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "plan-late"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What do you do first when you're late?",
+        "choices": [
+          "Work all night and say nothing",
+          "Tell the people who are waiting",
+          "Skip the test"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "They may have a choice that you don't know about."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why keep a copy of the old plan?",
+        "choices": [
+          "To see how far you moved, and learn",
+          "To blame someone",
+          "The rules say so"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "If you erase it, you can't learn from it."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why might adding people slow you down at first?",
+        "choices": [
+          "They eat lunch",
+          "They cost money",
+          "Someone has to stop and teach them"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Add them early, or in a place where they can start at once."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Plan and measure course, with fictional examples and made-up numbers",
+    "sources": [
+      {
+        "citation": "DoD Integrated Master Plan and Integrated Master Schedule Preparation and Use Guide, May 2023, Change 1, section 5.3.10, page 43 (saving the baseline)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Integrated Master Plan and Integrated Master Schedule Preparation and Use Guide, May 2023, Change 1, section 5.3.9, pages 42 to 43 (the critical path)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.1, page 101 (schedule risk assessment)",
+        "quote": false
+      }
+    ]
+  }
+}
