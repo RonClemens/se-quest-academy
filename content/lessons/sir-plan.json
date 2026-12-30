@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "sir-plan",
+  "title": "Write the integration plan",
+  "group": "SIR",
+  "order": 7,
+  "minutes": 5,
+  "concepts": [
+    "join-order"
+  ],
+  "body": "The **integration plan** says how a pile of parts becomes a system. The DoD guidebook says that programs with one do better.\n\n## What goes in it\n\n1. **Steps.** What joins at each stage, and in what order.\n2. **Checks.** What must work before the next step.\n3. **Place.** Which lab or room, and when it is free.\n4. **People.** Who does it, and who can say stop.\n5. **Tools.** Test stands, cables, software and stand-ins.\n6. **Dates.** When each part is needed, not only when it will come.\n7. **Plan B.** The other path if something is late.\n\n## One card for each step\n\n| Step 3 | Add the brake |\n| Needs | Steps 1 and 2 passed. Brake checked alone |\n| New thing | The brake, and its one cable |\n| Do | Run at low speed. Cut the signal |\n| Good looks like | The shaft stops in 2 seconds or less |\n| If not | Power off. Go back to step 2 |\n\n> bad: \"Week 6: integrate.\"\n\n> good: \"Week 6: steps 3 and 4. Room B is booked. Two people.\"\n\n## Start it early\n\nWrite the first version while you design. You may find that the stand can't be put together in the order you drew it.",
+  "guidance": {
+    "topic": "How to plan the joining",
+    "options": [
+      {
+        "name": "Your program's integration plan",
+        "useWhen": "Always. It sets the order, the places and the people"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook, section 6.2.5",
+        "useWhen": "Defense work, to see what the plan should cover"
+      },
+      {
+        "name": "NASA Systems Engineering Handbook, product integration",
+        "useWhen": "NASA work, or when you want more detail on the steps"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sir-plan"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which line belongs in a good plan?",
+        "choices": [
+          "Week 6: integrate",
+          "Do your best",
+          "Step 3: add the brake. Good is a stop in 2 seconds or less"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "It says what is new, and how you will know it worked."
+      },
+      {
+        "id": "q2",
+        "prompt": "When should you start the plan?",
+        "choices": [
+          "While you design",
+          "The day the parts arrive",
+          "After the tests"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The plan can change the design while change is still cheap."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why list the date each part is **needed**?",
+        "choices": [
+          "It fills the page",
+          "It shows early which late part will stop the work",
+          "Suppliers like it"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Compare the need date with the arrival date, and you see trouble coming."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the SIR course, with a fictional example. Topics compared with SoYouWantSETRs",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.5, pages 136 to 137 (putting the parts together in stages, with a plan)",
+        "quote": false
+      }
+    ]
+  }
+}

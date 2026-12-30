@@ -20,7 +20,7 @@ The rules are the same as for the SSR course: own wording, references only, no p
 ## Owner decisions applied
 
 - The SRS is **final at the PDR**. The source wanted it approved before the PDR starts. The course says "reviewed at the SSR and ready to become final".
-- The configuration management plan is approved before the first review, and the development plan by SSR exit, so the PDR entry list assumes both.
+- The configuration management plan is approved before the first review, and the development plan by SSR exit, so the PDR entry list assumes both. **Changed 2026-12-30:** it is due early, and no one review owns it (decision 4).
 
 ## Where the source and the course differ
 

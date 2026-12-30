@@ -22,7 +22,7 @@ The SRR is now the first course, so some shared parts moved to start there: the 
 
 ## Owner decisions applied
 
-- The configuration management plan is **approved before the first review** (2026-12-28). The source asked only for a draft at the SRR. The role table shows it as "approved before the review", taken from the catalog's `decided` entry.
+- The configuration management plan is **approved before the first review** (2026-12-28). The source asked only for a draft at the SRR. The role table shows it as "approved before the review", taken from the catalog's `decided` entry. **Changed 2026-12-30:** it is due early, and no one review owns it (decision 4).
 - The functional baseline is **approved at SFR exit** (2026-12-28).
 - The system specification is **approved to exit the SRR** (2026-12-28). The Workbench has it final at the SFR.
 - There is **no formal technology readiness minimum** at the SRR (2026-12-28).

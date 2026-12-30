@@ -1,0 +1,87 @@
+{
+  "kind": "lesson",
+  "id": "sir-software-builds",
+  "title": "Build software in small bites",
+  "group": "SIR",
+  "order": 5,
+  "minutes": 5,
+  "concepts": [
+    "join-and-check"
+  ],
+  "body": "Software has parts too. Five people may write code for the same stand. When do their pieces meet?\n\n> bad: Everyone works alone for three months. In week 13, they put it all together. Nothing runs.\n\n> good: The pieces meet every day. A small set of checks runs each time. If one fails, only today's work can be the cause.\n\n## What is a build?\n\nA **build** is one put-together version of the software, with its own number. Build 12 is always build 12. If you change anything, it becomes build 13.\n\n## Plan what each build can do\n\n| Build | What it can do | What it lets us join |\n| 1 | Turn the motor on and off | The motor cabinet |\n| 2 | Read the sensors | The sensor box |\n| 3 | Stop the motor if it runs too fast | The brake |\n\nNow the software grows in step with the hardware. Nobody waits for \"all of it.\"\n\n## Always know the number\n\nWrite down which build is on which computer. \"The latest one\" is not a number.\n\n> warn: If you can't make the same build again tomorrow, you can't study its faults.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sir-software-builds"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Why should pieces of code meet often?",
+        "choices": [
+          "It looks busy",
+          "If a check fails, only a little new work can be the cause",
+          "The computer gets bored"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A small change is a small place to look."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which note is best?",
+        "choices": [
+          "The latest one is loaded",
+          "Bob's version is loaded",
+          "Build 12 is on computer A"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "A number means the same thing to everyone, and next month too."
+      },
+      {
+        "id": "q3",
+        "prompt": "The motor cabinet arrives first. Which build is most useful now?",
+        "choices": [
+          "The one that runs the motor",
+          "The one with every feature",
+          "The one that prints reports"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Plan builds so each one lets you join the next part."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the SIR course, with a fictional example. Topics compared with SoYouWantSETRs",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 30 (using integration labs and hardware in the loop early)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, section 3.1.3.3, pages 45 to 53 (build, integrate and test, and the reviews usually held)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.5, pages 136 to 137 (putting the parts together in stages, with a plan)",
+        "quote": false
+      }
+    ]
+  }
+}

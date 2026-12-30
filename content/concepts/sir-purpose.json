@@ -1,0 +1,39 @@
+{
+  "kind": "concept",
+  "id": "sir-purpose",
+  "title": "What the SIR checks",
+  "summary": "The SIR checks that the parts, the plan, the place and the people are ready before the whole system is put together.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-sir"
+  ],
+  "buildsOn": [
+    "build-to-package"
+  ],
+  "glossary": [
+    {
+      "term": "SIR",
+      "plain": "System Integration Review. A check held before the whole system is put together."
+    },
+    {
+      "term": "Integration",
+      "plain": "Putting parts together so they work as one."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the SIR course, with a fictional example. Topics compared with SoYouWantSETRs",
+    "sources": [
+      {
+        "citation": "NASA Systems Engineering Handbook, System Integration Review (known here from search summaries, not read in full)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.5, pages 136 to 137 (putting the parts together in stages, with a plan)",
+        "quote": false
+      }
+    ]
+  }
+}

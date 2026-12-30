@@ -1,6 +1,6 @@
 {
  "repo": "RonClemens/MK--710-SSR-SysEng-Story",
- "commit": "c4e11e4ed7f82cb01a4f8dfb11f7a53800e492a6",
+ "commit": "dce08797cd213b7ceadd07c74bae8ab3f484a372",
  "format": "lifecycle-series/1",
  "version": "0.1.0",
  "paths": {
@@ -12,7 +12,7 @@
  "files": {
   "series.json": "7df6852602c007fcb0e99034d25f4b1815d913e6fe3bca14fb788c16c4eeb5df",
   "lifecycle.mjs": "d02a535cdba46ece2d29299cdf80ac7e83de7c43f37101f82ebb3033d6ca93dd",
-  "cdrl-model.json": "432f5adcacfa953346e555c701c48740ed0b930efadd1f71c1884158eea382ea",
-  "cdrl-purposes.json": "b3a685ec2a7a6bd2e90469716ec143e5ba69c73a879a8740e5b646709ba19635"
+  "cdrl-model.json": "e93522ced839d4fc7bae6ca3be2b740a8a4b7da7a02bd397ed0c70a3dfe14446",
+  "cdrl-purposes.json": "61338b88756cb4b73c6fc068de6f9f2472b28c6ce3e2354a292f57dad73311a2"
  }
 }

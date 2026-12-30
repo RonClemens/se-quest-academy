@@ -22,7 +22,7 @@ Status: **not yet reviewed by a subject-matter expert.** An AI session wrote it.
 
 ## Decided by the owner (2026-12-25)
 
-1. The software development plan must be **approved to exit** the SSR. At entry it may still be out for approval. This departs from `SETR_Trng`, which required it at entry. **Changed 2026-12-28:** the configuration management plan is baselined heading into the **first** SETR event, so it is already approved at the SSR.
+1. The software development plan must be **approved to exit** the SSR. At entry it may still be out for approval. This departs from `SETR_Trng`, which required it at entry. **Changed 2026-12-28:** the configuration management plan is baselined heading into the **first** SETR event, so it is already approved at the SSR. **Changed 2026-12-30:** it is due early, and no one review owns it (decision 4).
 2. The SRS is **final at the PDR**.
 3. DO-178C and MIL-STD-882E are taught as separate methods.
 4. Lessons show the **alternative guidance documents**. The contract's Performance Work Statement decides which applies. See the `guidance` field on lessons.

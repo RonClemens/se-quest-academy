@@ -1,0 +1,31 @@
+{
+  "kind": "concept",
+  "id": "join-order",
+  "title": "The order of joining",
+  "summary": "Choose the order on purpose. Join the risky connections early, and know what you do if a part is late.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-sir"
+  ],
+  "buildsOn": [
+    "sir-purpose"
+  ],
+  "glossary": [
+    {
+      "term": "Integration plan",
+      "plain": "The plan for which parts are joined, in what order, where, and by whom."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the SIR course, with a fictional example. Topics compared with SoYouWantSETRs",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.5, pages 136 to 137 (putting the parts together in stages, with a plan)",
+        "quote": false
+      }
+    ]
+  }
+}

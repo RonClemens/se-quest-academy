@@ -11,6 +11,7 @@
     "software-requirements",
     "preliminary-design",
     "design-to-evidence",
+    "build-and-join",
     "production-and-service",
     "engineering-the-documentation"
   ],
@@ -45,6 +46,10 @@
       "cdr-intro",
       "trr-intro",
       "svr-intro"
+    ],
+    "build-and-join": [
+      "sir-intro",
+      "sir-join-and-check"
     ],
     "production-and-service": [
       "prr-intro",
@@ -100,13 +105,10 @@
         "setr-svr"
       ],
       "courses": [
-        "design-to-evidence"
+        "design-to-evidence",
+        "build-and-join"
       ],
       "planned": [
-        {
-          "title": "Build and join",
-          "about": "Making the parts, putting them together step by step, and the SIR"
-        },
         {
           "title": "The right thing",
           "about": "Trying it with real users, doing real work"
@@ -196,6 +198,7 @@
         "software-requirements",
         "preliminary-design",
         "design-to-evidence",
+        "build-and-join",
         "production-and-service",
         "engineering-the-documentation"
       ]
@@ -208,7 +211,8 @@
         "system-requirements-review",
         "software-requirements",
         "preliminary-design",
-        "design-to-evidence"
+        "design-to-evidence",
+        "build-and-join"
       ]
     },
     {
@@ -218,6 +222,7 @@
         "working-as-one-team",
         "preliminary-design",
         "design-to-evidence",
+        "build-and-join",
         "production-and-service"
       ]
     },
@@ -229,6 +234,7 @@
         "system-functional-review",
         "preliminary-design",
         "design-to-evidence",
+        "build-and-join",
         "production-and-service"
       ]
     },
@@ -239,7 +245,8 @@
         "working-as-one-team",
         "system-requirements-review",
         "system-functional-review",
-        "design-to-evidence"
+        "design-to-evidence",
+        "build-and-join"
       ]
     },
     {
@@ -272,6 +279,7 @@
         "working-as-one-team",
         "preliminary-design",
         "design-to-evidence",
+        "build-and-join",
         "production-and-service",
         "engineering-the-documentation"
       ]

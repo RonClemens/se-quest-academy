@@ -1,0 +1,39 @@
+{
+  "kind": "concept",
+  "id": "stand-in",
+  "title": "Stand-ins",
+  "summary": "A stand-in plays the role of a missing part, so you can start early.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-sir"
+  ],
+  "buildsOn": [
+    "join-order"
+  ],
+  "glossary": [
+    {
+      "term": "Simulator",
+      "plain": "A stand-in that acts like the real thing."
+    },
+    {
+      "term": "Hardware in the loop",
+      "plain": "Real hardware joined to a computer that plays the rest of the system."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the SIR course, with a fictional example. Topics compared with SoYouWantSETRs",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 30 (using integration labs and hardware in the loop early)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.5, pages 136 to 137 (putting the parts together in stages, with a plan)",
+        "quote": false
+      }
+    ]
+  }
+}

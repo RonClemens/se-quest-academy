@@ -2072,12 +2072,12 @@
         {
           "state": "DRAFT",
           "at_event": "SRR",
-          "note": "Comes before the first SETR event."
+          "note": "Due early. Drawn at the SRR only because the map needs a stop; the due event is fluid."
         },
         {
           "state": "FINAL",
           "at_event": "SRR",
-          "note": "Baselined heading into the first SETR event (SRR here), per Ron 2026-12-28. Not at its exit."
+          "note": "Due event is fluid and is not tied to the SRR, the ASR or any other SETR event, per Ron 2026-12-30. It should be early. Tailor it to the contract."
         }
       ],
       "decomposition_level": "SYSTEM",

@@ -11,7 +11,7 @@
     "Does the system depend on anything unproven, and what is the backup?"
   ],
   "entryCriteria": [
-    "The configuration management plan is already approved. That happens before the first review",
+    "The due date for the configuration management plan is known, and it is early",
     "The people who need the system agree on how it will be used",
     "The system specification is a full draft, with no design inside it",
     "Every outside connection has a name and a draft requirement",
@@ -31,7 +31,7 @@
     "Interface Control Document (ICD), first draft, for outside connections",
     "Operational Concept Description (OCD)",
     "Traceability matrix (RTM), first version",
-    "Configuration management plan, approved before the review",
+    "Configuration management plan, due early on the date the program sets",
     "Systems engineering, safety, reliability and risk plans",
     "Hazard analysis, first draft"
   ],

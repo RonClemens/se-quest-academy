@@ -8,7 +8,7 @@
   "concepts": [
     "setr-sequence"
   ],
-  "body": "The TRR comes after the CDR and before the System Verification Review (SVR).\n\n| Review | Question | Column added to the matrix |\n| CDR | Is the detailed design ready to build? | Detail |\n| TRR | Are we ready to start formal testing? | Test procedure |\n| SVR/FCA | Does it meet every requirement? | Evidence |\n\n## Several TRRs\n\nA program often holds a TRR before each formal test phase: software qualification, hardware qualification, system integration, environmental tests, and the customer's tests. Each one checks readiness for the tests about to start.\n\n## Between the CDR and the TRR\n\nParts are made to the released drawings. Software is coded and tested. Procedures are written and dry-run. Test equipment is built and calibrated.",
+  "body": "The TRR comes after the CDR and before the System Verification Review (SVR).\n\n| Review | Question | Column added to the matrix |\n| CDR | Is the detailed design ready to build? | Detail |\n| TRR | Are we ready to start formal testing? | Test procedure |\n| SVR/FCA | Does it meet every requirement? | Evidence |\n\n## Several TRRs\n\nA program often holds a TRR before each formal test phase: software qualification, hardware qualification, system integration, environmental tests, and the customer's tests. Each one checks readiness for the tests about to start.\n\n## Between the CDR and the TRR\n\nParts are made to the released drawings, and then put together step by step. Some programs hold a System Integration Review (SIR) before that. Software is coded and tested. Procedures are written and dry-run. Test equipment is built and calibrated.",
   "steps": [
     {
       "type": "read",

@@ -9,7 +9,7 @@
     "srr-purpose",
     "findings-and-exit"
   ],
-  "body": "## Five things to keep\n\n1. **Say what, not how.** Keep the box closed.\n2. **Start with the story.** Every requirement comes from someone's need.\n3. **If you cannot check it, you cannot agree to it.**\n4. **Name every connection,** and talk to the people on the other side.\n5. **Have the change rules first.** The configuration management plan is approved before the first review.\n\n## What happens next\n\nNow the box opens. At the System Functional Review (SFR), the team asks: **what does each part of the system do?** Each requirement you agreed today gets a home.\n\n## Which bosses did you meet?\n\n| Common failure | Quick fix |\n| Design hiding in requirements | Ask \"why?\" until you reach the need |\n| Feel-good words | Swap the word for a number |\n| A story nobody told | Ask the people who were not in the room |",
+  "body": "## Five things to keep\n\n1. **Say what, not how.** Keep the box closed.\n2. **Start with the story.** Every requirement comes from someone's need.\n3. **If you cannot check it, you cannot agree to it.**\n4. **Name every connection,** and talk to the people on the other side.\n5. **Have the change rules first.** Get the configuration management plan approved early.\n\n## What happens next\n\nNow the box opens. At the System Functional Review (SFR), the team asks: **what does each part of the system do?** Each requirement you agreed today gets a home.\n\n## Which bosses did you meet?\n\n| Common failure | Quick fix |\n| Design hiding in requirements | Ask \"why?\" until you reach the need |\n| Feel-good words | Swap the word for a number |\n| A story nobody told | Ask the people who were not in the room |",
   "steps": [
     {
       "type": "read",

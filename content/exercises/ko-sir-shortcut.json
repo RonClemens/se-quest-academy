@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-sir-shortcut",
+  "title": "Boss: The shortcut",
+  "mode": "knockout",
+  "setrEvent": "setr-sir",
+  "scenario": "The new brake is still in its box on Monday. \"No need to test it alone,\" says the lead. \"We'll see if it works when it's on the stand.\" On Thursday, the stand won't stop. It could be the brake, the cable, the cabinet or the code.",
+  "failureMode": {
+    "name": "A part was joined before it was checked alone",
+    "whyItFails": "Now there are four suspects and not one. The team spends days ruling out good parts.",
+    "fix": "Run each part by itself first. Join it only after it passes, and keep the result."
+  },
+  "decoys": [
+    "ko-sir-late-cabinet",
+    "ko-sir-polite-robot"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.6, page 137 (catching defects before the next level)",
+        "quote": false
+      }
+    ]
+  }
+}

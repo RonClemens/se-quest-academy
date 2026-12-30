@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-sir-late-cabinet",
+  "title": "Boss: The late cabinet",
+  "mode": "knockout",
+  "setrEvent": "setr-sir",
+  "scenario": "The plan has one path, and it starts with the motor cabinet. The cabinet is six weeks late. The brake, the sensors and the software are here and checked. Eight people sit and wait.",
+  "failureMode": {
+    "name": "The plan has only one order",
+    "whyItFails": "One late part stopped everything, though most of the work could have gone on.",
+    "fix": "Plan a second path before you need it. Use a stand-in for the late part, and join the rest."
+  },
+  "decoys": [
+    "ko-sir-mystery-box",
+    "ko-sir-fast-plug"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.5, pages 136 to 137 (putting the parts together in stages, with a plan)",
+        "quote": false
+      }
+    ]
+  }
+}

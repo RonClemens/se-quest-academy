@@ -1,0 +1,47 @@
+{
+  "kind": "quest",
+  "id": "the-next-step",
+  "title": "Plan the next step",
+  "starter": false,
+  "region": "setr-sir",
+  "why": "A good step tells you what to add, what to look for, and how to get back.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn to choose the order.",
+      "ref": "sir-order"
+    },
+    {
+      "type": "read",
+      "text": "Learn what goes on a step card.",
+      "ref": "sir-plan"
+    },
+    {
+      "type": "exercise",
+      "text": "Judge six steps.",
+      "ref": "rate-a-join-step"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the late cabinet.",
+      "ref": "ko-sir-late-cabinet"
+    }
+  ],
+  "opensUp": [
+    "sir-stand-ins",
+    "sir-ready"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.5, pages 136 to 137 (putting the parts together in stages, with a plan)",
+        "quote": false
+      }
+    ]
+  }
+}

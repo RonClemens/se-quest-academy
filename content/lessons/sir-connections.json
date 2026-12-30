@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "sir-connections",
+  "title": "Check it before you plug it",
+  "group": "SIR",
+  "order": 9,
+  "minutes": 5,
+  "concepts": [
+    "join-and-check"
+  ],
+  "body": "Most trouble hides where two parts meet. So look there **before** the power is on.\n\n## Four quick looks\n\n1. **Fit.** Do the bolts, holes and plugs line up?\n2. **Wires.** Does each pin go where the paper says? Use a meter, with the power off.\n3. **Power.** Is it the right voltage? What happens if it is backwards?\n4. **Words.** Do both sides send and expect the same message, in the same units?\n\n## Use the agreed paper\n\nThe interface control document (ICD) says what both sides promised. Check **each side** against it, not only against each other.\n\n> bad: \"The plug fits, so it must be right.\"\n\n> good: \"The plug fits. Pin 3 should be the stop signal. The meter says that it is.\"\n\n## When the paper is wrong\n\nSometimes both parts work, and the paper is out of date. Don't just write on it. Ask the owners of both sides to agree, and then change it the proper way. Others are building to that paper too.\n\n> warn: A plug that fits the wrong socket is a trap. Two that look the same should have a different shape, or at least a clear label.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sir-connections"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The plug fits. What do you check next?",
+        "choices": [
+          "Nothing. It fits",
+          "That each pin carries what the paper says",
+          "The color"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A plug can fit and still be wired wrong."
+      },
+      {
+        "id": "q2",
+        "prompt": "When do you check the wires with a meter?",
+        "choices": [
+          "Before the power goes on",
+          "After the smoke clears",
+          "Once a year"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "With the power off, a mistake costs nothing."
+      },
+      {
+        "id": "q3",
+        "prompt": "Both parts work, but the ICD is wrong. What now?",
+        "choices": [
+          "Leave it",
+          "Write on your own copy",
+          "Get both owners to agree, and change it properly"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Someone else will trust that paper tomorrow."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the SIR course, with a fictional example. Topics compared with SoYouWantSETRs",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.5, pages 136 to 137 (putting the parts together in stages, with a plan)",
+        "quote": false
+      }
+    ]
+  }
+}

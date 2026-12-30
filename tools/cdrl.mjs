@@ -1,12 +1,12 @@
 // Joins the DID catalog (reference/cdrl/did-catalog.json) with the vendored SE Workbench CDRL model.
 // The model says at which review a document is a draft, final or updated. It does not say entry or exit, so one rule turns
 // its own state meanings into both (see docs/CDRL-DID.md):
-//   A course decision in the catalog (`decided`) adds to the model's state. APPROVED and UPDATE replace it: the document was approved earlier than the model says.
+//   A course decision in the catalog (`decided`) adds to the model's state. EARLY and UPDATE replace it: the date the model gives is not the one the course uses.
 //   (words: entryExit in engine/cdrl.js)
 //   DRAFT  = sent in for review before the event  -> entry: draft in hand        exit: comments settled
 //   FINAL  = approved at the event                -> entry: ready to approve     exit: approved
 //   UPDATE = kept in step after approval          -> entry: current version      exit: still current
-//   APPROVED = a course decision, not a model state: approved before the review starts -> entry: already approved   exit: still current
+//   EARLY  = a course decision, not a model state: due early, with no set review. The model's event is only where it is drawn
 import { readFileSync } from "node:fs";
 import { maturityByEvent, eventIds } from "../data-schema/vendored/se-workbench/lifecycle.mjs";
 
@@ -43,7 +43,7 @@ export function buildCdrls(model = read("data-schema/vendored/se-workbench/cdrl-
     const row = (id, level, node, from) => {
       const at = node ? statesByEvent(model, node) : {}, order = eventIds(model);
       if (from) for (const e of order.slice(0, order.indexOf(from))) delete at[e];
-      for (const x of decided ?? []) at[x.event] = ["APPROVED", "UPDATE"].includes(x.state) ? [x.state] : [...new Set([...(at[x.event] ?? []), x.state])];
+      for (const x of decided ?? []) at[x.event] = ["EARLY", "UPDATE"].includes(x.state) ? [x.state] : [...new Set([...(at[x.event] ?? []), x.state])];
       rows.push({ ...base, ...about, id, ...(level ? { level } : {}), origin: added ? "added" : "model", at,
         ...(decided ? { decided: decided.map(x => x.event) } : {}), ...(src?.did_version_update ? { version: { change: src.did_version_update.change, from: src.did_version_update.from.match(/^DI-[A-Z]+-\d+[A-Z]?/)?.[0] ?? null } } : {}),
         // A pace that is not a review: a milestone, a safety board, or "as needed"

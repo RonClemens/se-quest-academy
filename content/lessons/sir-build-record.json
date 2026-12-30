@@ -1,0 +1,92 @@
+{
+  "kind": "lesson",
+  "id": "sir-build-record",
+  "title": "Keep a record of what you built",
+  "group": "SIR",
+  "order": 4,
+  "minutes": 5,
+  "concepts": [
+    "build-record"
+  ],
+  "body": "The drawing says what you **meant** to build. The build record says what you **really** built. They are not always the same.\n\n## What goes in it\n\n- The unit's own number\n- The parts inside, with their numbers\n- The software version\n- Every check, and its result\n- Every way it differs from the drawing\n\n## When a part does not match\n\nIt happens in every shop. A hole is 2 mm off. A person who is allowed to decide must pick one:\n\n| Choice | Meaning |\n| Rework | Fix it so that it matches |\n| Repair | Fix it so that it works, though it does not match |\n| Use as is | It does not match, but it is good enough. Say why |\n| Scrap | Throw it out |\n\n> bad: The hole is a bit off, so someone files it by hand and tells nobody.\n\n> good: \"Unit 1, frame. Hole B is 2 mm off. Use as is, approved by the engineer. The brake still fits.\"\n\n## Why bother?\n\nNext month the stand shakes. The first question will be: \"Is anything on this unit different?\" With a record, the answer takes a minute.\n\n> note: Shops use different names for these choices, and some choices may need the customer's OK. Follow your contract.",
+  "guidance": {
+    "topic": "How to handle a part that does not match",
+    "options": [
+      {
+        "name": "Your contract and quality plan",
+        "useWhen": "Always. They say who may decide, and when the customer must agree"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook, section 6.2.4",
+        "useWhen": "Defense work. Asks you to record problems and what you did about them"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sir-build-record"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does the build record show?",
+        "choices": [
+          "What was really built",
+          "What we hoped to build",
+          "What we may build next"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The drawing is the plan. The record is what happened."
+      },
+      {
+        "id": "q2",
+        "prompt": "A hole is 2 mm off, and the part still works. What do you do?",
+        "choices": [
+          "Keep quiet",
+          "Write it down, and let the right person decide",
+          "Change the drawing yourself"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It may be fine as it is. That is a decision, and it needs a name on it."
+      },
+      {
+        "id": "q3",
+        "prompt": "The stand starts to shake. How does the record help?",
+        "choices": [
+          "It stops the shaking",
+          "It shows who to blame",
+          "It shows what is different on this unit"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Differences are the first place to look."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the SIR course, with a fictional example. Topics compared with SoYouWantSETRs",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.4, pages 135 to 136 (making the parts)",
+        "quote": false
+      }
+    ]
+  }
+}

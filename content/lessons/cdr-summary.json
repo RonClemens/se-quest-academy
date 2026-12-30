@@ -8,7 +8,7 @@
   "concepts": [
     "build-to-package"
   ],
-  "body": "1. **Build-to:** drawings and code designs others can work from.\n2. **Interfaces final,** checked at both ends.\n3. **Analyses on the real design,** with real parts.\n4. **Every requirement traced** to a detail and a check.\n5. **Can it be built, tested and supported** as drawn?\n\n## Next\n\nBetween the CDR and the TRR, parts are made, software is coded, procedures are written and test equipment is built. The TRR then asks: are we ready to start formal testing?",
+  "body": "1. **Build-to:** drawings and code designs others can work from.\n2. **Interfaces final,** checked at both ends.\n3. **Analyses on the real design,** with real parts.\n4. **Every requirement traced** to a detail and a check.\n5. **Can it be built, tested and supported** as drawn?\n\n## Next\n\nBetween the CDR and the TRR, parts are made, software is coded, procedures are written and test equipment is built. Some programs hold a System Integration Review (SIR) before the parts are put together. The TRR then asks: are we ready to start formal testing?",
   "steps": [
     {
       "type": "read",

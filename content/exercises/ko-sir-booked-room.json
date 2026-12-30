@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-sir-booked-room",
+  "title": "Boss: The booked room",
+  "mode": "knockout",
+  "setrEvent": "setr-sir",
+  "scenario": "All of the parts are here and checked. The team rolls them down the hall to the lab. Another team is using it until August. The only person who knows the lab's power system is on leave.",
+  "failureMode": {
+    "name": "The place and the people were not ready",
+    "whyItFails": "Good parts can't join themselves. The team was ready in only two of the four ways.",
+    "fix": "Put the room, the tools and the people in the plan, with dates. Confirm them before you say \"go.\""
+  },
+  "decoys": [
+    "ko-sir-two-fixes",
+    "ko-sir-worked-last-week"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.5, pages 136 to 137 (putting the parts together in stages, with a plan)",
+        "quote": false
+      },
+      {
+        "citation": "NASA Systems Engineering Handbook, System Integration Review (known here from search summaries, not read in full)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "sir-order",
+  "title": "Choose the order",
+  "group": "SIR",
+  "order": 6,
+  "minutes": 5,
+  "concepts": [
+    "join-order"
+  ],
+  "body": "You have ten parts. Which two join first? There is no single right answer, but there is a wrong one: \"whatever shows up.\"\n\n## Ways to choose\n\n| Way | Good when | Watch out |\n| Small to big | Parts are ready and the small groups can be checked | You see the whole thing late |\n| Brain first | The control software is ready early | You need stand-ins for the rest |\n| One full path | You want one job to work, start to end | Other paths wait |\n| Riskiest first | One connection worries everyone | It may need extra tools early |\n\nMost teams mix them.\n\n## The Pump Test Stand\n\nThe team worries most about the brake. If the motor runs too fast, the brake must act on its own. So the order is:\n\n1. Power\n2. Motor cabinet\n3. **Brake**, before any high speed\n4. Sensors\n5. Control software\n6. The pump itself\n\nSafety gave them the rule: no fast runs until the brake is proven.\n\n## Have a plan B\n\nWhat if the sensors come late? Plan another path now. \"We join the control software with a stand-in, and add the sensors in step 6.\"\n\n> good: Ask of each step: \"If this part is late, what can we still do?\"",
+  "guidance": {
+    "topic": "How to plan the joining",
+    "options": [
+      {
+        "name": "Your program's integration plan",
+        "useWhen": "Always. It sets the order, the places and the people"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook, section 6.2.5",
+        "useWhen": "Defense work, to see what the plan should cover"
+      },
+      {
+        "name": "NASA Systems Engineering Handbook, product integration",
+        "useWhen": "NASA work, or when you want more detail on the steps"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sir-order"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Why did the brake come before the sensors?",
+        "choices": [
+          "It was painted first",
+          "It makes the later fast runs safe",
+          "It starts with B"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Things that keep people safe come before the risky steps."
+      },
+      {
+        "id": "q2",
+        "prompt": "A connection worries everyone. When should you join it?",
+        "choices": [
+          "Early, while there is time to fix it",
+          "Last, so nobody gets upset",
+          "Never"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Bad news early is good news."
+      },
+      {
+        "id": "q3",
+        "prompt": "The sensors will be a month late. What helps most?",
+        "choices": [
+          "Waiting for them",
+          "Blaming the supplier",
+          "A second path that you planned before"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The guidebook says to look at other paths. Do it before you need one."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the SIR course, with a fictional example. Topics compared with SoYouWantSETRs",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.5, pages 136 to 137 (putting the parts together in stages, with a plan)",
+        "quote": false
+      }
+    ]
+  }
+}

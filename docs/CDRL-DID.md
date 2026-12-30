@@ -25,13 +25,13 @@ The model says a document is a draft, final or updated **at** a review. It does 
 | Draft ("submitted for government review ahead of" the event) | Draft sent in | Comments settled |
 | Final (approved or baselined at the event) | Ready to approve | Approved |
 | Update (kept in step after final) | Current version | Still current |
-| Approved before (a course decision, `APPROVED`) | Already approved | Still current |
+| Early (a course decision, `EARLY`) | Due early, no set review | Kept up to date |
 
 The owner confirmed the rule on 2026-12-28. Everything stays event-driven: no calendar dates.
 
 ## Open points
 
-- Settled 2026-12-28: the CM plan is baselined heading into the first SETR event. The model has no entry field, so it keeps SRR with a note, and the catalog marks it `APPROVED` at the SRR.
+- Settled 2026-12-30: the CM plan is due early, and no one SETR event owns it. The model needs an event, so it stays drawn at the SRR with a note, and the catalog marks it `EARLY`. This replaces the 2026-12-28 answer.
 - Settled 2026-12-28: the system specification is approved at the end of the SRR. The model has it final at the SFR, so the catalog marks it `FINAL` at the SRR and `UPDATE` at the SFR.
 - Settled 2026-12-29: the LORA report uses DI-PSSS-81872A (the owner's decision). [ASSIST](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=279089) shows it active, last validated 2024-09-11. The old number, DI-SESS-81901, is cancelled.
 - Settled 2026-12-29: 17 support and reliability documents now have reviews in the model (`docs/DECISIONS.md`, rows 8f to 8k). Two active DIDs cover the corrosion plan, so both are listed. The Army ground one is `added`, because the model keeps it as an alternative.

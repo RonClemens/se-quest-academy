@@ -1,0 +1,39 @@
+{
+  "kind": "concept",
+  "id": "join-and-check",
+  "title": "Join one, check one",
+  "summary": "Add one new thing. Check it before you add the next.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-sir"
+  ],
+  "buildsOn": [
+    "join-order"
+  ],
+  "glossary": [
+    {
+      "term": "Known good",
+      "plain": "The last setup that passed all of its checks."
+    },
+    {
+      "term": "Regression check",
+      "plain": "Running an old check again, to see if something new broke it."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the SIR course, with a fictional example. Topics compared with SoYouWantSETRs",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.5, pages 136 to 137 (putting the parts together in stages, with a plan)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.6, page 137 (catching defects before the next level)",
+        "quote": false
+      }
+    ]
+  }
+}

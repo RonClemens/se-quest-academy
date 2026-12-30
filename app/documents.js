@@ -10,7 +10,7 @@ export function createDocuments({ el, cdrls, toast, framed = false }) {
   const rule = () => el("ul", {}, el("li", {}, el("strong", {}, "Draft: "), "send the draft in before the review starts. Settle the comments before it ends."),
     el("li", {}, el("strong", {}, "Final: "), "bring it ready to approve. It must be approved before the review ends."),
     el("li", {}, el("strong", {}, "Update: "), "it was approved earlier. Keep it matching the design."),
-    el("li", {}, el("strong", {}, "Approved before: "), "it must be approved before the review starts. The configuration management plan works this way."));
+    el("li", {}, el("strong", {}, "Early: "), "it is due early, but no one review owns it. Your program sets the date. The configuration management plan works this way."));
   const list = l => l.length ? l.join(", ") : "nothing in this list";
   /** What it is for, then why it is due here and which documents it is tied to. */
   const about = r => r.purpose ? [el("p", { class: "for" }, r.purpose), el("details", { class: "whyhere" }, el("summary", {}, "Why here? What is it tied to?"), el("p", {}, r.whyHere),
@@ -46,7 +46,7 @@ export function createDocuments({ el, cdrls, toast, framed = false }) {
       el("h3", {}, "How to read it"), rule(),
       el("p", {}, "Everything here follows the reviews, not calendar dates."),
       el("p", {}, "Your contract decides which documents apply, and when. Use this as a starting point. The SE Workbench can record what your contract changes."),
-      el("h3", {}, "1. When each document is due"), el("p", { class: "muted" }, "D = Draft, F = Final, U = Update, A = Approved before the review starts. D/F = sent in as a draft and approved at the same review. ASR and ISR have no documents due."),
+      el("h3", {}, "1. When each document is due"), el("p", { class: "muted" }, "D = Draft, F = Final, U = Update, E = Due early, with no set review. D/F = sent in as a draft and approved at the same review. ASR and ISR have no documents due."),
       table(["Document", ...due.map(e => e.abbr)], byGroup(placed, (g, l) => [groupRow(g, due.length + 1), l.map(r => el("tr", {}, el("th", { scope: "row" }, r.abbr + (r.level ? ` (${r.level})` : "")), due.map(e => el("td", { class: "mx c-" + (r.at[e.id]?.at(-1) ?? "no").toLowerCase() }, cellCode(r.at[e.id])))))]), "matrix"),
       el("h4", {}, "What each one is for, and why it belongs there"), table(["Document", "What it is for", "Why there", "Written from"], byGroup(one.filter(r => r.purpose), (g, l) => [groupRow(g, 4), l.map(r => el("tr", {}, el("th", { scope: "row" }, r.abbr), el("td", {}, r.purpose), el("td", {}, r.whyHere), el("td", {}, r.from.join(", "))))])),
       el("h3", {}, "2. What each review needs to start and finish"),

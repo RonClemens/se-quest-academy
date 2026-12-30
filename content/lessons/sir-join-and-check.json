@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "sir-join-and-check",
+  "title": "Join one, check one",
+  "group": "SIR",
+  "order": 10,
+  "minutes": 5,
+  "concepts": [
+    "join-and-check"
+  ],
+  "body": "This is the heart of putting things together. It has only four moves.\n\n1. **Start from known good.** Everything on the bench passed its last check.\n2. **Add one new thing.** Just one.\n3. **Check the new thing.** Does it do what the card says?\n4. **Check the old things again.** Did the new part break them?\n\nThen you have a new \"known good.\" Write it down, and go around again.\n\n## Watch it work\n\n| Round | Add | Check new | Check old |\n| 1 | Power | The light is on | Nothing yet |\n| 2 | Motor | It turns slowly | The light is still on |\n| 3 | Brake | It stops the shaft | The motor still turns |\n| 4 | Sensors | They read the speed | The brake still stops it |\n\n## Why check the old things?\n\nIn round 4, the sensor cable lay next to the brake cable. The brake began to miss its signal. A check that passed in round 3 failed in round 4. Without the second look, nobody would have known.\n\n> bad: \"We already tested the brake last week.\"\n\n> good: \"New part in. Run the brake check again.\"\n\n> note: This feels slow. It is faster than searching the whole stand.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sir-join-and-check"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "How many new things do you add at once?",
+        "choices": [
+          "One",
+          "As many as fit",
+          "All of them at once"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "If it breaks, you know what did it."
+      },
+      {
+        "id": "q2",
+        "prompt": "The sensors work. What else must you check?",
+        "choices": [
+          "The weather",
+          "Nothing",
+          "The things that worked before"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "New parts can break old ones."
+      },
+      {
+        "id": "q3",
+        "prompt": "What does \"known good\" mean?",
+        "choices": [
+          "It looks fine",
+          "It passed all of its last checks",
+          "It is new"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It is a safe place to go back to."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the SIR course, with a fictional example. Topics compared with SoYouWantSETRs",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.5, pages 136 to 137 (putting the parts together in stages, with a plan)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.6, page 137 (catching defects before the next level)",
+        "quote": false
+      }
+    ]
+  }
+}

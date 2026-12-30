@@ -1,0 +1,35 @@
+{
+  "kind": "concept",
+  "id": "fault-finding",
+  "title": "Finding the fault",
+  "summary": "Change one thing at a time, and cut the problem in half until you find the cause.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-sir"
+  ],
+  "buildsOn": [
+    "join-and-check"
+  ],
+  "glossary": [
+    {
+      "term": "Symptom",
+      "plain": "What you see go wrong."
+    },
+    {
+      "term": "Cause",
+      "plain": "The thing that made it go wrong."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the SIR course, with a fictional example. Topics compared with SoYouWantSETRs",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.6, page 137 (catching defects before the next level)",
+        "quote": false
+      }
+    ]
+  }
+}

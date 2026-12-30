@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-sir-polite-robot",
+  "title": "Boss: The polite robot",
+  "mode": "knockout",
+  "setrEvent": "setr-sir",
+  "scenario": "The team tests the control software with a fake sensor. It always sends 50, right on time. Every check passes. On the real stand, the sensor sends nothing for one second, and the software freezes.",
+  "failureMode": {
+    "name": "The stand-in only had good days",
+    "whyItFails": "The software met a bad reading for the first time on the real machine. The fake one never showed the team how that looks.",
+    "fix": "Make the stand-in send late, wrong and missing readings. Then compare it with the real part."
+  },
+  "decoys": [
+    "ko-sir-booked-room",
+    "ko-sir-midnight-fix"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 30 (using integration labs and hardware in the loop early)",
+        "quote": false
+      }
+    ]
+  }
+}

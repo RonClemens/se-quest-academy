@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "sir-ready",
+  "title": "Are we ready to join it all?",
+  "group": "SIR",
+  "order": 14,
+  "minutes": 5,
+  "concepts": [
+    "sir-purpose"
+  ],
+  "body": "Use this list for an SIR, or for a team check if your program does not hold one.\n\n## To start the review\n\n1. The CDR is done. Its big problems are fixed.\n2. Most parts are here. The late ones have dates.\n3. The parts that are here have been checked alone.\n4. There is an integration plan, with an order and checks.\n5. The first steps are written so that someone else could do them.\n\n## To finish it\n\n1. Every part needed for the **first steps** is here, checked and recorded.\n2. Late parts have a stand-in or another path.\n3. The connections were checked against the agreed paper.\n4. The room, tools, power and people are ready.\n5. Everyone knows who can say stop.\n6. There is one place to write down faults, and someone who runs it.\n7. Someone with the right to do so says \"go.\"\n\n> bad: \"All ready, except a few parts.\" Which ones? When are they needed?\n\n> good: \"Steps 1 to 4 are ready. The pump is due in June, and step 6 needs it in July.\"\n\n> note: These lists are this course's own. Your plan sets the real ones.",
+  "guidance": {
+    "topic": "Whether to hold this review",
+    "options": [
+      {
+        "name": "Your program's systems engineering plan",
+        "useWhen": "Always. It says if you hold this review, and what it needs"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook, section 6.2.5",
+        "useWhen": "Defense work. It asks for staged joining and a plan, but it does not name an SIR"
+      },
+      {
+        "name": "NASA NPR 7123.1 and the NASA Systems Engineering Handbook",
+        "useWhen": "NASA work, where the SIR is a named review"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sir-ready"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The pump is late. It is needed only in step 6. Can you start?",
+        "choices": [
+          "No. Everything must be here",
+          "Yes, if the first steps are ready and the pump has a date",
+          "Yes, and don't mention it"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "You need the parts for the next steps, and a plan for the rest."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which answer is good enough?",
+        "choices": [
+          "All ready, more or less",
+          "We feel good about it",
+          "Steps 1 to 4 are ready, and here are the check sheets"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "It says what is ready, and shows it."
+      },
+      {
+        "id": "q3",
+        "prompt": "What do you need for faults before you begin?",
+        "choices": [
+          "One place to write them, and someone who runs it",
+          "A spare shelf",
+          "A longer meeting"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Faults will start on day one."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the SIR course, with a fictional example. Topics compared with SoYouWantSETRs",
+    "sources": [
+      {
+        "citation": "NASA Systems Engineering Handbook, System Integration Review (known here from search summaries, not read in full)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.5, pages 136 to 137 (putting the parts together in stages, with a plan)",
+        "quote": false
+      }
+    ]
+  }
+}

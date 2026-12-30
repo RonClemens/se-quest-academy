@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-sir-two-fixes",
+  "title": "Boss: Two at a time",
+  "mode": "knockout",
+  "setrEvent": "setr-sir",
+  "scenario": "The motor hums and won't turn. To save time, one person swaps the cable while another changes a setting. The motor turns! \"Which one did it?\" Nobody knows. On Friday, it hums again.",
+  "failureMode": {
+    "name": "Two things were changed at once",
+    "whyItFails": "The team can't tell which change mattered, so it never found the cause. The fault was free to come back.",
+    "fix": "Change one thing, look, and put it back if it did not help. Then turn the fault on and off to prove the cause."
+  },
+  "decoys": [
+    "ko-sir-booked-room",
+    "ko-sir-late-cabinet"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.6, page 137 (catching defects before the next level)",
+        "quote": false
+      }
+    ]
+  }
+}

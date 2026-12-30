@@ -1,6 +1,6 @@
 import { didUrl } from "./dids.js";
 // The entry and exit words for a document at a review. tools/cdrl.mjs explains the rule.
-const WORDS = { DRAFT: ["Draft sent in", "Comments settled"], FINAL: ["Ready to approve", "Approved"], UPDATE: ["Current version", "Still current"], APPROVED: ["Already approved", "Still current"] };
+const WORDS = { DRAFT: ["Draft sent in", "Comments settled"], FINAL: ["Ready to approve", "Approved"], UPDATE: ["Current version", "Still current"], EARLY: ["Due early, no set review", "Kept up to date"] };
 /** states: the document's states at one review, oldest first, e.g. ["DRAFT", "FINAL"]. */
 export const entryExit = states => states?.length ? { entry: WORDS[states[0]][0], exit: WORDS[states.at(-1)][1] } : null;
 /** One letter per cell for the wide table. */

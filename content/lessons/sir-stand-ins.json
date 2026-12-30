@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "sir-stand-ins",
+  "title": "Use a stand-in",
+  "group": "SIR",
+  "order": 8,
+  "minutes": 5,
+  "concepts": [
+    "stand-in"
+  ],
+  "body": "In a play, a stand-in reads the lines while the star is away. The other actors can still practice.\n\nYou can do the same with parts.\n\n| Missing part | Stand-in |\n| The pump | A weight that is as hard to turn |\n| A sensor | A box that sends made-up readings |\n| The store room's computer | A program that answers the same way |\n| The whole stand | A computer model that the real controller talks to |\n\nThe last one is called **hardware in the loop**. The real part thinks it is on the real stand.\n\n## The place for it\n\nA room full of real parts and stand-ins, all joined, is called a **System Integration Laboratory** (SIL). You can start there long before the last part arrives.\n\n## Make it misbehave\n\nA stand-in that is always perfect teaches you nothing. Have it send late, wrong and missing readings.\n\n> bad: \"Our fake sensor always says 50.\"\n\n> good: \"Our fake sensor says 50. Then 500. Then nothing at all.\"\n\n> warn: A stand-in is only a guess about the real part. Keep a list of them, compare each one with the real part, and join the real thing before you trust the answer.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sir-stand-ins"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What is a stand-in for?",
+        "choices": [
+          "To replace the part for good",
+          "To save paint",
+          "To let you start before the real part is here"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "It plays the role until the star shows up."
+      },
+      {
+        "id": "q2",
+        "prompt": "Your fake sensor always sends a perfect reading. What is missing?",
+        "choices": [
+          "Bad days. Late, wrong and missing readings",
+          "A nicer box",
+          "Nothing"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The system must live through bad readings, so practice them."
+      },
+      {
+        "id": "q3",
+        "prompt": "It all works with the stand-in. Are you done?",
+        "choices": [
+          "Yes. Ship it",
+          "No. Join the real part and check again",
+          "Yes, if the boss agrees"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The stand-in is a guess. Only the real part can tell you the truth."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the SIR course, with a fictional example. Topics compared with SoYouWantSETRs",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 30 (using integration labs and hardware in the loop early)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.5, pages 136 to 137 (putting the parts together in stages, with a plan)",
+        "quote": false
+      }
+    ]
+  }
+}

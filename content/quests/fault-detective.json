@@ -1,0 +1,40 @@
+{
+  "kind": "quest",
+  "id": "fault-detective",
+  "title": "Fault detective",
+  "starter": false,
+  "region": "setr-sir",
+  "why": "Anyone can swap parts. A detective finds the cause.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn the six moves.",
+      "ref": "sir-find-the-fault"
+    },
+    {
+      "type": "exercise",
+      "text": "Face two at a time.",
+      "ref": "ko-sir-two-fixes"
+    },
+    {
+      "type": "reflect",
+      "text": "Remember something that broke and then \"fixed itself.\" What would you write down about it now?"
+    }
+  ],
+  "opensUp": [
+    "trr-safety-and-failures"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.5, pages 136 to 137 (putting the parts together in stages, with a plan)",
+        "quote": false
+      }
+    ]
+  }
+}

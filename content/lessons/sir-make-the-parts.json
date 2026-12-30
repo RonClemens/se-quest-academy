@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "sir-make-the-parts",
+  "title": "Making the parts",
+  "group": "SIR",
+  "order": 2,
+  "minutes": 5,
+  "concepts": [
+    "sir-purpose"
+  ],
+  "body": "There are three ways to get a part: **make** it, **buy** it, or **use one you have**. Each way needs its own care.\n\n| Way | What to watch |\n| Make it | Follow the drawing and the steps. Use the right tool |\n| Buy it | Say exactly what you need. Check it when it comes |\n| Use one you have | Ask what it was built for, and what has changed |\n\n## Plan the making\n\nWrite down five things before you start:\n\n- the steps, in order\n- the tools and machines\n- the material\n- how close is close enough\n- how you will check it\n\n> bad: \"Pete knows how to weld the frame.\"\n\n> good: \"Frame weld, step 4. Clamp first. Check that it is square within 1 mm before you go on.\"\n\nIf only Pete knows, the work stops when Pete is out sick.\n\n## Build what was agreed\n\nThe drawing is the agreement. If you have a better idea in the shop, great. Ask for a change. Don't just build it.\n\n> warn: A \"small improvement\" that nobody approved can stop two parts from fitting.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sir-make-the-parts"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A builder sees a better way to drill the frame. What comes first?",
+        "choices": [
+          "Drill it the better way",
+          "Say nothing",
+          "Ask for a change to the drawing"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The idea may be good. Other parts depend on the old holes, so ask first."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why write down the steps if an expert already knows them?",
+        "choices": [
+          "So the work is the same every time, whoever does it",
+          "To make the file thicker",
+          "Experts like to read"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "People get sick and move on. The steps stay."
+      },
+      {
+        "id": "q3",
+        "prompt": "You reuse a brake from an old machine. What do you ask?",
+        "choices": [
+          "What color is it?",
+          "What was it built for, and is this job the same?",
+          "Who painted it?"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A part that was good for one job may not suit another."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the SIR course, with a fictional example. Topics compared with SoYouWantSETRs",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.4, pages 135 to 136 (making the parts)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, section 3.1.3.3, pages 45 to 53 (build, integrate and test, and the reviews usually held)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -14,7 +14,7 @@ test("every document in the model is listed, and only added ones are not in it",
 });
 test("each draft and final in the model's own summary shows at the same review", () => {
   for (const [event, list] of Object.entries(model.station_summary_by_setr_event)) for (const s of list) {
-    if (event === "SRR" && s.startsWith("CMP(")) continue;   // a course decision: approved before the first review
+    if (event === "SRR" && s.startsWith("CMP(")) continue;   // a course decision: due early, with no set review
     const [, id, level, state] = s.match(/^(\w+?)(?:\[(\w+)\])?\((\w+)[^)]*\)$/), r = row(id + (level ? (level === "SYS" ? "-SYSTEM" : "-CONFIGURATION_ITEM") : id === "ICD" ? "-OUTSIDE" : ""));
     assert.ok(r?.at[event]?.includes(state.toUpperCase()), `${event} ${s}`);
   }
@@ -42,7 +42,7 @@ test("entry and exit words", () => {
   assert.deepEqual(entryExit(row("RPP").at.SRR), { entry: "Draft sent in", exit: "Approved" });
   assert.deepEqual(entryExit(row("SSS").at.SRR), { entry: "Draft sent in", exit: "Approved" });
   assert.deepEqual(entryExit(row("SSS").at.SFR), { entry: "Current version", exit: "Still current" });
-  assert.deepEqual(entryExit(row("CMP").at.SRR), { entry: "Already approved", exit: "Still current" });
+  assert.deepEqual(entryExit(row("CMP").at.SRR), { entry: "Due early, no set review", exit: "Kept up to date" });
   assert.equal(entryExit(undefined), null);
 });
 test("the interface control document starts at the SRR for the outside, and at the SFR for the inside", () => {

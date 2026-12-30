@@ -23,7 +23,7 @@ Page numbers are the ones printed on the page. Every source marked *opened* was 
 
 | # | Decision | Decided by | Reference | Support |
 |---|---|---|---|---|
-| 4 | The CM plan is baselined **before the first review** | Owner, 2026-12-28 | [SEG] 5.4, Table 5-2, p. 64: government and contractor CM strategies are complete and adequate at the SRR | Partial. The guidebook does not say "approved before" |
+| 4 | The CM plan is due **early**. Its due event is fluid and is not tied to the SRR, the ASR or any other review (replaces the 2026-12-28 answer) | Owner, 2026-12-30 | [SEG] 5.4, Table 5-2, p. 64: government and contractor CM strategies are complete and adequate at the SRR | Partial. That table shows one example of early. "Before the first document you lock" is our wording |
 | 4a | The system specification is **approved to exit the SRR**, and controlled as the functional baseline from SFR exit | Owner, 2026-12-28 | [SEG] 5.4, Table 5-2, p. 63: the system performance specification is approved. 5.5, p. 65: control starts at the SFR | Direct. The Workbench model agrees since v1.49.0 |
 | 5 | The software development plan is approved to **exit the SSR** | Owner, 2026-12-25 | [SEG] 5.6, PDR table, p. 73: the plan is baselined by the PDR. The SSR comes before the PDR, so this is a little earlier | Partial. The guidebook has no SSR |
 | 6 | The SRS is **final at the PDR** | Owner, 2026-12-25 | [SEG] 5.6, PDR table, p. 72: software and interface requirements specifications are complete and baselined | Direct |
@@ -79,7 +79,7 @@ A course across all the reviews, asked for by the owner on 2026-12-29: the order
 | # | Decision | Decided by | Reference | Support |
 |---|---|---|---|---|
 | 65 | The ASR comes before a development contract. The SRR is the first review with the builder | Course | [SEG] 5.2, p. 58: a government-to-government understanding, before a development contract is awarded | Direct |
-| 66 | So "the first review" in row 4 means the SRR for the builder's configuration management plan. The ASR does not need it | Course | Row 65. The plan is a contractor's document | **Our choice.** To confirm with the owner |
+| 66 | The CM plan's row in the document list stays under the SRR only as a guide, marked "due early, no set review" | Course | Row 4. The Workbench model needs an event for every document | **Our choice** |
 | 67 | The ASR is a best practice, and a program may leave it out | Course | [SEG] 5.3, p. 60: a best practice review. [EDS] Figure 3-1, p. 22 | Direct |
 | 68 | To start: a preferred solution is already picked, with a draft story of use and an early draft specification | Course | [SEG] 5.3, pp. 59 to 60: held after a preferred solution is selected, with a draft CONOPS as an input | Direct |
 | 69 | To finish: the reason is written down, neighbors are named, risks have plans, and the first hazard analysis is done | Course | [SEG] Table 5-1, p. 60 | Direct. "The users confirm the need lately" is our wording |
@@ -89,6 +89,19 @@ A course across all the reviews, asked for by the owner on 2026-12-29: the order
 | 73 | "ICD" is taught as two papers: the need, and a connection | Course | [SEG] Table 5-1, p. 60, names the Initial Capabilities Document. Rows on the Interface Control Document are above | Direct |
 | 74 | The names of the need papers may differ, because the defense needs process changed in 2025 | Course | [SEG] 3.5, p. 25: cites the November 2025 memorandum. Table 5-1 says "or equivalents" | Direct |
 | 75 | The early draft specification leaves room for design | Course | [SEG] Table 5-1, p. 60 | Direct |
+
+## The SIR: building and joining
+
+| # | Decision | Decided by | Reference | Support |
+|---|---|---|---|---|
+| 76 | The SIR is taught as **optional**. The program's plan decides | Course | [EDS] 3.1.3.3, pp. 46 and 53: the listed reviews are the CDR, SVR/FCA and PRR, with TRRs. [SEG] names no SIR either | Direct for the DoD side. NASA has an SIR (NASA Systems Engineering Handbook, and NPR 7123.1, Table G-9). **We saw the NASA pages only in web search summaries, because their sites are blocked here** |
+| 77 | The SIR sits after the CDR and before the TRR | Course, from PKM | PKM review list. NASA places it at the end of final design, before assembly, integration and test | Partial. NASA text seen only in search summaries |
+| 78 | Its start and finish lists are the course's own. Late parts are allowed, if the first steps are ready and each late part has a date and another path | Course | [SEG] 6.2.5, p. 136: alternative integration paths should be considered | **Our choice** for the lists. To compare with NPR 7123.1, Table G-9, when it can be read |
+| 79 | Join one, check one, with a written integration plan | Course | [SEG] 6.2.5, p. 136: assemble step by step with verification, and programs with a plan are more successful. 6.2.6, p. 137: catch defects before the next level | Direct. "One new thing" and running old checks again are our wording of common practice |
+| 80 | What goes in the plan: steps, checks, place, people, tools, dates, plan B | Course | [SEG] 6.2.5, p. 136: stages, other paths, laboratories, personnel, test stands, harnesses, software, schedule | Direct |
+| 81 | Four choices for a part that does not match: rework, repair, use as is, scrap | Course | [SEG] 6.2.4, p. 136: document quality issues and corrective actions | Partial. The four names are common practice, not from the guidebook. The lesson says that contracts differ |
+| 82 | An early try by users is for learning. It is not validation | Course | [SEG] 6.2.6, p. 137: verification and validation come after integration | **Our choice** to teach it here |
+| 83 | The software, mechanical, harness, test, quality and systems roles take this course in full. The others take its two basics | Course | None | **Our choice.** To check with people in those roles |
 
 ## Technology readiness
 

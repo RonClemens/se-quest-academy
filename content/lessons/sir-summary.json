@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "sir-summary",
+  "title": "SIR in five points",
+  "group": "SIR",
+  "order": 15,
+  "minutes": 3,
+  "concepts": [
+    "sir-purpose"
+  ],
+  "body": "## Five things to keep\n\n1. **Check each part alone.** One part means one suspect.\n2. **Know what you built.** Keep the record, and write down every difference.\n3. **Choose the order.** Do the risky joins early, and have a plan B.\n4. **Join one, check one.** Then check the old things again.\n5. **Find the real cause.** Change one thing at a time.\n\n## What happens next\n\nNow the stand is one machine, and it works on the bench. That is not proof yet. The Test Readiness Review (TRR) asks: **are we ready to start formal testing?**\n\nBring these with you:\n\n- the build record\n- the software build number\n- the list of faults, open and closed\n- the stand-ins that are still in place\n\n> good: Try this next time you put something together, even a shelf. Add one thing, and check it, before you add the next.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sir-summary"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The whole stand runs on the bench. What do you have?",
+        "choices": [
+          "Proof for every requirement",
+          "A finished program",
+          "A system that is ready to get ready for formal tests"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Bench checks help the builders. Formal tests give the proof."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which list should you bring to the TRR?",
+        "choices": [
+          "Stand-ins that are still in place",
+          "Lunch orders",
+          "Ideas for next year"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A test with a stand-in does not prove the real part."
+      },
+      {
+        "id": "q3",
+        "prompt": "What is the shortest rule for joining parts?",
+        "choices": [
+          "Join all, check all",
+          "Join one, check one",
+          "Join none, check none"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It is the whole course in four words."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the SIR course, with a fictional example. Topics compared with SoYouWantSETRs",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.5, pages 136 to 137 (putting the parts together in stages, with a plan)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.6, page 137 (catching defects before the next level)",
+        "quote": false
+      }
+    ]
+  }
+}

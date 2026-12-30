@@ -1,0 +1,58 @@
+{
+  "kind": "setr-event",
+  "id": "setr-sir",
+  "purpose": "Confirm that the parts, the plan, the place and the people are ready before the whole system is put together. Not every program holds this review.",
+  "keyQuestions": [
+    "Does each part work on its own, and do we have the results?",
+    "Do we know exactly what is in each unit, and which software build it has?",
+    "Do we have an order of joining, with a check after each step?",
+    "What do we do if a part is late?",
+    "Were the connections checked against the agreed papers?",
+    "Are the room, the tools and the people ready, and who can say stop?"
+  ],
+  "entryCriteria": [
+    "The CDR is done, and its big problems are fixed",
+    "Most parts are here, and the late ones have dates",
+    "The parts that are here have been checked alone",
+    "There is an integration plan, with an order and checks",
+    "The first steps are written down"
+  ],
+  "exitCriteria": [
+    "Every part needed for the first steps is here, checked and recorded",
+    "Late parts have a stand-in or another path",
+    "Connections were checked against the interface control documents",
+    "The room, tools, power and people are ready",
+    "There is one place to record faults, and someone runs it",
+    "Everyone knows who can stop the work",
+    "The person with the authority says to go"
+  ],
+  "artifacts": [
+    "Integration plan, with the order, checks, places and people",
+    "Step cards or integration procedures",
+    "Results from checking each part alone",
+    "Build records, with software build numbers",
+    "List of differences from the drawings",
+    "Interface control documents (current)",
+    "List of stand-ins"
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "Original wording. Topics compared with SoYouWantSETRs",
+    "sources": [
+      {
+        "citation": "NASA Systems Engineering Handbook, System Integration Review (known here from search summaries, not read in full)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.5, pages 136 to 137 (putting the parts together in stages, with a plan)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024, section 3.1.3.3, pages 45 to 53 (build, integrate and test, and the reviews usually held)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "kind": "quest",
+  "id": "one-suspect",
+  "title": "Only one suspect",
+  "starter": false,
+  "region": "setr-sir",
+  "why": "When something breaks, you want a short list.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn why each part is checked alone.",
+      "ref": "sir-check-alone"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the shortcut.",
+      "ref": "ko-sir-shortcut"
+    },
+    {
+      "type": "reflect",
+      "text": "Think of something you put together lately. Which part would you check alone next time?"
+    }
+  ],
+  "opensUp": [
+    "sir-build-record",
+    "sir-join-and-check"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.5, pages 136 to 137 (putting the parts together in stages, with a plan)",
+        "quote": false
+      }
+    ]
+  }
+}

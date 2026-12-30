@@ -1219,14 +1219,14 @@
       "date": "2025-05-12",
       "group": "plan",
       "check": "updated",
-      "note": "Approved before the first review. The DID title changed from Contractor's to Supplier's.",
+      "note": "Due early, on the date your program sets. It is not tied to one review, so its place at the SRR is only a guide. The DID title changed from Contractor's to Supplier's.",
       "sources": [
         "assist"
       ],
       "decided": [
         {
           "event": "SRR",
-          "state": "APPROVED"
+          "state": "EARLY"
         }
       ]
     },

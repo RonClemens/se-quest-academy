@@ -8,7 +8,7 @@
   "concepts": [
     "review-document-set"
   ],
-  "body": "The system specification comes in as a full draft and must be **approved before the SRR closes**. The plans are further along, because the work already follows them.\n\n| Document | DID | At the SRR |\n| System specification (SSS) | DI-IPSC-81431 | Draft sent in to start. **Approved** to finish |\n| Interface requirements (IRS) | DI-IPSC-81434 | Draft. Final at the SFR |\n| Interface control document (ICD) | DI-SESS-81248 | First draft, for outside connections |\n| Operational concept (OCD) | DI-IPSC-81430 | Agreed by the people who will use the system |\n| Traceability matrix (RVTM) | No standard DID | Draft, one row for every requirement |\n| Configuration management plan | DI-SESS-80858 | Approved **before** the review starts |\n| Safety program plan | DI-SAFT-81626 | Final |\n| Hazard analysis | DI-SAFT-80101 | First draft |\n| Reliability program plan | DI-SESS-81613 | Final |\n| Risk management plan | DI-MGMT-81808 | Final |\n\n> note: The interface control document covers only **outside** connections at the SRR. Connections between your own groups are added at the SFR, after the jobs are shared out.\n\n> note: Your contract decides which documents you owe, which version of each DID applies, and when. The numbers here leave off the revision letter. Look up the current one.\n\n## Slides are not the document\n\nA slide deck can explain a specification. It cannot replace it.\n\n> bad: 120 slides that sum up the requirements.\n\n> good: The full specification, sent early, and ten slides on the parts that need a decision.\n\n## Send them early\n\nPeople need time to read. If the papers arrive the night before, you get a meeting where everyone reads for the first time.",
+  "body": "The system specification comes in as a full draft and must be **approved before the SRR closes**. The plans are further along, because the work already follows them.\n\n| Document | DID | At the SRR |\n| System specification (SSS) | DI-IPSC-81431 | Draft sent in to start. **Approved** to finish |\n| Interface requirements (IRS) | DI-IPSC-81434 | Draft. Final at the SFR |\n| Interface control document (ICD) | DI-SESS-81248 | First draft, for outside connections |\n| Operational concept (OCD) | DI-IPSC-81430 | Agreed by the people who will use the system |\n| Traceability matrix (RVTM) | No standard DID | Draft, one row for every requirement |\n| Configuration management plan | DI-SESS-80858 | Due **early**. Your program sets the date |\n| Safety program plan | DI-SAFT-81626 | Final |\n| Hazard analysis | DI-SAFT-80101 | First draft |\n| Reliability program plan | DI-SESS-81613 | Final |\n| Risk management plan | DI-MGMT-81808 | Final |\n\n> note: The interface control document covers only **outside** connections at the SRR. Connections between your own groups are added at the SFR, after the jobs are shared out.\n\n> note: Your contract decides which documents you owe, which version of each DID applies, and when. The numbers here leave off the revision letter. Look up the current one.\n\n## Slides are not the document\n\nA slide deck can explain a specification. It cannot replace it.\n\n> bad: 120 slides that sum up the requirements.\n\n> good: The full specification, sent early, and ten slides on the parts that need a decision.\n\n## Send them early\n\nPeople need time to read. If the papers arrive the night before, you get a meeting where everyone reads for the first time.",
   "steps": [
     {
       "type": "read",
@@ -51,7 +51,7 @@
       },
       {
         "id": "q3",
-        "prompt": "Which document must already be approved when the SRR starts?",
+        "prompt": "Which document is due early, but not at any one review?",
         "choices": [
           "The system specification",
           "The hazard analysis",
@@ -60,7 +60,7 @@
         "answer": [
           2
         ],
-        "why": "It is approved before the first review, so the rules for changes are in place."
+        "why": "Your program sets its date. Early is best, so the rules for changes are in place."
       }
     ]
   },

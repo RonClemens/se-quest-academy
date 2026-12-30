@@ -154,7 +154,7 @@
     "CMP": {
       "name": "Configuration management plan",
       "purpose": "Says who may change an approved document, and how.",
-      "why_here": "It is approved going into the first review, because the first approved documents need change rules."
+      "why_here": "It is due early, but not at any one review. The first approved documents need change rules."
     },
     "FCA_PCA_evidence": {
       "name": "Audit record",

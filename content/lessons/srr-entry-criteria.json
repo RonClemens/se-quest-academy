@@ -8,7 +8,7 @@
   "concepts": [
     "entry-criteria"
   ],
-  "body": "A date on the calendar does not make you ready. Check these first.\n\n## The ten things to check\n\n1. The concept of operations is agreed. It says how people will use the system.\n2. The system specification is a full draft, with no design inside it. It must be approved before the SRR closes.\n3. Every outside connection has a name and a draft requirement.\n4. Everyone with a need has been asked: users, repairers, testers, safety and security.\n5. At least one full story of use has been walked through, start to finish.\n6. New technology is listed, with how proven each one is.\n7. Each requirement has a likely way to check it.\n8. The systems engineering plan is ready to use.\n9. The documents were sent early enough to read.\n10. The configuration management plan is **already approved**.\n\n## Why item 10 cannot wait\n\nThe configuration management plan says how changes are controlled. In this course it is approved **before the first review**. You need the rules before you have something to protect.\n\n## Draft does not mean half done\n\nA draft holds everything you know today. A value you do not know yet is marked TBD (to be determined). Each TBD needs an owner and a date before the SFR.\n\n> bad: 40 TBDs and no owners. That is an outline, not a draft.\n\n> note: Guides differ on what must be ready. Your contract's work statement (PWS) says which guide applies.",
+  "body": "A date on the calendar does not make you ready. Check these first.\n\n## The ten things to check\n\n1. The concept of operations is agreed. It says how people will use the system.\n2. The system specification is a full draft, with no design inside it. It must be approved before the SRR closes.\n3. Every outside connection has a name and a draft requirement.\n4. Everyone with a need has been asked: users, repairers, testers, safety and security.\n5. At least one full story of use has been walked through, start to finish.\n6. New technology is listed, with how proven each one is.\n7. Each requirement has a likely way to check it.\n8. The systems engineering plan is ready to use.\n9. The documents were sent early enough to read.\n10. You know when the configuration management plan is due. It should be **early**.\n\n## Why item 10 comes early\n\nThe configuration management plan says how changes are controlled. No one review owns it. Your contract or program sets the due date. Aim to have it approved before you lock the first document, so the rules come before the thing they protect.\n\n## Draft does not mean half done\n\nA draft holds everything you know today. A value you do not know yet is marked TBD (to be determined). Each TBD needs an owner and a date before the SFR.\n\n> bad: 40 TBDs and no owners. That is an outline, not a draft.\n\n> note: Guides differ on what must be ready. Your contract's work statement (PWS) says which guide applies.",
   "guidance": {
     "topic": "How to run technical reviews",
     "options": [
@@ -42,16 +42,16 @@
     "questions": [
       {
         "id": "q1",
-        "prompt": "The configuration management plan is still being written on review day. What do you do?",
+        "prompt": "The configuration management plan is still being written on review day. What do you do first?",
         "choices": [
           "Start anyway and finish it at the end",
-          "Get it approved first. It comes before the first review",
+          "Check when it is due, and agree on change rules before you lock anything",
           "Skip it. It is only for production"
         ],
         "answer": [
           1
         ],
-        "why": "The plan sets the rules for changes. The rules come before the thing they protect."
+        "why": "The plan is due early, but not at a set review. What matters is having rules before there is something to protect."
       },
       {
         "id": "q2",

@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "sir-early-look",
+  "title": "Let the users try it early",
+  "group": "SIR",
+  "order": 12,
+  "minutes": 4,
+  "concepts": [
+    "join-and-check"
+  ],
+  "body": "The stand is half built. It can start, stop and show a number. That is enough to learn something big.\n\n## Ask a real operator to try it\n\nDon't explain. Don't help. Just watch.\n\n- Where do their hands go first?\n- What do they press by mistake?\n- What do they ask?\n\n> bad: \"Just press here, then hold that. See? Easy!\"\n\n> good: The operator puts on gloves and walks up. They can't press the small button. The team writes it down.\n\n## Why now?\n\nMoving a button today takes an hour. After the cabinets are built, it means new drawings, new parts and new manuals.\n\n## What it does not prove\n\nThis early look is for learning. It does not count as a formal test, and it does not replace the full trial with users later.\n\n> warn: A visitor will have ideas. Lots of them. Write them all down, but don't build them all. New needs go through the same change steps as anything else.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sir-early-look"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "An operator tries the half-built stand. What do you do?",
+        "choices": [
+          "Show them each step",
+          "Watch, and write down where they get stuck",
+          "Do it for them"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "If you help, you hide the problem."
+      },
+      {
+        "id": "q2",
+        "prompt": "The operator asks for a new feature. What happens to it?",
+        "choices": [
+          "Build it tonight",
+          "Throw it out",
+          "It goes through the change steps"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "A good idea still has a cost, and it can touch other parts."
+      },
+      {
+        "id": "q3",
+        "prompt": "Does this early look count as proof?",
+        "choices": [
+          "No. It is for learning",
+          "Yes. It is the final test",
+          "Only on Fridays"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Proof comes later, with a finished system and formal steps."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the SIR course, with a fictional example. Topics compared with SoYouWantSETRs",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, page 30 (using integration labs and hardware in the loop early)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.6, page 137 (catching defects before the next level)",
+        "quote": false
+      }
+    ]
+  }
+}

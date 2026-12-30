@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "sir-find-the-fault",
+  "title": "Find the fault",
+  "group": "SIR",
+  "order": 11,
+  "minutes": 5,
+  "concepts": [
+    "fault-finding"
+  ],
+  "body": "You added the control software, and the motor won't start. Don't panic, and don't start swapping parts.\n\n## Be a detective\n\n1. **Stop and make it safe.**\n2. **Write down what you see.** Take a photo. What was the last thing that changed?\n3. **Go back to known good.** Does it still work there?\n4. **Cut the problem in half.** Is the start signal leaving the computer? Then the fault is after it. If not, it is before it.\n5. **Change one thing.** Look. Change it back if it did not help.\n6. **Prove the cause.** Can you turn the fault on and off?\n\n> bad: \"We changed the cable, the setting and the software. It works now.\"\n\n> good: \"We changed the cable. No help, so we put it back. We changed the setting. It works. We set it wrong again, and it failed again.\"\n\nIn the first story, nobody knows what the fault was. It may come back.\n\n## Then ask why\n\nThe setting was wrong. Why? It was missing from the setup steps. Fix the **steps** too, or the next team will meet the same fault.\n\n> note: Write down each fault, even the one that \"went away.\" Those like to return on the big day.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sir-find-the-fault"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The motor won't start. What is the first move?",
+        "choices": [
+          "Swap three parts",
+          "Make it safe, and write down what you see",
+          "Call the supplier"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "People come first. After that, clues fade fast."
+      },
+      {
+        "id": "q2",
+        "prompt": "You changed three things, and it works. What is the problem?",
+        "choices": [
+          "Nothing",
+          "It was too easy",
+          "You don't know which one fixed it"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "You may have hidden the fault and not fixed it."
+      },
+      {
+        "id": "q3",
+        "prompt": "The fault went away by itself. What do you do?",
+        "choices": [
+          "Write it down and keep looking for the cause",
+          "Cheer and move on",
+          "Tell nobody"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A fault that leaves alone can come back alone."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the SIR course, with a fictional example. Topics compared with SoYouWantSETRs",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.6, page 137 (catching defects before the next level)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.4, pages 135 to 136 (making the parts)",
+        "quote": false
+      }
+    ]
+  }
+}

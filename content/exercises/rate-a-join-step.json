@@ -1,0 +1,143 @@
+{
+  "kind": "exercise",
+  "id": "rate-a-join-step",
+  "title": "Is that a good step?",
+  "mode": "rate-items",
+  "setrEvent": "setr-sir",
+  "scenario": "The team wrote six steps for putting the Pump Test Stand together. Judge each one before anyone picks up a tool.",
+  "criteria": [
+    {
+      "id": "one",
+      "label": "Does it add just one new thing?",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "id": "good",
+      "label": "Does it say what good looks like?",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "id": "safe",
+      "label": "Does it say what to do if it goes wrong?",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "brake",
+      "text": "Add the brake. Run slowly and cut the signal. Good: the shaft stops in 2 seconds or less. If not: power off, and go back to step 2.",
+      "expert": {
+        "one": "Yes",
+        "good": "Yes",
+        "safe": "Yes"
+      },
+      "rationale": "A strong step. Anyone on the team could run it.",
+      "why": {
+        "one": "Only the brake is new.",
+        "good": "2 seconds or less. No arguing.",
+        "safe": "Power off, and go back to known good."
+      }
+    },
+    {
+      "id": "all",
+      "text": "Connect the sensors, the control software and the pump. Good: all three lights are green. If not: power off.",
+      "expert": {
+        "one": "No",
+        "good": "Yes",
+        "safe": "Yes"
+      },
+      "rationale": "Better: make it three steps, with a check after each one.",
+      "why": {
+        "one": "Three new things. If a light stays red, which one is it?",
+        "good": "Three green lights is easy to see.",
+        "safe": "It says to power off."
+      }
+    },
+    {
+      "id": "motor",
+      "text": "Add the motor cabinet. See if it runs OK. If not: power off, and call the lead.",
+      "expert": {
+        "one": "Yes",
+        "good": "No",
+        "safe": "Yes"
+      },
+      "rationale": "Better: \"Good: the motor turns at 100 rpm, give or take 5.\"",
+      "why": {
+        "one": "Only the cabinet is new.",
+        "good": "\"OK\" means something different to each person.",
+        "safe": "It says to power off and who to call."
+      }
+    },
+    {
+      "id": "sensors",
+      "text": "Add the sensor box. Good: it shows the same speed as the hand meter, within 1%.",
+      "expert": {
+        "one": "Yes",
+        "good": "Yes",
+        "safe": "No"
+      },
+      "rationale": "Better: add \"If not: stop the motor, unplug the box, and check the cable.\"",
+      "why": {
+        "one": "Only the box is new.",
+        "good": "It gives a number and something to compare with.",
+        "safe": "If the numbers don't match, what then?"
+      }
+    },
+    {
+      "id": "finish",
+      "text": "Hook up everything that is left and try it out.",
+      "expert": {
+        "one": "No",
+        "good": "No",
+        "safe": "No"
+      },
+      "rationale": "This is a wish, not a step. Split it up, and say what should happen.",
+      "why": {
+        "one": "\"Everything that is left\" could be ten things.",
+        "good": "\"Try it out\" has no pass or fail.",
+        "safe": "It has no way back."
+      }
+    },
+    {
+      "id": "build",
+      "text": "Load software build 3, and turn on the new fan. Good: the screen shows \"3\" and the fan spins. If not: load build 2 again.",
+      "expert": {
+        "one": "No",
+        "good": "Yes",
+        "safe": "Yes"
+      },
+      "rationale": "Better: load the software and check it. Then turn on the fan.",
+      "why": {
+        "one": "The software and the fan are both new.",
+        "good": "Both results are easy to see.",
+        "safe": "It goes back to the last good build."
+      }
+    }
+  ],
+  "xp": 60,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional statements",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.5, pages 136 to 137 (putting the parts together in stages, with a plan)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.6, page 137 (catching defects before the next level)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "sir-every-role",
+  "title": "Every role puts it together",
+  "group": "SIR",
+  "order": 13,
+  "minutes": 5,
+  "concepts": [
+    "sir-purpose"
+  ],
+  "body": "Putting the parts together is not one person's job. Here is what each role brings.\n\n| Role | What it brings |\n| Program manager | The room, the money, and time for things to go wrong |\n| Systems engineer | The order of joining, and the call when two sides disagree |\n| Software engineer | Numbered builds that match each step |\n| Mechanical engineer | Parts that fit, and help when they don't |\n| Harness engineer | Cables that are checked before anyone plugs them in |\n| Test engineer | The checks for each step, the tools and the stand-ins |\n| Safety engineer | What must be safe before power goes on |\n| Sustainment engineer | A look at whether a mechanic can reach and swap each part |\n| Quality engineer | The build record, and the list of what does not match |\n\n## The short morning meeting\n\nEach day, stand by the bench for ten minutes:\n\n1. What is known good today?\n2. What is the one thing we add next?\n3. What is stopping us?\n\n> good: The harness engineer says, \"Cable 4 failed its check. Don't plug it in.\" It took ten seconds, and it saved the control box.\n\n> note: One person runs the bench each day. If everyone can change it, nobody knows what is on it.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sir-every-role"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Who has a job when the parts come together?",
+        "choices": [
+          "Every role",
+          "Only the systems engineer",
+          "Only the shop"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Each one sees a problem that the others miss."
+      },
+      {
+        "id": "q2",
+        "prompt": "What does the sustainment engineer look for on the bench?",
+        "choices": [
+          "The price of the motor",
+          "If someone can reach and swap each part",
+          "The font on the labels"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It is the first time anyone can put a hand on the real thing."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why should one person run the bench each day?",
+        "choices": [
+          "It looks official",
+          "So the others can go home",
+          "So someone always knows what is on it"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Two people making changes gives you two new things at once."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the SIR course, with a fictional example. Topics compared with SoYouWantSETRs",
+    "sources": [
+      {
+        "citation": "SE Workbench lifecycle series, version 0.1.0 (the nine roles)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.5, pages 136 to 137 (putting the parts together in stages, with a plan)",
+        "quote": false
+      }
+    ]
+  }
+}

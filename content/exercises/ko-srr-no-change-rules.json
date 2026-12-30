@@ -6,9 +6,9 @@
   "setrEvent": "setr-srr",
   "scenario": "The requirements are in great shape. The review starts in an hour. Someone asks who may change the list after it is agreed. The configuration management plan is a blank template. The lead says they will fill it in later.",
   "failureMode": {
-    "name": "No approved plan for controlling changes",
+    "name": "No rules for controlling changes",
     "whyItFails": "The moment the list is agreed, people can still change it with no record. Soon there are two versions, and each team builds to its own.",
-    "fix": "Get the configuration management plan approved before the review starts. It must say who may change the list, and how."
+    "fix": "Agree on who may change the list, and how, before you lock it. Then get the configuration management plan approved early, on the date your program set."
   },
   "decoys": [
     "ko-srr-orphan-rows",

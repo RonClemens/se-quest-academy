@@ -67,7 +67,7 @@ function byLevel(id, gate) {
   const now = Object.entries(lv).map(([k, xs]) => [LEVELS[k], xs.filter((s) => ORDER.includes(s.at_event) && ORDER.indexOf(s.at_event) <= last).pop()?.state.toLowerCase()]).filter(([, s]) => s);
   return new Set(now.map(([, s]) => s)).size > 1 ? now.map(([k, s]) => `${s} for the ${k}`.replace("the each", "each")).join(", ") : now[0]?.[1] ?? null;
 }
-const WORD = { APPROVED: "approved before the review" };
+const WORD = { EARLY: "due early, no set review" };
 const stateOf = (x, gate) => { const lv = byLevel(x.id, gate); if (lv) return lv; const s = DECIDED.get(gate + "/" + x.id) ?? x.state; return s ? WORD[s] ?? s.toLowerCase() : null; };
 const cell = (xs, gate) => xs.length ? xs.map((x) => { const s = stateOf(x, gate); return s ? `${x.title} (${s})` : x.title; }).join("; ") : "Nothing due";
 const plain = (s) => s.replace(/\s+/g, " ").replace(/\|/g, "/").trim();

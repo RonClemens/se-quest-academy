@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-sir-midnight-fix",
+  "title": "Boss: The midnight fix",
+  "mode": "knockout",
+  "setrEvent": "setr-sir",
+  "scenario": "At 11 p.m., the stop signal won't get through. A tired engineer adds a small wire, and it works. Everyone goes home happy. The next stand is built from the drawing, without the wire. It doesn't stop.",
+  "failureMode": {
+    "name": "A fix was made and never written down",
+    "whyItFails": "The fix lives on one stand and in one person's head. Every new stand will have the old fault.",
+    "fix": "Write the fix down that night, get it approved, and change the drawing. Then find out why it was needed."
+  },
+  "decoys": [
+    "ko-sir-late-cabinet",
+    "ko-sir-booked-room"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.4, pages 135 to 136 (making the parts)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.5, pages 136 to 137 (putting the parts together in stages, with a plan)",
+        "quote": false
+      }
+    ]
+  }
+}

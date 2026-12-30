@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "sir-check-alone",
+  "title": "Check each part alone",
+  "group": "SIR",
+  "order": 3,
+  "minutes": 5,
+  "concepts": [
+    "sir-purpose"
+  ],
+  "body": "Before a band plays together, each player tunes up alone. Parts are the same.\n\n## Why alone first?\n\nIf one part is bad and it is alone, you know which one. If it is joined to nine others, you have ten suspects.\n\n| Part | A check it can pass alone |\n| Motor cabinet | Turns on, and reaches the set speed with no load |\n| Brake | Lets go and grabs, 20 times in a row |\n| Sensor box | Reads a known pressure correctly |\n| Control software | Gives the right answers to made-up inputs |\n\n## Bought parts too\n\nOpen the box. Is it the part you ordered? Is it damaged? Does it do its basic job?\n\n> bad: \"It's brand new, so it must work.\"\n\n> good: \"It's new. We ran it for ten minutes. It works, and here is the sheet.\"\n\n## Fix it here\n\nA bad part that you find now costs an hour. The same part, deep inside a finished stand, can cost a week.\n\n> note: These checks are for the builders. Formal tests, which count as proof, come later.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "sir-check-alone"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Why check a part alone before joining it?",
+        "choices": [
+          "It looks better",
+          "The drawing says it is new",
+          "If something is wrong, you know which part it is"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "One part means one suspect."
+      },
+      {
+        "id": "q2",
+        "prompt": "A new sensor box arrives from a store. What now?",
+        "choices": [
+          "Bolt it in",
+          "Check that it is the right one and that it works",
+          "Send it back"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "New is not the same as working, or as right."
+      },
+      {
+        "id": "q3",
+        "prompt": "The brake fails its check alone. Is that bad news?",
+        "choices": [
+          "It is cheap news. Fix it now",
+          "Yes. Hide it",
+          "No. Join it and see"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Every fault you find here is one you won't hunt for later."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the SIR course, with a fictional example. Topics compared with SoYouWantSETRs",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.6, page 137 (catching defects before the next level)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.4, pages 135 to 136 (making the parts)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "kind": "track",
+  "id": "build-and-join",
+  "title": "Build it and join it, to SIR",
+  "audience": "Anyone who makes parts, writes code or puts things together. It fits between the CDR and TRR parts of the course From detailed design to evidence.",
+  "role": "role-lse",
+  "tiers": [
+    {
+      "name": "Base: know the review",
+      "steps": [
+        "sir-intro",
+        "sir-every-role"
+      ]
+    },
+    {
+      "name": "Tier 1: make good parts",
+      "steps": [
+        "sir-make-the-parts",
+        "sir-check-alone",
+        "one-suspect",
+        "sir-build-record",
+        "sir-software-builds"
+      ]
+    },
+    {
+      "name": "Tier 2: plan the joining",
+      "steps": [
+        "sir-order",
+        "sir-plan",
+        "rate-a-join-step",
+        "the-next-step",
+        "sir-stand-ins"
+      ]
+    },
+    {
+      "name": "Tier 3: put it together",
+      "steps": [
+        "sir-connections",
+        "sir-join-and-check",
+        "sir-find-the-fault",
+        "fault-detective",
+        "sir-early-look"
+      ]
+    },
+    {
+      "name": "Tier 4: face the bosses",
+      "steps": [
+        "ko-sir-shortcut",
+        "ko-sir-mystery-box",
+        "ko-sir-late-cabinet",
+        "ko-sir-booked-room",
+        "ko-sir-polite-robot",
+        "ko-sir-fast-plug",
+        "ko-sir-worked-last-week",
+        "ko-sir-two-fixes",
+        "ko-sir-midnight-fix"
+      ]
+    },
+    {
+      "name": "Tier 5: finish the review",
+      "steps": [
+        "sir-ready",
+        "sir-summary"
+      ]
+    }
+  ],
+  "capstone": {
+    "title": "Put something together, step by step",
+    "brief": "Pick something with at least five parts. It can be a shelf, a bike, a small program or a kit. Keep it safe, and leave out anything private.\n\n1. List the parts. Say if you made, bought or already had each one.\n2. Check each part alone. Write down the result.\n3. Choose the order. Say why it is a good order.\n4. Name one part that could be late, and write a second path.\n5. Write a card for each step: what is new, what good looks like, and what to do if it fails.\n6. Put it together. After each step, check the new part and the old ones.\n7. Write down each fault, its cause, and how you proved it.\n8. Give your record to a friend. Can they tell what you built, and how it differs from the plan?"
+  },
+  "report": {
+    "codeEnabled": true,
+    "passMark": 0.8
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.5, pages 136 to 137 (putting the parts together in stages, with a plan)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.2.6, page 137 (catching defects before the next level)",
+        "quote": false
+      }
+    ]
+  }
+}
