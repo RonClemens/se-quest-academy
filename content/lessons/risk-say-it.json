@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "risk-say-it",
+  "title": "Say it with if and then",
+  "group": "Risk",
+  "order": 3,
+  "minutes": 5,
+  "concepts": [
+    "risk-if-then"
+  ],
+  "body": "\"I'm worried about the brake.\" What should the team do with that? Nobody knows.\n\n## A simple shape\n\n**If** something happens, **then** this will follow.\n\nIf you know the cause, add it.\n\n> good: \"The pads have never been run hot. **If** the brake fades in the heat, **then** the stand won't stop within 0.5 seconds.\"\n\n## Three checks\n\n1. **Is there one event?** Something that happens, or does not.\n2. **Is there a result?** More cost, more time, or something that does not work.\n3. **Is the fix left out?** Say the problem first. Talk about answers later.\n\n| Weak | Why |\n| \"The schedule is a risk\" | No event. What would happen? |\n| \"If the pump is late\" | No result. So what? |\n| \"If we don't buy a second brake, we are in trouble\" | It hides a fix inside the risk |\n\n## Why leave the fix out?\n\nA fix inside the risk shuts the door on better ideas. Maybe a small fan would cool the pads. You won't think of it if the risk already says \"buy a second brake.\"",
+  "guidance": {
+    "topic": "How to handle risk",
+    "options": [
+      {
+        "name": "Your program's risk management plan",
+        "useWhen": "Always. It sets the scales, the words and the meetings"
+      },
+      {
+        "name": "DoD Risk, Issue, and Opportunity Management Guide",
+        "useWhen": "Defense programs. It has sample scales that a program may change to fit"
+      },
+      {
+        "name": "ISO/IEC/IEEE 16085",
+        "useWhen": "Work outside defense, or when your contract names it"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "risk-say-it"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which one is a good risk?",
+        "choices": [
+          "The schedule is a risk",
+          "If the pump comes four weeks late, then testing starts after the shop closes",
+          "We need more people"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "One event, one result, and no fix hidden inside."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why leave the fix out of the risk?",
+        "choices": [
+          "It makes the list shorter",
+          "Fixes are secret",
+          "So you stay open to better ideas"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The first fix you think of may not be the best."
+      },
+      {
+        "id": "q3",
+        "prompt": "\"If the pump is late.\" What is missing?",
+        "choices": [
+          "What would follow",
+          "The color of the pump",
+          "The name of the driver"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Without a result, nobody can say if it matters."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Risk and choices course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 2.2.3, page 13 (how to write a risk)",
+        "quote": false
+      }
+    ]
+  }
+}

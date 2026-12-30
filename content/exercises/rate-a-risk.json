@@ -1,0 +1,139 @@
+{
+  "kind": "exercise",
+  "id": "rate-a-risk",
+  "title": "Is that a good risk?",
+  "mode": "rate-items",
+  "region": "risk",
+  "scenario": "The team wrote six lines for its risk list. Judge each one before it goes to the risk board.",
+  "criteria": [
+    {
+      "id": "event",
+      "label": "Does it name something that might happen?",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "id": "result",
+      "label": "Does it say what would follow?",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "id": "open",
+      "label": "Does it leave the fix open?",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "fade",
+      "text": "If the brake pads fade when they get hot, then the stand won't stop within 0.5 seconds.",
+      "expert": {
+        "event": "Yes",
+        "result": "Yes",
+        "open": "Yes"
+      },
+      "rationale": "A strong one. The board can rate it and pick an answer.",
+      "why": {
+        "event": "The pads might fade.",
+        "result": "It would miss the stop time.",
+        "open": "It does not say what to do about it."
+      }
+    },
+    {
+      "id": "sched",
+      "text": "The schedule is a big risk.",
+      "expert": {
+        "event": "No",
+        "result": "No",
+        "open": "Yes"
+      },
+      "rationale": "Better: \"If the pump comes four weeks late, then testing starts after the shop closes.\"",
+      "why": {
+        "event": "What would happen? It does not say.",
+        "result": "It gives no result.",
+        "open": "It names no fix. But it says little else, too."
+      }
+    },
+    {
+      "id": "late",
+      "text": "If the control cabinet comes a month late, so be it.",
+      "expert": {
+        "event": "Yes",
+        "result": "No",
+        "open": "Yes"
+      },
+      "rationale": "Better: end it with \"then eight people have nothing to join, and the review slips.\"",
+      "why": {
+        "event": "The cabinet might be late.",
+        "result": "\"So be it\" is not a result. Does it matter, or not?",
+        "open": "It names no fix."
+      }
+    },
+    {
+      "id": "second",
+      "text": "If we don't buy a second sensor now, then we could lose a month.",
+      "expert": {
+        "event": "No",
+        "result": "Yes",
+        "open": "No"
+      },
+      "rationale": "Better: \"If the only sensor breaks in a test, then we lose a month waiting for a new one.\"",
+      "why": {
+        "event": "Not buying something is a choice. What might go wrong is that a sensor breaks.",
+        "result": "It could cost a month.",
+        "open": "The fix, a second sensor, is built in."
+      }
+    },
+    {
+      "id": "expert",
+      "text": "If our only drive expert leaves before July, then the motor code will be two months late.",
+      "expert": {
+        "event": "Yes",
+        "result": "Yes",
+        "open": "Yes"
+      },
+      "rationale": "Clear and useful. People can be a risk, too.",
+      "why": {
+        "event": "The expert might leave.",
+        "result": "Two months late.",
+        "open": "You could train someone, hire someone, or change the plan."
+      }
+    },
+    {
+      "id": "fan",
+      "text": "Add a fan so the pads don't fade.",
+      "expert": {
+        "event": "No",
+        "result": "No",
+        "open": "No"
+      },
+      "rationale": "This is a fix, not a risk. Write the risk first. Then compare the fan with other answers.",
+      "why": {
+        "event": "It is something to do, not something that might happen.",
+        "result": "It does not say what goes wrong without it.",
+        "open": "It names just one fix."
+      }
+    }
+  ],
+  "xp": 60,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional statements",
+    "sources": [
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 2.2.3, page 13 (how to write a risk)",
+        "quote": false
+      }
+    ]
+  }
+}

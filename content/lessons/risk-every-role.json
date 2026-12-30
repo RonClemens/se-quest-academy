@@ -1,0 +1,87 @@
+{
+  "kind": "lesson",
+  "id": "risk-every-role",
+  "title": "Every role sees different risks",
+  "group": "Risk",
+  "order": 19,
+  "minutes": 5,
+  "concepts": [
+    "risk-three-kinds"
+  ],
+  "body": "One person can't see every risk. Here is what each role is good at spotting.\n\n| Role | Sees first |\n| Program manager | Money running out, and dates with no slack |\n| Systems engineer | Gaps between the parts, and choices nobody has made |\n| Software engineer | Code that grows, and old code in a new job |\n| Mechanical engineer | Heat, weight and parts that wear out |\n| Harness engineer | Cables that rub, and plugs that nobody owns |\n| Test engineer | Promises that no one knows how to check |\n| Safety engineer | Ways that people could get hurt |\n| Sustainment engineer | Parts that will be hard to buy in ten years |\n| Quality engineer | Small mistakes that keep coming back |\n\n## Make it easy to speak up\n\nThe best risk list in the world is useless if people are afraid to add to it.\n\n> bad: \"Don't bring me problems.\"\n\n> good: \"Thanks. When did you notice? Who else should know?\"\n\n> note: Who **decides** is a different question. The program manager owns the risk process on a defense program. The systems engineer leads on the technical risks.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "risk-every-role"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Who might first notice that a plug has no owner?",
+        "choices": [
+          "The harness engineer",
+          "The accountant",
+          "Nobody can"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Ask the people who are closest to it."
+      },
+      {
+        "id": "q2",
+        "prompt": "Someone brings you bad news. What do you say first?",
+        "choices": [
+          "\"Not now\"",
+          "\"Who did it?\"",
+          "\"Thanks. When did you notice?\""
+        ],
+        "answer": [
+          2
+        ],
+        "why": "If you bite, they won't come back."
+      },
+      {
+        "id": "q3",
+        "prompt": "On a defense program, who owns the risk process?",
+        "choices": [
+          "The newest engineer",
+          "The program manager",
+          "The supplier"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Everyone finds risks. The program manager is in charge of how they are handled."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Risk and choices course, with a fictional example",
+    "sources": [
+      {
+        "citation": "SE Workbench lifecycle series, version 0.1.0 (the nine roles)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.5, pages 114 to 116 (risk management)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 2.2, pages 9 to 13 (finding risks, and where they come from)",
+        "quote": false
+      }
+    ]
+  }
+}

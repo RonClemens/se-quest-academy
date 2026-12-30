@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "choice-facts",
+  "title": "Facts and guesses",
+  "group": "Risk",
+  "order": 16,
+  "minutes": 5,
+  "concepts": [
+    "choice-study"
+  ],
+  "body": "The disc brake got a 5 for \"stays cool.\" Says who?\n\n## Where did the number come from?\n\n| Source | How much to trust it |\n| We tested it ourselves | A lot |\n| Someone else tested it, on a job like ours | Quite a bit |\n| The seller's brochure | Some. They want to sell it |\n| \"Everyone knows that\" | Not much |\n\nWrite the source next to every score.\n\n## A guess is fine, if you say so\n\nEarly on, you must guess. That is normal. Mark each guess with a **G**, and write down what you assumed.\n\n> bad: \"Stays cool: 5.\"\n\n> good: \"Stays cool: 5 (G). From the brochure. It assumes a small shaft.\"\n\nIs our shaft small? No. Now we know what to test.\n\n## Spend your time on the guess that matters\n\nYou can't test everything. Ask, \"Would the answer change if this guess is wrong?\" If yes, go and find out. If no, leave it.\n\n> note: Write down what you assumed. If it stops being true next year, someone can look at the choice again.",
+  "guidance": {
+    "topic": "How to study a choice",
+    "options": [
+      {
+        "name": "Your program's trade study steps",
+        "useWhen": "Always, if it has them"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook, section 6.1.2",
+        "useWhen": "Any defense decision, large or small"
+      },
+      {
+        "name": "NASA Systems Engineering Handbook, decision analysis",
+        "useWhen": "NASA work, or when you want more examples"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "choice-facts"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which one would you trust the most?",
+        "choices": [
+          "A brochure",
+          "A test on a job like yours",
+          "\"Everyone knows that\""
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A real test beats a promise."
+      },
+      {
+        "id": "q2",
+        "prompt": "You had to guess a score. What do you do?",
+        "choices": [
+          "Mark it as a guess, and say what you assumed",
+          "Hide it",
+          "Use a 5"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A marked guess is honest. A hidden one is a trap."
+      },
+      {
+        "id": "q3",
+        "prompt": "You have time for one test. Which guess do you check?",
+        "choices": [
+          "The easiest one",
+          "The first one on the list",
+          "The one that could change the answer"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The others don't matter as much."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Risk and choices course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.2, pages 102 to 104 (decision analysis)",
+        "quote": false
+      }
+    ]
+  }
+}

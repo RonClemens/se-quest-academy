@@ -1,0 +1,41 @@
+{
+  "kind": "quest",
+  "id": "name-the-worry",
+  "title": "Name the worry",
+  "starter": false,
+  "region": "risk",
+  "why": "A worry with a name is half as scary, and twice as easy to fix.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn to say it with if and then.",
+      "ref": "risk-say-it"
+    },
+    {
+      "type": "exercise",
+      "text": "Judge six lines.",
+      "ref": "rate-a-risk"
+    },
+    {
+      "type": "reflect",
+      "text": "Pick one thing you are worried about at work. Write it as \"if, then.\" Did you leave the fix out?"
+    }
+  ],
+  "opensUp": [
+    "risk-how-likely",
+    "risk-four-answers"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 2.2.3, page 13 (how to write a risk)",
+        "quote": false
+      }
+    ]
+  }
+}

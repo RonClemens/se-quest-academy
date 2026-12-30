@@ -1,0 +1,79 @@
+{
+  "kind": "lesson",
+  "id": "risk-find",
+  "title": "Go and look for risks",
+  "group": "Risk",
+  "order": 2,
+  "minutes": 5,
+  "concepts": [
+    "risk-three-kinds"
+  ],
+  "body": "Risks don't raise their hands. You have to go and look.\n\n## Three questions to ask\n\n1. What could go wrong?\n2. What is hard, or new, about this?\n3. What don't we know yet?\n\n## Where they hide\n\n| Look at | Ask |\n| New parts | Has anyone done this before? |\n| Connections | Who owns the other side? |\n| The schedule | What has no slack? |\n| Suppliers | What if this one closes? |\n| People | What if our only expert leaves? |\n| Requirements | Which one can't we meet yet? |\n\n## Who to ask\n\nAsk the people who do the work. The welder knows which joint is hard. The mechanic knows what broke last time. Ask the last team, too.\n\n> bad: Two managers write the list in an office, once.\n\n> good: Each team adds to the list, all the time.\n\n## Look for the cause\n\n\"The brake may be slow\" is a start. Ask why. \"The pads get hot.\" Ask again. \"There is no air flow behind the panel.\" **Now** you have something you can fix.\n\n> note: Look again at each new stage. Building brings risks that drawing did not.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "risk-find"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Who should help find risks?",
+        "choices": [
+          "Only the manager",
+          "The people who do the work, and others too",
+          "Only the newest person"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Each person sees a different part of the problem."
+      },
+      {
+        "id": "q2",
+        "prompt": "When do you look for risks?",
+        "choices": [
+          "Once, at the start",
+          "At the end",
+          "At the start, and again as the work changes"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "New work brings new risks."
+      },
+      {
+        "id": "q3",
+        "prompt": "\"The brake may be slow.\" What is a good next question?",
+        "choices": [
+          "Why would it be slow?",
+          "Who is to blame?",
+          "Can we skip the test?"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The cause is the thing you can fix."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Risk and choices course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 2.2, pages 9 to 13 (finding risks, and where they come from)",
+        "quote": false
+      }
+    ]
+  }
+}

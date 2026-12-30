@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "choice-tell",
+  "title": "Tell it so they can decide",
+  "group": "Risk",
+  "order": 18,
+  "minutes": 5,
+  "concepts": [
+    "choice-study"
+  ],
+  "body": "You did the work. Now a leader has five minutes. What do you say?\n\n## One page, five parts\n\n1. **The question.** How should we stop the shaft?\n2. **Our advice.** Use the disc brake.\n3. **Why.** It stays cool, and it is easy to repair.\n4. **The weak spot.** We have not run it hot. The test is on Tuesday.\n5. **What we need.** A yes, and $2,000 for the test.\n\n> bad: 60 slides, and the answer is on the last one.\n\n> good: The answer is on line two.\n\n## Say the weak spot out loud\n\nIt feels risky to point at the hole in your own plan. Do it anyway. If they find it later, they won't trust the rest.\n\n## They may say no\n\nThe person who decides may know something you don't. That's fine. Write down what they chose, and why.\n\n## Keep the study\n\nSave the choices, the scores, the guesses and the reason. Then add one more line: **\"Look at this again if…\"**\n\n> good: \"Look at this again if the shaft gets bigger.\"\n\nSomeone will thank you in two years.",
+  "guidance": {
+    "topic": "How to study a choice",
+    "options": [
+      {
+        "name": "Your program's trade study steps",
+        "useWhen": "Always, if it has them"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook, section 6.1.2",
+        "useWhen": "Any defense decision, large or small"
+      },
+      {
+        "name": "NASA Systems Engineering Handbook, decision analysis",
+        "useWhen": "NASA work, or when you want more examples"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "choice-tell"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Where does your advice go?",
+        "choices": [
+          "On the last slide",
+          "In a footnote",
+          "Near the top"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "They have five minutes. Start with the answer."
+      },
+      {
+        "id": "q2",
+        "prompt": "Your plan has a weak spot. What do you do?",
+        "choices": [
+          "Say it, and say what you will do about it",
+          "Hope that nobody asks",
+          "Hide it on page 40"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Trust is hard to win back."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why write \"Look at this again if…\"?",
+        "choices": [
+          "It sounds nice",
+          "So people know when the old answer may be wrong",
+          "To avoid choosing"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A choice is only as good as the facts it stood on."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Risk and choices course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.2, pages 102 to 104 (decision analysis)",
+        "quote": false
+      }
+    ]
+  }
+}

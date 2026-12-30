@@ -1,0 +1,104 @@
+{
+  "kind": "track",
+  "id": "risk-and-choices",
+  "title": "Risk and choices",
+  "audience": "Everyone. These skills come up in every job and at every review.",
+  "role": "role-lse",
+  "tiers": [
+    {
+      "name": "Base: know the words",
+      "steps": [
+        "risk-intro",
+        "risk-every-role"
+      ]
+    },
+    {
+      "name": "Tier 1: find it and say it",
+      "steps": [
+        "risk-find",
+        "risk-say-it",
+        "rate-a-risk",
+        "name-the-worry"
+      ]
+    },
+    {
+      "name": "Tier 2: how big is it",
+      "steps": [
+        "risk-how-likely",
+        "risk-how-bad",
+        "risk-grid",
+        "rate-on-the-grid",
+        "risk-safety"
+      ]
+    },
+    {
+      "name": "Tier 3: do something",
+      "steps": [
+        "risk-four-answers",
+        "risk-worth-it",
+        "risk-burn-down",
+        "stairs-going-down",
+        "risk-register",
+        "risk-watch",
+        "risk-good-news"
+      ]
+    },
+    {
+      "name": "Tier 4: make a fair choice",
+      "steps": [
+        "choice-frame",
+        "choice-musts",
+        "rate-a-want",
+        "choice-facts",
+        "choice-push",
+        "push-it",
+        "choice-tell"
+      ]
+    },
+    {
+      "name": "Tier 5: face the bosses",
+      "steps": [
+        "ko-risk-foggy-worry",
+        "ko-risk-everybody",
+        "ko-risk-already-here",
+        "ko-risk-talking-cure",
+        "ko-risk-green-paint",
+        "ko-risk-borrowed-trouble",
+        "ko-choice-must-ignored",
+        "ko-choice-counted-thrice",
+        "ko-choice-hidden-guess",
+        "ko-choice-one-point-win"
+      ]
+    },
+    {
+      "name": "Tier 6: take it with you",
+      "steps": [
+        "risk-summary"
+      ]
+    }
+  ],
+  "capstone": {
+    "title": "One choice, and its risks",
+    "brief": "Pick a real choice you have to make, at work or at home. Keep it small, and leave out anything private.\n\n1. Write the question, who decides, and by when.\n2. List at least three choices. Write two musts, and drop any choice that fails one.\n3. Write three wants. Give each one a weight, and then score the choices.\n4. Mark each guess with a G.\n5. Change one weight and one guess. Does the winner change?\n6. Write three risks of the winner as \"if, then.\"\n7. Rate each one, and find its level on the grid.\n8. Pick one of the four answers for each. For the biggest, write two steps that each end in a result.\n9. Put it all on one page, with your advice near the top. Show it to someone who was not there."
+  },
+  "report": {
+    "codeEnabled": true,
+    "passMark": 0.8
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 2, page 7 (risks, issues and the five steps)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.2, pages 102 to 104 (decision analysis)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "risk-grid",
+  "title": "Read the grid",
+  "group": "Risk",
+  "order": 6,
+  "minutes": 5,
+  "concepts": [
+    "risk-size"
+  ],
+  "body": "You have two numbers: how likely, and how bad. The grid turns them into one level. This one is from the DoD guide.\n\nDown the side: how likely. Across the top: how bad. \"Mod\" means moderate.\n\n| | 1 | 2 | 3 | 4 | 5 |\n| **5** | Low | Mod | High | High | High |\n| **4** | Low | Mod | Mod | High | High |\n| **3** | Low | Low | Mod | Mod | High |\n| **2** | Low | Low | Low | Mod | Mod |\n| **1** | Low | Low | Low | Low | Mod |\n\n## Try one\n\nThe brake is a 1 for likely and a 5 for bad. Find row 1. Go across to 5. It is **moderate**.\n\n## See the pattern?\n\nLook at the bottom right. Something that is not likely, but very bad, still gets your attention.\n\n## The level is a start\n\nTwo risks can both be \"high.\" Which comes first? Ask:\n\n- Which one comes **sooner**?\n- Which one is cheap to fix now?\n- Does one make the other worse?\n\n> bad: \"It's green, so forget it.\"\n\n> good: \"It's green. We look at it again in March.\"\n\n> note: Your program may use a different grid. Use the one in its plan.",
+  "guidance": {
+    "topic": "How to handle risk",
+    "options": [
+      {
+        "name": "Your program's risk management plan",
+        "useWhen": "Always. It sets the scales, the words and the meetings"
+      },
+      {
+        "name": "DoD Risk, Issue, and Opportunity Management Guide",
+        "useWhen": "Defense programs. It has sample scales that a program may change to fit"
+      },
+      {
+        "name": "ISO/IEC/IEEE 16085",
+        "useWhen": "Work outside defense, or when your contract names it"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "risk-grid"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Likely is 2 and bad is 5. What is the level?",
+        "choices": [
+          "Low",
+          "Moderate",
+          "High"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Row 2, column 5."
+      },
+      {
+        "id": "q2",
+        "prompt": "Two risks are high. Which one do you work on first?",
+        "choices": [
+          "The one with the longer name",
+          "The one you like",
+          "Think about which is sooner, and what each fix would cost"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The level sorts them into piles. You still have to think."
+      },
+      {
+        "id": "q3",
+        "prompt": "What do you do with a low risk?",
+        "choices": [
+          "Look at it again from time to time",
+          "Delete it",
+          "Treat it like a high one"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Risks change. Today's low can be next month's high."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Risk and choices course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 2.3.3 and Figure 2-5, pages 18 to 21 (the risk matrix)",
+        "quote": false
+      }
+    ]
+  }
+}

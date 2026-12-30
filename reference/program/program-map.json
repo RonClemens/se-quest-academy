@@ -5,6 +5,7 @@
   "start": "start-here",
   "order": [
     "working-as-one-team",
+    "risk-and-choices",
     "find-the-need",
     "system-requirements-review",
     "system-functional-review",
@@ -16,6 +17,11 @@
     "engineering-the-documentation"
   ],
   "basics": {
+    "risk-and-choices": [
+      "risk-intro",
+      "risk-say-it",
+      "choice-frame"
+    ],
     "find-the-need": [
       "asr-intro",
       "asr-people"
@@ -158,13 +164,10 @@
   "always": {
     "courses": [
       "working-as-one-team",
+      "risk-and-choices",
       "engineering-the-documentation"
     ],
     "planned": [
-      {
-        "title": "Risk and choices",
-        "about": "What could go wrong, and how to choose fairly"
-      },
       {
         "title": "Plan and measure",
         "about": "Schedules, cost and numbers that tell the truth"
@@ -181,6 +184,7 @@
       "why": "You decide when to go on, so know the start, the big design gate and the papers.",
       "full": [
         "working-as-one-team",
+        "risk-and-choices",
         "find-the-need",
         "system-requirements-review",
         "preliminary-design",
@@ -192,6 +196,7 @@
       "why": "You join everything together, so you walk the whole road.",
       "full": [
         "working-as-one-team",
+        "risk-and-choices",
         "find-the-need",
         "system-requirements-review",
         "system-functional-review",
@@ -208,6 +213,7 @@
       "why": "Your work starts with clear requirements and ends with proof.",
       "full": [
         "working-as-one-team",
+        "risk-and-choices",
         "system-requirements-review",
         "software-requirements",
         "preliminary-design",
@@ -220,6 +226,7 @@
       "why": "You turn the design into parts that someone can build.",
       "full": [
         "working-as-one-team",
+        "risk-and-choices",
         "preliminary-design",
         "design-to-evidence",
         "build-and-join",
@@ -231,6 +238,7 @@
       "why": "You live at the connections, so learn how they are found and agreed.",
       "full": [
         "working-as-one-team",
+        "risk-and-choices",
         "system-functional-review",
         "preliminary-design",
         "design-to-evidence",
@@ -243,6 +251,7 @@
       "why": "You prove the promises, so be there when they are written.",
       "full": [
         "working-as-one-team",
+        "risk-and-choices",
         "system-requirements-review",
         "system-functional-review",
         "design-to-evidence",
@@ -254,6 +263,7 @@
       "why": "You ask what could go wrong, from the first requirement to the last repair.",
       "full": [
         "working-as-one-team",
+        "risk-and-choices",
         "system-requirements-review",
         "preliminary-design",
         "design-to-evidence",
@@ -265,6 +275,7 @@
       "why": "You keep it working for years, so shape it early.",
       "full": [
         "working-as-one-team",
+        "risk-and-choices",
         "find-the-need",
         "system-requirements-review",
         "preliminary-design",
@@ -277,6 +288,7 @@
       "why": "You keep every version right, so know the papers and the audits.",
       "full": [
         "working-as-one-team",
+        "risk-and-choices",
         "preliminary-design",
         "design-to-evidence",
         "build-and-join",

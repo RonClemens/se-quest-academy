@@ -1,0 +1,104 @@
+{
+  "kind": "lesson",
+  "id": "risk-intro",
+  "title": "Risk, issue, or opportunity?",
+  "group": "Risk",
+  "order": 1,
+  "minutes": 4,
+  "concepts": [
+    "risk-three-kinds"
+  ],
+  "body": "You are going on a picnic. Three things are on your mind.\n\n| Thought | Kind |\n| It might rain | A **risk**. It might happen |\n| We forgot the forks | An **issue**. It already happened |\n| The lake is close. We could swim | An **opportunity**. Something good we could go and get |\n\nEach one needs a different move. You **plan** for a risk. You **fix** an issue. You **chase** an opportunity, if it is worth it.\n\n## The same words at work\n\n- **Risk:** the new brake may be too slow when it gets hot.\n- **Issue:** the brake cracked in yesterday's test.\n- **Opportunity:** a shop next door has a spare motor that we could borrow.\n\n> bad: \"There is a risk that the brake cracked yesterday.\"\n\nThat is not a risk any more. Nobody needs to guess. Someone needs to fix it.\n\n## A risk is not a failure\n\nTeams sometimes hide risks, so they won't look bad. That is backwards. Every hard project has risks. A team with an empty list has not looked.\n\n> good: \"Here are our top five, and here is what we are doing.\"",
+  "guidance": {
+    "topic": "How to handle risk",
+    "options": [
+      {
+        "name": "Your program's risk management plan",
+        "useWhen": "Always. It sets the scales, the words and the meetings"
+      },
+      {
+        "name": "DoD Risk, Issue, and Opportunity Management Guide",
+        "useWhen": "Defense programs. It has sample scales that a program may change to fit"
+      },
+      {
+        "name": "ISO/IEC/IEEE 16085",
+        "useWhen": "Work outside defense, or when your contract names it"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "risk-intro"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The motor arrived broken. What is it?",
+        "choices": [
+          "An issue. It has happened",
+          "A risk. It may happen",
+          "An opportunity"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "There is nothing left to guess. Fix it."
+      },
+      {
+        "id": "q2",
+        "prompt": "A team says, \"We have no risks.\" What do you think?",
+        "choices": [
+          "Great team",
+          "They can go home early",
+          "They have not looked hard enough"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "New work always has things that could go wrong."
+      },
+      {
+        "id": "q3",
+        "prompt": "What do you do with an opportunity?",
+        "choices": [
+          "Fix it",
+          "Chase it, if it is worth the effort",
+          "Hide it"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Good things take work too, so weigh them first."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Risk and choices course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 2, page 7 (risks, issues and the five steps)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 2.6, pages 34 to 36 (issues)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 3, pages 37 to 40 (opportunities)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "kind": "concept",
+  "id": "risk-step-down",
+  "title": "Bring it down in steps",
+  "summary": "A plan for a risk is a list of steps. Each one ends in a result you can measure.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-asr",
+    "setr-srr",
+    "setr-sfr",
+    "setr-pdr",
+    "setr-cdr",
+    "setr-sir",
+    "setr-trr",
+    "setr-svr",
+    "setr-prr",
+    "setr-isr"
+  ],
+  "buildsOn": [
+    "risk-four-ways"
+  ],
+  "glossary": [
+    {
+      "term": "Burn-down",
+      "plain": "A plan, or a chart, that shows a risk getting smaller step by step."
+    },
+    {
+      "term": "Risk register",
+      "plain": "The one list of risks, with an owner for each."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Risk and choices course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 2.4.5, pages 28 to 29 (risk burn-down)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 2.3.4, pages 21 to 22 (the risk register)",
+        "quote": false
+      }
+    ]
+  }
+}

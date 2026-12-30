@@ -103,6 +103,23 @@ A course across all the reviews, asked for by the owner on 2026-12-29: the order
 | 82 | An early try by users is for learning. It is not validation | Course | [SEG] 6.2.6, p. 137: verification and validation come after integration | **Our choice** to teach it here |
 | 83 | The software, mechanical, harness, test, quality and systems roles take this course in full. The others take its two basics | Course | None | **Our choice.** To check with people in those roles |
 
+## Risk and choices
+
+| # | Decision | Decided by | Reference | Support |
+|---|---|---|---|---|
+| 84 | A risk might happen. An issue has happened, or surely will | Course | [RIO] 2, p. 7, and 2.6, p. 34 | Direct |
+| 85 | A risk is written as "if, then", with the cause if known and no fix inside | Course | [RIO] 2.2.3, p. 13: event, consequence and cause, and no mitigation in the statement | Direct. The guide gives "if, then" as one example, not the only way |
+| 86 | Likelihood and consequence run from 1 to 5, in whole numbers. The worst of cost, schedule and performance counts | Course | [RIO] Table 2-2, p. 17, and pp. 17 to 18 | Direct |
+| 87 | The low, moderate and high grid is copied from the guide's figure | Course | [RIO] Figure 2-5, p. 19 | Direct, read from the colors in the figure. A program may use its own |
+| 88 | Four answers: accept, avoid, transfer, control. A risk that was handed over stays on your list | Course | [RIO] 2.4, pp. 24 to 27 | Direct |
+| 89 | Only results bring a risk down | Course | [RIO] 2.4.5, pp. 28 to 29: meetings do not mitigate risks, results do | Direct |
+| 90 | The money sum compares chance times cost, with and without the fix | Course | [RIO] 2.3.3, Table 2-3, pp. 19 to 20 | Partial. The guide takes the cost of the fix away from the whole risk. We also count the risk that is left after the fix. All numbers are invented |
+| 91 | Safety hazards keep their own scale and grid, and safety fixes go from design down to signs | Course | [882E] Tables I to III and 4.3.4. [RIO] p. 21: also show high safety risks with the program risks | Direct |
+| 92 | Opportunities get four answers: pursue now, defer, look again, reject | Course | [RIO] 3, pp. 39 to 40 | Direct. "Look again" is our word for reevaluate |
+| 93 | Trade studies: match the effort to the choice, set the rules first, record the guesses, and test how firm the answer is | Course | [SEG] 6.1.2, pp. 103 to 104 | Direct for the steps |
+| 94 | Musts are checked before anything is scored. A win by one point is a tie | Course | None found in the guidebooks we opened | **Our choice.** Common practice |
+| 95 | Every role takes this course in full | Course | [RIO] 2.2, p. 9: people should name risks at any time in the life cycle | **Our choice** |
+
 ## Technology readiness
 
 | # | Decision | Decided by | Reference | Support |
@@ -175,6 +192,7 @@ A course across all the reviews, asked for by the owner on 2026-12-29: the order
 | [SEG] | [Systems Engineering Guidebook, September 2026](https://www.cto.mil/wp-content/uploads/2026/09/SE-Guidebook-2026.pdf), Office of Systems Engineering and Architecture. Public release | Opened |
 | [TRA] | [Technology Readiness Assessment Guidebook, October 2026](https://www.cto.mil/wp-content/uploads/2026/12/TRA-Guidebook-2026.pdf) | Opened |
 | [EDS] | [Engineering of Defense Systems Guidebook, February 2022, Change 2, October 2024](https://www.cto.mil/wp-content/uploads/2024/10/Eng-Def-Sys-Change2-7October2024-v3.pdf) | Opened, 2026-12-29 |
+| [RIO] | [Risk, Issue, and Opportunity Management Guide for Defense Acquisition Programs, September 2023, Change 2.2, December 2023](https://www.cto.mil/wp-content/uploads/2024/05/RIO-2023-2-2.pdf). Public release | Opened, 2026-12-30 |
 | [61B] | [MIL-HDBK-61B, Change 1](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=202239), Configuration Management Guidance, 15 August 2025. Active. Guidance only | Opened |
 | [882E] | [MIL-STD-882E, Change 1](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=36027), System Safety, 27 September 2023. Active | Opened |
 | [1521B] | [MIL-STD-1521B](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=36945), Technical Reviews and Audits, 4 June 1985. **Cancelled 10 April 1995** | Opened, a poor scan |

@@ -1,0 +1,127 @@
+{
+  "kind": "exercise",
+  "id": "rate-on-the-grid",
+  "title": "Where is it on the grid?",
+  "mode": "rate-items",
+  "region": "risk",
+  "scenario": "Six risks have been rated. For each one, find its place on the DoD grid. Remember: use the worst of money, time and how well it works. Open the lesson \"Read the grid\" if you need to look.",
+  "criteria": [
+    {
+      "id": "bad",
+      "label": "How bad is it, from 1 to 5?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "id": "level",
+      "label": "What is the level?",
+      "options": [
+        "Low",
+        "Moderate",
+        "High"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "heat",
+      "text": "The pads fade when hot. Likely: 1. Money 2, time 3, how well it works 5.",
+      "expert": {
+        "bad": "5",
+        "level": "Moderate"
+      },
+      "rationale": "Not likely, but it would ruin the job. So it still gets attention.",
+      "why": {
+        "bad": "The worst of 2, 3 and 5.",
+        "level": "Row 1, column 5."
+      }
+    },
+    {
+      "id": "pump",
+      "text": "The pump comes late. Likely: 4. Money 1, time 4, how well it works 1.",
+      "expert": {
+        "bad": "4",
+        "level": "High"
+      },
+      "rationale": "One bad number is enough. This one needs a plan now.",
+      "why": {
+        "bad": "Time is the worst.",
+        "level": "Row 4, column 4."
+      }
+    },
+    {
+      "id": "label",
+      "text": "A label peels off. Likely: 5. Money 1, time 1, how well it works 1.",
+      "expert": {
+        "bad": "1",
+        "level": "Low"
+      },
+      "rationale": "It happens a lot, and it hardly matters.",
+      "why": {
+        "bad": "All three are 1.",
+        "level": "Row 5, column 1."
+      }
+    },
+    {
+      "id": "cable",
+      "text": "A cable must be made again. Likely: 3. Money 3, time 2, how well it works 1.",
+      "expert": {
+        "bad": "3",
+        "level": "Moderate"
+      },
+      "rationale": "Right in the middle. Give it an owner and a plan.",
+      "why": {
+        "bad": "Money is the worst.",
+        "level": "Row 3, column 3."
+      }
+    },
+    {
+      "id": "code",
+      "text": "The old code does not fit the new computer. Likely: 3. Money 2, time 5, how well it works 4.",
+      "expert": {
+        "bad": "5",
+        "level": "High"
+      },
+      "rationale": "The average is under 4. The worst is 5. Use the worst.",
+      "why": {
+        "bad": "Time is the worst.",
+        "level": "Row 3, column 5."
+      }
+    },
+    {
+      "id": "paint",
+      "text": "The paint color is hard to get. Likely: 2. Money 2, time 3, how well it works 1.",
+      "expert": {
+        "bad": "3",
+        "level": "Low"
+      },
+      "rationale": "Note it, and look again later.",
+      "why": {
+        "bad": "Time is the worst.",
+        "level": "Row 2, column 3."
+      }
+    }
+  ],
+  "xp": 60,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional statements",
+    "sources": [
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 2.3.3 and Figure 2-5, pages 18 to 21 (the risk matrix)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 2.3.1, pages 15 to 17, and Table 2-1 (consequence)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-choice-hidden-guess",
+  "title": "Boss: The number from nowhere",
+  "mode": "knockout",
+  "region": "risk",
+  "scenario": "The winning sensor got a 5 for \"lasts long.\" \"Where did that come from?\" asks a new engineer. They dig through the files. Someone typed it in at lunch, so the table would be full.",
+  "failureMode": {
+    "name": "A guess was shown as a fact",
+    "whyItFails": "Everyone trusted the 5, and the whole choice was leaning on it. Nobody knew to go and check.",
+    "fix": "Write the source next to each score. Mark the guesses, and test the ones that could change the answer."
+  },
+  "decoys": [
+    "ko-choice-must-ignored",
+    "ko-choice-counted-thrice"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.2, pages 102 to 104 (decision analysis)",
+        "quote": false
+      }
+    ]
+  }
+}

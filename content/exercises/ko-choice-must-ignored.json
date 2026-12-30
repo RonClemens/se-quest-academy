@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-choice-must-ignored",
+  "title": "Boss: The charming rule breaker",
+  "mode": "knockout",
+  "region": "risk",
+  "scenario": "The rule is clear: it must stop the shaft with the power off. Motor braking can't do that. But it is cheap, quiet and small, so it scores the most points. It is sent to the leader as the winner.",
+  "failureMode": {
+    "name": "A choice that fails a must was allowed to win",
+    "whyItFails": "Points for \"quiet\" can't make up for a shaft that keeps spinning in a power cut.",
+    "fix": "Check the musts first, yes or no. Drop any choice that fails one before you score the rest."
+  },
+  "decoys": [
+    "ko-choice-hidden-guess",
+    "ko-choice-one-point-win"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.2, pages 102 to 104 (decision analysis)",
+        "quote": false
+      }
+    ]
+  }
+}

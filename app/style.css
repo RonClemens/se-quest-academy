@@ -107,7 +107,7 @@ select { font:inherit; padding:.25rem; }
 .ask { display:flex; align-items:center; justify-content:space-between; gap:.5rem 1rem; padding:.5rem 0; border-top:1px solid var(--line); } .asklabel { font-weight:600; } .stamps { display:flex; gap:.5rem; flex:none; }
 .stamp { --s:var(--good); background:#fff; color:var(--s); border:2px solid var(--s); border-radius:.5rem; font-weight:700; min-width:5rem; min-height:2.75rem; } .sany { --s:var(--accent); } .smid { --s:var(--warn); } .sno { --s:var(--bad); }
 .stamp[aria-pressed="true"] { background:var(--s); color:#fff; transform:rotate(-4deg); box-shadow:0 0 0 3px #fff, 0 0 0 5px var(--s); animation:stamp .2s ease-out; } @keyframes stamp { from { transform:scale(1.6) rotate(-4deg); opacity:.3; } }
-@media (max-width: 640px) { .ask { flex-direction:column; align-items:stretch; } .stamp { flex:1; min-width:0; } }
+@media (max-width: 640px) { .ask { flex-direction:column; align-items:stretch; } .stamp { flex:1; min-width:0; padding-inline:.4rem; } }
 @media (prefers-reduced-motion: reduce) { .stamp[aria-pressed="true"] { animation:none; } }
 
 /* Four or more choices are places on a road, not good or bad: one color, and two to a row on a phone. */

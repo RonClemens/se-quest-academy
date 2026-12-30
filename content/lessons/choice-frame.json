@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "choice-frame",
+  "title": "What are we really choosing?",
+  "group": "Risk",
+  "order": 14,
+  "minutes": 5,
+  "concepts": [
+    "choice-study"
+  ],
+  "body": "A **trade study** is a fair way to choose. Before you compare anything, stop and get the question right.\n\n## Does it need a study?\n\n| The choice | What to do |\n| Blue tape or red tape | Just pick |\n| Which bolt to use | Ten minutes, and a note |\n| Which brake to use | A real study, a few days |\n| Build it or buy it | A big study, with many people |\n\nMake the study as big as the choice.\n\n> bad: Three weeks to choose a chair.\n\n> bad: Three minutes to choose the brake.\n\n## Write four lines first\n\n1. **The question.** \"Which kind of brake should stop the shaft?\"\n2. **Who decides.** One name.\n3. **By when.** What is waiting for the answer?\n4. **What is fixed.** \"It must work when the power is off.\"\n\n## Watch the question\n\n\"Which **disc** brake should we use?\" has already picked the kind of brake. Did anyone mean to do that?\n\n> good: \"How should we stop the shaft?\" leaves the door open.\n\n## Take the time you need, and no more\n\nA good answer today can beat a perfect one next month. The team is waiting.",
+  "guidance": {
+    "topic": "How to study a choice",
+    "options": [
+      {
+        "name": "Your program's trade study steps",
+        "useWhen": "Always, if it has them"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook, section 6.1.2",
+        "useWhen": "Any defense decision, large or small"
+      },
+      {
+        "name": "NASA Systems Engineering Handbook, decision analysis",
+        "useWhen": "NASA work, or when you want more examples"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "choice-frame"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which choice needs a real study?",
+        "choices": [
+          "The color of the tape",
+          "The brake that keeps people safe",
+          "Where to eat"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Spend the effort where a bad choice would hurt."
+      },
+      {
+        "id": "q2",
+        "prompt": "\"Which disc brake should we use?\" What is wrong with it?",
+        "choices": [
+          "It already picked the kind of brake",
+          "It is too short",
+          "It has no price"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The question shut out the other answers."
+      },
+      {
+        "id": "q3",
+        "prompt": "What do you write down first?",
+        "choices": [
+          "The winner",
+          "The scores",
+          "The question, and who decides"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Know what you are asking, and who will answer."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Risk and choices course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.2, pages 102 to 104 (decision analysis)",
+        "quote": false
+      }
+    ]
+  }
+}

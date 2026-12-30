@@ -1,0 +1,41 @@
+{
+  "kind": "quest",
+  "id": "stairs-going-down",
+  "title": "Stairs going down",
+  "starter": false,
+  "region": "risk",
+  "why": "A risk gets smaller when you prove something.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn to bring it down in steps.",
+      "ref": "risk-burn-down"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the talking cure.",
+      "ref": "ko-risk-talking-cure"
+    },
+    {
+      "type": "reflect",
+      "text": "Take the worry you wrote. What is the smallest test that would make it smaller?"
+    }
+  ],
+  "opensUp": [
+    "risk-watch",
+    "try-it-small"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 2.4.5, pages 28 to 29 (risk burn-down)",
+        "quote": false
+      }
+    ]
+  }
+}

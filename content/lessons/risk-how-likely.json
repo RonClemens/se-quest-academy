@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "risk-how-likely",
+  "title": "How likely is it?",
+  "group": "Risk",
+  "order": 4,
+  "minutes": 5,
+  "concepts": [
+    "risk-size"
+  ],
+  "body": "Say how sure you are with a number from 1 to 5. The DoD guide uses this scale:\n\n| Level | Words | Chance |\n| 5 | Near certain | More than 80% |\n| 4 | Highly likely | More than 60%, up to 80% |\n| 3 | Likely | More than 40%, up to 60% |\n| 2 | Low | More than 20%, up to 40% |\n| 1 | Not likely | Up to 20% |\n\n## Use facts when you can\n\n> bad: \"I feel like it's a 2.\"\n\n> good: \"It was too slow in 3 of 50 hot runs. That is 6%, so it is a 1.\"\n\nNo facts yet? Then say so. \"We guess a 3. We will know more after the bench test.\"\n\n## Rate it as it is today\n\nDon't count the fix that you plan to do. Rate it as if nobody does anything more. You can lower the number after the fix **works**.\n\n## Whole numbers only\n\nA score of 2.4 looks smart. But nobody knows the chance that well. Pick 2 or 3, and move on.\n\n> warn: If it is sure to happen, it is not a risk. It is an issue. Start fixing it.",
+  "guidance": {
+    "topic": "How to handle risk",
+    "options": [
+      {
+        "name": "Your program's risk management plan",
+        "useWhen": "Always. It sets the scales, the words and the meetings"
+      },
+      {
+        "name": "DoD Risk, Issue, and Opportunity Management Guide",
+        "useWhen": "Defense programs. It has sample scales that a program may change to fit"
+      },
+      {
+        "name": "ISO/IEC/IEEE 16085",
+        "useWhen": "Work outside defense, or when your contract names it"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "risk-how-likely"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The brake was too slow in 3 of 50 runs. Which level is that?",
+        "choices": [
+          "5",
+          "3",
+          "1"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "3 of 50 is 6%. Up to 20% is a 1."
+      },
+      {
+        "id": "q2",
+        "prompt": "You plan to add a fan next month. How do you rate the risk today?",
+        "choices": [
+          "As if there is no fan",
+          "As if the fan already works",
+          "Don't rate it"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The fan has not helped yet. Lower the number when it does."
+      },
+      {
+        "id": "q3",
+        "prompt": "Someone gives a likelihood of 2.4. What is wrong?",
+        "choices": [
+          "It is too low",
+          "It looks more exact than anyone can know",
+          "It should be 2.44"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A neat number can hide a rough guess."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Risk and choices course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 2.3.2, pages 17 to 18, and Table 2-2 (likelihood)",
+        "quote": false
+      }
+    ]
+  }
+}

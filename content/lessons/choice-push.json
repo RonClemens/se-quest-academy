@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "choice-push",
+  "title": "Push on the answer",
+  "group": "Risk",
+  "order": 17,
+  "minutes": 5,
+  "concepts": [
+    "choice-study"
+  ],
+  "body": "The disc brake won, 41 to 34. Is that a strong win? Push on it and see.\n\n## Push on a weight\n\nLow cost had a weight of 2. What if it were higher?\n\n| Weight for low cost | Disc | Drum | Winner |\n| 2 | 41 | 34 | Disc |\n| 4 | 45 | 44 | Disc, just |\n| 5 | 47 | 49 | **Drum** |\n\nTo flip it, cost would have to matter as much as staying cool. Does it? If not, the disc is safe.\n\n## Push on a guess\n\nThe 5 for \"stays cool\" was a guess. What if it is really a 3?\n\n15 + 12 + 4 = **31**. Now the drum wins, 34 to 31.\n\nThere it is. The whole choice hangs on **one guess**. So test that one, before you buy.\n\n## When it is a tie\n\n41 to 40 is not a win. Your scores are not that good. Call it a tie, and ask something else:\n\n- Which one is easier to change later?\n- Which one has the smaller risks?\n\n> bad: \"It won by one point. Case closed.\"\n\n> good: \"It's a tie. The disc is easier to change later, so we pick the disc.\"",
+  "guidance": {
+    "topic": "How to study a choice",
+    "options": [
+      {
+        "name": "Your program's trade study steps",
+        "useWhen": "Always, if it has them"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook, section 6.1.2",
+        "useWhen": "Any defense decision, large or small"
+      },
+      {
+        "name": "NASA Systems Engineering Handbook, decision analysis",
+        "useWhen": "NASA work, or when you want more examples"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "choice-push"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "One choice wins, 41 to 40. What do you call it?",
+        "choices": [
+          "A tie",
+          "A clear win",
+          "A mistake"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The scores are rough. One point means little."
+      },
+      {
+        "id": "q2",
+        "prompt": "You change one guess, and the winner changes. What should you do?",
+        "choices": [
+          "Hide it",
+          "Change it back",
+          "Go and check that guess"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "You have found the one fact that matters most."
+      },
+      {
+        "id": "q3",
+        "prompt": "What are you doing when you \"push\" on an answer?",
+        "choices": [
+          "Making it win",
+          "Seeing if it still wins when the numbers move",
+          "Making the report longer"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A strong answer can take a push."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Risk and choices course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.2, pages 102 to 104 (decision analysis)",
+        "quote": false
+      }
+    ]
+  }
+}

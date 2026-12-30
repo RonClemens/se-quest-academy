@@ -17,8 +17,10 @@ export const BASE = { id: "foundations", abbr: "Base camp", name: "Start here" }
 export const TEAM = { id: "program", abbr: "Team", name: "Working as one team" };
 /** The board for how the contract documents (CDRLs) grow up with the design. It runs across every review. */
 export const DOCS = { id: "documentation", abbr: "Papers", name: "Engineering the Documentation" };
+/** The board for risk and for making a fair choice. Every review asks about both. */
+export const RISK = { id: "risk", abbr: "Risk", name: "Risk and choices" };
 /** Boards that belong to no single review, in map order. They come before the reviews. */
-export const COURSES = [BASE, TEAM, DOCS];
+export const COURSES = [BASE, TEAM, DOCS, RISK];
 
 /** The map region a lesson, quest or exercise belongs to: its review, or a course board. An exercise that names neither is on the team board. */
 export const regionOf = (i, events) => i.setrEvent ?? i.region ?? COURSES.find(c => c.abbr === i.group)?.id ?? (i.kind === "exercise" ? TEAM.id : events.find(e => e.abbr === i.group)?.id);

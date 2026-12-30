@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-risk-everybody",
+  "title": "Boss: Everybody's risk",
+  "mode": "knockout",
+  "region": "risk",
+  "scenario": "The list says, \"Owner: all.\" The pump may be late, and somebody should call the supplier. The software team thinks the buyers did. The buyers think the software team did.",
+  "failureMode": {
+    "name": "The risk has no single owner",
+    "whyItFails": "When everyone owns it, each person thinks that somebody else has it. The call never gets made.",
+    "fix": "Put one name next to each risk. That person makes sure that the next step happens."
+  },
+  "decoys": [
+    "ko-risk-foggy-worry",
+    "ko-risk-talking-cure"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 2.3.4, pages 21 to 22 (the risk register)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 2.6, pages 34 to 36 (issues)",
+        "quote": false
+      }
+    ]
+  }
+}

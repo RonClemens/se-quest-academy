@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-choice-counted-thrice",
+  "title": "Boss: Three hats",
+  "mode": "knockout",
+  "region": "risk",
+  "scenario": "The team scores two motors on power, noise, price, low cost and savings. The cheap one wins by a lot. \"It's not even close!\" they say. It is loud, and it is weak.",
+  "failureMode": {
+    "name": "One thing was counted three times",
+    "whyItFails": "Price, low cost and savings are the same thing. The study was really a contest to be cheap.",
+    "fix": "Keep one line for cost, and set its weight on purpose. Then score again."
+  },
+  "decoys": [
+    "ko-choice-hidden-guess",
+    "ko-choice-must-ignored"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.2, pages 102 to 104 (decision analysis)",
+        "quote": false
+      }
+    ]
+  }
+}

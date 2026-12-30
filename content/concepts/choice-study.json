@@ -1,0 +1,44 @@
+{
+  "kind": "concept",
+  "id": "choice-study",
+  "title": "The trade study",
+  "summary": "Compare real choices with rules that you set first. Then push on the answer, to see if it holds.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-asr",
+    "setr-srr",
+    "setr-sfr",
+    "setr-pdr",
+    "setr-cdr",
+    "setr-sir",
+    "setr-trr",
+    "setr-svr",
+    "setr-prr",
+    "setr-isr"
+  ],
+  "buildsOn": [
+    "fair-comparison"
+  ],
+  "glossary": [
+    {
+      "term": "Trade study",
+      "plain": "A fair comparison of choices, scaled to how much the choice matters."
+    },
+    {
+      "term": "Sensitivity",
+      "plain": "How much the answer moves when a number changes a little."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Risk and choices course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.2, pages 102 to 104 (decision analysis)",
+        "quote": false
+      }
+    ]
+  }
+}

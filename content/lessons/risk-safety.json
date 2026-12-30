@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "risk-safety",
+  "title": "Safety has its own rules",
+  "group": "Risk",
+  "order": 12,
+  "minutes": 5,
+  "concepts": [
+    "risk-size"
+  ],
+  "body": "Some risks can hurt people. They get extra care, their own words and their own grid.\n\n## Two lists, two questions\n\n| | Program risk | Safety hazard |\n| Asks | Will we miss our cost, time or job? | Could someone get hurt, or something be destroyed? |\n| Likely | 1 to 5. 5 is most likely | A to E. A is most often |\n| Bad | 1 to 5. **5** is worst | 1 to 4. **1** is worst |\n\nLook at that last row. The numbers run the **other way**. Always say which list you mean.\n\n## Fix it at the source\n\nSafety work has an order. Start at the top.\n\n1. **Design it out.** No danger, no harm.\n2. **Change the design** to make it less likely or less bad.\n3. **Add a guard,** like a cage around the shaft.\n4. **Add a warning,** like a light or a horn.\n5. **Signs, training and gloves** come last.\n\n> bad: \"It can throw a broken shaft. We'll put up a sign.\"\n\n> good: \"It can throw a broken shaft. We put a steel cage around it. There is a sign, too.\"\n\n> note: Only certain people may accept a safety risk, and it depends on the level. Your safety plan says who.",
+  "guidance": {
+    "topic": "How to rate a safety hazard",
+    "options": [
+      {
+        "name": "Your system safety program plan",
+        "useWhen": "Always. It says who may accept each level"
+      },
+      {
+        "name": "MIL-STD-882E",
+        "useWhen": "Defense work, when the contract calls for it"
+      },
+      {
+        "name": "Your industry's own safety standard",
+        "useWhen": "Work outside defense, such as medical or factory machines"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "risk-safety"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A broken shaft could fly out. What do you try first?",
+        "choices": [
+          "A sign",
+          "Safety glasses",
+          "A design where it can't happen"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Take away the danger if you can. Signs come last."
+      },
+      {
+        "id": "q2",
+        "prompt": "In the DoD safety standard, which number is the worst?",
+        "choices": [
+          "1",
+          "4",
+          "5"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It runs the other way from the program risk scale."
+      },
+      {
+        "id": "q3",
+        "prompt": "Who may accept a safety risk?",
+        "choices": [
+          "Anyone on the team",
+          "Only the people that the safety plan names",
+          "The first person who sees it"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "The level sets who has to sign."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Risk and choices course, with a fictional example",
+    "sources": [
+      {
+        "citation": "MIL-STD-882E, Change 1, Tables I, II and III, and section 4.3.4 (hazard severity, probability and the order of fixes)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 2.3.3 and Figure 2-5, pages 18 to 21 (the risk matrix)",
+        "quote": false
+      }
+    ]
+  }
+}

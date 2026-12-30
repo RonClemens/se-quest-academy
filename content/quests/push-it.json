@@ -1,0 +1,46 @@
+{
+  "kind": "quest",
+  "id": "push-it",
+  "title": "Push it",
+  "starter": false,
+  "region": "risk",
+  "why": "If your answer falls over with one push, you want to know today.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Learn musts and wants.",
+      "ref": "choice-musts"
+    },
+    {
+      "type": "read",
+      "text": "Learn to push on the answer.",
+      "ref": "choice-push"
+    },
+    {
+      "type": "exercise",
+      "text": "Face the win by a nose.",
+      "ref": "ko-choice-one-point-win"
+    },
+    {
+      "type": "reflect",
+      "text": "Think of a choice you made this year. What one fact would have changed it?"
+    }
+  ],
+  "opensUp": [
+    "choice-tell",
+    "asr-scoring"
+  ],
+  "xp": 40,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.2, pages 102 to 104 (decision analysis)",
+        "quote": false
+      }
+    ]
+  }
+}

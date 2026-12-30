@@ -1,0 +1,83 @@
+{
+  "kind": "lesson",
+  "id": "risk-summary",
+  "title": "Risk and choices in seven points",
+  "group": "Risk",
+  "order": 20,
+  "minutes": 3,
+  "concepts": [
+    "risk-three-kinds"
+  ],
+  "body": "## Seven things to keep\n\n1. **Might happen, has happened, could be good.** Risk, issue, opportunity.\n2. **If, then.** One event and one result, with no fix inside.\n3. **How likely, how bad.** Take the worst of money, time and how well it works.\n4. **Four answers.** Accept, avoid, transfer, control.\n5. **Results bring risks down.** Meetings don't.\n6. **Musts first, then wants.** Set the rules before you score.\n7. **Push on the answer.** Find the one guess that could flip it.\n\n## They work together\n\nA trade study shows you where the risk is. A risk can start a trade study. At every review, someone will ask about both.\n\n> good: \"We picked the disc brake. The risk is heat. Here is the test.\"\n\nThat is one breath, and it tells them all they need.\n\n> good: Try this today. Pick one thing you are worried about, and write it as \"if, then.\" It gets smaller as soon as you do.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "risk-summary"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What brings a risk down?",
+        "choices": [
+          "A meeting",
+          "A result",
+          "A new color"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Show what you proved."
+      },
+      {
+        "id": "q2",
+        "prompt": "How do risks and trade studies fit together?",
+        "choices": [
+          "They don't",
+          "One is for managers only",
+          "The study shows where the risk is, and a risk can start a study"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "They are two sides of the same coin."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which risk is written well?",
+        "choices": [
+          "If the pads fade when hot, then the stand won't stop in time",
+          "Heat is a problem",
+          "We should buy a fan"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "One event, one result, and no fix inside."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Risk and choices course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 2, page 7 (risks, issues and the five steps)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.2, pages 102 to 104 (decision analysis)",
+        "quote": false
+      }
+    ]
+  }
+}

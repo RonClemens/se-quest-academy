@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "choice-musts",
+  "title": "Musts and wants",
+  "group": "Risk",
+  "order": 15,
+  "minutes": 5,
+  "concepts": [
+    "choice-study"
+  ],
+  "body": "Three brakes are on the table. Sort your rules into two piles.\n\n## Musts: yes or no\n\nIf a choice fails a must, it is **out**. No score can save it.\n\n| Must | Disc | Drum | Motor braking |\n| Stops within 0.5 seconds | Yes | Yes | Yes |\n| Works with the power off | Yes | Yes | **No** |\n\nMotor braking needs power, so it is out. That was quick.\n\n## Wants: better or worse\n\nNow score the two that are left, from 1 to 5. More is better.\n\n| Want | Weight | Disc | Drum |\n| Stays cool | 5 | 5 | 3 |\n| Easy to repair | 3 | 4 | 3 |\n| Low cost | 2 | 2 | 5 |\n| **Total** | | **41** | **34** |\n\nFor the disc: 25 + 12 + 4 = 41.\n\n## Three checks on your wants\n\n1. **Can you measure it?** \"Nice\" is not a want.\n2. **Do the choices differ?** If all of them score 4, drop it.\n3. **Is it counted once?** \"Cheap,\" \"low price\" and \"saves money\" are one want in three hats.\n\n> warn: Agree on the musts, wants and weights **before** you score.",
+  "guidance": {
+    "topic": "How to study a choice",
+    "options": [
+      {
+        "name": "Your program's trade study steps",
+        "useWhen": "Always, if it has them"
+      },
+      {
+        "name": "DoD Systems Engineering Guidebook, section 6.1.2",
+        "useWhen": "Any defense decision, large or small"
+      },
+      {
+        "name": "NASA Systems Engineering Handbook, decision analysis",
+        "useWhen": "NASA work, or when you want more examples"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "choice-musts"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A choice fails a must, and it has the best score. What happens?",
+        "choices": [
+          "It wins",
+          "It is out",
+          "It gets half its points"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A must is yes or no."
+      },
+      {
+        "id": "q2",
+        "prompt": "Your list has \"cheap,\" \"low price\" and \"saves money.\" What do you do?",
+        "choices": [
+          "Keep all three",
+          "Add \"good value\"",
+          "Make them one"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "If you count it three times, it wins three times."
+      },
+      {
+        "id": "q3",
+        "prompt": "All of the choices score 4 on noise. What does that row tell you?",
+        "choices": [
+          "Nothing. Drop it",
+          "Noise is the key",
+          "Everyone is wrong"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A row that is the same for all can't help you choose."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Risk and choices course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.2, pages 102 to 104 (decision analysis)",
+        "quote": false
+      }
+    ]
+  }
+}

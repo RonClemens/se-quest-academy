@@ -1,0 +1,52 @@
+{
+  "kind": "concept",
+  "id": "risk-three-kinds",
+  "title": "Risk, issue, opportunity",
+  "summary": "A risk might happen. An issue has happened, or surely will. An opportunity is something good that you could go and get.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-asr",
+    "setr-srr",
+    "setr-sfr",
+    "setr-pdr",
+    "setr-cdr",
+    "setr-sir",
+    "setr-trr",
+    "setr-svr",
+    "setr-prr",
+    "setr-isr"
+  ],
+  "buildsOn": [
+    "life-whole-system"
+  ],
+  "glossary": [
+    {
+      "term": "Risk",
+      "plain": "Something bad that might happen."
+    },
+    {
+      "term": "Issue",
+      "plain": "Something bad that has happened, or surely will."
+    },
+    {
+      "term": "Opportunity",
+      "plain": "Something good that you could make happen."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Risk and choices course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 2, page 7 (risks, issues and the five steps)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 3, pages 37 to 40 (opportunities)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -34,7 +34,7 @@
   "items": [
     {
       "id": "brake",
-      "text": "Add the brake. Run slowly and cut the signal. Good: the shaft stops in 2 seconds or less. If not: power off, and go back to step 2.",
+      "text": "Add the brake. Run slowly and cut the signal. Good: the shaft stops in 0.5 seconds or less. If not: power off, and go back to step 2.",
       "expert": {
         "one": "Yes",
         "good": "Yes",
@@ -43,7 +43,7 @@
       "rationale": "A strong step. Anyone on the team could run it.",
       "why": {
         "one": "Only the brake is new.",
-        "good": "2 seconds or less. No arguing.",
+        "good": "0.5 seconds or less. No arguing.",
         "safe": "Power off, and go back to known good."
       }
     },

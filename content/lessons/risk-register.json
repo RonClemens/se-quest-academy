@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "risk-register",
+  "title": "One list, one owner each",
+  "group": "Risk",
+  "order": 10,
+  "minutes": 5,
+  "concepts": [
+    "risk-step-down"
+  ],
+  "body": "A risk in someone's head helps nobody. Keep one list that all can see. It is called the **risk register**.\n\n## What each line has\n\n| Box | The brake |\n| Risk | If the brake fades in the heat, then the stand won't stop within 0.5 seconds |\n| How likely, how bad | 1 and 5: moderate |\n| Our answer | Control: test the pads hot |\n| Next step | 50 hot stops |\n| **Owner** | Ana |\n| Last looked at | This week |\n\n## One owner\n\nAna does not have to do all of the work. Ana makes sure that it gets done, and speaks up if it does not.\n\n> bad: Owner: \"Engineering team.\"\n\n> good: Owner: \"Ana.\"\n\n## The risk board\n\nA small group meets often to look at the list. It is called a **risk management board**. It says yes or no to new risks, gives each one an owner, and finds the money for the fixes.\n\n> note: Many programs keep risks, issues and opportunities in the same list. That is fine, as long as you mark which is which.",
+  "guidance": {
+    "topic": "How to handle risk",
+    "options": [
+      {
+        "name": "Your program's risk management plan",
+        "useWhen": "Always. It sets the scales, the words and the meetings"
+      },
+      {
+        "name": "DoD Risk, Issue, and Opportunity Management Guide",
+        "useWhen": "Defense programs. It has sample scales that a program may change to fit"
+      },
+      {
+        "name": "ISO/IEC/IEEE 16085",
+        "useWhen": "Work outside defense, or when your contract names it"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "risk-register"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Who should own a risk?",
+        "choices": [
+          "The whole team",
+          "One person, by name",
+          "Nobody yet"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "If everyone owns it, no one does."
+      },
+      {
+        "id": "q2",
+        "prompt": "What does the owner do?",
+        "choices": [
+          "Makes sure that the steps happen",
+          "Does all of the work alone",
+          "Takes the blame"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "An owner keeps it moving and speaks up."
+      },
+      {
+        "id": "q3",
+        "prompt": "What does the risk board do?",
+        "choices": [
+          "Writes the code",
+          "Draws the parts",
+          "Agrees on risks, names owners and finds money"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "It makes the choices that one engineer can't."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Risk and choices course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 2.3.4, pages 21 to 22 (the risk register)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.5, pages 114 to 116 (risk management)",
+        "quote": false
+      }
+    ]
+  }
+}

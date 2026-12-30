@@ -1,0 +1,40 @@
+{
+  "kind": "concept",
+  "id": "risk-if-then",
+  "title": "Say it with if and then",
+  "summary": "Write a risk as one clear event and what it would cost you: if this happens, then that follows.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-asr",
+    "setr-srr",
+    "setr-sfr",
+    "setr-pdr",
+    "setr-cdr",
+    "setr-sir",
+    "setr-trr",
+    "setr-svr",
+    "setr-prr",
+    "setr-isr"
+  ],
+  "buildsOn": [
+    "risk-three-kinds"
+  ],
+  "glossary": [
+    {
+      "term": "Risk statement",
+      "plain": "One sentence that says what might happen, and what would follow."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Risk and choices course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 2.2.3, page 13 (how to write a risk)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-choice-one-point-win",
+  "title": "Boss: By a nose",
+  "mode": "knockout",
+  "region": "risk",
+  "scenario": "Brake A gets 57. Brake B gets 56. \"A wins. Order it!\" Nobody asks what would happen if one of the scores were off by a little. In two of the rows, it is.",
+  "failureMode": {
+    "name": "Nobody pushed on the answer",
+    "whyItFails": "The scores are rough, so one point means nothing. A tiny change would have picked the other brake.",
+    "fix": "Change the weights and the shaky scores a little. If the winner flips, call it a tie and learn more."
+  },
+  "decoys": [
+    "ko-choice-counted-thrice",
+    "ko-choice-must-ignored"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.2, pages 102 to 104 (decision analysis)",
+        "quote": false
+      }
+    ]
+  }
+}

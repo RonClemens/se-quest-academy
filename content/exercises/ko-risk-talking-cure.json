@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-risk-talking-cure",
+  "title": "Boss: The talking cure",
+  "mode": "knockout",
+  "region": "risk",
+  "scenario": "The plan for the hot brake has six steps: a kickoff, three meetings, a briefing and a final report. All six are done. The chart shows the risk going from red to green. Nobody has touched a brake.",
+  "failureMode": {
+    "name": "The steps are meetings, not results",
+    "whyItFails": "Nothing about the brake has changed. The chart says safe, and the brake is as hot as ever.",
+    "fix": "Swap the meetings for steps that prove something, like 50 hot stops in time. Lower the risk only when one passes."
+  },
+  "decoys": [
+    "ko-risk-borrowed-trouble",
+    "ko-choice-hidden-guess"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 2.4.5, pages 28 to 29 (risk burn-down)",
+        "quote": false
+      }
+    ]
+  }
+}

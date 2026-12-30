@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "risk-burn-down",
+  "title": "Bring it down in steps",
+  "group": "Risk",
+  "order": 9,
+  "minutes": 5,
+  "concepts": [
+    "risk-step-down"
+  ],
+  "body": "\"We're working on it\" is not a plan. A plan is a list of steps, and each step ends in a **result**.\n\n## The brake plan\n\n| Step | Result that proves it | Likely, bad | Level |\n| Today | None yet. It is a guess | 3, 5 | High |\n| Stop a spinning weight 50 times | All stops take 0.5 seconds or less | 2, 5 | Moderate |\n| Do it again with hot pads | Same result at 80 degrees | 1, 5 | Moderate |\n| Fit it on the stand | Same result with the real shaft | Proven | Closed |\n\nHow bad it would be never changes. The tests make it less **likely**.\n\nThis is called a **burn-down**. The risk gets smaller each time a result comes in. A chart of it should look like stairs going down.\n\n## Meetings don't burn down risks\n\n> bad: \"March: hold a brake meeting. April: review the brake plan.\"\n\n> good: \"March: 50 stops with hot pads, and all of them pass.\"\n\nYou can meet all year, and the brake will still be hot.\n\n## Do the hard thing first\n\nWhich step could prove you wrong? Do it early. You want bad news while there is still time to switch.\n\n> note: Put the steps in the schedule, with names and money. If they are not there, they won't happen.",
+  "guidance": {
+    "topic": "How to handle risk",
+    "options": [
+      {
+        "name": "Your program's risk management plan",
+        "useWhen": "Always. It sets the scales, the words and the meetings"
+      },
+      {
+        "name": "DoD Risk, Issue, and Opportunity Management Guide",
+        "useWhen": "Defense programs. It has sample scales that a program may change to fit"
+      },
+      {
+        "name": "ISO/IEC/IEEE 16085",
+        "useWhen": "Work outside defense, or when your contract names it"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "risk-burn-down"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which step can bring a risk down?",
+        "choices": [
+          "Meet about the brake",
+          "Send an email about the brake",
+          "50 stops with hot pads, all in time"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Only results bring it down."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which step should come early?",
+        "choices": [
+          "The one that could prove you wrong",
+          "The easiest one",
+          "The one with cake"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Early bad news leaves you time."
+      },
+      {
+        "id": "q3",
+        "prompt": "Where else do the steps belong?",
+        "choices": [
+          "In a drawer",
+          "In the schedule, with names and money",
+          "Nowhere"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A step that is not in the schedule gets skipped."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Risk and choices course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 2.4.5, pages 28 to 29 (risk burn-down)",
+        "quote": false
+      }
+    ]
+  }
+}

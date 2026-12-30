@@ -1,0 +1,100 @@
+{
+  "kind": "lesson",
+  "id": "risk-watch",
+  "title": "Keep watching",
+  "group": "Risk",
+  "order": 11,
+  "minutes": 5,
+  "concepts": [
+    "risk-step-down"
+  ],
+  "body": "A risk list is like milk. It goes bad if you leave it.\n\n## Ask four questions, often\n\n1. Is it more likely now, or less?\n2. Would it be worse now, or better?\n3. Is the plan working?\n4. Is there anything new?\n\n## Set a trip wire\n\nPick a sign that tells you to act. Pick it now, while you are calm.\n\n> good: \"If the pads pass 90 degrees in any test, we switch to the second brake.\"\n\n> bad: \"We'll keep an eye on it.\"\n\n## When a risk becomes an issue\n\nOne day it happens. The brake fades. Now it is an **issue**. Move it across, and work the fix that you planned. Then ask, \"Does this bring any new risks?\"\n\n## When a risk goes away\n\nThe hot test passes, and the pads are proven. Close the risk, and write down why. Look at it again if the design changes. Old risks can wake up.\n\n> warn: Don't let today's problems eat all of your time. If you only fix issues, tomorrow's risks will become issues too.",
+  "guidance": {
+    "topic": "How to handle risk",
+    "options": [
+      {
+        "name": "Your program's risk management plan",
+        "useWhen": "Always. It sets the scales, the words and the meetings"
+      },
+      {
+        "name": "DoD Risk, Issue, and Opportunity Management Guide",
+        "useWhen": "Defense programs. It has sample scales that a program may change to fit"
+      },
+      {
+        "name": "ISO/IEC/IEEE 16085",
+        "useWhen": "Work outside defense, or when your contract names it"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "risk-watch"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What is a trip wire?",
+        "choices": [
+          "A cable on the floor",
+          "A sign, picked early, that tells you to act",
+          "A kind of brake"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Decide while you are calm. It is harder later."
+      },
+      {
+        "id": "q2",
+        "prompt": "The brake faded in a test. What do you do with the risk?",
+        "choices": [
+          "Move it to issues, and fix it",
+          "Rate it a 5 and wait",
+          "Delete it"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "It has happened. It is not a maybe any more."
+      },
+      {
+        "id": "q3",
+        "prompt": "The design changes. What about the risks you closed?",
+        "choices": [
+          "Leave them closed",
+          "Burn the list",
+          "Check if any have come back"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "The reason you closed one may no longer be true."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Risk and choices course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 2.5, pages 30 to 31 (watching risks)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 2.6, pages 34 to 36 (issues)",
+        "quote": false
+      }
+    ]
+  }
+}

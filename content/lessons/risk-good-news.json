@@ -1,0 +1,96 @@
+{
+  "kind": "lesson",
+  "id": "risk-good-news",
+  "title": "Chase the good things too",
+  "group": "Risk",
+  "order": 13,
+  "minutes": 4,
+  "concepts": [
+    "risk-three-kinds"
+  ],
+  "body": "Teams are good at worry. They forget to look for luck.\n\nAn **opportunity** is something good that could happen if you go after it.\n\n> good: \"**If** we use the same motor as the shop next door, **then** we can share spare parts and save $3,000 a year.\"\n\nIt has the same shape as a risk: if, then.\n\n## Four answers\n\n| Answer | Meaning |\n| Pursue now | Do it, with a plan and an owner |\n| Defer | Good idea. Later |\n| Look again | Not sure yet. Check it as things change |\n| Reject | Not worth it. Write down why |\n\n## Check the price\n\nGood things have costs and risks too. The other shop's motor is heavier. Does the frame still hold? Does the base still fit?\n\n> bad: \"It's cheaper! Buy it!\"\n\n> good: \"It's cheaper. It is 20 kg heavier. Let's check the frame first.\"\n\n## Beware of quick wins\n\nIf you save money today and pay more every year after, it is not an opportunity. It is a trap with a bow on it.",
+  "guidance": {
+    "topic": "How to handle risk",
+    "options": [
+      {
+        "name": "Your program's risk management plan",
+        "useWhen": "Always. It sets the scales, the words and the meetings"
+      },
+      {
+        "name": "DoD Risk, Issue, and Opportunity Management Guide",
+        "useWhen": "Defense programs. It has sample scales that a program may change to fit"
+      },
+      {
+        "name": "ISO/IEC/IEEE 16085",
+        "useWhen": "Work outside defense, or when your contract names it"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "risk-good-news"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A cheaper motor is 20 kg heavier. What now?",
+        "choices": [
+          "Check what else it changes",
+          "Buy it",
+          "Forget it"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Good things can bring risks. Look before you jump."
+      },
+      {
+        "id": "q2",
+        "prompt": "It saves $1,000 now and costs $2,000 more each year. What is it?",
+        "choices": [
+          "A great opportunity",
+          "An issue",
+          "A trap"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Look at the whole life, not only today."
+      },
+      {
+        "id": "q3",
+        "prompt": "A good idea does not fit this year. What do you call that?",
+        "choices": [
+          "Reject",
+          "Defer",
+          "Accept"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Write it down, and come back to it."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written for the Risk and choices course, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Risk, Issue, and Opportunity Management Guide, September 2023, Change 2.2, section 3, pages 37 to 40 (opportunities)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "kind": "exercise",
+  "id": "rate-a-want",
+  "title": "Does it belong in the study?",
+  "mode": "rate-items",
+  "region": "risk",
+  "scenario": "The team is choosing a screen for the control panel. All of the choices are the same size. Judge each \"want\" before anyone scores.",
+  "criteria": [
+    {
+      "id": "measure",
+      "label": "Can you measure it, or check it?",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "id": "differ",
+      "label": "Could it tell the choices apart?",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "id": "once",
+      "label": "Is it on the list only this once?",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "read",
+      "text": "An operator can read it from 10 feet away in bright light. How many out of 10 can do it?",
+      "expert": {
+        "measure": "Yes",
+        "differ": "Yes",
+        "once": "Yes"
+      },
+      "rationale": "A great want. It is about the job, and you can count it.",
+      "why": {
+        "measure": "Ask 10 operators and count.",
+        "differ": "Some screens are brighter than others.",
+        "once": "Nothing else on the list covers this."
+      }
+    },
+    {
+      "id": "nice",
+      "text": "It looks modern.",
+      "expert": {
+        "measure": "No",
+        "differ": "Yes",
+        "once": "Yes"
+      },
+      "rationale": "Ask what \"modern\" is for. If the real want is \"easy to learn,\" then time it.",
+      "why": {
+        "measure": "Two people would give two answers.",
+        "differ": "People would feel that some look better.",
+        "once": "It is only here once."
+      }
+    },
+    {
+      "id": "size",
+      "text": "It is 10 inches wide.",
+      "expert": {
+        "measure": "Yes",
+        "differ": "No",
+        "once": "Yes"
+      },
+      "rationale": "All of the choices are the same size, so this can't help. Drop it.",
+      "why": {
+        "measure": "Use a ruler.",
+        "differ": "They are all the same.",
+        "once": "It is only here once."
+      }
+    },
+    {
+      "id": "price",
+      "text": "The price of one screen.",
+      "expert": {
+        "measure": "Yes",
+        "differ": "Yes",
+        "once": "No"
+      },
+      "rationale": "Join it with the next one, and make one line for whole-life cost.",
+      "why": {
+        "measure": "Look at the quote.",
+        "differ": "The prices differ.",
+        "once": "It is counted again in \"cost to own for ten years.\""
+      }
+    },
+    {
+      "id": "own",
+      "text": "The cost to own it for ten years, with the price and the repairs.",
+      "expert": {
+        "measure": "Yes",
+        "differ": "Yes",
+        "once": "No"
+      },
+      "rationale": "Keep this one, and drop the line for price. Then cost counts once.",
+      "why": {
+        "measure": "Add up the price and the repairs.",
+        "differ": "Some last longer than others.",
+        "once": "The price is on the list again by itself."
+      }
+    },
+    {
+      "id": "glove",
+      "text": "How many tries does it take to press the right button with gloves on?",
+      "expert": {
+        "measure": "Yes",
+        "differ": "Yes",
+        "once": "Yes"
+      },
+      "rationale": "Real job, real gloves, real number.",
+      "why": {
+        "measure": "Count the tries.",
+        "differ": "Some touch screens don't work with gloves.",
+        "once": "Nothing else covers gloves."
+      }
+    }
+  ],
+  "xp": 60,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional statements",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 6.1.2, pages 102 to 104 (decision analysis)",
+        "quote": false
+      }
+    ]
+  }
+}

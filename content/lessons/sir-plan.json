@@ -8,7 +8,7 @@
   "concepts": [
     "join-order"
   ],
-  "body": "The **integration plan** says how a pile of parts becomes a system. The DoD guidebook says that programs with one do better.\n\n## What goes in it\n\n1. **Steps.** What joins at each stage, and in what order.\n2. **Checks.** What must work before the next step.\n3. **Place.** Which lab or room, and when it is free.\n4. **People.** Who does it, and who can say stop.\n5. **Tools.** Test stands, cables, software and stand-ins.\n6. **Dates.** When each part is needed, not only when it will come.\n7. **Plan B.** The other path if something is late.\n\n## One card for each step\n\n| Step 3 | Add the brake |\n| Needs | Steps 1 and 2 passed. Brake checked alone |\n| New thing | The brake, and its one cable |\n| Do | Run at low speed. Cut the signal |\n| Good looks like | The shaft stops in 2 seconds or less |\n| If not | Power off. Go back to step 2 |\n\n> bad: \"Week 6: integrate.\"\n\n> good: \"Week 6: steps 3 and 4. Room B is booked. Two people.\"\n\n## Start it early\n\nWrite the first version while you design. You may find that the stand can't be put together in the order you drew it.",
+  "body": "The **integration plan** says how a pile of parts becomes a system. The DoD guidebook says that programs with one do better.\n\n## What goes in it\n\n1. **Steps.** What joins at each stage, and in what order.\n2. **Checks.** What must work before the next step.\n3. **Place.** Which lab or room, and when it is free.\n4. **People.** Who does it, and who can say stop.\n5. **Tools.** Test stands, cables, software and stand-ins.\n6. **Dates.** When each part is needed, not only when it will come.\n7. **Plan B.** The other path if something is late.\n\n## One card for each step\n\n| Step 3 | Add the brake |\n| Needs | Steps 1 and 2 passed. Brake checked alone |\n| New thing | The brake, and its one cable |\n| Do | Run at low speed. Cut the signal |\n| Good looks like | The shaft stops in 0.5 seconds or less |\n| If not | Power off. Go back to step 2 |\n\n> bad: \"Week 6: integrate.\"\n\n> good: \"Week 6: steps 3 and 4. Room B is booked. Two people.\"\n\n## Start it early\n\nWrite the first version while you design. You may find that the stand can't be put together in the order you drew it.",
   "guidance": {
     "topic": "How to plan the joining",
     "options": [
@@ -46,7 +46,7 @@
         "choices": [
           "Week 6: integrate",
           "Do your best",
-          "Step 3: add the brake. Good is a stop in 2 seconds or less"
+          "Step 3: add the brake. Good is a stop in 0.5 seconds or less"
         ],
         "answer": [
           2
