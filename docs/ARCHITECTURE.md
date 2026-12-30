@@ -76,11 +76,11 @@ Saved progress uses an append-only slot registry (`content/_slots.json`) so a lo
 
 ## 5. Arena link to the Workbench
 
-- **Practice.** A concept can carry an `arena` task: a Workbench page, a starter pack and plain instructions. It is text only.
+- **Practice.** A concept or capstone can carry an `arena` task: a Workbench page, a starter pack, plain instructions, and optional `routeParams` (such as `{"cdrlView": "n2", "n2Diagram": "documents"}`) that open one view inside the page.
 - **The project.** A lesson can carry a `work` block (`$defs/work` in the schema): the task, a paper version, one good answer, a task for each role, and the name of a check. `app/workshop.js` shows it as the "Your turn" card. The course "One project, cradle to grave" uses it. Its plan is `docs/ONE-PROJECT-PLAN.md`.
 - **The check.** The learner exports their data in the Workbench and chooses the file here. `engine/work-check.js` reads it in the page. The file is not stored or sent, and the page's policy blocks outside connections. The checks look at facts (a parent, a number, a planned check), and say that they can't judge the words. `tests/fixtures/pump-project.json` came out of the real Workbench, so a change in its export shows up as a failed test once the fixture is made again.
 - **What the check relies on in the Workbench:** starter pack `pump-test-stand-start` with the requirement id `pump-need`, the role ids `role-software-design`, `role-electrical` and `role-mechanical`, and the fields `parentRequirementId`, `ownerRoleId`, `typeDetails.performanceParameters`, `verificationEvents[].method`, and `interfaces[].scope` and `description`.
-- **Links.** Shipped files name no outside address. `node tools/build.mjs --workbench <https address>` adds "Open it now" links for one deployment. They use the Workbench's own `?tab=` and `?starterPack=`. Only the first Workbench chapter loads the pack, because loading it again would replace the learner's work.
+- **Links.** `data-schema/arena-apps.json` holds one web address for each app. It is data, because rule B5 allows no outside host in `app/` or `engine/`. `arenaUrl()` in `app/main.js` adds `?tab=`, `&starterPack=` and any `routeParams`. An app with no address shows the instructions without a button. **For an on-prem deployment, change the address in that one file and build again.** On the Workbench side, see its `docs/cdrl-path/DECISIONS.md` #100. Only the first Workbench chapter of the project loads the pack, because loading it again would replace the learner's work.
 
 ## 6. Delivery and LMS (Moodle on AppStream)
 

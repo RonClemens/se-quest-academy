@@ -129,11 +129,11 @@ await page.click('#path a:has-text("Next on my path")'); await expectText("main 
 
 // 6a2. a project chapter: the task for the chosen role comes first, and a Workbench file is checked in the page
 const toWork = async id => { await go("#/item/" + id); while (!(await page.isVisible(".dcard.work"))) await page.click(".decknav button:has-text('Next')"); };
-await toWork("proj-shares"); await expectText(".work-role", /Software design engineer/); assert.equal(await page.$$eval(".dcard.work a", x => x.length), 0); // no address in a normal build
+await toWork("proj-shares"); await expectText(".work-role", /Software design engineer/); assert.match(await page.getAttribute(".dcard.work a", "href"), /\?tab=requirements$/);   // never loads the pack over the learner's work
 const pump = JSON.parse(readFileSync("tests/fixtures/pump-project.json", "utf8")), give = d => page.setInputFiles(".work-file", { name: "export.json", mimeType: "application/json", buffer: Buffer.from(typeof d === "string" ? d : JSON.stringify(d)) });
 await give("not json"); await expectText(".work-result", /can't read that file/); await give(pump); await expectText(".work-result", /All of it is there/);
 pump.requirements.find(r => /^The software shall send the stop signal within/.test(r.statement)).typeDetails.performanceParameters[0].targetValue = "0.2"; await give(pump); await expectText(".work-result", /To do: The shares add up to 0.65 seconds/);
-await toWork("proj-promise"); await expectText(".work-save", /Save it first/); await give(pump); await expectText(".work-result", /All of it is there/);
+await toWork("proj-promise"); await expectText(".work-save", /Save it first/); assert.match(await page.getAttribute(".dcard.work a", "href"), /\?tab=requirements&starterPack=pump-test-stand-start$/); await give(pump); await expectText(".work-result", /All of it is there/);
 
 // 6b. map and board: the die moves the piece to an open space of the stage and opens its card; the piece stays there
 await page.goto(base + "#/quests"); await expectText("main h2", /World map/); assert.equal(await page.$$eval(".region", x => x.length), 20); assert.equal(await page.$$eval(".region:not(.fog)", x => x.length), 20);

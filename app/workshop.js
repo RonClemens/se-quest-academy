@@ -4,7 +4,6 @@ import { checkWork } from "./engine/index.js";
 
 export function createWorkshop({ el, T, tabs, url, roles, state }) {
   const results = new Map();   // lesson id -> what the last file said, for this visit
-  const address = (w, load) => url ? `${url}?tab=${encodeURIComponent(w.tab)}${load ? `&starterPack=${encodeURIComponent(w.load)}` : ""}` : null;
 
   function report(l, box) {
     const r = results.get(l.id);
@@ -26,7 +25,7 @@ export function createWorkshop({ el, T, tabs, url, roles, state }) {
     } });
     return [el("h3", {}, "Your turn"),
       w.load ? el("p", { class: "work-save" }, el("strong", {}, "Is your own work in the Workbench? Save it first. "), "This project takes its place. The Workbench asks you, and \"Save a file, then load\" is the safe answer.") : null,
-      w.tab ? el("p", { class: "muted" }, "In the SE Workbench: ", w.load ? "press Load Starter Pack, choose \"Pump Test Stand: start here\", and open " : "open ", el("strong", {}, tabs[w.tab] ?? w.tab), ".", url ? [" ", el("a", { href: address(w, !!w.load), target: "_blank", rel: "noopener" }, "Open it now")] : null) : null,
+      w.tab ? el("p", { class: "muted" }, "In the SE Workbench: ", w.load ? "press Load Starter Pack, choose \"Pump Test Stand: start here\", and open " : "open ", el("strong", {}, tabs[w.tab] ?? w.tab), ".", url(w.tab) ? [" ", el("a", { href: url(w.tab, w.load), target: "_blank", rel: "noopener" }, "Open it now")] : null) : null,
       el("ol", {}, w.task.map(t => el("li", {}, T(t)))),
       w.check ? el("div", { class: "work-check" }, el("h4", {}, "Check my work"), el("p", {}, "In the Workbench, press Export JSON. Then choose that file here. It is also your saved copy, so keep it."), pick, el("p", { class: "muted" }, "The file stays on your computer."), box) : null,
       mine ? el("div", { class: "work-role" }, el("h4", {}, `For you: ${title(mine.role)}`), el("p", {}, T(mine.task))) : null,

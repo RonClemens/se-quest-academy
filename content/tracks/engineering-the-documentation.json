@@ -64,6 +64,7 @@
       "app": "se-workbench",
       "route": "cdrlPath",
       "starterPack": "fully-populated-example",
+      "routeParams": { "cdrlView": "n2", "n2Diagram": "documents" },
       "instruction": "Open CDRL Path, then choose N² Diagrams and CDRL to CDRL."
     }
   },

@@ -24,6 +24,27 @@ window.addEventListener("pagehide", () => storage.close?.());
 const T = s => resolveTokens(s, overlay);
 const today = () => isoToday();
 
+// Builds a real link for an arenaTask, or null if its app has no base URL yet (bundle.arenaApps, from
+// data-schema/arena-apps.json) — a missing/unconfigured app degrades to the plain-text instruction
+// already shown alongside it, same as before this existed, rather than a broken link. The base URL is
+// data, not a literal string in this file, because tools/boundary-check.mjs's B5 rule forbids outside
+// hosts in shipped app/engine code; see data-schema/arena-apps.json's own note.
+function arenaUrl(arena) {
+  const base = bundle.arenaApps?.[arena.app];
+  if (!base) return null;
+  const url = new URL(base);
+  url.searchParams.set("tab", arena.route);
+  if (arena.starterPack) url.searchParams.set("starterPack", arena.starterPack);
+  for (const [k, v] of Object.entries(arena.routeParams ?? {})) url.searchParams.set(k, v);
+  return url.toString();
+}
+function arenaNotice(arena, label = "Practice in the Workbench: ") {
+  const href = arenaUrl(arena);
+  return el("div", { class: "notice" }, el("strong", {}, label), T(arena.instruction),
+    el("div", { class: "muted" }, `App: ${arena.app}, page: ${bundle.workbenchTabs[arena.route] ?? arena.route}${arena.starterPack ? ", starter pack: " + arena.starterPack : ""}`),
+    href ? el("div", { class: "row" }, el("a", { class: "btn", href, target: "_blank", rel: "noopener" }, "Open in the Workbench")) : null);
+}
+
 function el(tag, attrs, ...kids) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs ?? {})) {
@@ -103,7 +124,7 @@ const game = createGame({
   itemLink: id => itemLink(id), doneTag: id => doneTag(id), bestAfterNote: id => bestAfterNote(id)
 }, bundle.pkmSetrEvents);
 
-const workshop = createWorkshop({ el, T, tabs: bundle.workbenchTabs, url: bundle.workbenchUrl, roles: bundle.roles, state: () => state });
+const workshop = createWorkshop({ el, T, tabs: bundle.workbenchTabs, url: (tab, starterPack) => arenaUrl({ app: "se-workbench", route: tab, starterPack }), roles: bundle.roles, state: () => state });
 const deck = createDeck({ work: l => workshop.card(l), el, T, blocks, catalog, passMark: config.passMark, finish, guidance, sources, itemLink: id => itemLink(id), doneTag: id => doneTag(id), bestAfterNote: id => bestAfterNote(id) });
 const documents = createDocuments({ el, cdrls: bundle.cdrls, toast, framed: !!window.SEQA_REVIEW }   /* the review host blocks print and downloads */ );
 const programPage = createProgram({ el, T, catalog, program: bundle.program, roles: bundle.roles, events: bundle.pkmSetrEvents, state: () => state, update: patch => { state = { ...state, ...patch }; save(); }, render: () => render(), itemLink: id => itemLink(id), doneTag: id => doneTag(id), game });
@@ -171,8 +192,7 @@ function viewTrack(id) {
           after.length && state.done[s] === undefined ? el("div", { class: "muted" }, "Best after: ", after.flatMap((a, i) => [i ? ", " : "", itemLink(a)])) : null);
       })))),
     el("div", { class: "card" }, el("h3", {}, "Capstone: " + T(cap.title)), ...para(cap.brief),
-      cap.arena ? el("div", { class: "notice" }, el("strong", {}, "Practice in the Workbench: "), T(cap.arena.instruction),
-        el("div", { class: "muted" }, `App: ${cap.arena.app}, page: ${bundle.workbenchTabs[cap.arena.route] ?? cap.arena.route}${cap.arena.starterPack ? ", starter pack: " + cap.arena.starterPack : ""}`)) : null,
+      cap.arena ? arenaNotice(cap.arena) : null,
       state.done[t.id] !== undefined ? el("div", {}, el("p", { class: "right" }, "Capstone done."),
         t.report?.codeEnabled ? el("p", {}, "Track code: ", el("strong", {}, trackCode(t, state.name)), el("span", { class: "muted" }, " (a completion token for the LMS page, not proof)")) : null)
         : el("button", { disabled: !p.stepsComplete, onclick: () => finish(t.id) }, p.stepsComplete ? "Mark capstone done" : `Finish the ${p.total - p.done} remaining step(s) first`)));
@@ -233,8 +253,7 @@ function bestAfterNote(id) {
 function itemConcept(c) {
   return el("div", {}, el("h2", {}, T(c.title)), doneTag(c.id), bestAfterNote(c.id), el("p", {}, T(c.summary)),
     c.glossary?.length ? el("dl", {}, c.glossary.flatMap(g => [el("dt", {}, g.term), el("dd", {}, T(g.plain))])) : null,
-    c.arena ? el("div", { class: "notice" }, el("strong", {}, "Practice: "), T(c.arena.instruction),
-      el("div", { class: "muted" }, `App: ${c.arena.app}, page: ${bundle.workbenchTabs[c.arena.route] ?? c.arena.route}${c.arena.starterPack ? ", starter pack: " + c.arena.starterPack : ""}`)) : null,
+    c.arena ? arenaNotice(c.arena, "Practice: ") : null,
     state.done[c.id] === undefined ? el("button", { onclick: () => finish(c.id) }, "I've got it") : null);
 }
 

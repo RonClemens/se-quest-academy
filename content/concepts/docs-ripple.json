@@ -31,7 +31,11 @@
     "app": "se-workbench",
     "route": "cdrlPath",
     "starterPack": "fully-populated-example",
-    "instruction": "Open CDRL Path, then N² Diagrams, then CDRL to CDRL. Read across the SSS row. Each dot is a document to check."
+    "instruction": "Open CDRL Path, then N² Diagrams, then CDRL to CDRL. Read across the SSS row. Each dot is a document to check.",
+    "routeParams": {
+      "cdrlView": "n2",
+      "n2Diagram": "documents"
+    }
   },
   "glossary": [
     {
