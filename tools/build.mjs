@@ -37,6 +37,7 @@ export function loadBundle() {
     roles: read("data-schema/vendored/se-workbench/series.json").personas.map(({ id, title, who }) => ({ id, title, who })),
     pkmSetrEvents: pkm.events,
     workbenchTabs: read("data-schema/workbench-tabs.json").tabs,
+    arenaApps: read("data-schema/arena-apps.json").apps,
     config: read("engine/config.json"),
     slots: read("content/_slots.json"),
     versions: read("data-schema/PKM_VERSIONS.json")

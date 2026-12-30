@@ -30,7 +30,11 @@
     "app": "se-workbench",
     "route": "cdrlPath",
     "starterPack": "fully-populated-example",
-    "instruction": "Open CDRL Path, then N² Diagrams. At CDRL to CDRL, follow the row of dots from STP to STD to STR to RVTM."
+    "instruction": "Open CDRL Path, then N² Diagrams. At CDRL to CDRL, follow the row of dots from STP to STD to STR to RVTM.",
+    "routeParams": {
+      "cdrlView": "n2",
+      "n2Diagram": "documents"
+    }
   },
   "glossary": [
     {

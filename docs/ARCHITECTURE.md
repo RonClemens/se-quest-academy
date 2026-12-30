@@ -76,7 +76,11 @@ Saved progress uses an append-only slot registry (`content/_slots.json`) so a lo
 
 ## 5. Arena link to the Workbench
 
-A concept can carry an `arena` task: Workbench page, a starter pack (`baseline-a-quickstart`, `fully-populated-example`), plain instructions, and optional declarative `verify` checks. A learner could export their Workbench data and upload it for the checks to run in the browser. This is a design idea only. I have not confirmed the Workbench export format is stable enough to check against.
+A concept can carry an `arena` task: Workbench page, a starter pack (`baseline-a-quickstart`, `fully-populated-example`), an optional `routeParams` map of extra Workbench-side query params (e.g. `{"cdrlView": "n2", "n2Diagram": "documents"}` to land inside CDRL Path's N² Diagrams, CDRL-to-CDRL view), plain instructions, and optional declarative `verify` checks.
+
+**The link itself is real**, not just instructions: `app/main.js`'s `arenaUrl()` builds `<app base URL>?tab=<route>&starterPack=<starterPack>&<routeParams...>` from `data-schema/arena-apps.json` (base URL per `app`, data rather than a literal string so `tools/boundary-check.mjs`'s B5 rule — no outside hosts in shipped `app/`/`engine/` code — still holds) and renders it as an "Open in the Workbench" button next to the instruction. An `app` with no base URL there (`ipb-viz` today) falls back to the plain-text instruction with no button, same as before this existed. On the Workbench side, `App.tsx` reads `tab`/`cdrlView`/`n2Diagram` once on mount (same pattern as its own `#code=` QR shortcut) and `starterPack` behind the same confirm-before-overwriting check `StarterPackPicker` already shows. See `MK--710-SSR-SysEng-Story`'s `docs/cdrl-path/DECISIONS.md` #100.
+
+**Still a design idea, not built:** the `verify` checks against an uploaded Workbench export. A learner could export their Workbench data and upload it for the checks to run in the browser. I have not confirmed the Workbench export format is stable enough to check against.
 
 ## 6. Delivery and LMS (Moodle on AppStream)
 
@@ -92,5 +96,6 @@ A concept can carry an `arena` task: Workbench page, a starter pack (`baseline-a
 
 1. Foundation. Done so far: skeleton, schema, boundary check, CI, minimal engine (XP, levels, starter quests, tracks, badges, daily challenges, streaks, rate-items and knockout exercises), browser and SCORM storage, SCORM 1.2 and 2004 packager, headless-browser smoke test. The SRR, SFR, SSR, PDR, CDR, TRR and SVR/FCA courses are migrated (`docs/SRR-MIGRATION.md`, `docs/SFR-MIGRATION.md`, `docs/SSR-MIGRATION.md`, `docs/PDR-MIGRATION.md`, `docs/CDR-TRR-SVR-MIGRATION.md`). The PRR, PCA and ISR courses are new (`docs/PRR-PCA-ISR-COURSES.md`). The Team course keeps the lasting ideas from IPPDTraining (`docs/IPPD-MIGRATION.md`); its map region is `program`. Still to do: subject-matter review of them, and a trial on the target Moodle.
 2. Content migration: SoYouWantSETRs reference data, first track and capstone.
-3. Arena integration with the Workbench.
+3. Arena integration with the Workbench. **Real links done** (see §5): every `arenaTask` renders an actual "Open in
+   the Workbench" button with tab/view/starter-pack already picked. **Still open:** the `verify`-against-export idea.
 4. LMS testing, remaining tracks, daily challenges, level card, optional ipb_viz side quest.

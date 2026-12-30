@@ -30,7 +30,11 @@
     "app": "se-workbench",
     "route": "cdrlPath",
     "starterPack": "fully-populated-example",
-    "instruction": "Open CDRL Path, then N² Diagrams, then CDRL to CDRL. Pick a filled dot. Which one is the parent?"
+    "instruction": "Open CDRL Path, then N² Diagrams, then CDRL to CDRL. Pick a filled dot. Which one is the parent?",
+    "routeParams": {
+      "cdrlView": "n2",
+      "n2Diagram": "documents"
+    }
   },
   "glossary": [
     {

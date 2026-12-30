@@ -265,6 +265,13 @@
           "type": "string",
           "description": "Workbench starter pack id, e.g. 'baseline-a-quickstart'."
         },
+        "routeParams": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Extra query params merged into the arena link once route/starterPack are set, e.g. {\"cdrlView\": \"n2\", \"n2Diagram\": \"documents\"} to land inside CDRL Path's N\u00b2 Diagrams, CDRL-to-CDRL view. Values are opaque strings passed straight through — this schema does not know what any arena app's query params mean, so an app that renames or drops one turns a link into a quiet no-op there, not a validation failure here."
+        },
         "instruction": {
           "$ref": "#/$defs/text"
         },

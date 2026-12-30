@@ -28,7 +28,10 @@
     "app": "se-workbench",
     "route": "cdrlPath",
     "starterPack": "fully-populated-example",
-    "instruction": "Open CDRL Path and choose Matrix. Pick one review. Say what question it asks, then find the document that holds the answer."
+    "instruction": "Open CDRL Path and choose Matrix. Pick one review. Say what question it asks, then find the document that holds the answer.",
+    "routeParams": {
+      "cdrlView": "matrix"
+    }
   },
   "glossary": [
     {

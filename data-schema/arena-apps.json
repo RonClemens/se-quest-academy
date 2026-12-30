@@ -1,0 +1,7 @@
+{
+  "note": "Base URL for each arena app an arenaTask.app can name (schema/content.schema.json). Update by hand if that app's deployment moves. null means no public deployment to link to yet — the app falls back to its plain-text instruction with no link, same as before this file existed.",
+  "apps": {
+    "se-workbench": "https://ronclemens.github.io/MK--710-SSR-SysEng-Story/",
+    "ipb-viz": null
+  }
+}
