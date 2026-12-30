@@ -2,6 +2,7 @@
 // Bundles content + engine + app into dist/ as plain static files (no server-side code, no outside hosts).
 //   node tools/build.mjs [--overlay path/to/overlay.json] [--track track-id]
 // --track makes a build for one course: the LMS hears "completed" when that track is done. All content stays in.
+//   node tools/build.mjs --site     the public website (GitHub Pages): the same app with a draft note. Never takes an overlay.
 //   node tools/build.mjs --review   writes dist-review/ instead: the app plus the Guide / Test panel (review/). For reviewers only, never for an LMS.
 // dist/ works from a static server, from a SCORM/HTML5 package, and (content.js is a classic script) from file://.
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, readdirSync, statSync, existsSync } from "node:fs";
@@ -59,10 +60,21 @@ function addReviewPanel(dist) {
   writeFileSync(page, html);
 }
 
+/** The public site is the plain app with a note on it. The page keeps its strict policy. */
+function addSiteNote(dist) {
+  const page = join(dist, "index.html"), before = readFileSync(page, "utf8");
+  const html = before.replace('  <main id="view"', '  <p class="sitenote"><strong>Draft.</strong> No expert has reviewed these lessons yet. The examples are made up. Your progress stays in this browser.</p>\n  <main id="view"')
+    .replace("<title>", '<meta name="description" content="Free, quest-based systems engineering lessons, from the first idea to the last day of a product. Draft.">\n  <title>');
+  if (!html.includes("sitenote") || !html.includes('name="description"')) { console.error("app/index.html changed: update addSiteNote"); process.exit(2); }
+  writeFileSync(page, html);
+}
+
 function main() {
   execFileSync("node", [join(root, "tools/validate-content.mjs")], { stdio: "inherit", cwd: root });
   const review = process.argv.includes("--review"), dist = join(root, review ? "dist-review" : "dist");
   if (review && process.argv.includes("--overlay")) { console.error("--review never takes an overlay: the review copy must hold public text only"); process.exit(2); }
+  const site = process.argv.includes("--site");
+  if (site && (review || process.argv.includes("--overlay"))) { console.error("--site is the public site: never with --review or --overlay"); process.exit(2); }
   rmSync(dist, { recursive: true, force: true });
   mkdirSync(dist, { recursive: true });
   cpSync(join(root, "engine"), join(dist, "engine"), { recursive: true, filter: s => !s.endsWith(".json") });
@@ -82,6 +94,7 @@ function main() {
     writeFileSync(join(dist, "overlay.js"), "window.SEQA_OVERLAY = null;\n");
   }
   if (review) addReviewPanel(dist);
+  if (site) addSiteNote(dist);
   console.log(`built ${review ? "dist-review" : "dist"}/`);
 }
 

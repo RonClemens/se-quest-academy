@@ -133,3 +133,4 @@ select { font:inherit; padding:.25rem; }
 
 .work-save { border-left:4px solid #d99a00; background:#fffdf6; padding:.6rem .8rem; } .work-check, .work-role { border:1px solid #cfd8e3; border-radius:.6rem; padding:.1rem 1rem .6rem; margin:1rem 0; } .work-role { background:#f1f6fc; }
 .work-file { max-width:100%; min-height:2.75rem; } .work-rows { list-style:none; padding:0; } .work-rows li { padding:.35rem .6rem; margin:.3rem 0; border-left:4px solid #1d6b3a; overflow-wrap:anywhere; } .work-rows .todo { border-color:#d99a00; background:#fffdf6; } .dcard.work h4 { margin:.7rem 0 .3rem; } .dcard.work details { margin:.7rem 0; }
+.sitenote { margin:0; padding:.4rem 1rem; background:#fff8e6; border-bottom:1px solid var(--line); font-size:.85rem; text-align:center; }

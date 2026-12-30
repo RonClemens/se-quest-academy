@@ -31,6 +31,7 @@ npm run build                                   # writes dist/ (static files)
 NODE_PATH=/opt/node22/lib/node_modules node tests/browser-smoke.mjs   # headless Chromium, needs dist/
 node tools/package-scorm.mjs --version 1.2      # or 2004; writes packages/*.zip
 node tools/package-scorm.mjs --version 1.2 --track preliminary-design   # one package per course
+node tools/build.mjs --site                     # the public website: the app with a draft note
 node tools/build.mjs --review                  # writes dist-review/: the app plus the Guide / Test panel
 node tools/review-shots.mjs                      # its feature screenshots, taken from the real app
 node tools/install-hooks.sh                     # pre-push: check
@@ -39,6 +40,10 @@ node tools/install-hooks.sh                     # pre-push: check
 The page works from any static file server. Open `dist/index.html` through a server, not `file://`, because the module scripts need one. Both SCORM packages were tried in a local Moodle 4.5 (launch, resume, completion). They have **not** been tried on the target Moodle.
 
 Use `--track` to give each course its own LMS activity. The LMS then receives the status "completed" when that track is done. Without `--track`, one package holds everything and completes only when **every** track is done. Each package keeps its own progress.
+
+## The public site
+
+Every push to `main` publishes the app to GitHub Pages (`.github/workflows/pages.yml`), after the same checks as CI. It is static files only, so it needs no server. Progress stays in each visitor's browser. The build refuses an overlay, because overlays hold program data. In the repo settings, Pages must have **GitHub Actions** as its source.
 
 ## Check the content
 
