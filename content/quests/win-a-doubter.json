@@ -8,7 +8,7 @@
   "steps": [
     {
       "type": "read",
-      "text": "Look at what one study found.",
+      "text": "Look at what two studies found.",
       "ref": "size-proof"
     },
     {
@@ -32,6 +32,10 @@
     "pkmEntityModelVersion": "0.25.0",
     "origin": "New",
     "sources": [
+      {
+        "citation": "Elm and Brown, \"Building a Business Case for Systems Engineering: the 2012 SE Effectiveness Study,\" Software Engineering Institute and NDIA, 22 October 2012, slides 10 and 13 to 16",
+        "quote": false
+      },
       {
         "citation": "Boehm, Valerdi and Honour, \"The ROI of Systems Engineering: Some Quantitative Results for Software-Intensive Systems,\" Systems Engineering, volume 11, number 3, pages 221 to 234, 2008 (the summary only)",
         "quote": false

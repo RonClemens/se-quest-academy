@@ -8,7 +8,7 @@
   "concepts": [
     "size-by-risk"
   ],
-  "body": "A fair question! Let's not oversell it.\n\n## What one study found\n\nIn 2008, three researchers looked at **161 software projects**. Some had done very little early design work and risk work. Others had been very careful.\n\nThey took out the other things that change cost. Then they compared the two kinds.\n\n| Size of project | Cost difference |\n| Small | 18% |\n| Very large | 92% |\n\n## What that tells us\n\n- On a big job, skipping the early work is a disaster.\n- On a small job, the gap is much smaller. But it is **not zero**.\n\nSo the skeptic is half right. A small job does not need big-job effort. It does need some.\n\n## What it does not tell us\n\nThese were **software** projects. A cart is not software. And the study is about averages. Your job is not an average.\n\n> good: \"On jobs like ours, it may save us some money. An hour is a cheap bet.\"\n\n> bad: \"Studies prove we need more paper.\"\n\n## Get your own number\n\nThink of your last three small jobs. What had to be done twice? How many hours did it take? Which question would have caught it?\n\nThose hours are the best proof you will ever have, because they are **yours**.",
+  "body": "A fair question! Let's not oversell it.\n\n## Study 1: 148 programs\n\nIn 2012, a study asked 148 programs two things. How much systems engineering did you do? How well did you do on cost, time and results?\n\nIt split them into easier jobs and harder jobs. This is how many ended up in the group that did best:\n\n| | Did the least | Did the most |\n| Easier jobs | 23% | 52% |\n| Harder jobs | 8% | 62% |\n\nSo it matters most on the hard ones. But look at the first row. On the **easier** jobs, those who did more of it were still about **twice** as likely to do well.\n\n## Study 2: 161 software projects\n\nThis one compared little early design work with a lot of it. On very large projects, the cost differed by 92%. On small ones, it was 18%. That is much less, but it is **not zero**.\n\n## What they don't tell us\n\n- \"Easier\" does not mean \"small.\" Half of the programs in Study 1 were worth more than 50 million dollars.\n- The programs in Study 1 graded themselves.\n- Going together is not proof. Good teams may do both things well.\n\n> bad: \"Studies prove we need more paper.\"\n\n> good: \"Even on easier jobs, the teams that did more of it did better. Let's try an hour of it.\"\n\n## Get your own number\n\nThink of your last three small jobs. What had to be done twice? How many hours did it take? Which question would have caught it?\n\nThose hours are the best proof you will ever have, because they are **yours**.",
   "steps": [
     {
       "type": "read",
@@ -25,24 +25,24 @@
     "questions": [
       {
         "id": "q1",
-        "prompt": "What did the study find for small projects?",
+        "prompt": "On the easier jobs, what did Study 1 find?",
         "choices": [
-          "No difference at all",
-          "A difference, but much smaller than on big projects",
-          "A bigger difference than on big ones"
+          "Systems engineering made no difference",
+          "Those who did more of it did well more often",
+          "Those who did more of it did worse"
         ],
         "answer": [
           1
         ],
-        "why": "18 percent is not 92. It is not zero, either."
+        "why": "52 percent against 23 percent."
       },
       {
         "id": "q2",
-        "prompt": "Why should you be careful with this study?",
+        "prompt": "Why should you be careful with Study 1?",
         "choices": [
-          "It was about software, and about averages",
+          "\"Easier\" does not mean \"small,\" and the programs graded themselves",
           "It was about carts",
-          "It was too long"
+          "It had too many programs"
         ],
         "answer": [
           0
@@ -70,6 +70,10 @@
     "pkmEntityModelVersion": "0.25.0",
     "origin": "New, written for the Big jobs, small jobs course, with a fictional example",
     "sources": [
+      {
+        "citation": "Elm and Brown, \"Building a Business Case for Systems Engineering: the 2012 SE Effectiveness Study,\" Software Engineering Institute and NDIA, 22 October 2012, slides 10 and 13 to 16",
+        "quote": false
+      },
       {
         "citation": "Boehm, Valerdi and Honour, \"The ROI of Systems Engineering: Some Quantitative Results for Software-Intensive Systems,\" Systems Engineering, volume 11, number 3, pages 221 to 234, 2008 (the summary only)",
         "quote": false
