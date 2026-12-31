@@ -186,7 +186,7 @@ A course across all the reviews, asked for by the owner on 2026-12-29: the order
 | 130 | Topics such as requirements and functional decomposition stay in the review courses. Skill tags tie them together | Owner, 2026-12-31 | None | Direct |
 | 131 | Use the names and five groups of the INCOSE Systems Engineering Competency Framework, first edition, 2018 (36 competencies) | Owner chose INCOSE. Course chose the edition | INCOSE-TP-2018-002-01.0. INCOSE Systems Engineering Handbook, 5th ed., 5.1, pp. 261 to 263 | Groups, and the professional and integrating skills: direct, from the Handbook. The other names: from public search summaries, not from the document itself. **A second edition came out in 2025, and the list has not been checked against it** |
 | 132 | Tag from all five groups, not only "Core" | Course | Handbook 5.1, p. 261 (requirements and architecture sit under the technical group) | Partial: the page describes the groups, not each skill |
-| 133 | Which skill each lesson teaches | Course | `docs/SKILL-TAGS.md` | **Our choice**, not yet checked by a person. 25 are marked as loose fits |
+| 133 | Which skill each lesson teaches. The "Every role" lessons for the reviews and the Hands course teach Team Dynamics | Course. Owner chose Team Dynamics, 2026-12-31 | `docs/SKILL-TAGS.md` | **Our choice**. Apart from the "Every role" lessons, no person has checked them one by one. 13 are marked as loose fits |
 | 134 | A badge says "Explored", and needs three lessons | Course | Handbook 5.1, p. 261 (competence is being able to do the task) | The word follows the source. The number three is **our choice** |
 
 ## Technology readiness

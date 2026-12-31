@@ -13,7 +13,7 @@ export function table(b = loadBundle()) {
 
 Made by \`tools/skills-table.mjs\` from \`reference/competencies/incose-secf.json\`. Change the tags there, not here.
 
-**Draft.** The tags were chosen by hand, and nobody has checked them yet. The skill names come from the ${m.framework}. ${m.note}
+**Draft.** The tags were chosen by hand. The owner set the "Every role" lessons to Team Dynamics. Nobody has checked the others one by one yet. The skill names come from the ${m.framework}. ${m.note}
 
 ## Check these first: ${loose.size} loose fits
 

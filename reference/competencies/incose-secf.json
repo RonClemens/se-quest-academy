@@ -506,7 +506,7 @@
    "risk-and-opportunity-management"
   ],
   "asr-roles": [
-   "concurrent-engineering"
+   "team-dynamics"
   ],
   "asr-scoring": [
    "decision-management"
@@ -536,7 +536,7 @@
    "monitoring-and-control"
   ],
   "cdr-every-role": [
-   "concurrent-engineering"
+   "team-dynamics"
   ],
   "cdr-exit": [
    "monitoring-and-control"
@@ -662,7 +662,7 @@
    "transition"
   ],
   "good-every-role": [
-   "concurrent-engineering"
+   "team-dynamics"
   ],
   "good-summary": [
    "transition",
@@ -775,7 +775,7 @@
    "monitoring-and-control"
   ],
   "pdr-every-role": [
-   "concurrent-engineering"
+   "team-dynamics"
   ],
   "pdr-exit": [
    "monitoring-and-control"
@@ -874,7 +874,7 @@
    "monitoring-and-control"
   ],
   "prr-every-role": [
-   "concurrent-engineering"
+   "team-dynamics"
   ],
   "prr-exit": [
    "monitoring-and-control"
@@ -991,7 +991,7 @@
    "monitoring-and-control"
   ],
   "sfr-every-role": [
-   "concurrent-engineering"
+   "team-dynamics"
   ],
   "sfr-exit": [
    "monitoring-and-control"
@@ -1052,7 +1052,7 @@
    "integration"
   ],
   "sir-every-role": [
-   "concurrent-engineering"
+   "team-dynamics"
   ],
   "sir-find-the-fault": [
    "general-engineering",
@@ -1142,7 +1142,7 @@
    "monitoring-and-control"
   ],
   "srr-every-role": [
-   "concurrent-engineering"
+   "team-dynamics"
   ],
   "srr-exit": [
    "monitoring-and-control"
@@ -1191,7 +1191,7 @@
    "monitoring-and-control"
   ],
   "ssr-every-role": [
-   "concurrent-engineering"
+   "team-dynamics"
   ],
   "ssr-exit": [
    "monitoring-and-control"
@@ -1276,7 +1276,7 @@
    "monitoring-and-control"
   ],
   "svr-every-role": [
-   "concurrent-engineering"
+   "team-dynamics"
   ],
   "svr-evidence-column": [
    "verification",
@@ -1361,7 +1361,7 @@
    "verification"
   ],
   "trr-every-role": [
-   "concurrent-engineering"
+   "team-dynamics"
   ],
   "trr-exit": [
    "monitoring-and-control"
@@ -1396,31 +1396,19 @@
   ]
  },
  "loose": [
-  "asr-roles",
   "cdr-build-to",
-  "cdr-every-role",
   "cdr-intro",
   "cdr-summary",
   "end-lessons",
-  "good-every-role",
   "num-hide",
-  "pdr-every-role",
   "pdr-summary",
   "proj-start",
   "prr-cost-and-pace",
-  "prr-every-role",
-  "sfr-every-role",
-  "sir-every-role",
   "sir-make-the-parts",
-  "size-every-role",
   "size-talk",
-  "srr-every-role",
-  "ssr-every-role",
   "ssr-reused-software",
   "start-habits",
-  "svr-every-role",
-  "team-done",
-  "trr-every-role"
+  "team-done"
  ],
  "meta": {
   "classification": "public",

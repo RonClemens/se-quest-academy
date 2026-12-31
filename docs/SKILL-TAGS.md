@@ -2,37 +2,25 @@
 
 Made by `tools/skills-table.mjs` from `reference/competencies/incose-secf.json`. Change the tags there, not here.
 
-**Draft.** The tags were chosen by hand, and nobody has checked them yet. The skill names come from the INCOSE Systems Engineering Competency Framework, first edition (2018). INCOSE does not run, check or endorse this site. We use its names for the skills. The descriptions, the search words and the choice of skill for each lesson are ours.
+**Draft.** The tags were chosen by hand. The owner set the "Every role" lessons to Team Dynamics. Nobody has checked the others one by one yet. The skill names come from the INCOSE Systems Engineering Competency Framework, first edition (2018). INCOSE does not run, check or endorse this site. We use its names for the skills. The descriptions, the search words and the choice of skill for each lesson are ours.
 
-## Check these first: 25 loose fits
+## Check these first: 13 loose fits
 
 | Course | Lesson | Main skill | Second skill | Id |
 |---|---|---|---|---|
 | Base camp | Eight habits that hold it together | Systems Thinking | Planning | `start-habits` |
 | Size | Talk with a doubter | Communications | Negotiation | `size-talk` |
-| Size | Every role on a small job | Team Dynamics |  | `size-every-role` |
 | Team | What does "done" mean? | Monitoring and Control |  | `team-done` |
 | Plan | Numbers that hide the truth | Ethics and Professionalism | Monitoring and Control | `num-hide` |
 | Hands | Pass on what you learned | Operation and Support | Communications | `end-lessons` |
-| Hands | Every role, from trial to last day | Concurrent Engineering |  | `good-every-role` |
 | Project | Your project | Life Cycles |  | `proj-start` |
-| ASR | Every role, before the contract | Concurrent Engineering |  | `asr-roles` |
-| SRR | Every role at the SRR | Concurrent Engineering |  | `srr-every-role` |
-| SFR | Every role at the SFR | Concurrent Engineering |  | `sfr-every-role` |
 | SSR | Bought and reused software | Acquisition and Supply | Design for... | `ssr-reused-software` |
-| SSR | Every role at the SSR | Concurrent Engineering |  | `ssr-every-role` |
 | PDR | Wrap-up, and on to the CDR | System Architecting |  | `pdr-summary` |
-| PDR | Every role at the PDR | Concurrent Engineering |  | `pdr-every-role` |
 | CDR | What the CDR is for | Life Cycles | Design for... | `cdr-intro` |
 | CDR | Drawings someone else can build from | General Engineering | Configuration Management | `cdr-build-to` |
 | CDR | CDR in five points | Design for... |  | `cdr-summary` |
-| CDR | Every role at the CDR | Concurrent Engineering |  | `cdr-every-role` |
 | SIR | Making the parts | General Engineering | Quality | `sir-make-the-parts` |
-| SIR | Every role puts it together | Concurrent Engineering |  | `sir-every-role` |
-| TRR | Every role at the TRR | Concurrent Engineering |  | `trr-every-role` |
-| SVR | Every role at the SVR/FCA | Concurrent Engineering |  | `svr-every-role` |
 | PRR | Cost and pace | Finance | Project Management | `prr-cost-and-pace` |
-| PRR | Every role at the PRR and PCA | Concurrent Engineering |  | `prr-every-role` |
 
 ## How well is each skill covered?
 
@@ -58,7 +46,7 @@ Made by `tools/skills-table.mjs` from `reference/competencies/incose-secf.json`.
 | Management | Planning | 19 | 7 | Yes |
 | Management | Monitoring and Control | 29 | 4 | Yes |
 | Management | Decision Management | 6 | 8 | Yes |
-| Management | Concurrent Engineering | 13 | 1 | Yes |
+| Management | Concurrent Engineering | 2 | 1 | No |
 | Management | Business and Enterprise Integration | **none** | 0 | No |
 | Management | Acquisition and Supply | 2 | 1 | No |
 | Management | Information Management | 18 | 6 | Yes |
@@ -68,7 +56,7 @@ Made by `tools/skills-table.mjs` from `reference/competencies/incose-secf.json`.
 | Professional | Ethics and Professionalism | 1 | 0 | No |
 | Professional | Technical Leadership | 1 | 1 | No |
 | Professional | Negotiation | 1 | 2 | No |
-| Professional | Team Dynamics | 5 | 3 | Yes |
+| Professional | Team Dynamics | 16 | 3 | Yes |
 | Professional | Facilitation | 1 | 0 | No |
 | Professional | Emotional Intelligence | **none** | 1 | No |
 | Professional | Coaching and Mentoring | **none** | 0 | No |
@@ -183,7 +171,7 @@ Made by `tools/skills-table.mjs` from `reference/competencies/incose-secf.json`.
 | Hands | The end starts on the drawing board | Operation and Support | Design for... | `end-design` |
 | Hands | The last day, in the right order | Operation and Support |  | `end-day` |
 | Hands | Pass on what you learned | Operation and Support | Communications | `end-lessons` |
-| Hands | Every role, from trial to last day | Concurrent Engineering |  | `good-every-role` |
+| Hands | Every role, from trial to last day | Team Dynamics |  | `good-every-role` |
 | Hands | Into good hands in seven points | Transition | Validation | `good-summary` |
 | Project | Your project | Life Cycles |  | `proj-start` |
 | Project | Chapter 1: the complaint | Capability Engineering | Decision Management | `proj-complaint` |
@@ -204,7 +192,7 @@ Made by `tools/skills-table.mjs` from `reference/competencies/incose-secf.json`.
 | ASR | Can it really work? | Risk and Opportunity Management |  | `asr-proven` |
 | ASR | Plan the road ahead | Planning |  | `asr-plan` |
 | ASR | The first papers | Information Management |  | `asr-papers` |
-| ASR | Every role, before the contract | Concurrent Engineering |  | `asr-roles` |
+| ASR | Every role, before the contract | Team Dynamics |  | `asr-roles` |
 | ASR | Ready to start, ready to finish | Monitoring and Control |  | `asr-exit` |
 | ASR | Wrap-up, and on to the SRR | Capability Engineering | Decision Management | `asr-summary` |
 | SRR | What the SRR is for | Life Cycles | Requirements Definition | `srr-intro` |
@@ -221,7 +209,7 @@ Made by `tools/skills-table.mjs` from `reference/competencies/incose-secf.json`.
 | SRR | How one requirement grows up | Requirements Definition |  | `srr-requirement-grows` |
 | SRR | Closing the SRR | Monitoring and Control |  | `srr-exit` |
 | SRR | Wrap-up, and on to the SFR | Requirements Definition |  | `srr-summary` |
-| SRR | Every role at the SRR | Concurrent Engineering |  | `srr-every-role` |
+| SRR | Every role at the SRR | Team Dynamics |  | `srr-every-role` |
 | SFR | What the SFR is for | Life Cycles | System Architecting | `sfr-intro` |
 | SFR | Where the SFR fits | Life Cycles |  | `sfr-place-in-sequence` |
 | SFR | Are you ready for the SFR? | Monitoring and Control |  | `sfr-entry-criteria` |
@@ -239,7 +227,7 @@ Made by `tools/skills-table.mjs` from `reference/competencies/incose-secf.json`.
 | SFR | From job to design | System Architecting |  | `sfr-to-pdr` |
 | SFR | Closing the SFR | Monitoring and Control |  | `sfr-exit` |
 | SFR | Wrap-up, and on to the software and the design | System Architecting |  | `sfr-summary` |
-| SFR | Every role at the SFR | Concurrent Engineering |  | `sfr-every-role` |
+| SFR | Every role at the SFR | Team Dynamics |  | `sfr-every-role` |
 | SSR | What the SSR is for | Life Cycles | Requirements Definition | `ssr-intro` |
 | SSR | Where the SSR fits | Life Cycles |  | `ssr-place-in-sequence` |
 | SSR | Are we ready to hold the SSR? | Monitoring and Control |  | `ssr-entry-criteria` |
@@ -254,7 +242,7 @@ Made by `tools/skills-table.mjs` from `reference/competencies/incose-secf.json`.
 | SSR | Security requirements that work | Design for... | Requirements Definition | `ssr-security-requirements` |
 | SSR | Finishing the SSR | Monitoring and Control |  | `ssr-exit` |
 | SSR | Wrap-up, and on to the PDR | Requirements Definition |  | `ssr-summary` |
-| SSR | Every role at the SSR | Concurrent Engineering |  | `ssr-every-role` |
+| SSR | Every role at the SSR | Team Dynamics |  | `ssr-every-role` |
 | PDR | What the PDR is for | Life Cycles | System Architecting | `pdr-intro` |
 | PDR | Where the PDR fits | Life Cycles |  | `pdr-place-in-sequence` |
 | PDR | Are we ready to hold the PDR? | Monitoring and Control |  | `pdr-entry-criteria` |
@@ -269,7 +257,7 @@ Made by `tools/skills-table.mjs` from `reference/competencies/incose-secf.json`.
 | PDR | Changing things after the PDR | Configuration Management |  | `pdr-changes` |
 | PDR | Finishing the PDR | Monitoring and Control |  | `pdr-exit` |
 | PDR | Wrap-up, and on to the CDR | System Architecting |  | `pdr-summary` |
-| PDR | Every role at the PDR | Concurrent Engineering |  | `pdr-every-role` |
+| PDR | Every role at the PDR | Team Dynamics |  | `pdr-every-role` |
 | CDR | What the CDR is for | Life Cycles | Design for... | `cdr-intro` |
 | CDR | Where the CDR sits | Life Cycles |  | `cdr-place-in-sequence` |
 | CDR | Are we ready to hold the CDR? | Monitoring and Control |  | `cdr-entry-criteria` |
@@ -281,7 +269,7 @@ Made by `tools/skills-table.mjs` from `reference/competencies/incose-secf.json`.
 | CDR | Failure modes, reliability and support | Design for... | Operation and Support | `cdr-support-thread` |
 | CDR | Finishing the CDR | Monitoring and Control |  | `cdr-exit` |
 | CDR | CDR in five points | Design for... |  | `cdr-summary` |
-| CDR | Every role at the CDR | Concurrent Engineering |  | `cdr-every-role` |
+| CDR | Every role at the CDR | Team Dynamics |  | `cdr-every-role` |
 | SIR | What the SIR is for | Life Cycles | Integration | `sir-intro` |
 | SIR | Making the parts | General Engineering | Quality | `sir-make-the-parts` |
 | SIR | Check each part alone | Verification |  | `sir-check-alone` |
@@ -294,7 +282,7 @@ Made by `tools/skills-table.mjs` from `reference/competencies/incose-secf.json`.
 | SIR | Join one, check one | Integration |  | `sir-join-and-check` |
 | SIR | Find the fault | General Engineering | Critical Thinking | `sir-find-the-fault` |
 | SIR | Let the users try it early | Validation | Integration | `sir-early-look` |
-| SIR | Every role puts it together | Concurrent Engineering |  | `sir-every-role` |
+| SIR | Every role puts it together | Team Dynamics |  | `sir-every-role` |
 | SIR | Are we ready to join it all? | Monitoring and Control |  | `sir-ready` |
 | SIR | SIR in five points | Integration |  | `sir-summary` |
 | TRR | What the TRR is for | Life Cycles | Verification | `trr-intro` |
@@ -308,7 +296,7 @@ Made by `tools/skills-table.mjs` from `reference/competencies/incose-secf.json`.
 | TRR | Test safety and failure reporting | Verification | Design for... | `trr-safety-and-failures` |
 | TRR | Finishing the TRR | Monitoring and Control |  | `trr-exit` |
 | TRR | TRR in five points | Verification |  | `trr-summary` |
-| TRR | Every role at the TRR | Concurrent Engineering |  | `trr-every-role` |
+| TRR | Every role at the TRR | Team Dynamics |  | `trr-every-role` |
 | SVR | What the SVR/FCA is for | Verification |  | `svr-intro` |
 | SVR | Where the SVR/FCA sits | Life Cycles |  | `svr-place-in-sequence` |
 | SVR | Are we ready to hold the SVR? | Monitoring and Control |  | `svr-entry-criteria` |
@@ -320,7 +308,7 @@ Made by `tools/skills-table.mjs` from `reference/competencies/incose-secf.json`.
 | SVR | Safety, failure history and maintainability | Design for... | Operation and Support | `svr-safety-and-service` |
 | SVR | Finishing the SVR | Monitoring and Control |  | `svr-exit` |
 | SVR | SVR/FCA in five points | Verification |  | `svr-summary` |
-| SVR | Every role at the SVR/FCA | Concurrent Engineering |  | `svr-every-role` |
+| SVR | Every role at the SVR/FCA | Team Dynamics |  | `svr-every-role` |
 | PRR | What the PRR is for | Life Cycles | Quality | `prr-intro` |
 | PRR | Where the PRR fits | Life Cycles |  | `prr-place-in-sequence` |
 | PRR | Are you ready for the PRR? | Monitoring and Control |  | `prr-entry-criteria` |
@@ -331,7 +319,7 @@ Made by `tools/skills-table.mjs` from `reference/competencies/incose-secf.json`.
 | PRR | Cost and pace | Finance | Project Management | `prr-cost-and-pace` |
 | PRR | Check every unit | Quality | Verification | `prr-unit-checks` |
 | PRR | The papers at the PRR | Information Management |  | `prr-documents` |
-| PRR | Every role at the PRR and PCA | Concurrent Engineering |  | `prr-every-role` |
+| PRR | Every role at the PRR and PCA | Team Dynamics |  | `prr-every-role` |
 | PRR | Closing the PRR | Monitoring and Control |  | `prr-exit` |
 | PRR | Wrap-up, and on to the audit | Quality |  | `prr-summary` |
 | PCA | What the PCA is for | Configuration Management | Life Cycles | `pca-intro` |
