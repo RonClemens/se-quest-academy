@@ -89,43 +89,43 @@
     {
       "id": "SE",
       "label": "Systems Engineering CDRLs",
-      "color_hint": "blue",
+      "color_hint": "#123F8C",
       "description": "System-level requirements and design artifacts \u2014 the systems engineering discipline's own deliverables, not specific to software or hardware."
     },
     {
       "id": "SW",
       "label": "Software Engineering CDRLs",
-      "color_hint": "orange",
+      "color_hint": "#0B94A6",
       "description": "Software Configuration Item (CSCI) requirements, design, and build artifacts."
     },
     {
       "id": "HW",
       "label": "Hardware Engineering CDRLs",
-      "color_hint": "brown",
+      "color_hint": "#6B3A20",
       "description": "Hardware Configuration Item (HWCI) requirements, design, and production artifacts."
     },
     {
       "id": "TE",
       "label": "Test & Evaluation CDRLs",
-      "color_hint": "green",
+      "color_hint": "#4B9443",
       "description": "Verification planning, procedures, and results \u2014 including the software-numbered (IPSC) test DIDs, since their purpose is testing, not building."
     },
     {
       "id": "SAFETY_RELIABILITY",
       "label": "Safety & Reliability CDRLs",
-      "color_hint": "red",
+      "color_hint": "#C93A86",
       "description": "RAM and system-safety specialty engineering artifacts."
     },
     {
       "id": "ILS",
       "label": "Integrated Logistics Support CDRLs",
-      "color_hint": "purple",
+      "color_hint": "#8468DE",
       "description": "Sustainment-facing artifacts derived from design and reliability data."
     },
     {
       "id": "PM_CM",
       "label": "Program Management / CM CDRLs",
-      "color_hint": "gray",
+      "color_hint": "#3A4150",
       "description": "Schedule, risk, and configuration-management administration \u2014 governs how the whole effort is planned and controlled."
     }
   ],
