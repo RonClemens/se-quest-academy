@@ -3,7 +3,7 @@
   "id": "prr-first-article",
   "title": "Check the first one with care",
   "group": "PRR",
-  "order": 6,
+  "order": 7,
   "minutes": 6,
   "concepts": [
     "first-article"

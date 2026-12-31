@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-prr-back-in-the-bin",
+  "title": "Boss: Back in the bin",
+  "mode": "knockout",
+  "setrEvent": "setr-prr",
+  "scenario": "A builder finds a bracket with a hole in the wrong place. The bench is busy, so it goes back in the parts bin \"for now\". On Friday, the night crew fits it to stand 9.",
+  "failureMode": {
+    "name": "A bad part was not kept apart",
+    "whyItFails": "Anyone who opens the bin will think that the part is good.",
+    "fix": "Tag it on the spot. Lock it away from the good parts. Let the right person decide, then fix the cause."
+  },
+  "decoys": [
+    "ko-prr-paper-shield",
+    "ko-prr-no-unit-check"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.14, pages 175 to 177 (Manufacturing and Quality)",
+        "quote": false
+      }
+    ]
+  }
+}

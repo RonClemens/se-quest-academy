@@ -1,0 +1,87 @@
+{
+  "kind": "lesson",
+  "id": "prr-certificate",
+  "title": "What does the certificate mean?",
+  "group": "PRR",
+  "order": 8,
+  "minutes": 6,
+  "concepts": [
+    "quality-system"
+  ],
+  "body": "\"Don't worry,\" says the shop. \"We're ISO 9000 certified.\"\n\nSmile, and ask to see the certificate.\n\n## Get the name right\n\n| Name | What it is |\n| ISO 9000 | The words and the ideas. No one gets a certificate for this one |\n| ISO 9001 | The rules. This is the one on the certificate |\n| AS9100 | ISO 9001, plus extra rules for aircraft, space and defense |\n\nPeople say \"ISO 9000\" when they mean ISO 9001. It's a common slip. A contract needs the right name.\n\n## Five things to read\n\n1. **Which standard**, and which year?\n2. **Which building?** One company can have many.\n3. **What work** does it cover? Look for the word \"scope\".\n4. **What dates?** Is it still good today?\n5. **Who checked them?** It should be an outside group.\n\n## What it does tell you\n\nThis shop has a set way of working. Someone from outside comes to see if they really work that way.\n\n## What it doesn't tell you\n\nIt doesn't say that **your part** is good. A shop with a certificate can still make a bad part. That's why you check the first one, and then every one.\n\n> bad: \"They're certified, so we can skip the first article check.\"\n\n> good: \"They're certified for machining, at this address, until next June. Let's plan the first article check.\"\n\n> note: The contract says which standard applies. If it asks for AS9100, a certificate for ISO 9001 is not the same thing.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "prr-certificate"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which one can a shop be certified to?",
+        "choices": [
+          "ISO 9000",
+          "ISO 9001",
+          "Both"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "ISO 9000 explains the words. ISO 9001 has the rules."
+      },
+      {
+        "id": "q2",
+        "prompt": "What does the certificate tell you?",
+        "choices": [
+          "Every part will be good",
+          "The shop is the cheapest",
+          "The shop has a way of working, and outsiders check it"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "It is about the way they work, not about one part."
+      },
+      {
+        "id": "q3",
+        "prompt": "The certificate is for the Ohio shop. Your part is made in Texas. What now?",
+        "choices": [
+          "Ask what covers the Texas shop",
+          "It's the same company, so it's fine",
+          "Move the job to Ohio today"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "A certificate covers only the places it names."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from public guidance, with a fictional example",
+    "sources": [
+      {
+        "citation": "ISO 9000 family: ISO 9001 is the standard for certification, ISO 9000 is not. From public search summaries, not opened",
+        "quote": false
+      },
+      {
+        "citation": "FAR 46.202-4, Higher-level contract quality requirements (ISO 9001 and AS9100 as examples). From a public search summary, not opened",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.14, pages 175 to 177 (Manufacturing and Quality)",
+        "quote": false
+      }
+    ]
+  }
+}

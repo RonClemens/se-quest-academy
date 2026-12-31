@@ -1,0 +1,91 @@
+{
+  "kind": "lesson",
+  "id": "pdr-easy-to-build",
+  "title": "Can the shop build it?",
+  "group": "PDR",
+  "order": 7,
+  "minutes": 7,
+  "concepts": [
+    "easy-to-build"
+  ],
+  "body": "Ana drew a lovely bracket. The shop can make it, too. It takes nine hours, and they throw away every third one.\n\nThe bracket works. The **design** is the problem.\n\n## Six ways to help the shop\n\n| Do this | Because |\n| Use fewer parts | Each part must be bought, checked and fitted |\n| Use parts you can buy anywhere | They are cheap, and people know them |\n| Ask only for the accuracy you need | Extra accuracy costs time and scrap |\n| Make it fit one way only | Then no one can put it in backwards |\n| Leave room for hands and tools | A bolt you can't reach is a bolt left loose |\n| Make it easy to check | You can't sort good from bad if you can't measure it |\n\n## How close is close enough?\n\nA hole can be \"10 mm, give or take 0.5\" or \"give or take 0.01\". The second one may need another machine.\n\n> bad: \"Give or take 0.01 on every size, to be safe.\"\n\n> good: \"0.01 on the two holes that line up the shaft. 0.5 on the rest.\"\n\n## Ask before you're proud of it\n\nTake a rough sketch to the shop. Ask three things:\n\n1. What would be hard about this?\n2. What would you change?\n3. Which of your machines would make it?\n\n> note: This is called **design for manufacturing**, or DFM. DoD guides call it **producibility**.\n\n## Why now?\n\nAt the PDR, a change is a new line on a screen. After the CDR, it's new drawings, new tools and a late delivery.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "pdr-easy-to-build"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Why not ask for the best accuracy on every size?",
+        "choices": [
+          "It costs time and scrap where it isn't needed",
+          "The shop will not read it",
+          "Accurate parts break sooner"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Save it for the sizes that matter."
+      },
+      {
+        "id": "q2",
+        "prompt": "When should the shop first see the design?",
+        "choices": [
+          "When the drawings are finished",
+          "While it is still a rough sketch",
+          "At the production review"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "A sketch is easy to change."
+      },
+      {
+        "id": "q3",
+        "prompt": "A cover can be fitted two ways, and one is wrong. What's the best fix?",
+        "choices": [
+          "Add a warning to the steps",
+          "Train the builders again",
+          "Change it so it fits only one way"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "A design that can't go wrong beats a warning."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from public guidance, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Producibility and Manufacturability Engineering Guide, May 2024, Table 3-1, page 9 (principles)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Producibility and Manufacturability Engineering Guide, May 2024, Table 6-5, page 40 (design practices)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Producibility and Manufacturability Engineering Guide, May 2024, pages 53 to 55 (producibility at the PDR)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.14, pages 175 to 177 (Manufacturing and Quality)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "kind": "concept",
+  "id": "shop-habits",
+  "title": "Good shop habits",
+  "summary": "The same few habits keep good parts good and bad parts out.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-prr"
+  ],
+  "pkm": [
+    {
+      "entity": "CI"
+    },
+    {
+      "entity": "FailureEvent"
+    }
+  ],
+  "buildsOn": [
+    "production-readiness"
+  ],
+  "glossary": [
+    {
+      "term": "Good manufacturing practice (GMP)",
+      "plain": "The habits a shop needs to make safe, good products every time."
+    },
+    {
+      "term": "Nonconforming part",
+      "plain": "A part that does not match its drawing or its rules."
+    },
+    {
+      "term": "Foreign object debris (FOD)",
+      "plain": "Anything left inside that does not belong there."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.14, pages 175 to 177 (Manufacturing and Quality)",
+        "quote": false
+      },
+      {
+        "citation": "FDA, Quality Management System Regulation page, and 21 CFR Parts 210, 211 and 820 (current good manufacturing practice). From public search summaries, not opened",
+        "quote": false
+      }
+    ]
+  }
+}

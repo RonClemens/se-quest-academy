@@ -21,6 +21,8 @@
         "pdr-allocated-baseline",
         "pdr-design-allocation",
         "pdr-interface-design",
+        "pdr-easy-to-build",
+        "pdr-easy-to-fix",
         "rate-a-design-statement",
         "fit-together"
       ]
@@ -54,6 +56,8 @@
         "ko-pdr-lab-wonder",
         "ko-pdr-black-box",
         "ko-pdr-heavy-surprise",
+        "ko-pdr-perfect-everywhere",
+        "ko-pdr-buried-filter",
         "ko-pdr-paper-closure"
       ]
     },

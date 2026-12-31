@@ -3,7 +3,7 @@
   "id": "pdr-exit",
   "title": "Finishing the PDR",
   "group": "PDR",
-  "order": 13,
+  "order": 15,
   "minutes": 6,
   "concepts": [
     "findings-and-exit",

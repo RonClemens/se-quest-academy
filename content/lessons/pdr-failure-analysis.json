@@ -3,7 +3,7 @@
   "id": "pdr-failure-analysis",
   "title": "How could it fail?",
   "group": "PDR",
-  "order": 10,
+  "order": 12,
   "minutes": 8,
   "concepts": [
     "failure-analysis"

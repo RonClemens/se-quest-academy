@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-prr-paper-shield",
+  "title": "Boss: The paper shield",
+  "mode": "knockout",
+  "setrEvent": "setr-prr",
+  "scenario": "The supplier has a certificate in a gold frame. \"They are certified,\" says the buyer. \"We can skip the first article check and save a week.\" The certificate is for another building.",
+  "failureMode": {
+    "name": "Trusting the certificate, not the part",
+    "whyItFails": "It is about how one place works. It says nothing about this part, and it does not even cover this shop.",
+    "fix": "Read what the certificate covers. Ask what covers this shop. Do the first article check anyway."
+  },
+  "decoys": [
+    "ko-prr-back-in-the-bin",
+    "ko-prr-bargain-chips"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional scenario",
+    "sources": [
+      {
+        "citation": "ISO 9000 family: ISO 9001 is the standard for certification, ISO 9000 is not. From public search summaries, not opened",
+        "quote": false
+      }
+    ]
+  }
+}

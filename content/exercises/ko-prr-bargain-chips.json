@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-prr-bargain-chips",
+  "title": "Boss: The bargain chips",
+  "mode": "knockout",
+  "setrEvent": "setr-prr",
+  "scenario": "The sensor chip is sold out for six months. A website you have never heard of has 500, at half price. They come in a plain bag, with no papers. One of them works, so the team wants to use them all.",
+  "failureMode": {
+    "name": "Parts from a seller nobody checked",
+    "whyItFails": "They may be fake, or old ones cleaned up. One good chip proves nothing about the rest.",
+    "fix": "Keep them out of the stand. Buy from the maker, or from a seller that the maker names. If you cannot, ask for a design change."
+  },
+  "decoys": [
+    "ko-prr-paper-shield",
+    "ko-prr-one-maker"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.3, pages 157 and 158 (Anti-Counterfeiting)",
+        "quote": false
+      }
+    ]
+  }
+}

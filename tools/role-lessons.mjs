@@ -30,7 +30,7 @@ const LESSONS = {
     ["At the SSR, who needs the software requirements besides the software team?", ["Nobody until the PDR", "Systems, test and safety, among others", "Only the customer"], 1, "Test plans their checks from them, safety checks the safety levels, and systems checks the allocation."],
     ["Where does this table come from?", ["The shared lifecycle series, so other training apps show the same thing", "It was written by hand for this course", "From the contract"], 0, "It is worked out from the same model the Workbench and the other training apps use."],
     ["A role has nothing to make at a review. What should you do?", ["Leave them out of the review", "Check what they need from others, and invite them to check it", "Give them a document to write"], 1, "Reading what you need is work too. Catching a gap early is cheap."]] },
-  PDR: { title: "Every role at the PDR", order: 15, checks: [
+  PDR: { title: "Every role at the PDR", order: 17, checks: [
     ["At the PDR, which documents does the software engineer finalize?", ["The software design and database design", "The software requirements and interface design", "The software test report"], 1, "The software design is still a draft here. It becomes final at the CDR."],
     ["Why do so many roles need the system design description at the PDR?", ["Their own designs and analyses build on it", "It is the longest document", "It replaces their own documents"], 0, "Hardware, software, safety and sustainment all work from the same chosen design."],
     ["Safety's failure analysis is only a draft at the PDR. Who still needs it now?", ["Nobody until it is final", "Only the customer", "Sustainment, to start planning support and repair"], 2, "A first failure analysis already shows what will break and need support."]] },
@@ -46,7 +46,7 @@ const LESSONS = {
     ["What do most roles finalize at the SVR/FCA?", ["The drawings", "The audit record for their part", "The test plan"], 1, "Each owner signs the audit record that shows their part meets its requirements."],
     ["Which report becomes final here, with no draft before it?", ["The software test report", "The software design", "The interface specification"], 0, "It reports what happened in testing, so there is nothing to draft ahead of time."],
     ["Sustainment only updates its plan here. Where do they belong?", ["Nowhere until the field", "On the audit team, checking that maintenance was shown on real hardware", "Writing the test report"], 1, "Maintainability must be shown, not only predicted. Sustainment should see it done."]] },
-  PRR_PCA: { title: "Every role at the PRR and PCA", order: 11, checks: [
+  PRR_PCA: { title: "Every role at the PRR and PCA", order: 15, checks: [
     ["Who finalizes the software product specification here?", ["The test team", "The software engineer", "The program manager"], 1, "It locks the software and its papers with the rest of the product."],
     ["Test and evaluation has no document due. What is their part?", ["To check that the test for each finished unit is good", "To write all the build steps for the shop floor", "Nothing, so they can stay at home this time"], 0, "They know best which mistakes a short test can find."],
     ["Which document does the sustainment team finalize here?", ["The drawings", "The audit record", "The spare parts data"], 2, "The shops that use the system need the right spares from the first day."]] },

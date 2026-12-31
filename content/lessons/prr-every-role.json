@@ -3,7 +3,7 @@
   "id": "prr-every-role",
   "title": "Every role at the PRR and PCA",
   "group": "PRR",
-  "order": 11,
+  "order": 15,
   "minutes": 6,
   "concepts": [
     "lifecycle-roles"

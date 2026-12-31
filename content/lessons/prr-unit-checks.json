@@ -3,7 +3,7 @@
   "id": "prr-unit-checks",
   "title": "Check every unit",
   "group": "PRR",
-  "order": 9,
+  "order": 13,
   "minutes": 6,
   "concepts": [
     "unit-acceptance"

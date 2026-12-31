@@ -3,7 +3,7 @@
   "id": "pdr-traceability",
   "title": "The traceability matrix at the PDR",
   "group": "PDR",
-  "order": 9,
+  "order": 11,
   "minutes": 5,
   "concepts": [
     "requirements-traceability",

@@ -1,0 +1,91 @@
+{
+  "kind": "lesson",
+  "id": "prr-shop-habits",
+  "title": "Good shop habits",
+  "group": "PRR",
+  "order": 5,
+  "minutes": 7,
+  "concepts": [
+    "shop-habits"
+  ],
+  "body": "A stand comes back after two weeks. Inside, they find a loose washer. It isn't even one of ours.\n\nGood shops don't get lucky. They have habits.\n\n## Eight habits\n\n| Habit | What it looks like |\n| Write it down | The steps are at the bench, and they're the latest ones |\n| Follow it | If a step is wrong, stop and get it changed |\n| Know who can | Only trained people do the tricky jobs |\n| Trust your tools | Each gauge has a sticker with its next check date |\n| Know your parts | You can say where each one came from |\n| Keep it clean | Count the tools in, and count them out |\n| Sort out the bad ones | A bad part gets a tag and its own locked shelf |\n| Keep the record | Who did it, when, and what they measured |\n\n## What to do with a bad part\n\n1. **Tag it** right away.\n2. **Move it** so that no one can use it by mistake.\n3. **Tell** the person who decides. That may not be you.\n4. **Fix the cause**, not just the part.\n\n> bad: \"It's only a bit off. I'll put it back in the bin.\"\n\n> good: \"Hole too big, 10.8 mm. Red tag 41. On the locked shelf, waiting for the engineer.\"\n\n## You may hear \"GMP\"\n\nThat's short for **good manufacturing practice**. It's mostly used for food, medicine and medical devices, where the FDA makes it the law. Defense shops have the same habits, but the rules come from the contract. It often names ISO 9001 or AS9100.\n\n> note: Check your contract. If you make medical parts too, both sets of rules may apply.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "prr-shop-habits"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "You find a part that is a little off. What comes first?",
+        "choices": [
+          "Put it back and tell someone later",
+          "Tag it, and move it away from good parts",
+          "Bend it until it fits"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "First make sure that no one can use it by mistake."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why count the tools before you close the cover?",
+        "choices": [
+          "To see who has the most",
+          "To plan what to buy",
+          "To be sure that nothing is left inside"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "A lost tool inside can jam or break something."
+      },
+      {
+        "id": "q3",
+        "prompt": "A build step is wrong. What do you do?",
+        "choices": [
+          "Stop, and get the step changed",
+          "Do it your own way",
+          "Skip it"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "If you quietly work around it, the next builder gets it wrong."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from public guidance, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.14, pages 175 to 177 (Manufacturing and Quality)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.3, pages 157 and 158 (Anti-Counterfeiting)",
+        "quote": false
+      },
+      {
+        "citation": "FDA, Quality Management System Regulation page, and 21 CFR Parts 210, 211 and 820 (current good manufacturing practice). From public search summaries, not opened",
+        "quote": false
+      },
+      {
+        "citation": "SAE AS9100 Rev D, topics added to ISO 9001. From public search summaries, not opened",
+        "quote": false
+      }
+    ]
+  }
+}

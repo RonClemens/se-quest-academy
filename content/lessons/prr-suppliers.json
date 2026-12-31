@@ -3,7 +3,7 @@
   "id": "prr-suppliers",
   "title": "Will the parts keep coming?",
   "group": "PRR",
-  "order": 7,
+  "order": 11,
   "minutes": 6,
   "concepts": [
     "supply-chain"

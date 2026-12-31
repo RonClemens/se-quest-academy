@@ -3,7 +3,7 @@
   "id": "prr-exit",
   "title": "Closing the PRR",
   "group": "PRR",
-  "order": 12,
+  "order": 16,
   "minutes": 6,
   "concepts": [
     "findings-and-exit"

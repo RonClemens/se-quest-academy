@@ -3,7 +3,7 @@
   "id": "pdr-budgets",
   "title": "Weight, power and space budgets",
   "group": "PDR",
-  "order": 11,
+  "order": 13,
   "minutes": 6,
   "concepts": [
     "design-budgets"

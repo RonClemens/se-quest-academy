@@ -3,7 +3,7 @@
   "id": "pdr-documents",
   "title": "The PDR document set",
   "group": "PDR",
-  "order": 8,
+  "order": 10,
   "minutes": 6,
   "concepts": [
     "review-document-set",

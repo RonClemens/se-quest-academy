@@ -144,7 +144,7 @@ await page.goto(base + "#/skill/coaching-and-mentoring"); await expectText("main
 // 6b. map and board: the die moves the piece to an open space of the stage and opens its card; the piece stays there
 await page.goto(base + "#/quests"); await expectText("main h2", /World map/); assert.equal(await page.$$eval(".region", x => x.length), 20); assert.equal(await page.$$eval(".region:not(.fog)", x => x.length), 20);
 await page.click('.pieces button[aria-label="Fox"]'); await page.waitForSelector('.pieces button[aria-label="Fox"][aria-pressed="true"]');
-await page.click('.region[href="#/board/setr-pdr"]'); await expectText("main h2", /PDR/); assert.equal(await page.$$eval(".board .space", x => x.length), 29);
+await page.click('.region[href="#/board/setr-pdr"]'); await expectText("main h2", /PDR/); assert.equal(await page.$$eval(".board .space", x => x.length), 33);
 for (let i = 0; i < 3; i++) {
   await page.click(".roll"); await page.waitForSelector(".popcard"); await expectText(".said", /You rolled [1-6]\. You are on: /);
   const at = (await page.getAttribute(".popcard a.btn", "href")).split("/").pop(); assert.ok(tracks.find(t => t.id === "preliminary-design").tiers[0].steps.includes(at), "roll stays in the stage: " + at);

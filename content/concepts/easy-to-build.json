@@ -1,0 +1,51 @@
+{
+  "kind": "concept",
+  "id": "easy-to-build",
+  "title": "Easy to build",
+  "summary": "Design a part so that the shop you have can make it, every time.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-pdr"
+  ],
+  "pkm": [
+    {
+      "entity": "CI"
+    },
+    {
+      "entity": "Requirement"
+    }
+  ],
+  "buildsOn": [
+    "design-allocation"
+  ],
+  "glossary": [
+    {
+      "term": "Producibility",
+      "plain": "How easy it is to make something well, over and over."
+    },
+    {
+      "term": "Design for manufacturing (DFM)",
+      "plain": "Making choices in the design that make the part easy to build."
+    },
+    {
+      "term": "Tolerance",
+      "plain": "How far from the exact size a part may be."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Producibility and Manufacturability Engineering Guide, May 2024, pages 8, 9 and 40",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.14, pages 175 to 177 (Manufacturing and Quality)",
+        "quote": false
+      }
+    ]
+  }
+}

@@ -3,7 +3,7 @@
   "id": "pdr-changes",
   "title": "Changing things after the PDR",
   "group": "PDR",
-  "order": 12,
+  "order": 14,
   "minutes": 6,
   "concepts": [
     "change-control"

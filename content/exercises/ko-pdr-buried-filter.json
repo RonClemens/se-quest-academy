@@ -1,0 +1,34 @@
+{
+  "kind": "exercise",
+  "id": "ko-pdr-buried-filter",
+  "title": "Boss: The buried filter",
+  "mode": "knockout",
+  "setrEvent": "setr-pdr",
+  "scenario": "The filter must be changed every month. In the 3D model it sits behind the motor. \"It all fits,\" says the designer. \"Look how small we made it!\"",
+  "failureMode": {
+    "name": "Nobody walked through the repair",
+    "whyItFails": "Every month the crew will lose a day lifting out the motor. In time they will stop changing the filter.",
+    "fix": "Walk through the repair step by step with a mechanic. Move the filter to the front, and write a time limit you can test."
+  },
+  "decoys": [
+    "ko-pdr-perfect-everywhere",
+    "ko-pdr-black-box"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.18, pages 181 to 183 (Reliability and Maintainability Engineering)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.21, pages 187 to 189 (Supportability)",
+        "quote": false
+      }
+    ]
+  }
+}

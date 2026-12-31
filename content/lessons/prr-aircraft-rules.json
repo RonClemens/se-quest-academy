@@ -1,0 +1,105 @@
+{
+  "kind": "lesson",
+  "id": "prr-aircraft-rules",
+  "title": "What AS9100 adds",
+  "group": "PRR",
+  "order": 10,
+  "minutes": 7,
+  "concepts": [
+    "quality-system"
+  ],
+  "body": "A bad chair wobbles. A bad part in an aircraft can kill someone. So aircraft, space and defense shops play by a longer list.\n\n**AS9100** has all of ISO 9001, and then more.\n\n## Six things it adds\n\n| It adds | In plain words | Where you've seen it |\n| Product safety | Could this part hurt someone? Who is watching for that? | Risk: Safety has its own rules |\n| Fake parts | Buy from people you trust. Check what comes in | New! See below |\n| Parts that matter most | Mark the few sizes that must be right. Watch them closely | PRR: Prove the way you build it |\n| First article | Check every size on the first one | PRR: Check the first one with care |\n| Knowing which version | The part, its papers and its changes all match | PCA: What the PCA is for |\n| People make mistakes | Ask why it was easy to get wrong | ISR: From report to real fix |\n\n## Watch out for fakes\n\nA chip is out of stock everywhere. Then a website has 500 of them, at half price.\n\nThey may be old chips, sanded down and printed again. They might work for a week.\n\n> bad: \"Same number on the top. Put them in.\"\n\n> good: \"We buy from the maker, or from a seller that the maker names. This isn't one. Stop, and ask.\"\n\n## Which one do we need?\n\nRead the contract. Some name AS9100, some name ISO 9001, and some name neither. Don't ask for more than the job needs. The longer list takes time and money.\n\n> note: In December 2026 a new edition came out with a new name, **IA9100**. Reports say that AS9100 certificates still count, and that no date to switch has been set. Check for news before you quote this.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "read",
+      "text": "Look again at the first article check.",
+      "ref": "prr-first-article"
+    },
+    {
+      "type": "read",
+      "text": "Look again at safety.",
+      "ref": "risk-safety"
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "prr-aircraft-rules"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "How does AS9100 fit with ISO 9001?",
+        "choices": [
+          "It replaces it with something shorter",
+          "It has all of it, and adds more",
+          "They are about different things"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It's the same base, with extra rules on top."
+      },
+      {
+        "id": "q2",
+        "prompt": "Rare chips turn up at half price from a seller you don't know. What do you do?",
+        "choices": [
+          "Buy them before they go",
+          "Test one, then use the rest",
+          "Stop, and check the seller first"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "One good chip says nothing about the other 499."
+      },
+      {
+        "id": "q3",
+        "prompt": "Who decides if your shop needs AS9100 for a job?",
+        "choices": [
+          "The contract",
+          "The auditor",
+          "The newest engineer"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "The contract names the standard, if there is one."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from public guidance, with a fictional example",
+    "sources": [
+      {
+        "citation": "SAE AS9100 Rev D, topics added to ISO 9001. From public search summaries, not opened",
+        "quote": false
+      },
+      {
+        "citation": "IA9100:2026, published 18 December 2026, no transition date set. From several public reports, not from the IAQG itself",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.3, pages 157 and 158 (Anti-Counterfeiting)",
+        "quote": false
+      },
+      {
+        "citation": "FAR 46.202-4, Higher-level contract quality requirements (ISO 9001 and AS9100 as examples). From a public search summary, not opened",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.14, pages 175 to 177 (Manufacturing and Quality)",
+        "quote": false
+      }
+    ]
+  }
+}

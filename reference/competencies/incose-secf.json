@@ -3,7 +3,7 @@
  "id": "incose-secf",
  "title": "Skills in this program",
  "framework": "INCOSE Systems Engineering Competency Framework, first edition (2018)",
- "note": "INCOSE does not run, check or endorse this site. We use its names for the skills. The descriptions, the search words and the choice of skill for each lesson are ours.",
+ "note": "The names are © 2018 INCOSE, used here with credit. INCOSE does not run, check or endorse this site. We use its names for the skills. The descriptions, the search words and the choice of skill for each lesson are ours.",
  "groups": [
   {
    "id": "core",
@@ -17,7 +17,7 @@
   },
   {
    "id": "management",
-   "name": "Management",
+   "name": "Systems Engineering Management",
    "plain": "Keeping the work planned and under control."
   },
   {
@@ -45,7 +45,7 @@
   },
   {
    "id": "life-cycles",
-   "name": "Life Cycles",
+   "name": "Lifecycles",
    "group": "core",
    "plain": "Know the stages from the first idea to the last day, and what each one needs.",
    "also": [
@@ -130,7 +130,7 @@
   },
   {
    "id": "design-for",
-   "name": "Design for...",
+   "name": "Design For…",
    "group": "technical",
    "plain": "Make it safe, secure, easy to build and easy to fix, from the start.",
    "also": [
@@ -140,7 +140,11 @@
     "maintainability",
     "human factors",
     "specialty engineering",
-    "producibility"
+    "producibility",
+    "DFM",
+    "design for manufacturing",
+    "DFS",
+    "design for sustainment"
    ]
   },
   {
@@ -459,7 +463,12 @@
    "also": [
     "quality assurance",
     "first article",
-    "process control"
+    "process control",
+    "ISO 9001",
+    "AS9100",
+    "GMP",
+    "QMS",
+    "audit"
    ]
   }
  ],
@@ -771,6 +780,14 @@
   "pdr-documents": [
    "information-management"
   ],
+  "pdr-easy-to-build": [
+   "design-for",
+   "quality"
+  ],
+  "pdr-easy-to-fix": [
+   "design-for",
+   "operation-and-support"
+  ],
   "pdr-entry-criteria": [
    "monitoring-and-control"
   ],
@@ -863,6 +880,16 @@
   "proj-start": [
    "life-cycles"
   ],
+  "prr-aircraft-rules": [
+   "quality"
+  ],
+  "prr-certificate": [
+   "quality",
+   "acquisition-and-supply"
+  ],
+  "prr-certificate-map": [
+   "quality"
+  ],
   "prr-cost-and-pace": [
    "finance",
    "project-management"
@@ -896,6 +923,9 @@
   "prr-ready-to-build": [
    "quality",
    "design-for"
+  ],
+  "prr-shop-habits": [
+   "quality"
   ],
   "prr-summary": [
    "quality"
@@ -1417,7 +1447,7 @@
   "origin": "Written for the academy. Tags chosen by hand.",
   "sources": [
    {
-    "citation": "INCOSE Systems Engineering Competency Framework, INCOSE-TP-2018-002-01.0, July 2018 (names and groups only, taken from public search summaries of the document; the document itself was not opened)"
+    "citation": "INCOSE Systems Engineering Competency Framework, INCOSE-TP-2018-002-01.0, July 2018, Annex D, pages 39 to 74 (names and groups only). Copyright © 2018 by INCOSE"
    },
    {
     "citation": "INCOSE Systems Engineering Handbook, 5th ed. (2023), section 5.1, pp. 261 to 263 (the five groups, and the professional and integrating skills)"

@@ -3,7 +3,7 @@
   "id": "pdr-every-role",
   "title": "Every role at the PDR",
   "group": "PDR",
-  "order": 15,
+  "order": 17,
   "minutes": 6,
   "concepts": [
     "lifecycle-roles"

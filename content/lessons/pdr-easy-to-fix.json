@@ -1,0 +1,87 @@
+{
+  "kind": "lesson",
+  "id": "pdr-easy-to-fix",
+  "title": "Can the crew fix it?",
+  "group": "PDR",
+  "order": 8,
+  "minutes": 7,
+  "concepts": [
+    "easy-to-fix"
+  ],
+  "body": "The filter costs four dollars. To reach it, the crew must lift out the motor. That takes two people and a whole day.\n\nSomeone chose that. They just didn't know it.\n\n## Walk through one repair\n\nPick a part that will wear out. Say each step out loud.\n\n| Step | Ask |\n| Notice | How does the crew know that something is wrong? |\n| Find | Can they tell which part it is? |\n| Reach | What must come off first? |\n| Swap | Which tools, how many people, how long? |\n| Prove | How do they know that it works again? |\n\nAny step with a long answer is a design problem. You can still fix it today.\n\n## Five choices that help\n\n- Put the parts that wear out in **front**.\n- Make them come out as **one piece**, with a few bolts.\n- Use **common tools**. A special tool gets lost.\n- Use the **same** bolt, plug and battery wherever you can. That means fewer kinds of spares.\n- Let the system **test itself**, and name the bad part.\n\n## Write it so you can prove it\n\n> bad: \"The stand shall be easy to maintain.\"\n\n> good: \"One person with common tools can swap the filter in 10 minutes.\"\n\nAt the SVR, someone will do it with a stopwatch.\n\n## Sometimes the two fight\n\nOne welded frame is quick to build. It's also hard to open. Get a builder and a mechanic at the same table, and let them choose together.\n\n> note: This is called **design for sustainment**, or DFS. You'll also hear **maintainability** and **supportability**.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "pdr-easy-to-fix"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which requirement can you prove?",
+        "choices": [
+          "It shall be easy to maintain",
+          "One person can swap the filter in 10 minutes",
+          "Repairs shall be quick"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "It has a number and a way to test it."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why use the same bolt in many places?",
+        "choices": [
+          "It looks tidy",
+          "It makes the stand lighter",
+          "The crew needs fewer tools and spares"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "Fewer kinds means less to carry and less to run out of."
+      },
+      {
+        "id": "q3",
+        "prompt": "A weld is quicker to build, but hides a part that wears out. What do you do?",
+        "choices": [
+          "Let a builder and a mechanic choose together",
+          "Always pick the quicker build",
+          "Leave it for the crew to solve"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "Both needs are real, so weigh them together."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from public guidance, with a fictional example",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.18, pages 181 to 183 (Reliability and Maintainability Engineering)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.21, pages 187 to 189 (Supportability)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, Table 7-4, page 188 (Product Support Considerations)",
+        "quote": false
+      }
+    ]
+  }
+}
