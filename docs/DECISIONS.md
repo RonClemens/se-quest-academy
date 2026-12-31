@@ -179,6 +179,16 @@ A course across all the reviews, asked for by the owner on 2026-12-29: the order
 | 128 | The 0.5 seconds is split between software, electrical and mechanical, and one person watches the sum | Course | [SEG] 6.1.3, pp. 107 to 112 (measures and margin); pp. 132 to 133 (giving functions to parts) | Partial. The numbers are fictional. 0.4 for the brake matches the bench test in Start here |
 | 129 | The file check looks at facts only, runs in the page and keeps nothing | Course | None | **Our choice**, so that a learner's file can't leave the computer |
 
+## Skills
+
+| # | Decision | Decided by | Reference | Support |
+|---|---|---|---|---|
+| 130 | Topics such as requirements and functional decomposition stay in the review courses. Skill tags tie them together | Owner, 2026-12-31 | None | Direct |
+| 131 | Use the names and five groups of the INCOSE Systems Engineering Competency Framework, first edition, 2018 (36 competencies) | Owner chose INCOSE. Course chose the edition | INCOSE-TP-2018-002-01.0. INCOSE Systems Engineering Handbook, 5th ed., 5.1, pp. 261 to 263 | Groups, and the professional and integrating skills: direct, from the Handbook. The other names: from public search summaries, not from the document itself. **A second edition came out in 2025, and the list has not been checked against it** |
+| 132 | Tag from all five groups, not only "Core" | Course | Handbook 5.1, p. 261 (requirements and architecture sit under the technical group) | Partial: the page describes the groups, not each skill |
+| 133 | Which skill each lesson teaches | Course | `docs/SKILL-TAGS.md` | **Our choice**, not yet checked by a person. 25 are marked as loose fits |
+| 134 | A badge says "Explored", and needs three lessons | Course | Handbook 5.1, p. 261 (competence is being able to do the task) | The word follows the source. The number three is **our choice** |
+
 ## Technology readiness
 
 | # | Decision | Decided by | Reference | Support |

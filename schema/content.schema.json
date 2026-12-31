@@ -270,7 +270,7 @@
           "additionalProperties": {
             "type": "string"
           },
-          "description": "Extra query params merged into the arena link once route/starterPack are set, e.g. {\"cdrlView\": \"n2\", \"n2Diagram\": \"documents\"} to land inside CDRL Path's N\u00b2 Diagrams, CDRL-to-CDRL view. Values are opaque strings passed straight through — this schema does not know what any arena app's query params mean, so an app that renames or drops one turns a link into a quiet no-op there, not a validation failure here."
+          "description": "Extra query params merged into the arena link once route/starterPack are set, e.g. {\"cdrlView\": \"n2\", \"n2Diagram\": \"documents\"} to land inside CDRL Path's N² Diagrams, CDRL-to-CDRL view. Values are opaque strings passed straight through — this schema does not know what any arena app's query params mean, so an app that renames or drops one turns a link into a quiet no-op there, not a validation failure here."
         },
         "instruction": {
           "$ref": "#/$defs/text"
@@ -1385,6 +1385,125 @@
           }
         }
       }
+    },
+    "competencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "title",
+        "framework",
+        "note",
+        "groups",
+        "competencies",
+        "lessons",
+        "loose",
+        "meta"
+      ],
+      "properties": {
+        "kind": {
+          "const": "competencies"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "framework": {
+          "$ref": "#/$defs/text"
+        },
+        "note": {
+          "$ref": "#/$defs/text"
+        },
+        "groups": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "plain"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "name": {
+                "$ref": "#/$defs/text"
+              },
+              "plain": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        "competencies": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "group",
+              "plain",
+              "also"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "name": {
+                "$ref": "#/$defs/text"
+              },
+              "group": {
+                "$ref": "#/$defs/id"
+              },
+              "plain": {
+                "$ref": "#/$defs/text",
+                "description": "Our own words. Never the framework's text."
+              },
+              "also": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/text"
+                },
+                "description": "Usual terms, so that people can find the skill."
+              }
+            }
+          }
+        },
+        "lessons": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "description": "Lesson id -> its main skill, then a second one only if the lesson really teaches it."
+        },
+        "loose": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "Lessons whose skill is a loose fit, for a person to check first."
+        },
+        "meta": {
+          "$ref": "#/$defs/meta"
+        }
+      },
+      "description": "The skills (competencies) and the lessons that teach them."
     }
   }
 }

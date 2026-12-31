@@ -41,6 +41,7 @@ function badgeEarned(rule, state, catalog, config) {
     case "all-starters": return catalog.starters.length > 0 && catalog.starters.every(q => done[q.id] !== undefined);
     case "perfect": return ids.some(i => { const it = catalog.get(i); return it && (it.kind === "exercise" || (it.kind === "lesson" && it.check)) && done[i] >= 1; });
     case "streak": return bestStreak(state.days) >= rule.min;
+    case "all-of": return rule.ids.length > 0 && rule.ids.every(i => done[i] !== undefined);
     case "level": return levelFor(earnedXp(state, catalog, config), config).level >= rule.min;
     case "track-done": return done[rule.track] !== undefined && catalog.trackProgress(catalog.get(rule.track), done).stepsComplete;
     default: return false;

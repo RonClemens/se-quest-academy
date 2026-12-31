@@ -135,6 +135,12 @@ await give("not json"); await expectText(".work-result", /can't read that file/)
 pump.requirements.find(r => /^The software shall send the stop signal within/.test(r.statement)).typeDetails.performanceParameters[0].targetValue = "0.2"; await give(pump); await expectText(".work-result", /To do: The shares add up to 0.65 seconds/);
 await toWork("proj-promise"); await expectText(".work-save", /Save it first/); assert.match(await page.getAttribute(".dcard.work a", "href"), /\?tab=requirements&starterPack=pump-test-stand-start$/); await give(pump); await expectText(".work-result", /All of it is there/);
 
+// 6a3. skills: find one by its usual name, follow it into a lesson, and back by the tag
+await page.goto(base + "#/skills"); await expectText("main h2", /^Skills$/); assert.equal(await page.$$eval("[data-skill]", x => x.length), 36);
+await page.fill("#skillfind", "functional decomposition"); await expectText("[role=status]", /1 of 36 skills/); assert.equal(await page.$$eval("[data-skill]", x => x.length), 1); await page.click("[data-skill] a");
+await expectText("main h2", /System Architecting/); await page.click('.skillpath a[href="#/item/sfr-break-it-down"]'); await expectText(".skilltag", /Skill: System Architecting/); await page.click(".skilltag a"); await expectText("main h2", /System Architecting/);
+await page.goto(base + "#/skill/coaching-and-mentoring"); await expectText("main", /None yet\. This is a gap/); await page.goto(base + "#/skill/nope"); await expectText("main", /not|find/i);
+
 // 6b. map and board: the die moves the piece to an open space of the stage and opens its card; the piece stays there
 await page.goto(base + "#/quests"); await expectText("main h2", /World map/); assert.equal(await page.$$eval(".region", x => x.length), 20); assert.equal(await page.$$eval(".region:not(.fog)", x => x.length), 20);
 await page.click('.pieces button[aria-label="Fox"]'); await page.waitForSelector('.pieces button[aria-label="Fox"][aria-pressed="true"]');

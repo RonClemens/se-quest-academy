@@ -13,3 +13,4 @@ export * from "./cards.js";
 export * from "./cdrl.js";
 export * from "./dids.js";
 export * from "./work-check.js";
+export * from "./skills.js";

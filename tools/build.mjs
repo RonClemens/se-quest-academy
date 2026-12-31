@@ -35,6 +35,7 @@ export function loadBundle() {
     setrReference: of("setr-event"),
     cdrls: buildCdrls(),
     program: of("program")[0],
+    skills: of("competencies")[0],
     roles: read("data-schema/vendored/se-workbench/series.json").personas.map(({ id, title, who }) => ({ id, title, who })),
     pkmSetrEvents: pkm.events,
     workbenchTabs: read("data-schema/workbench-tabs.json").tabs,

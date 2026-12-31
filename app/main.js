@@ -1,9 +1,10 @@
 // SE Quest Academy: minimal UI over the engine. DOM is built with textContent only (no innerHTML).
 import {
   COURSES, regionOf, buildCatalog, decodeCompact, encodeCompact, resolveTokens, earnedXp, levelFor, dailyChallenges,
-  parseBlocks, parseInline, completeItem, lmsSummary, allBadges, earnedBadges, streakInfo, trackCode, isoToday, createScormStorage, createBrowserStorage, createMemoryStorage
+  parseBlocks, parseInline, completeItem, lmsSummary, allBadges, earnedBadges, streakInfo, trackCode, isoToday, createScormStorage, createBrowserStorage, createMemoryStorage, skillBadges
 } from "./engine/index.js";
 import { createGame } from "./game-ui.js";
+import { createSkills } from "./skills.js";
 import { createWorkshop } from "./workshop.js";
 import { createDeck } from "./deck.js";
 import { createJudge } from "./judge.js";
@@ -12,7 +13,7 @@ import { createProgram } from "./program.js";
 import { createDidLinks } from "./did-links.js";
 
 const bundle = window.SEQA_CONTENT;
-const config = bundle.config;
+const config = { ...bundle.config, badges: [...bundle.config.badges, ...skillBadges(bundle.skills, bundle.lessons)] };
 const catalog = buildCatalog(bundle, config), didLinks = createDidLinks(bundle.cdrls.dids);
 let overlay = window.SEQA_OVERLAY || {};   // program-specific text; held in memory only, never saved by this app
 
@@ -109,9 +110,9 @@ function renderChip() {
   bar.firstChild.style.width = (lv.span ? Math.round((lv.into / lv.span) * 100) : 100) + "%";
   chip.replaceChildren(el("span", {}, `Level ${lv.level} ${lv.title}`), bar, el("span", {}, `${xp} XP`));
 }
-const NAV = [["today", "Today"], ["program", "Program"], ["quests", "Map"], ["tracks", "Tracks"], ["reference", "Reference"], ["badges", "Badges"], ["settings", "Settings"]];
+const NAV = [["today", "Today"], ["program", "Program"], ["quests", "Map"], ["tracks", "Tracks"], ["skills", "Skills"], ["reference", "Reference"], ["badges", "Badges"], ["settings", "Settings"]];
 function renderNav(route) {
-  const section = route[0] === "item" || route[0] === "board" ? "quests" : route[0] === "track" ? "tracks" : route[0] === "documents" ? "reference" : route[0];
+  const section = route[0] === "item" || route[0] === "board" ? "quests" : route[0] === "track" ? "tracks" : route[0] === "skill" ? "skills" : route[0] === "documents" ? "reference" : route[0];
   document.getElementById("nav").replaceChildren(...NAV.map(([k, label]) => el("a", { href: "#/" + k, "aria-current": k === section ? "page" : null }, label)));
   // On a phone the menu is one row that slides: keep the open page in view.
   const nav = document.getElementById("nav"), on = nav.querySelector("[aria-current]");
@@ -125,7 +126,8 @@ const game = createGame({
 }, bundle.pkmSetrEvents);
 
 const workshop = createWorkshop({ el, T, tabs: bundle.workbenchTabs, url: (tab, starterPack) => arenaUrl({ app: "se-workbench", route: tab, starterPack }), roles: bundle.roles, state: () => state });
-const deck = createDeck({ work: l => workshop.card(l), el, T, blocks, catalog, passMark: config.passMark, finish, guidance, sources, itemLink: id => itemLink(id), doneTag: id => doneTag(id), bestAfterNote: id => bestAfterNote(id) });
+const skills = createSkills({ el, map: bundle.skills, lessons: bundle.lessons, state: () => state, itemLink: id => itemLink(id), doneTag: id => doneTag(id), earned: id => earnedBadges(state, catalog, config).includes(id) });
+const deck = createDeck({ skillTag: id => skills.tag(id), work: l => workshop.card(l), el, T, blocks, catalog, passMark: config.passMark, finish, guidance, sources, itemLink: id => itemLink(id), doneTag: id => doneTag(id), bestAfterNote: id => bestAfterNote(id) });
 const documents = createDocuments({ el, cdrls: bundle.cdrls, toast, framed: !!window.SEQA_REVIEW }   /* the review host blocks print and downloads */ );
 const programPage = createProgram({ el, T, catalog, program: bundle.program, roles: bundle.roles, events: bundle.pkmSetrEvents, state: () => state, update: patch => { state = { ...state, ...patch }; save(); }, render: () => render(), itemLink: id => itemLink(id), doneTag: id => doneTag(id), game });
 const judge = createJudge({ el, T, finish, doneTag: id => doneTag(id) });
@@ -274,8 +276,8 @@ function viewItem(id) {
 function render() {
   const route = (location.hash.replace(/^#\//, "") || "today").split("/");
   renderChip(); renderNav(route);
-  const views = { today: viewToday, program: programPage.view, quests: viewQuests, tracks: viewTracks, reference: viewReference, badges: viewBadges, settings: viewSettings, documents: () => documents.view(route[1]) };
-  const v = route[0] === "item" ? [catalog.get(route[1]) ? game.tracker(route[1]) : null, viewItem(route[1])] : route[0] === "board" ? game.viewBoard(route[1]) ?? notFound() : route[0] === "track" ? viewTrack(route[1]) : (views[route[0]] ?? notFound)();
+  const views = { today: viewToday, program: programPage.view, quests: viewQuests, tracks: viewTracks, skills: skills.list, reference: viewReference, badges: viewBadges, settings: viewSettings, documents: () => documents.view(route[1]) };
+  const v = route[0] === "item" ? [catalog.get(route[1]) ? game.tracker(route[1]) : null, viewItem(route[1])] : route[0] === "board" ? game.viewBoard(route[1]) ?? notFound() : route[0] === "track" ? viewTrack(route[1]) : route[0] === "skill" ? skills.one(route[1]) ?? notFound() : (views[route[0]] ?? notFound)();
   const main = document.getElementById("view");
   game.closePop(false);
   main.replaceChildren(...[v].flat().filter(Boolean));
