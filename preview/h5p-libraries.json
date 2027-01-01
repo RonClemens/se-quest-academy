@@ -1,0 +1,59 @@
+{
+  "_comment": "The H5P player and libraries the preview page plays the .h5p files with. tools/fetch-h5p-libraries.mjs downloads them when the preview is built; nothing here is committed. The player (h5p-standalone, MIT) comes from npm's tarball, checked against the integrity hash, with no install scripts run. Each library (MIT) is cloned from the H5P project's GitHub at the pinned commit. H5P.Question is held at 1.5.20 (May 2025), its last version before it needed H5P.Components, whose repo has no built files; MultiChoice and JoubelUI are from the same weeks. Column and AdvancedText are the versions the .h5p files name. A platform that installs from the H5P hub uses newer patch versions.",
+  "player": {
+    "name": "h5p-standalone",
+    "version": "3.8.2",
+    "tarball": "https://registry.npmjs.org/h5p-standalone/-/h5p-standalone-3.8.2.tgz",
+    "integrity": "sha512-r7eQtTzBk/dbaQZ+tA9XD5FeSmyMxlypRZXudiheCnC8zAT0/zNgUvO4MZtZaznwfYVo98o7do5uxLTUQrxxwg=="
+  },
+  "libraries": [
+    {
+      "machineName": "H5P.Column",
+      "version": "1.22.0",
+      "repo": "h5p/h5p-column",
+      "commit": "9f559cfc17359ffa205fb2c0af429abc15c26e07"
+    },
+    {
+      "machineName": "H5P.AdvancedText",
+      "version": "1.1.21",
+      "repo": "h5p/h5p-advanced-text",
+      "commit": "02bad25df1346a4496ebeec75335a25a71629834"
+    },
+    {
+      "machineName": "H5P.MultiChoice",
+      "version": "1.16.16",
+      "repo": "h5p/h5p-multi-choice",
+      "commit": "05848ee0208e28ab41994450f5e167f9b0bb6a23"
+    },
+    {
+      "machineName": "H5P.Question",
+      "version": "1.5.20",
+      "repo": "h5p/h5p-question",
+      "commit": "521ef6c5302ceef06c4d7ef3204ee957a7992686"
+    },
+    {
+      "machineName": "H5P.JoubelUI",
+      "version": "1.3.21",
+      "repo": "h5p/h5p-joubel-ui",
+      "commit": "4a67fa71cda3eb8959aa8b719a868e73d6c19136"
+    },
+    {
+      "machineName": "H5P.Transition",
+      "version": "1.0.4",
+      "repo": "h5p/h5p-transition",
+      "commit": "ee4941848f935d380c4e6be3a718c6e758efd688"
+    },
+    {
+      "machineName": "H5P.FontIcons",
+      "version": "1.0.6",
+      "repo": "h5p/h5p-font-icons",
+      "commit": "316028634ddcda542ac9f5a8a9eda2b9ad1d22d9"
+    },
+    {
+      "machineName": "FontAwesome",
+      "version": "4.5.6",
+      "repo": "h5p/font-awesome",
+      "commit": "49f57629864f80d0bc339ccf3b99f172106d20b4"
+    }
+  ]
+}

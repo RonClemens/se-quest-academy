@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>SCORM preview</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="player">
+  <header class="bar"><a href="./" class="back">Back</a><h1 id="title">SCORM preview</h1></header>
+  <p id="status" class="muted" aria-live="polite">Starting the stand-in LMS...</p>
+  <iframe id="sco" title="The SCORM package" hidden></iframe>
+  <div class="actions" id="actions" hidden>
+    <button id="leave" type="button">Leave</button>
+    <button id="resume" type="button" hidden>Resume</button>
+    <button id="reset" type="button" class="quiet">Start over</button>
+  </div>
+  <section id="report" class="report" aria-live="polite"></section>
+  <script type="module" src="scorm.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+  <meta name="description" content="Try the SE Quest Academy SCORM and H5P packages in a browser, with a stand-in LMS that shows what each package reports.">
+  <title>SE Quest Academy: package preview</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar"><h1>Package preview</h1><a href="../">The app</a></header>
+  <main id="view">
+    <p class="note"><strong>Draft.</strong> This plays the packages the site built from the latest lessons, in this browser. It stands in for an LMS such as Moodle. It is not one, so try the target Moodle before relying on a package.</p>
+    <p id="status" class="muted" aria-live="polite">Loading the list...</p>
+    <section id="scorm" hidden>
+      <h2>SCORM packages</h2>
+      <p class="muted">The quest app, as the LMS sees it. The report under the package shows what it sends: status, score, saved progress and how it exits. Leave, then resume, to check that progress comes back.</p>
+      <ul class="rows" id="scorm-list"></ul>
+    </section>
+    <section id="h5p" hidden>
+      <h2>H5P files</h2>
+      <p class="muted">The lessons as H5P content: text and questions the platform scores. The report shows what H5P would record.</p>
+      <h3>Courses</h3>
+      <ul class="rows" id="h5p-courses"></ul>
+      <details><summary>Lessons (<span id="lesson-count">0</span>)</summary>
+        <label class="find">Find a lesson <input id="find" type="search" autocomplete="off"></label>
+        <ul class="rows" id="h5p-lessons"></ul>
+      </details>
+    </section>
+    <section id="own">
+      <h2>Your own file</h2>
+      <p class="muted">Pick a SCORM .zip or an .h5p file on this device. It stays in this browser and is not uploaded anywhere.</p>
+      <input id="pick" type="file" accept=".zip,.h5p,application/zip">
+      <p id="pick-msg" role="status"></p>
+      <ul class="rows" id="uploads"></ul>
+    </section>
+    <section id="about">
+      <h2>About this page</h2>
+      <p class="muted" id="built"></p>
+      <p class="muted">The H5P files carry content only; here they play with H5P's own libraries, fetched from the H5P project when the site is built (MIT licence), and the h5p-standalone player. A platform that installs from the H5P hub uses newer patch versions of the same libraries.</p>
+    </section>
+  </main>
+  <script type="module" src="index.js"></script>
+</body>
+</html>

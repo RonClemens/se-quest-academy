@@ -37,6 +37,8 @@ node tools/build.mjs --site                     # the public website: the app wi
 node tools/build.mjs --review                  # writes dist-review/: the app plus the Guide / Test panel
 node tools/review-shots.mjs                      # its feature screenshots, taken from the real app
 node tools/install-hooks.sh                     # pre-push: check
+node tools/build-preview.mjs                    # the package preview: writes dist-preview/ (needs network the first time; rebuilds dist/)
+NODE_PATH=/opt/node22/lib/node_modules node tests/preview-browser.mjs   # plays the preview in headless Chromium, needs dist-preview/
 ```
 
 The page works from any static file server. Open `dist/index.html` through a server, not `file://`, because the module scripts need one. Both SCORM packages were tried in a local Moodle 4.5 (launch, resume, completion). They have **not** been tried on the target Moodle.
@@ -45,9 +47,19 @@ The H5P files are not the quest app. Each one is an H5P Column of the lessons' t
 
 Use `--track` to give each course its own LMS activity. The LMS then receives the status "completed" when that track is done. Without `--track`, one package holds everything and completes only when **every** track is done. Each package keeps its own progress.
 
+## Preview the packages
+
+The public site has a preview page at `preview/` (linked from the draft note). It plays every SCORM package and every .h5p file the packagers make, in any modern browser, phones included. See `docs/PREVIEW.md`.
+
+- **SCORM**: the package runs in a frame beside a stand-in LMS that offers the SCORM 1.2 or 2004 API, as the manifest asks. The report shows what the package sends (status, score, location, exit, saved progress, every API call and error). **Leave** closes the package as an LMS window closing does; **Resume** launches it again, so you can check that progress comes back.
+- **H5P**: the file plays with the h5p-standalone player and H5P's own libraries. The report shows what an H5P platform would record from the xAPI statements: questions answered, the score, and the "completed" statement a platform grades. Answers in progress come back after **Leave and come back**.
+- **Your own file**: pick a SCORM .zip or an .h5p on the device. It stays in that browser.
+
+The preview stands in for an LMS. It is not Moodle, so still try a package in the target Moodle before relying on it.
+
 ## The public site
 
-Every push to `main` publishes the app to GitHub Pages (`.github/workflows/pages.yml`), after the same checks as CI. It is static files only, so it needs no server. Progress stays in each visitor's browser. The build refuses an overlay, because overlays hold program data. In the repo settings, Pages must have **GitHub Actions** as its source.
+Every push to `main` publishes the app, with the package preview under `preview/`, to GitHub Pages (`.github/workflows/pages.yml`), after the same checks as CI. It is static files only, so it needs no server. Progress stays in each visitor's browser. The build refuses an overlay, because overlays hold program data. In the repo settings, Pages must have **GitHub Actions** as its source.
 
 ## Check the content
 
