@@ -31,6 +31,7 @@ async function main() {
   for (const p of cat.scorm) { const k = p.track ?? ""; if (!byTrack.has(k)) byTrack.set(k, { title: p.trackTitle, items: [] }); byTrack.get(k).items.push(p); }
   $("#scorm-list").innerHTML = [...byTrack.entries()].map(([track, g]) => {
     const name = track ? g.title : "Whole academy (every course in one package)";
+    g.items.sort((a, b) => a.version.localeCompare(b.version));
     const notes = g.items.map(p => savedNote(pkgKey(p.file))).filter(Boolean)[0] ?? "";
     return `<li><span><strong>${esc(name)}</strong>${notes ? `<br><span class="muted">${esc(notes)}</span>` : ""}</span><span class="go">${g.items.map(p => link("scorm.html", pkgKey(p.file), p.title, "SCORM " + p.version)).join("")}</span></li>`;
   }).join("");

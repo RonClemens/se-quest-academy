@@ -9,6 +9,9 @@ let completed = null, statements = 0, questions = 0, saveTimer = null;
 const score = r => r?.score ? `${r.score.raw} of ${r.score.max}` : "";
 function render() {
   const got = [...answers.values()], raw = got.reduce((a, r) => a + (r.score?.raw ?? 0), 0), max = got.reduce((a, r) => a + (r.score?.max ?? 0), 0);
+  // A course is a long page, so a line stays on screen with the count; the full report is at the bottom.
+  $("#summary").hidden = false;
+  $("#summary").innerHTML = `Answered ${got.length} of ${questions}${got.length ? `, score ${raw} of ${max}` : ""}${completed ? ", activity completed" : ""}. <a href="#report">Report</a>`;
   $("#report").innerHTML = `<h2>What the platform would record</h2>
     <table>
       <tr><th>Questions answered</th><td>${got.length} of ${questions}</td></tr>
