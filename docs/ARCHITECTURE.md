@@ -37,7 +37,8 @@ The SETR event vocabulary (names, abbreviations, aliases, typical order, default
 
 The SE Workbench owns a methodology model, the **lifecycle series** (`lifecycle-series/1`): nine gates (SRR to ISR), ten roles, and what each role makes and needs at each gate, worked out from the Workbench's CDRL path model. `ipb_viz` and `SETR_Trng` read the same model at the same commit, so every app in the series shows the same roles, documents and maturities.
 
-- `data-schema/vendored/se-workbench/`: `series.json`, `lifecycle.mjs` and `cdrl-model.json`, verbatim, pinned in `VENDOR.json` with sha256s. Refresh with `node tools/vendor-lifecycle.mjs <workbench checkout>`; `--check` confirms nothing changed. Never hand-edit.
+- **The Workbench stays a separate repo (Ron, 2026-12-31).** It is the source, and this app keeps its own pinned copy. Nothing here replaces it, and it is not retired. The capstone's links open it. When it changes, refresh here on purpose.
+- `data-schema/vendored/se-workbench/`: `series.json`, `lifecycle.mjs`, `cdrl-model.json` and `cdrl-purposes.json`, verbatim, pinned in `VENDOR.json` with sha256s. Refresh with `node tools/vendor-lifecycle.mjs <workbench checkout>`; `--check` confirms nothing changed. Never hand-edit.
 - `data-schema/crosswalk/lifecycle-series.json`: series gates to PKM SETR event ids (the series holds SVR with FCA and PRR with PCA; PKM keeps PCA separate), and series roles to PKM default Role ids, marked exact, nearest or none. Gaps go upstream (`udm-exchange` for roles, the Workbench for gates), not patched here.
 - `tools/role-lessons.mjs` writes the "Every role at ..." lessons from the series. Never edit them by hand; `tests/lifecycle.test.mjs` fails if they are out of date, if a vendored file changed, or if the crosswalk misses a gate, role or PKM event.
 
