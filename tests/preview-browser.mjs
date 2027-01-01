@@ -108,6 +108,38 @@ await until(async () => (await page.locator("#h5p-box .h5p-multichoice").first()
 });
 await shot("6-h5p-course-resumed");
 
+// 3b. The look: the default template's platform CSS is on, can be switched off, and another template can be picked or loaded
+const lookVar = () => page.evaluate(() => getComputedStyle(document.querySelector("#h5p-box .h5p-content")).getPropertyValue("--h5p-theme-main-cta-base").trim());
+const brandBg = () => page.evaluate(() => getComputedStyle(document.querySelector("#h5p-box .seqa-brand")).backgroundColor);
+await until(async () => (await lookVar()) === "#0c3b6e", "the default look's theme variables on the content");
+assert.equal(await brandBg(), "rgb(12, 59, 110)");
+assert.match(await page.textContent("#look-line"), /Look: SE Quest Academy/);
+await page.uncheck("#look-on");
+await until(async () => (await brandBg()) === "rgba(0, 0, 0, 0)", "the banner bar to go with the platform CSS off");
+assert.match(await page.locator("#h5p-box .seqa-brand span").first().evaluate(e => getComputedStyle(e).color), /rgb\(12, 59, 110\)/, "the file's own color stays");
+await shot("6b-h5p-without-platform-css");
+await page.goto(base + "#look");
+await until(async () => (await page.locator("#look-pick option").count()) >= 2, "the site's templates in the Look list");
+assert.equal(await page.locator("#look-pick option").count(), cat.looks.length);
+await page.selectOption("#look-pick", cat.looks.find(l => l.file !== "look/se-quest-academy.json").file);
+await until(async () => /Harbor Green/.test(await page.textContent("#look-now")), "the example look to be chosen");
+const [download] = await Promise.all([page.waitForEvent("download"), page.click("#look-css")]);
+assert.equal(download.suggestedFilename(), "h5p-custom.css");
+assert.match(readFileSync(await download.path(), "utf8"), /--h5p-theme-main-cta-base: #0b5d4f;/);
+await page.setInputFiles("#look-file", { name: "broken.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify({ colors: { accent: "red" } })) });
+await until(async () => /was not used/.test(await page.textContent("#look-msg")) && /6-digit hex/.test(await page.textContent("#look-msg")), "a bad template to be refused with the reason");
+await page.setInputFiles("#look-file", { name: "mine.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify({ name: "Mine", colors: { accent: "#5a2d82" } })) });
+await until(async () => /Mine/.test(await page.textContent("#look-now")), "a template of your own to be used");
+await shot("6c-look-section");
+await openH5p("#h5p-courses a");
+await until(async () => (await lookVar()) === "#5a2d82", "your template's theme variables on the content");
+assert.equal(await brandBg(), "rgb(90, 45, 130)");
+assert.match(await page.textContent("#look-line"), /Mine \(your template\)/);
+await shot("6d-h5p-your-look");
+await page.goto(base + "#look");
+await page.click("#look-reset");
+await until(async () => /SE Quest Academy/.test(await page.textContent("#look-now")), "the default look to come back");
+
 // 4. A lesson .h5p, and the visitor's own files
 await openH5p("#h5p-lessons a");
 await shot("7-h5p-lesson");

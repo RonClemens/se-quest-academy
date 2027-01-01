@@ -30,3 +30,8 @@ details { margin: .6rem 0; } summary { cursor: pointer; color: var(--accent); }
 #status { padding-top: .6rem; }
 .summary { position: sticky; bottom: 0; z-index: 5; background: #fff; border-top: 1px solid var(--line); padding: .5rem 1rem; font-size: .9rem; text-align: center; }
 .summary a { color: var(--accent); }
+.go.start { justify-content: flex-start; margin: .4rem 0; }
+.find select { font: inherit; padding: .35rem; display: block; max-width: 24rem; width: 100%; }
+.swatches { display: inline-flex; gap: .2rem; margin-left: .5rem; vertical-align: middle; }
+.swatch { display: inline-block; width: 1.1rem; height: 1.1rem; border-radius: .2rem; border: 1px solid var(--line); }
+.lookline { max-width: 52rem; margin: 0 auto; padding: .3rem 1rem 0; }
