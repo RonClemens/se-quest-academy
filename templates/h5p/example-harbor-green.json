@@ -1,0 +1,11 @@
+{
+  "_comment": "An example of a template of your own: a made-up look called Harbor Green. It lists only what it changes; everything else comes from the default template (se-quest-academy.json). Build with it: node tools/package-h5p.mjs --template templates/h5p/example-harbor-green.json. Try it in the preview: Look and feel, Load a template.",
+  "name": "Harbor Green (example)",
+  "colors": { "accent": "#0b5d4f", "focus": "#e0a100", "background": "#f3f7f5", "line": "#c6d6cf" },
+  "font": "Georgia, \"Times New Roman\", serif",
+  "radius": "0",
+  "titlePrefix": "Harbor Green: ",
+  "banner": { "title": "Harbor Green Training", "tagline": "An example look for the SE Quest Academy H5P files" },
+  "footer": "Harbor Green is a made-up name, used to show a template of your own.",
+  "css": [".h5p-content .seqa-brand { border-bottom: 4px solid var(--seqa-focus); }"]
+}

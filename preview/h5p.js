@@ -1,5 +1,6 @@
 // Plays one .h5p file with the h5p-standalone player and H5P's own libraries, and shows the xAPI statements an H5P platform would record.
 import { $, esc, ensureWorker, runUrl, forget, params } from "./common.js";
+import { activeLook, applyLook } from "./look.js";
 
 const { key, title } = params();
 const stateKey = `seqa-preview:h5p:${key}`;
@@ -65,6 +66,7 @@ async function main() {
     $("#status").textContent = "The H5P player could not start this file: " + (e?.message ?? e);
     return;
   }
+  await showLook();
   $("#status").textContent = own ? "Playing with the libraries inside this file." : "Playing with the preview's H5P libraries."; 
   window.H5P.externalDispatcher.on("xAPI", ev => {
     const st = ev.data.statement, verb = st.verb?.id?.split("/").pop();
@@ -81,5 +83,14 @@ async function main() {
   window.addEventListener("pagehide", saveState);
   saveTimer = setInterval(saveState, 5000);
   render();
+}
+/** The look's platform CSS, after the H5P styles, with a switch to see the file as a platform without the CSS shows it. */
+async function showLook() {
+  let a;
+  try { a = await activeLook(); } catch { $("#look-line").hidden = false; $("#look-line").textContent = "The look did not load, so this shows H5P's own styles."; return; }
+  const el = applyLook(a.css);
+  $("#look-line").hidden = false;
+  $("#look-line").innerHTML = `Look: <strong>${esc(a.look.name)}</strong>${a.source === "yours" ? " (your template)" : ""}. <label><input id="look-on" type="checkbox" checked> With the platform CSS</label> <a href="./#look">Change</a>`;
+  $("#look-on").addEventListener("change", e => { el.disabled = !e.target.checked; });
 }
 main();

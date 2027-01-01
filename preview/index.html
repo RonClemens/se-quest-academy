@@ -28,6 +28,21 @@
         <ul class="rows" id="h5p-lessons"></ul>
       </details>
     </section>
+    <section id="look">
+      <h2>Look and feel</h2>
+      <p class="muted">The H5P files carry the brand words and the colors in their text. The buttons, answer boxes, font, corners and the banner bar come from the platform's CSS, which a Moodle admin pastes once into Site administration &gt; H5P &gt; H5P settings &gt; Custom CSS (Moodle 4.3.3 and later). The H5P pages here add that CSS for the look you pick.</p>
+      <p id="look-now" aria-live="polite"></p>
+      <div class="go start">
+        <label class="find">Look <select id="look-pick"></select></label>
+      </div>
+      <label class="find">Load a template of your own (.json) <input id="look-file" type="file" accept=".json,application/json"></label>
+      <div class="go start">
+        <button id="look-reset" type="button" class="quiet">Use the default</button>
+        <button id="look-css" type="button">Download the CSS for Moodle</button>
+      </div>
+      <p id="look-msg" role="status"></p>
+      <p class="muted">A template changes the buttons and colors here at once. The words on a file's banner and footer, its title and the colors written into its text are set when the file is built (node tools/package-h5p.mjs --template your-look.json): build a file with your template and open it under Your own file to see all of it. The template stays in this browser.</p>
+    </section>
     <section id="own">
       <h2>Your own file</h2>
       <p class="muted">Pick a SCORM .zip or an .h5p file on this device. It stays in this browser and is not uploaded anywhere.</p>

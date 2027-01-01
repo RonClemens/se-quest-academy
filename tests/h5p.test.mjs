@@ -30,9 +30,20 @@ const choices = c => c.filter(x => lib(x) === "H5P.MultiChoice").map(x => x.cont
 
 // What H5P's PHP validator (h5p.classes.php validateText) keeps: div, span, p, br, plus each field's semantics tags (and li with ul or ol).
 const KEEP = { text: "div span p br strong em del s a ul ol li h2 h3 hr pre code", question: "div span p br strong em sub sup h2 h3 pre code", answer: "div span p br strong em sub sup code" };
+// Its attribute rules: style survives only on these tags, and only declarations that a pattern for the field allows. H5P.AdvancedText's
+// semantics turn on font size, color and background, and every text field allows text-align. Colors must be 6-digit hex.
+const STYLEABLE = new Set("span p div h1 h2 h3 table col figure td th li".split(" "));
+const STYLES = { text: [/^font-size: *[0-9.]+(em|px|%) *;?$/i, /^color: *#[a-f0-9]{6} *;?$/i, /^background-color: *#[a-f0-9]{6} *;?$/i, /^text-align: *(center|left|right);?$/i], question: [], answer: [] };
 function tagsOk(html, field, where) {
   const keep = new Set(KEEP[field].split(" "));
   for (const [, t] of html.matchAll(/<\/?([a-zA-Z0-9]+)/g)) assert.ok(keep.has(t), `${where}: <${t}> would be dropped from ${field}`);
+  for (const [, t, attrs] of html.matchAll(/<([a-zA-Z0-9]+)((?:\s+[a-z-]+="[^"]*")*)\s*>/g)) for (const [, name, value] of attrs.matchAll(/([a-z-]+)="([^"]*)"/g)) {
+    if (name === "class") { assert.match(value, /^(seqa-[a-z-]+ ?)+$/, `${where}: class "${value}" on <${t}>`); continue; }
+    assert.equal(name, "style", `${where}: <${t} ${name}> is not an attribute the packager writes`);
+    assert.ok(STYLEABLE.has(t), `${where}: a style on <${t}> would be dropped`);
+    for (const d of value.split(";").map(x => x.trim()).filter(Boolean)) assert.ok(STYLES[field].some(re => re.test(d)), `${where}: style "${d}" would be dropped from ${field}`);
+  }
+  assert.doesNotMatch(html.replace(/<[^>]*>/g, ""), /[<>]/, `${where}: a stray angle bracket`);
   assert.doesNotMatch(html, /\*\*|\{\{pdkm:/, `${where}: raw Markdown or a token left in the text`);
 }
 function checkFile(file, where) {
@@ -77,7 +88,7 @@ test("every course: all its steps in order, each boss as two questions, the caps
     assert.equal(choices(c).length, expected, t.id);
     const all = JSON.stringify(c);
     for (const d of steps) assert.ok(all.includes(JSON.stringify(d.title.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")).slice(1, -1)), `${t.id}: ${d.id} missing`);
-    if (t.capstone) assert.match(c.at(-1).content.params.text, /^<h2>Capstone: /);
+    if (t.capstone) assert.match(c.at(-1).content.params.text, /^<h2 class="seqa-h" style="color:#[0-9a-f]{6}">Capstone: /);
   }
 });
 

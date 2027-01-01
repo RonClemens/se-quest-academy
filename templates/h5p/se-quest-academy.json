@@ -1,0 +1,25 @@
+{
+  "_comment": "The default look of SE Quest Academy's H5P files: the colors, font and corners of the app (app/style.css) and its name. See docs/H5P-LOOK.md. A template of your own lists only what it changes.",
+  "format": "seqa-h5p-look/1",
+  "name": "SE Quest Academy",
+  "colors": {
+    "accent": "#0c3b6e",
+    "accentInk": "#ffffff",
+    "ink": "#1b2430",
+    "muted": "#566274",
+    "background": "#f6f7f9",
+    "surface": "#ffffff",
+    "line": "#cfd6df",
+    "good": "#146c2e",
+    "bad": "#9b1c1c",
+    "warn": "#8a5a00",
+    "focus": "#f5a000"
+  },
+  "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+  "radius": "0.4rem",
+  "titlePrefix": "SE Quest Academy: ",
+  "banner": { "show": true, "title": "SE Quest Academy", "tagline": "Quest-based systems engineering training" },
+  "footer": "",
+  "labels": { "good": "Good", "bad": "Not good", "note": "Note", "warn": "Watch out" },
+  "css": ""
+}

@@ -1,5 +1,6 @@
 // The preview's start page: the packages the site built, and the visitor's own files.
 import { $, esc, ensureWorker, pkgKey, listUploads, addUpload, removeUpload } from "./common.js";
+import { activeLook, useTemplate, useSiteTemplate, useDefault } from "./look.js";
 
 const link = (page, key, title, label) => `<a class="btn" href="${page}?src=${encodeURIComponent(key)}&amp;title=${encodeURIComponent(title)}">${esc(label)}</a>`;
 function savedNote(key) {
@@ -11,6 +12,38 @@ function savedNote(key) {
     if (localStorage.getItem(`seqa-preview:h5p:${key}`)) return "Saved here: answers in progress";
   } catch { /* ignore */ }
   return "";
+}
+
+async function renderLook(cat, msg = "") {
+  const a = await activeLook(), c = a.look.colors;
+  const where = a.source === "yours" ? `your template ${a.file}` : a.source === "site" ? "an example template from this site" : "the default template";
+  $("#look-now").innerHTML = `<strong>${esc(a.look.name)}</strong> <span class="muted">(${esc(where)})</span><span class="swatches">${["accent", "accentInk", "ink", "background", "surface", "good", "bad", "warn", "focus"]
+    .map(k => `<span class="swatch" style="background-color:${c[k]}" title="${esc(k)} ${c[k]}"></span>`).join("")}</span>`;
+  $("#look-pick").innerHTML = (cat.looks ?? []).map(l => `<option value="${esc(l.file)}"${a.source !== "yours" && a.file === l.file ? " selected" : ""}>${esc(l.name)}</option>`).join("")
+    + (a.source === "yours" ? `<option value="" selected>${esc(a.look.name)} (yours)</option>` : "");
+  $("#look-msg").innerHTML = msg + (a.warnings.length ? `<span class="warn">Contrast: ${a.warnings.map(esc).join(" ")}</span>` : "");
+  return a;
+}
+
+function setupLook(cat) {
+  renderLook(cat).catch(() => { $("#look-now").textContent = "The default look did not load."; });
+  $("#look-pick").addEventListener("change", async e => { if (!e.target.value) return; const r = await useSiteTemplate(e.target.value); await renderLook(cat, r.look ? "" : esc(r.errors.join(" "))); });
+  $("#look-reset").addEventListener("click", async () => { useDefault(); await renderLook(cat, "Back to the default look."); });
+  $("#look-file").addEventListener("change", async e => {
+    const f = e.target.files?.[0]; if (!f) return;
+    let template;
+    try { template = JSON.parse(await f.text()); } catch (err) { $("#look-msg").textContent = `${f.name} is not JSON (${err.message}).`; e.target.value = ""; return; }
+    const r = await useTemplate(template, "yours", f.name);
+    if (!r.look) $("#look-msg").innerHTML = `${esc(f.name)} was not used:<ul class="calls">${r.errors.map(x => `<li class="bad">${esc(x)}</li>`).join("")}</ul>`;
+    else await renderLook(cat, `Using ${esc(f.name)}. Open any H5P file to see it. `);
+    e.target.value = "";
+  });
+  $("#look-css").addEventListener("click", async () => {
+    const a = await activeLook(), url = URL.createObjectURL(new Blob([a.css], { type: "text/css" }));
+    const link = Object.assign(document.createElement("a"), { href: url, download: "h5p-custom.css" });
+    document.body.append(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  });
 }
 
 function renderUploads() {
@@ -45,6 +78,7 @@ async function main() {
   $("#h5p").hidden = false;
   $("#built").textContent = `Built from ${cat.build} on ${cat.builtAt.slice(0, 10)}. Player: h5p-standalone ${cat.player.version}. H5P libraries: ${cat.libraries.map(l => `${l.machineName} ${l.version}`).join(", ")}.`;
 
+  setupLook(cat);
   renderUploads();
   $("#pick").addEventListener("change", async e => {
     const f = e.target.files?.[0]; if (!f) return;

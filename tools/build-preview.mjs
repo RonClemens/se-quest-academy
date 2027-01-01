@@ -16,7 +16,7 @@ import { readZipIndex, readEntry } from "../preview/zipread.js";
 
 const root = join(fileURLToPath(import.meta.url), "..", "..");
 const out = join(root, "dist-preview");
-const PAGE_FILES = ["index.html", "index.js", "scorm.html", "scorm.js", "h5p.html", "h5p.js", "common.js", "lms.js", "zipread.js", "sw.js", "style.css"];
+const PAGE_FILES = ["index.html", "index.js", "scorm.html", "scorm.js", "h5p.html", "h5p.js", "common.js", "lms.js", "zipread.js", "sw.js", "style.css", "look.js"];
 
 async function main() {
   if (process.argv.includes("--overlay")) { console.error("the preview is public: it never takes an overlay"); process.exit(2); }
@@ -25,6 +25,11 @@ async function main() {
   rmSync(out, { recursive: true, force: true });
   mkdirSync(join(out, "packages/scorm"), { recursive: true });
   for (const f of PAGE_FILES) cpSync(join(root, "preview", f), join(out, f));
+  // The look (docs/H5P-LOOK.md): the shared template code, and the site's templates, default first.
+  cpSync(join(root, "engine/h5p-look.js"), join(out, "h5p-look.js"));
+  mkdirSync(join(out, "look"));
+  const looks = readdirSync(join(root, "templates/h5p")).filter(f => f.endsWith(".json")).sort((a, b) => (b === "se-quest-academy.json") - (a === "se-quest-academy.json") || a.localeCompare(b))
+    .map(f => { cpSync(join(root, "templates/h5p", f), join(out, "look", f)); return { file: `look/${f}`, name: JSON.parse(readFileSync(join(root, "templates/h5p", f), "utf8")).name }; });
   cpSync(join(player, "dist"), join(out, "h5p/player"), { recursive: true, filter: s => !/\.d\.ts$/.test(s) });
   cpSync(join(player, "LICENSE"), join(out, "h5p/player/LICENSE.txt"));
   for (const n of readdirSync(libs)) if (!n.startsWith(".")) cpSync(join(libs, n), join(out, "h5p/libraries", n), { recursive: true, filter: s => !s.endsWith(".commit") });
@@ -58,7 +63,7 @@ async function main() {
 
   let build = "unknown"; try { build = execFileSync("git", ["rev-parse", "--short", "HEAD"], { cwd: root, encoding: "utf8" }).trim(); } catch { /* not a clone */ }
   writeFileSync(join(out, "catalog.json"), JSON.stringify({ build, builtAt: new Date().toISOString(), player: { name: PLAYER.name, version: PLAYER.version },
-    libraries: LOCK.map(({ machineName, version, repo, commit }) => ({ machineName, version, repo, commit })), scorm, h5p }, null, 1));
+    libraries: LOCK.map(({ machineName, version, repo, commit }) => ({ machineName, version, repo, commit })), looks, scorm, h5p }, null, 1));
   console.log(`built dist-preview/ (${scorm.length} SCORM packages, ${h5p.courses.length} course and ${h5p.lessons.length} lesson .h5p files)`);
 }
 
