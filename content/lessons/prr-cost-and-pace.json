@@ -3,7 +3,7 @@
   "id": "prr-cost-and-pace",
   "title": "Cost and pace",
   "group": "PRR",
-  "order": 8,
+  "order": 12,
   "minutes": 5,
   "concepts": [
     "production-readiness"

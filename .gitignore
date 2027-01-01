@@ -8,3 +8,6 @@ packages/
 *.overlay.json
 !mock-data/overlay/*.overlay.json
 dist-report/
+.cache/
+dist-preview/
+preview-shots/

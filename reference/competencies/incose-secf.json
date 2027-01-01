@@ -1,0 +1,1457 @@
+{
+ "kind": "competencies",
+ "id": "incose-secf",
+ "title": "Skills in this program",
+ "framework": "INCOSE Systems Engineering Competency Framework, first edition (2018)",
+ "note": "The names are © 2018 INCOSE, used here with credit. INCOSE does not run, check or endorse this site. We use its names for the skills. The descriptions, the search words and the choice of skill for each lesson are ours.",
+ "groups": [
+  {
+   "id": "core",
+   "name": "Core",
+   "plain": "How a good engineer thinks."
+  },
+  {
+   "id": "technical",
+   "name": "Technical",
+   "plain": "The work on the system itself."
+  },
+  {
+   "id": "management",
+   "name": "Systems Engineering Management",
+   "plain": "Keeping the work planned and under control."
+  },
+  {
+   "id": "professional",
+   "name": "Professional",
+   "plain": "How you work with people."
+  },
+  {
+   "id": "integrating",
+   "name": "Integrating",
+   "plain": "Where our work meets other people's jobs."
+  }
+ ],
+ "competencies": [
+  {
+   "id": "systems-thinking",
+   "name": "Systems Thinking",
+   "group": "core",
+   "plain": "See the whole, and how the parts change each other.",
+   "also": [
+    "big picture",
+    "system boundary",
+    "emergence"
+   ]
+  },
+  {
+   "id": "life-cycles",
+   "name": "Lifecycles",
+   "group": "core",
+   "plain": "Know the stages from the first idea to the last day, and what each one needs.",
+   "also": [
+    "life cycle stages",
+    "V model",
+    "technical review sequence",
+    "SETR"
+   ]
+  },
+  {
+   "id": "capability-engineering",
+   "name": "Capability Engineering",
+   "group": "core",
+   "plain": "Start with what people must be able to do, before you pick a product.",
+   "also": [
+    "capability gap",
+    "mission need",
+    "system of systems"
+   ]
+  },
+  {
+   "id": "general-engineering",
+   "name": "General Engineering",
+   "group": "core",
+   "plain": "Use the math, science and shop sense that every engineer needs.",
+   "also": [
+    "engineering basics",
+    "fault finding",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "critical-thinking",
+   "name": "Critical Thinking",
+   "group": "core",
+   "plain": "Ask how you know. Look for facts, and for your own mistakes.",
+   "also": [
+    "bias",
+    "assumptions",
+    "evidence"
+   ]
+  },
+  {
+   "id": "modeling-and-analysis",
+   "name": "Systems Modeling and Analysis",
+   "group": "core",
+   "plain": "Use drawings, numbers and models to learn before you build.",
+   "also": [
+    "modeling",
+    "simulation",
+    "MBSE",
+    "functional flow",
+    "FFBD",
+    "system analysis"
+   ]
+  },
+  {
+   "id": "requirements-definition",
+   "name": "Requirements Definition",
+   "group": "technical",
+   "plain": "Find out what is needed, and write it so that it can be checked.",
+   "also": [
+    "requirements management",
+    "requirements analysis",
+    "traceability",
+    "RVTM",
+    "stakeholder needs"
+   ]
+  },
+  {
+   "id": "system-architecting",
+   "name": "System Architecting",
+   "group": "technical",
+   "plain": "Split the big job, and give each piece a home.",
+   "also": [
+    "functional decomposition",
+    "functional analysis",
+    "allocation",
+    "architecture",
+    "configuration items"
+   ]
+  },
+  {
+   "id": "design-for",
+   "name": "Design For…",
+   "group": "technical",
+   "plain": "Make it safe, secure, easy to build and easy to fix, from the start.",
+   "also": [
+    "safety",
+    "security",
+    "reliability",
+    "maintainability",
+    "human factors",
+    "specialty engineering",
+    "producibility",
+    "DFM",
+    "design for manufacturing",
+    "DFS",
+    "design for sustainment"
+   ]
+  },
+  {
+   "id": "integration",
+   "name": "Integration",
+   "group": "technical",
+   "plain": "Join the parts in a smart order, and check as you go.",
+   "also": [
+    "system integration",
+    "integration plan",
+    "build order"
+   ]
+  },
+  {
+   "id": "interfaces",
+   "name": "Interfaces",
+   "group": "technical",
+   "plain": "Agree on what crosses between two parts, and who owns it.",
+   "also": [
+    "interface management",
+    "ICD",
+    "N2 diagram",
+    "interface control"
+   ]
+  },
+  {
+   "id": "verification",
+   "name": "Verification",
+   "group": "technical",
+   "plain": "Prove that it does what the requirements say.",
+   "also": [
+    "test",
+    "analysis",
+    "inspection",
+    "demonstration",
+    "qualification",
+    "FCA"
+   ]
+  },
+  {
+   "id": "validation",
+   "name": "Validation",
+   "group": "technical",
+   "plain": "Prove that it helps real people do the real job.",
+   "also": [
+    "operational test",
+    "user trial",
+    "fit for purpose"
+   ]
+  },
+  {
+   "id": "transition",
+   "name": "Transition",
+   "group": "technical",
+   "plain": "Move it into its users' hands, ready to use.",
+   "also": [
+    "fielding",
+    "deployment",
+    "installation",
+    "training",
+    "handover"
+   ]
+  },
+  {
+   "id": "operation-and-support",
+   "name": "Operation and Support",
+   "group": "technical",
+   "plain": "Keep it running, safe and useful until its last day.",
+   "also": [
+    "sustainment",
+    "in-service",
+    "maintenance",
+    "obsolescence",
+    "disposal",
+    "FRACAS"
+   ]
+  },
+  {
+   "id": "planning",
+   "name": "Planning",
+   "group": "management",
+   "plain": "Work out what to do, in what order, and who does it.",
+   "also": [
+    "SEMP",
+    "WBS",
+    "IMP",
+    "IMS",
+    "schedule",
+    "tailoring"
+   ]
+  },
+  {
+   "id": "monitoring-and-control",
+   "name": "Monitoring and Control",
+   "group": "management",
+   "plain": "Check how it is going, and act when it drifts.",
+   "also": [
+    "technical assessment",
+    "entry and exit criteria",
+    "TPM",
+    "earned value",
+    "measurement"
+   ]
+  },
+  {
+   "id": "decision-management",
+   "name": "Decision Management",
+   "group": "management",
+   "plain": "Choose fairly, and be able to say why.",
+   "also": [
+    "trade study",
+    "analysis of alternatives",
+    "AoA",
+    "decision analysis"
+   ]
+  },
+  {
+   "id": "concurrent-engineering",
+   "name": "Concurrent Engineering",
+   "group": "management",
+   "plain": "Let the trades work side by side, and not one after another.",
+   "also": [
+    "IPPD",
+    "IPT",
+    "cross-functional team",
+    "agile",
+    "parallel development"
+   ]
+  },
+  {
+   "id": "business-and-enterprise-integration",
+   "name": "Business and Enterprise Integration",
+   "group": "management",
+   "plain": "Fit the work to the rest of the organization.",
+   "also": [
+    "enterprise",
+    "organization",
+    "business process"
+   ]
+  },
+  {
+   "id": "acquisition-and-supply",
+   "name": "Acquisition and Supply",
+   "group": "management",
+   "plain": "Buy the right thing, and know what your contract says.",
+   "also": [
+    "contract",
+    "suppliers",
+    "make or buy",
+    "procurement",
+    "COTS"
+   ]
+  },
+  {
+   "id": "information-management",
+   "name": "Information Management",
+   "group": "management",
+   "plain": "Keep each fact in one place, where people can find it.",
+   "also": [
+    "CDRL",
+    "DID",
+    "data management",
+    "documents",
+    "records"
+   ]
+  },
+  {
+   "id": "configuration-management",
+   "name": "Configuration Management",
+   "group": "management",
+   "plain": "Know which version is right, and change it only on purpose.",
+   "also": [
+    "baseline",
+    "change control",
+    "ECP",
+    "PCA",
+    "audit"
+   ]
+  },
+  {
+   "id": "risk-and-opportunity-management",
+   "name": "Risk and Opportunity Management",
+   "group": "management",
+   "plain": "Spot what could go wrong, or right, and do something early.",
+   "also": [
+    "risk management",
+    "risk register",
+    "mitigation",
+    "issue",
+    "technology readiness"
+   ]
+  },
+  {
+   "id": "communications",
+   "name": "Communications",
+   "group": "professional",
+   "plain": "Say it, write it and show it so that people understand.",
+   "also": [
+    "writing",
+    "briefing",
+    "listening"
+   ]
+  },
+  {
+   "id": "ethics-and-professionalism",
+   "name": "Ethics and Professionalism",
+   "group": "professional",
+   "plain": "Tell the truth, even when it is hard.",
+   "also": [
+    "integrity",
+    "honesty",
+    "professional conduct"
+   ]
+  },
+  {
+   "id": "technical-leadership",
+   "name": "Technical Leadership",
+   "group": "professional",
+   "plain": "Help a team reach a good answer, even when you are not the boss.",
+   "also": [
+    "leading",
+    "decision rights",
+    "influence"
+   ]
+  },
+  {
+   "id": "negotiation",
+   "name": "Negotiation",
+   "group": "professional",
+   "plain": "Find a deal that both sides can live with.",
+   "also": [
+    "agreement",
+    "trade",
+    "give and take"
+   ]
+  },
+  {
+   "id": "team-dynamics",
+   "name": "Team Dynamics",
+   "group": "professional",
+   "plain": "Know how a team works well, and what breaks it.",
+   "also": [
+    "teamwork",
+    "roles",
+    "IPT"
+   ]
+  },
+  {
+   "id": "facilitation",
+   "name": "Facilitation",
+   "group": "professional",
+   "plain": "Run a meeting that gets somewhere.",
+   "also": [
+    "meetings",
+    "workshops"
+   ]
+  },
+  {
+   "id": "emotional-intelligence",
+   "name": "Emotional Intelligence",
+   "group": "professional",
+   "plain": "Notice how people feel, you included, and use it well.",
+   "also": [
+    "empathy",
+    "self-awareness"
+   ]
+  },
+  {
+   "id": "coaching-and-mentoring",
+   "name": "Coaching and Mentoring",
+   "group": "professional",
+   "plain": "Help someone else get better at the job.",
+   "also": [
+    "teaching",
+    "mentoring"
+   ]
+  },
+  {
+   "id": "project-management",
+   "name": "Project Management",
+   "group": "integrating",
+   "plain": "Work with the people who run the money, the dates and the scope.",
+   "also": [
+    "program management",
+    "project plan"
+   ]
+  },
+  {
+   "id": "finance",
+   "name": "Finance",
+   "group": "integrating",
+   "plain": "Know what it costs now, and over its whole life.",
+   "also": [
+    "cost estimate",
+    "budget",
+    "life cycle cost"
+   ]
+  },
+  {
+   "id": "logistics",
+   "name": "Logistics",
+   "group": "integrating",
+   "plain": "Get parts, tools and people to the right place.",
+   "also": [
+    "spares",
+    "supply chain",
+    "provisioning",
+    "ILS"
+   ]
+  },
+  {
+   "id": "quality",
+   "name": "Quality",
+   "group": "integrating",
+   "plain": "Build it the same way each time, and catch what slips.",
+   "also": [
+    "quality assurance",
+    "first article",
+    "process control",
+    "ISO 9001",
+    "AS9100",
+    "GMP",
+    "QMS",
+    "audit"
+   ]
+  }
+ ],
+ "lessons": {
+  "asr-bigger-picture": [
+   "systems-thinking",
+   "capability-engineering"
+  ],
+  "asr-exit": [
+   "monitoring-and-control"
+  ],
+  "asr-gap": [
+   "capability-engineering"
+  ],
+  "asr-intro": [
+   "life-cycles",
+   "capability-engineering"
+  ],
+  "asr-listen": [
+   "requirements-definition",
+   "communications"
+  ],
+  "asr-measures": [
+   "capability-engineering"
+  ],
+  "asr-no-new-thing": [
+   "capability-engineering",
+   "decision-management"
+  ],
+  "asr-options": [
+   "decision-management"
+  ],
+  "asr-papers": [
+   "information-management"
+  ],
+  "asr-people": [
+   "requirements-definition",
+   "communications"
+  ],
+  "asr-plan": [
+   "planning"
+  ],
+  "asr-proven": [
+   "risk-and-opportunity-management"
+  ],
+  "asr-roles": [
+   "team-dynamics"
+  ],
+  "asr-scoring": [
+   "decision-management"
+  ],
+  "asr-summary": [
+   "capability-engineering",
+   "decision-management"
+  ],
+  "asr-whole-cost": [
+   "finance",
+   "decision-management"
+  ],
+  "cdr-analyses": [
+   "modeling-and-analysis"
+  ],
+  "cdr-build-to": [
+   "general-engineering",
+   "configuration-management"
+  ],
+  "cdr-detail-traceability": [
+   "requirements-definition"
+  ],
+  "cdr-documents": [
+   "information-management"
+  ],
+  "cdr-entry-criteria": [
+   "monitoring-and-control"
+  ],
+  "cdr-every-role": [
+   "team-dynamics"
+  ],
+  "cdr-exit": [
+   "monitoring-and-control"
+  ],
+  "cdr-interfaces": [
+   "interfaces"
+  ],
+  "cdr-intro": [
+   "life-cycles",
+   "design-for"
+  ],
+  "cdr-place-in-sequence": [
+   "life-cycles"
+  ],
+  "cdr-summary": [
+   "design-for"
+  ],
+  "cdr-support-thread": [
+   "design-for",
+   "operation-and-support"
+  ],
+  "choice-facts": [
+   "critical-thinking",
+   "decision-management"
+  ],
+  "choice-frame": [
+   "decision-management"
+  ],
+  "choice-musts": [
+   "decision-management"
+  ],
+  "choice-push": [
+   "decision-management",
+   "critical-thinking"
+  ],
+  "choice-tell": [
+   "decision-management",
+   "communications"
+  ],
+  "cost-earned": [
+   "monitoring-and-control",
+   "finance"
+  ],
+  "cost-guess": [
+   "finance"
+  ],
+  "docs-build": [
+   "information-management"
+  ],
+  "docs-change": [
+   "configuration-management",
+   "information-management"
+  ],
+  "docs-connections": [
+   "interfaces",
+   "information-management"
+  ],
+  "docs-intro": [
+   "information-management"
+  ],
+  "docs-order": [
+   "information-management",
+   "life-cycles"
+  ],
+  "docs-parents": [
+   "information-management"
+  ],
+  "docs-plans": [
+   "information-management",
+   "planning"
+  ],
+  "docs-proof": [
+   "verification",
+   "information-management"
+  ],
+  "docs-purpose": [
+   "information-management"
+  ],
+  "docs-safety": [
+   "design-for",
+   "information-management"
+  ],
+  "docs-summary": [
+   "information-management"
+  ],
+  "docs-support": [
+   "operation-and-support",
+   "information-management"
+  ],
+  "docs-top": [
+   "information-management",
+   "requirements-definition"
+  ],
+  "end-day": [
+   "operation-and-support"
+  ],
+  "end-design": [
+   "operation-and-support",
+   "design-for"
+  ],
+  "end-intro": [
+   "operation-and-support"
+  ],
+  "end-lessons": [
+   "operation-and-support",
+   "communications"
+  ],
+  "give-first-weeks": [
+   "transition",
+   "operation-and-support"
+  ],
+  "give-intro": [
+   "transition"
+  ],
+  "give-kit": [
+   "transition",
+   "logistics"
+  ],
+  "give-site": [
+   "transition"
+  ],
+  "give-teach": [
+   "transition"
+  ],
+  "good-every-role": [
+   "team-dynamics"
+  ],
+  "good-summary": [
+   "transition",
+   "validation"
+  ],
+  "isr-aging-parts": [
+   "operation-and-support",
+   "logistics"
+  ],
+  "isr-changes": [
+   "configuration-management",
+   "operation-and-support"
+  ],
+  "isr-entry-criteria": [
+   "monitoring-and-control"
+  ],
+  "isr-exit": [
+   "monitoring-and-control"
+  ],
+  "isr-field-data": [
+   "operation-and-support"
+  ],
+  "isr-fix-the-cause": [
+   "operation-and-support",
+   "critical-thinking"
+  ],
+  "isr-intro": [
+   "life-cycles",
+   "operation-and-support"
+  ],
+  "isr-place-in-sequence": [
+   "life-cycles"
+  ],
+  "isr-safety": [
+   "design-for",
+   "operation-and-support"
+  ],
+  "isr-summary": [
+   "operation-and-support",
+   "life-cycles"
+  ],
+  "num-act": [
+   "monitoring-and-control"
+  ],
+  "num-hide": [
+   "ethics-and-professionalism",
+   "monitoring-and-control"
+  ],
+  "num-pick": [
+   "monitoring-and-control"
+  ],
+  "num-room": [
+   "monitoring-and-control",
+   "risk-and-opportunity-management"
+  ],
+  "num-trend": [
+   "monitoring-and-control"
+  ],
+  "pca-differences": [
+   "configuration-management"
+  ],
+  "pca-documents": [
+   "information-management"
+  ],
+  "pca-entry-criteria": [
+   "monitoring-and-control"
+  ],
+  "pca-exit": [
+   "monitoring-and-control"
+  ],
+  "pca-intro": [
+   "configuration-management",
+   "life-cycles"
+  ],
+  "pca-part-by-part": [
+   "configuration-management"
+  ],
+  "pca-place-in-sequence": [
+   "life-cycles"
+  ],
+  "pca-plan-the-audit": [
+   "configuration-management"
+  ],
+  "pca-product-baseline": [
+   "configuration-management"
+  ],
+  "pca-software": [
+   "configuration-management"
+  ],
+  "pca-summary": [
+   "configuration-management"
+  ],
+  "pdr-allocated-baseline": [
+   "configuration-management"
+  ],
+  "pdr-budgets": [
+   "system-architecting",
+   "monitoring-and-control"
+  ],
+  "pdr-changes": [
+   "configuration-management"
+  ],
+  "pdr-design-allocation": [
+   "system-architecting"
+  ],
+  "pdr-documents": [
+   "information-management"
+  ],
+  "pdr-easy-to-build": [
+   "design-for",
+   "quality"
+  ],
+  "pdr-easy-to-fix": [
+   "design-for",
+   "operation-and-support"
+  ],
+  "pdr-entry-criteria": [
+   "monitoring-and-control"
+  ],
+  "pdr-every-role": [
+   "team-dynamics"
+  ],
+  "pdr-exit": [
+   "monitoring-and-control"
+  ],
+  "pdr-failure-analysis": [
+   "design-for"
+  ],
+  "pdr-interface-design": [
+   "interfaces"
+  ],
+  "pdr-intro": [
+   "life-cycles",
+   "system-architecting"
+  ],
+  "pdr-make-buy-reuse": [
+   "acquisition-and-supply",
+   "decision-management"
+  ],
+  "pdr-place-in-sequence": [
+   "life-cycles"
+  ],
+  "pdr-summary": [
+   "system-architecting"
+  ],
+  "pdr-traceability": [
+   "requirements-definition",
+   "system-architecting"
+  ],
+  "plan-break-down": [
+   "planning"
+  ],
+  "plan-events": [
+   "planning"
+  ],
+  "plan-every-role": [
+   "planning",
+   "team-dynamics"
+  ],
+  "plan-how-long": [
+   "planning"
+  ],
+  "plan-intro": [
+   "planning"
+  ],
+  "plan-late": [
+   "monitoring-and-control",
+   "planning"
+  ],
+  "plan-longest": [
+   "planning"
+  ],
+  "plan-order": [
+   "planning"
+  ],
+  "plan-room": [
+   "planning",
+   "risk-and-opportunity-management"
+  ],
+  "plan-small": [
+   "planning"
+  ],
+  "plan-summary": [
+   "planning",
+   "monitoring-and-control"
+  ],
+  "proj-complaint": [
+   "capability-engineering",
+   "decision-management"
+  ],
+  "proj-half-second": [
+   "system-architecting",
+   "negotiation"
+  ],
+  "proj-jobs": [
+   "system-architecting",
+   "interfaces"
+  ],
+  "proj-promise": [
+   "requirements-definition"
+  ],
+  "proj-shares": [
+   "system-architecting",
+   "requirements-definition"
+  ],
+  "proj-start": [
+   "life-cycles"
+  ],
+  "prr-aircraft-rules": [
+   "quality"
+  ],
+  "prr-certificate": [
+   "quality",
+   "acquisition-and-supply"
+  ],
+  "prr-certificate-map": [
+   "quality"
+  ],
+  "prr-cost-and-pace": [
+   "finance",
+   "project-management"
+  ],
+  "prr-documents": [
+   "information-management"
+  ],
+  "prr-entry-criteria": [
+   "monitoring-and-control"
+  ],
+  "prr-every-role": [
+   "team-dynamics"
+  ],
+  "prr-exit": [
+   "monitoring-and-control"
+  ],
+  "prr-first-article": [
+   "quality",
+   "verification"
+  ],
+  "prr-intro": [
+   "life-cycles",
+   "quality"
+  ],
+  "prr-place-in-sequence": [
+   "life-cycles"
+  ],
+  "prr-process-proof": [
+   "quality"
+  ],
+  "prr-ready-to-build": [
+   "quality",
+   "design-for"
+  ],
+  "prr-shop-habits": [
+   "quality"
+  ],
+  "prr-summary": [
+   "quality"
+  ],
+  "prr-suppliers": [
+   "logistics",
+   "acquisition-and-supply"
+  ],
+  "prr-unit-checks": [
+   "quality",
+   "verification"
+  ],
+  "real-day": [
+   "validation",
+   "planning"
+  ],
+  "real-early": [
+   "validation"
+  ],
+  "real-intro": [
+   "validation"
+  ],
+  "real-surprise": [
+   "validation",
+   "requirements-definition"
+  ],
+  "real-users": [
+   "validation"
+  ],
+  "real-watch": [
+   "validation"
+  ],
+  "risk-burn-down": [
+   "risk-and-opportunity-management"
+  ],
+  "risk-every-role": [
+   "risk-and-opportunity-management",
+   "team-dynamics"
+  ],
+  "risk-find": [
+   "risk-and-opportunity-management"
+  ],
+  "risk-four-answers": [
+   "risk-and-opportunity-management"
+  ],
+  "risk-good-news": [
+   "risk-and-opportunity-management"
+  ],
+  "risk-grid": [
+   "risk-and-opportunity-management"
+  ],
+  "risk-how-bad": [
+   "risk-and-opportunity-management"
+  ],
+  "risk-how-likely": [
+   "risk-and-opportunity-management"
+  ],
+  "risk-intro": [
+   "risk-and-opportunity-management"
+  ],
+  "risk-register": [
+   "risk-and-opportunity-management"
+  ],
+  "risk-safety": [
+   "design-for",
+   "risk-and-opportunity-management"
+  ],
+  "risk-say-it": [
+   "risk-and-opportunity-management",
+   "communications"
+  ],
+  "risk-summary": [
+   "risk-and-opportunity-management",
+   "decision-management"
+  ],
+  "risk-watch": [
+   "risk-and-opportunity-management"
+  ],
+  "risk-worth-it": [
+   "risk-and-opportunity-management",
+   "decision-management"
+  ],
+  "sfr-baseline": [
+   "configuration-management"
+  ],
+  "sfr-break-it-down": [
+   "system-architecting"
+  ],
+  "sfr-documents": [
+   "information-management"
+  ],
+  "sfr-entry-criteria": [
+   "monitoring-and-control"
+  ],
+  "sfr-every-role": [
+   "team-dynamics"
+  ],
+  "sfr-exit": [
+   "monitoring-and-control"
+  ],
+  "sfr-find-an-owner": [
+   "system-architecting"
+  ],
+  "sfr-function-flow": [
+   "modeling-and-analysis",
+   "system-architecting"
+  ],
+  "sfr-group-requirements": [
+   "requirements-definition",
+   "system-architecting"
+  ],
+  "sfr-icd-examples": [
+   "interfaces"
+  ],
+  "sfr-intro": [
+   "life-cycles",
+   "system-architecting"
+  ],
+  "sfr-n2": [
+   "interfaces",
+   "modeling-and-analysis"
+  ],
+  "sfr-place-in-sequence": [
+   "life-cycles"
+  ],
+  "sfr-plan-the-proof": [
+   "verification"
+  ],
+  "sfr-summary": [
+   "system-architecting"
+  ],
+  "sfr-to-pdr": [
+   "system-architecting"
+  ],
+  "sfr-traceability": [
+   "requirements-definition",
+   "system-architecting"
+  ],
+  "sfr-which-icds": [
+   "interfaces"
+  ],
+  "sir-build-record": [
+   "configuration-management"
+  ],
+  "sir-check-alone": [
+   "verification"
+  ],
+  "sir-connections": [
+   "interfaces",
+   "integration"
+  ],
+  "sir-early-look": [
+   "validation",
+   "integration"
+  ],
+  "sir-every-role": [
+   "team-dynamics"
+  ],
+  "sir-find-the-fault": [
+   "general-engineering",
+   "critical-thinking"
+  ],
+  "sir-intro": [
+   "life-cycles",
+   "integration"
+  ],
+  "sir-join-and-check": [
+   "integration"
+  ],
+  "sir-make-the-parts": [
+   "general-engineering",
+   "quality"
+  ],
+  "sir-order": [
+   "integration"
+  ],
+  "sir-plan": [
+   "integration",
+   "planning"
+  ],
+  "sir-ready": [
+   "monitoring-and-control"
+  ],
+  "sir-software-builds": [
+   "integration"
+  ],
+  "sir-stand-ins": [
+   "integration",
+   "modeling-and-analysis"
+  ],
+  "sir-summary": [
+   "integration"
+  ],
+  "size-already": [
+   "planning"
+  ],
+  "size-big": [
+   "planning"
+  ],
+  "size-every-role": [
+   "team-dynamics"
+  ],
+  "size-four-stops": [
+   "planning",
+   "life-cycles"
+  ],
+  "size-intro": [
+   "planning"
+  ],
+  "size-one-page": [
+   "planning"
+  ],
+  "size-paper": [
+   "planning",
+   "information-management"
+  ],
+  "size-proof": [
+   "critical-thinking",
+   "planning"
+  ],
+  "size-summary": [
+   "planning"
+  ],
+  "size-talk": [
+   "communications",
+   "negotiation"
+  ],
+  "size-when-more": [
+   "risk-and-opportunity-management",
+   "planning"
+  ],
+  "srr-closed-box": [
+   "requirements-definition",
+   "systems-thinking"
+  ],
+  "srr-concept-of-operations": [
+   "requirements-definition",
+   "capability-engineering"
+  ],
+  "srr-documents": [
+   "information-management"
+  ],
+  "srr-entry-criteria": [
+   "monitoring-and-control"
+  ],
+  "srr-every-role": [
+   "team-dynamics"
+  ],
+  "srr-exit": [
+   "monitoring-and-control"
+  ],
+  "srr-functional-baseline": [
+   "configuration-management",
+   "requirements-definition"
+  ],
+  "srr-good-requirements": [
+   "requirements-definition"
+  ],
+  "srr-interfaces": [
+   "interfaces",
+   "requirements-definition"
+  ],
+  "srr-intro": [
+   "life-cycles",
+   "requirements-definition"
+  ],
+  "srr-place-in-sequence": [
+   "life-cycles"
+  ],
+  "srr-requirement-grows": [
+   "requirements-definition"
+  ],
+  "srr-summary": [
+   "requirements-definition"
+  ],
+  "srr-technology": [
+   "risk-and-opportunity-management"
+  ],
+  "srr-traceability": [
+   "requirements-definition"
+  ],
+  "ssr-allocation": [
+   "requirements-definition",
+   "system-architecting"
+  ],
+  "ssr-behavioral-requirements": [
+   "requirements-definition"
+  ],
+  "ssr-documents": [
+   "information-management"
+  ],
+  "ssr-entry-criteria": [
+   "monitoring-and-control"
+  ],
+  "ssr-every-role": [
+   "team-dynamics"
+  ],
+  "ssr-exit": [
+   "monitoring-and-control"
+  ],
+  "ssr-interfaces": [
+   "interfaces"
+  ],
+  "ssr-intro": [
+   "life-cycles",
+   "requirements-definition"
+  ],
+  "ssr-place-in-sequence": [
+   "life-cycles"
+  ],
+  "ssr-reused-software": [
+   "acquisition-and-supply",
+   "design-for"
+  ],
+  "ssr-safety-levels": [
+   "design-for"
+  ],
+  "ssr-security-requirements": [
+   "design-for",
+   "requirements-definition"
+  ],
+  "ssr-software-items": [
+   "system-architecting",
+   "configuration-management"
+  ],
+  "ssr-summary": [
+   "requirements-definition"
+  ],
+  "ssr-traceability": [
+   "requirements-definition"
+  ],
+  "start-habits": [
+   "systems-thinking",
+   "planning"
+  ],
+  "start-people": [
+   "team-dynamics"
+  ],
+  "start-reviews": [
+   "life-cycles",
+   "monitoring-and-control"
+  ],
+  "start-stage-five": [
+   "life-cycles",
+   "operation-and-support"
+  ],
+  "start-stage-four": [
+   "life-cycles",
+   "transition"
+  ],
+  "start-stage-one": [
+   "life-cycles",
+   "capability-engineering"
+  ],
+  "start-stage-three": [
+   "life-cycles"
+  ],
+  "start-stage-two": [
+   "life-cycles"
+  ],
+  "start-summary": [
+   "life-cycles"
+  ],
+  "start-tailor": [
+   "planning",
+   "life-cycles"
+  ],
+  "start-the-v": [
+   "life-cycles"
+  ],
+  "start-what-is-se": [
+   "systems-thinking"
+  ],
+  "start-whole-life": [
+   "life-cycles"
+  ],
+  "svr-entry-criteria": [
+   "monitoring-and-control"
+  ],
+  "svr-every-role": [
+   "team-dynamics"
+  ],
+  "svr-evidence-column": [
+   "verification",
+   "requirements-definition"
+  ],
+  "svr-exit": [
+   "monitoring-and-control"
+  ],
+  "svr-fca": [
+   "configuration-management",
+   "verification"
+  ],
+  "svr-intro": [
+   "verification"
+  ],
+  "svr-methods": [
+   "verification"
+  ],
+  "svr-place-in-sequence": [
+   "life-cycles"
+  ],
+  "svr-safety-and-service": [
+   "design-for",
+   "operation-and-support"
+  ],
+  "svr-shortfalls": [
+   "verification",
+   "configuration-management"
+  ],
+  "svr-summary": [
+   "verification"
+  ],
+  "svr-verification-chain": [
+   "verification"
+  ],
+  "team-check-papers": [
+   "information-management",
+   "quality"
+  ],
+  "team-connections": [
+   "interfaces",
+   "team-dynamics"
+  ],
+  "team-disagree": [
+   "negotiation",
+   "emotional-intelligence"
+  ],
+  "team-done": [
+   "monitoring-and-control"
+  ],
+  "team-intro": [
+   "team-dynamics",
+   "concurrent-engineering"
+  ],
+  "team-meetings": [
+   "facilitation"
+  ],
+  "team-move-together": [
+   "concurrent-engineering"
+  ],
+  "team-one-home": [
+   "information-management"
+  ],
+  "team-short-cycles": [
+   "concurrent-engineering"
+  ],
+  "team-summary": [
+   "team-dynamics"
+  ],
+  "team-three-hats": [
+   "team-dynamics",
+   "technical-leadership"
+  ],
+  "team-who-decides": [
+   "technical-leadership"
+  ],
+  "trr-entry-criteria": [
+   "monitoring-and-control"
+  ],
+  "trr-equipment": [
+   "general-engineering",
+   "verification"
+  ],
+  "trr-every-role": [
+   "team-dynamics"
+  ],
+  "trr-exit": [
+   "monitoring-and-control"
+  ],
+  "trr-five-legs": [
+   "verification"
+  ],
+  "trr-intro": [
+   "life-cycles",
+   "verification"
+  ],
+  "trr-place-in-sequence": [
+   "life-cycles"
+  ],
+  "trr-procedure-traceability": [
+   "verification",
+   "requirements-definition"
+  ],
+  "trr-procedures": [
+   "verification"
+  ],
+  "trr-safety-and-failures": [
+   "verification",
+   "design-for"
+  ],
+  "trr-summary": [
+   "verification"
+  ],
+  "trr-test-article": [
+   "verification",
+   "configuration-management"
+  ]
+ },
+ "loose": [
+  "cdr-build-to",
+  "cdr-intro",
+  "cdr-summary",
+  "end-lessons",
+  "num-hide",
+  "pdr-summary",
+  "proj-start",
+  "prr-cost-and-pace",
+  "sir-make-the-parts",
+  "size-talk",
+  "ssr-reused-software",
+  "start-habits",
+  "team-done"
+ ],
+ "meta": {
+  "classification": "public",
+  "contentVersion": "0.1.0",
+  "pkmEntityModelVersion": "0.25.0",
+  "origin": "Written for the academy. Tags chosen by hand.",
+  "sources": [
+   {
+    "citation": "INCOSE Systems Engineering Competency Framework, INCOSE-TP-2018-002-01.0, July 2018, Annex D, pages 39 to 74 (names and groups only). Copyright © 2018 by INCOSE"
+   },
+   {
+    "citation": "INCOSE Systems Engineering Handbook, 5th ed. (2023), section 5.1, pp. 261 to 263 (the five groups, and the professional and integrating skills)"
+   }
+  ]
+ }
+}

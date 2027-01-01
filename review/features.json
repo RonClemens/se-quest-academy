@@ -11,6 +11,13 @@
     {"id": "path", "do": "Read the path for a role you know well.", "see": "The right courses are marked Take it all. If not, press Problem and say which one should change.", "at": ".path", "needs": ["role"]},
     {"id": "stages", "do": "Scroll down through the five stages.", "see": "The reviews and courses in each stage. What is not written yet says Coming later.", "at": ".stages"},
     {"id": "next", "do": "Go back up and press Next on my path.", "see": "The next lesson on your path opens.", "at": "#path .btn", "then": "item", "needs": ["role"], "done": {"click": "#path .btn"}}]},
+ {"id": "skills", "title": "Skills", "what": "Every skill from the INCOSE competency framework, and the lessons that teach it. The same skill comes back at many reviews.", "open": "#/skills", "on": "skills", "shot": [["click", "[data-skill='requirements-definition'] a"]],
+  "steps": [
+    {"id": "open", "do": "Open Skills from the menu.", "see": "36 skills in five groups. Some say No lessons yet.", "at": "#nav a[href='#/skills']"},
+    {"id": "find", "do": "Type a word you use at work, such as traceability.", "see": "Only the skills that fit. If yours is missing, press Problem and tell us the word.", "at": "#skillfind"},
+    {"id": "pick", "do": "Open one skill.", "see": "Its lessons in order, and the lessons that only touch on it.", "at": "[data-skill] a", "then": "skill", "done": {"click": "[data-skill] a"}},
+    {"id": "check", "do": "Read the list for a skill you know well.", "see": "The right lessons are there. If not, press Problem and name the lesson.", "at": ".skillpath", "open": "#/skill/requirements-definition", "on": "skill"},
+    {"id": "tag", "do": "Open a lesson from the list, and find its skill under the title.", "see": "One skill, or two. Press it to come back to the skill.", "at": ".skillpath a", "open": "#/skill/requirements-definition", "on": "skill", "then": "lesson", "done": {"click": ".skillpath a"}}]},
  {"id": "quests", "title": "World map", "what": "The whole course as a map. Most stops on the road are reviews. Eight are not: Base camp, Size, Team, Papers, Risk, Plan, Hands and Project. Each has its own game board.", "open": "#/quests", "on": "quests", "shot": [],
   "steps": [
     {"id": "map", "do": "Open Map from the menu.", "see": "A road that starts at Base camp, then stops for Size, Team, Papers, Risk, Plan, Hands and Project, and one for each review.", "at": "#nav a[href='#/quests']"},

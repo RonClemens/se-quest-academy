@@ -3,7 +3,7 @@
   "id": "prr-documents",
   "title": "The papers at the PRR",
   "group": "PRR",
-  "order": 10,
+  "order": 14,
   "minutes": 6,
   "concepts": [
     "review-document-set"

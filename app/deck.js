@@ -106,7 +106,7 @@ export function createDeck(api) {
     root.append(el("div", { class: "deckhead" }, label, bar), ...faces, el("div", { class: "row decknav" }, back, next, skip));
     draw();
     const src = api.sources(l);
-    return el("div", {}, el("h2", {}, T(l.title)), api.doneTag(l.id), root, el("div", { class: "row under-deck" }, mode), src ? el("details", { class: "src" }, el("summary", {}, "Where this comes from"), src) : null);
+    return el("div", {}, el("h2", {}, T(l.title)), api.doneTag(l.id), api.skillTag(l.id), root, el("div", { class: "row under-deck" }, mode), src ? el("details", { class: "src" }, el("summary", {}, "Where this comes from"), src) : null);
   }
   /** Called when the page changes: a finished deck starts from the first card next time. */
   const leave = () => { for (const [id, p] of places) if (p.done) places.delete(id); };

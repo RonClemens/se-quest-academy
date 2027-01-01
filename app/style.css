@@ -124,7 +124,7 @@ select { font:inherit; padding:.25rem; }
 .for { margin:.2rem 0; } .whyhere { font-size:.92em; } .whyhere summary { cursor:pointer; } .whyhere p { margin:.3rem 0; } .doc .inout { align-self:flex-start; }
 
 /* ---------- program ---------- */
-.program .prog { display:flex; align-items:center; flex-wrap:wrap; gap:.2rem .6rem; margin:.2rem 0 .6rem; } .program .mini { display:inline-block; width:7rem; } .program .first { border:2px solid var(--accent); }
+:is(.program, .skillpage) .prog { display:flex; align-items:center; flex-wrap:wrap; gap:.2rem .6rem; margin:.2rem 0 .6rem; } :is(.program, .skillpage) .mini { display:inline-block; width:7rem; } .program .first { border:2px solid var(--accent); }
 .roles button { min-height:2.75rem; } .roles button[aria-pressed="true"] { background:var(--accent); color:var(--accent-ink); } .rolename { margin-top:1.2rem; }
 .path > li { margin:0 0 .8rem; } .path ul { margin:.2rem 0; padding-left:1.1rem; } .tag.whole { background:#cfe8d6; color:#14532d; } .tag.look { background:#e8eef5; color:#26394d; }
 .stages { list-style:none; margin:0; padding:0; } .stages > li { border-left:6px solid #d99a00; } .bigq { font-size:1.15rem; font-weight:600; } .gates { list-style:none; margin:0 0 1rem; padding:0; display:flex; flex-wrap:wrap; gap:.5rem; }
@@ -134,3 +134,5 @@ select { font:inherit; padding:.25rem; }
 .work-save { border-left:4px solid #d99a00; background:#fffdf6; padding:.6rem .8rem; } .work-check, .work-role { border:1px solid #cfd8e3; border-radius:.6rem; padding:.1rem 1rem .6rem; margin:1rem 0; } .work-role { background:#f1f6fc; }
 .work-file { max-width:100%; min-height:2.75rem; } .work-rows { list-style:none; padding:0; } .work-rows li { padding:.35rem .6rem; margin:.3rem 0; border-left:4px solid #1d6b3a; overflow-wrap:anywhere; } .work-rows .todo { border-color:#d99a00; background:#fffdf6; } .dcard.work h4 { margin:.7rem 0 .3rem; } .dcard.work details { margin:.7rem 0; }
 .sitenote { margin:0; padding:.4rem 1rem; background:#fff8e6; border-bottom:1px solid var(--line); font-size:.85rem; text-align:center; }
+.skilltag { margin:.1rem 0 .7rem; font-size:.9rem; color:var(--muted); } .tag.gap { border-color:var(--warn); color:var(--warn); } .skills li { padding:.6rem 0; border-top:1px solid var(--line); } .skills li:first-child { border-top:0; } .skillpath li { padding:.3rem 0; }
+#skillfind { display:block; width:100%; max-width:28rem; min-height:2.75rem; margin-top:.3rem; padding:.4rem .7rem; font:inherit; border:1px solid var(--line); border-radius:.5rem; }

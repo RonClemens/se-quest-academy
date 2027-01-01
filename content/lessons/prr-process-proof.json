@@ -3,7 +3,7 @@
   "id": "prr-process-proof",
   "title": "Prove the way you build it",
   "group": "PRR",
-  "order": 5,
+  "order": 6,
   "minutes": 7,
   "concepts": [
     "production-readiness"

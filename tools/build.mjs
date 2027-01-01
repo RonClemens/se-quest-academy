@@ -35,6 +35,7 @@ export function loadBundle() {
     setrReference: of("setr-event"),
     cdrls: buildCdrls(),
     program: of("program")[0],
+    skills: of("competencies")[0],
     roles: read("data-schema/vendored/se-workbench/series.json").personas.map(({ id, title, who }) => ({ id, title, who })),
     pkmSetrEvents: pkm.events,
     workbenchTabs: read("data-schema/workbench-tabs.json").tabs,
@@ -60,10 +61,10 @@ function addReviewPanel(dist) {
   writeFileSync(page, html);
 }
 
-/** The public site is the plain app with a note on it. The page keeps its strict policy. */
+/** The public site is the plain app with a note on it, which links to the package preview (tools/build-preview.mjs; the Pages workflow adds it). The page keeps its strict policy. */
 function addSiteNote(dist) {
   const page = join(dist, "index.html"), before = readFileSync(page, "utf8");
-  const html = before.replace('  <main id="view"', '  <p class="sitenote"><strong>Draft.</strong> No expert has reviewed these lessons yet. The examples are made up. Your progress stays in this browser.</p>\n  <main id="view"')
+  const html = before.replace('  <main id="view"', '  <p class="sitenote"><strong>Draft.</strong> No expert has reviewed these lessons yet. The examples are made up. Your progress stays in this browser. <a href="preview/">Try the SCORM and H5P packages</a>.</p>\n  <main id="view"')
     .replace("<title>", '<meta name="description" content="Free, quest-based systems engineering lessons, from the first idea to the last day of a product. Draft.">\n  <title>');
   if (!html.includes("sitenote") || !html.includes('name="description"')) { console.error("app/index.html changed: update addSiteNote"); process.exit(2); }
   writeFileSync(page, html);

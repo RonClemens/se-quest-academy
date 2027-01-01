@@ -1,0 +1,56 @@
+{
+  "kind": "concept",
+  "id": "quality-system",
+  "title": "The way a shop works",
+  "summary": "A quality system is how a shop makes sure that good work is no accident.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-prr"
+  ],
+  "pkm": [
+    {
+      "entity": "ChecklistItem"
+    }
+  ],
+  "buildsOn": [
+    "production-readiness"
+  ],
+  "glossary": [
+    {
+      "term": "Quality management system (QMS)",
+      "plain": "The way a shop plans, does, checks and improves its work."
+    },
+    {
+      "term": "ISO 9001",
+      "plain": "A worldwide list of rules for a quality system."
+    },
+    {
+      "term": "AS9100",
+      "plain": "ISO 9001 plus extra rules for aircraft, space and defense."
+    },
+    {
+      "term": "Audit",
+      "plain": "A check of how you really work against what you said you do."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.14, pages 175 to 177 (Manufacturing and Quality)",
+        "quote": false
+      },
+      {
+        "citation": "ISO 9000 family: ISO 9001 is the standard for certification, ISO 9000 is not. From public search summaries, not opened",
+        "quote": false
+      },
+      {
+        "citation": "SAE AS9100 Rev D, topics added to ISO 9001. From public search summaries, not opened",
+        "quote": false
+      }
+    ]
+  }
+}

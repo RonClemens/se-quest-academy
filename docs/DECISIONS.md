@@ -179,6 +179,26 @@ A course across all the reviews, asked for by the owner on 2026-12-29: the order
 | 128 | The 0.5 seconds is split between software, electrical and mechanical, and one person watches the sum | Course | [SEG] 6.1.3, pp. 107 to 112 (measures and margin); pp. 132 to 133 (giving functions to parts) | Partial. The numbers are fictional. 0.4 for the brake matches the bench test in Start here |
 | 129 | The file check looks at facts only, runs in the page and keeps nothing | Course | None | **Our choice**, so that a learner's file can't leave the computer |
 
+## Skills
+
+| # | Decision | Decided by | Reference | Support |
+|---|---|---|---|---|
+| 130 | Topics such as requirements and functional decomposition stay in the review courses. Skill tags tie them together | Owner, 2026-12-31 | None | Direct |
+| 131 | Use the names and five groups of the INCOSE Systems Engineering Competency Framework, first edition, 2018 (36 competencies) | Owner chose INCOSE. Course chose the edition | INCOSE-TP-2018-002-01.0, Annex D, pp. 39 to 74 | Direct. All 36 names and five groups checked against the document, 2026-12-31. Names only, with credit. Its text is not copied. **A second edition came out in 2025, and the list has not been checked against it** |
+| 132 | Tag from all five groups, not only "Core" | Course | Handbook 5.1, p. 261 (requirements and architecture sit under the technical group) | Partial: the page describes the groups, not each skill |
+| 133 | Which skill each lesson teaches. The "Every role" lessons for the reviews and the Hands course teach Team Dynamics | Course. Owner chose Team Dynamics, 2026-12-31 | `docs/SKILL-TAGS.md` | **Our choice**. Apart from the "Every role" lessons, no person has checked them one by one. 13 are marked as loose fits |
+| 134 | A badge says "Explored", and needs three lessons | Course | Handbook 5.1, p. 261 (competence is being able to do the task) | The word follows the source. The number three is **our choice** |
+
+## Quality, and design for the shop and the crew
+
+| # | Decision | Decided by | Reference | Support |
+|---|---|---|---|---|
+| 135 | Teach design for manufacturing and design for sustainment at the PDR, while the design is still easy to change | Owner approved the lessons, 2026-12-31. Course chose the place | DoD Producibility and Manufacturability Engineering Guide, May 2024, pp. 39 to 40 and 53 to 55. [SEG] 7.18 and 7.21, pp. 181 to 189 | Direct for producibility at the PDR. The five choices in "Can the crew fix it?" are common practice, and **our choice** |
+| 136 | Teach the shop habits under PRR. Say that "GMP" is mostly an FDA term, and that defense contracts often name ISO 9001 or AS9100 | Course | [SEG] 7.14, pp. 175 to 177. FAR 46.202-4. FDA quality pages | [SEG] opened. The FAR and FDA pages: search summaries, **not opened** |
+| 137 | Say "ISO 9001" for the certificate. ISO 9000 has the words, and no one is certified to it | Course | ISO 9000 family | Several search summaries agree. **Not opened** |
+| 138 | Tie the auditor's questions to lessons that already exist, with no clause numbers | Course | "You already know most of it" | **Our choice** of match. A new edition of ISO 9001 came out in September 2026, so clause numbers would need checking first |
+| 139 | List six things that AS9100 adds, and mention IA9100 in a note with its date | Course | AS9100 Rev D. IA9100:2026 | Search summaries, **not opened**. A quality expert should check this lesson |
+
 ## Technology readiness
 
 | # | Decision | Decided by | Reference | Support |

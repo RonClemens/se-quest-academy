@@ -9,7 +9,8 @@
     "test": "node --test tests/*.test.mjs",
     "build": "node tools/build.mjs",
     "boundary": "node tools/boundary-check.mjs",
-    "check": "npm run validate && npm run test && npm run boundary"
+    "check": "npm run validate && npm run test && npm run boundary",
+    "preview": "node tools/build-preview.mjs"
   },
   "devDependencies": {
     "ajv": "^8.17.1",

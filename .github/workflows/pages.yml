@@ -16,7 +16,10 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci
       - run: npm run check
+      # The package preview first: it runs the SCORM packager, which rebuilds dist/. Then the site, then the preview goes in as preview/.
+      - run: node tools/build-preview.mjs
       - run: node tools/build.mjs --site
+      - run: cp -r dist-preview dist/preview
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
   deploy:

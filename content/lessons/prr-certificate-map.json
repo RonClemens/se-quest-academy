@@ -1,0 +1,102 @@
+{
+  "kind": "lesson",
+  "id": "prr-certificate-map",
+  "title": "You already know most of it",
+  "group": "PRR",
+  "order": 9,
+  "minutes": 8,
+  "concepts": [
+    "quality-system"
+  ],
+  "body": "The auditor is coming on Tuesday. Everyone is nervous.\n\nThey shouldn't be. An auditor asks three things, again and again:\n\n1. What do you **say** you do?\n2. **Show me** that you do it.\n3. What do you do when it goes **wrong**?\n\n## You've learned this before\n\nISO 9001 asks for ideas that run all through this program. Turn over each card.\n\n| The auditor asks | Where you learned it |\n| Do you know what the customer needs? | SRR: Four questions for every requirement |\n| What could go wrong, and what's your plan? | Risk: Go and look for risks |\n| Is this the latest drawing? | Team: One home for every fact |\n| Who said that you could change it? | PDR: Changing things after the PDR |\n| How do you know the design works? | SVR: Four methods, four kinds of evidence |\n| Are your people trained? | PRR: Five things a shop needs |\n| When was this gauge checked? | TRR: Equipment accurate enough to trust |\n| How do you pick your suppliers? | PRR: Will the parts keep coming? |\n| Where do bad parts go? | PRR: Good shop habits |\n| How do you stop it happening again? | ISR: From report to real fix |\n\n## So what's new?\n\nOnly this: do it **every time**, and keep the **record**.\n\n> bad: \"We always check it. Ask Pete.\"\n\n> good: \"Here's the check sheet from March 3. Here's the step that tells us to fill it in.\"\n\n## Your part in it\n\nQuality isn't the job of the quality department. When you write a clear requirement or ask for a change the right way, you're doing it.\n\n> note: This card shows the big ideas. It isn't the whole standard. Your shop's own quality manual says how **you** do it.",
+  "steps": [
+    {
+      "type": "read",
+      "text": "Read the lesson."
+    },
+    {
+      "type": "read",
+      "text": "See where it starts: a good requirement.",
+      "ref": "srr-good-requirements"
+    },
+    {
+      "type": "read",
+      "text": "See how a change gets a yes.",
+      "ref": "pdr-changes"
+    },
+    {
+      "type": "read",
+      "text": "See how to fix the cause.",
+      "ref": "isr-fix-the-cause"
+    },
+    {
+      "type": "check",
+      "text": "Answer the knowledge check.",
+      "ref": "prr-certificate-map"
+    }
+  ],
+  "check": {
+    "passMark": 0.67,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What will an auditor ask most?",
+        "choices": [
+          "Show me",
+          "How much did it cost?",
+          "Who is to blame?"
+        ],
+        "answer": [
+          0
+        ],
+        "why": "They want to see that you do what you say."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which answer is best?",
+        "choices": [
+          "We always check it",
+          "Pete knows how",
+          "Here is the sheet, and here is the step that asks for it"
+        ],
+        "answer": [
+          2
+        ],
+        "why": "It shows the rule and the proof."
+      },
+      {
+        "id": "q3",
+        "prompt": "Who does the quality work?",
+        "choices": [
+          "Only the quality department",
+          "Everyone, in their own job",
+          "Only the auditor"
+        ],
+        "answer": [
+          1
+        ],
+        "why": "Clear requirements and careful changes are quality work too."
+      }
+    ]
+  },
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, written from public guidance, with a fictional example",
+    "sources": [
+      {
+        "citation": "ISO 9000 family: ISO 9001 is the standard for certification, ISO 9000 is not. From public search summaries, not opened",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.14, pages 175 to 177 (Manufacturing and Quality)",
+        "quote": false
+      },
+      {
+        "citation": "The match between the questions and the lessons is our own",
+        "quote": false
+      }
+    ]
+  }
+}

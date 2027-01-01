@@ -1,0 +1,51 @@
+{
+  "kind": "concept",
+  "id": "easy-to-fix",
+  "title": "Easy to fix",
+  "summary": "Design it so that the crew can reach it, find the fault and swap the part.",
+  "area": "systems-engineering",
+  "setrEvents": [
+    "setr-pdr"
+  ],
+  "pkm": [
+    {
+      "entity": "CI"
+    },
+    {
+      "entity": "Requirement"
+    }
+  ],
+  "buildsOn": [
+    "failure-analysis"
+  ],
+  "glossary": [
+    {
+      "term": "Maintainability",
+      "plain": "How quickly and easily it can be fixed."
+    },
+    {
+      "term": "Supportability",
+      "plain": "How easy it is to keep running, with parts, tools, people and manuals."
+    },
+    {
+      "term": "Design for sustainment (DFS)",
+      "plain": "Making choices in the design that make it easy to keep running."
+    }
+  ],
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New",
+    "sources": [
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.18, pages 181 to 183 (Reliability and Maintainability Engineering)",
+        "quote": false
+      },
+      {
+        "citation": "DoD Systems Engineering Guidebook, September 2026, section 7.21, pages 187 to 189 (Supportability)",
+        "quote": false
+      }
+    ]
+  }
+}

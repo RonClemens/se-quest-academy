@@ -10,7 +10,7 @@ const schema = JSON.parse(readFileSync("schema/content.schema.json", "utf8"));
 const ajv = new Ajv2020({ allErrors: true, strict: false });
 addFormats(ajv);
 ajv.addSchema(schema);
-const DEF = { concept: "concept", lesson: "lesson", quest: "quest", exercise: "exercise", track: "track", "setr-event": "setrEvent", "did-catalog": "didCatalog", program: "program", overlay: "overlay" };
+const DEF = { concept: "concept", lesson: "lesson", quest: "quest", exercise: "exercise", track: "track", "setr-event": "setrEvent", "did-catalog": "didCatalog", program: "program", competencies: "competencies", overlay: "overlay" };
 // Validate against the one definition the document's `kind` names, so errors are readable.
 function validate(d) {
   const def = DEF[d?.kind];
@@ -94,6 +94,16 @@ for (const { d } of docs.filter(x => x.d.kind === "program")) {
   if (JSON.stringify([...d.stages.flatMap(s => s.reviews)].sort()) !== JSON.stringify([...pkmEvents].sort())) bad1("the stages must hold every review once");
   if (JSON.stringify(d.paths.map(p => p.id).sort()) !== JSON.stringify([...roles].sort())) bad1("one path for each role");
   for (const p of d.paths) for (const t of p.full) if (!rest.includes(t)) bad1(`path ${p.id}: unknown course ${t}`);
+}
+
+// Every lesson has a skill, and the list names no lesson, skill or group that does not exist
+for (const { d } of docs.filter(x => x.d.kind === "competencies")) {
+  const say = m => { bad++; console.error(`${d.id}: ${m}`); }, known = new Set(d.competencies.map(c => c.id)), lessons = docs.filter(x => x.d.kind === "lesson").map(x => x.d.id);
+  if (known.size !== d.competencies.length) say("a skill is listed twice");
+  for (const c of d.competencies) if (!d.groups.some(g => g.id === c.group)) say(`${c.id}: unknown group ${c.group}`);
+  for (const l of lessons) if (!d.lessons[l]) say(`lesson ${l} has no skill: add it to "lessons"`);
+  for (const [l, tags] of Object.entries(d.lessons)) { if (!lessons.includes(l)) say(`unknown lesson ${l}`); for (const t of tags) if (!known.has(t)) say(`${l}: unknown skill ${t}`); }
+  for (const l of d.loose) if (!d.lessons[l]) say(`loose names an unknown lesson ${l}`);
 }
 
 // Things the JSON Schema cannot say

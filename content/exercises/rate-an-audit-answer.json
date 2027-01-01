@@ -1,0 +1,150 @@
+{
+  "kind": "exercise",
+  "id": "rate-an-audit-answer",
+  "title": "Rate this answer to the auditor",
+  "mode": "rate-items",
+  "setrEvent": "setr-prr",
+  "scenario": "An auditor walks through the shop and asks, \"How do you do that?\" Here is what people say. Does each answer show the rule, show a record, and work no matter who is on shift?",
+  "criteria": [
+    {
+      "id": "rule",
+      "label": "Shows the rule",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "proof",
+      "label": "Shows a record",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    },
+    {
+      "id": "any",
+      "label": "Works for anyone",
+      "options": [
+        "Yes",
+        "Partial",
+        "No"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "gauge",
+      "text": "\"This gauge is checked every six months. Here is the rule, here is the sticker, and here is the last result.\"",
+      "expert": {
+        "rule": "Yes",
+        "proof": "Yes",
+        "any": "Yes"
+      },
+      "rationale": "A perfect answer. Say it, then show it.",
+      "why": {
+        "rule": "The rule is right there.",
+        "proof": "The sticker and the result prove it.",
+        "any": "The sticker tells the next person when."
+      }
+    },
+    {
+      "id": "pete",
+      "text": "\"Pete checks those. He has done it for 20 years.\"",
+      "expert": {
+        "rule": "No",
+        "proof": "No",
+        "any": "No"
+      },
+      "rationale": "Pete is great. What happens when he is on vacation?",
+      "why": {
+        "rule": "Nobody has shown what the rule is.",
+        "proof": "There is nothing to look at.",
+        "any": "It works only if Pete is here."
+      },
+      "rewrite": "\"Step 6 says how to check it. Here are the last ten check sheets. Pete signed eight, and Kim signed two.\""
+    },
+    {
+      "id": "manual",
+      "text": "\"It is all in the quality manual, on the shelf over there.\"",
+      "expert": {
+        "rule": "Partial",
+        "proof": "No",
+        "any": "Partial"
+      },
+      "rationale": "The auditor wants to see you do it, not own a book about it.",
+      "why": {
+        "rule": "There is a rule somewhere, but which page?",
+        "proof": "A manual is not a record.",
+        "any": "Anyone could read it, if they knew where to look."
+      },
+      "rewrite": "\"Page 12 says that we lock up bad parts. Here is the shelf. This tag is from yesterday.\""
+    },
+    {
+      "id": "notebook",
+      "text": "\"I write down every reading in my own notebook. Look, here is today.\"",
+      "expert": {
+        "rule": "No",
+        "proof": "Yes",
+        "any": "No"
+      },
+      "rationale": "A good habit in the wrong home.",
+      "why": {
+        "rule": "Nothing says that you must do it.",
+        "proof": "The readings are there.",
+        "any": "No one else knows about your notebook."
+      },
+      "rewrite": "\"The step says to fill in the build sheet. Here are today's readings, with the stand number.\""
+    },
+    {
+      "id": "old",
+      "text": "\"Here are the build steps, taped to the bench.\" They are marked version 3. The latest is version 5.",
+      "expert": {
+        "rule": "Partial",
+        "proof": "No",
+        "any": "No"
+      },
+      "rationale": "Having the steps at the bench is right. Having old ones is worse than having none.",
+      "why": {
+        "rule": "It is a rule, but an old one.",
+        "proof": "It does not show any work that was done.",
+        "any": "Each bench may have a different version."
+      },
+      "rewrite": "\"The steps are on this screen. It always shows the latest, version 5. Here is the sheet for the stand I finished today.\""
+    },
+    {
+      "id": "mistake",
+      "text": "\"We got that wrong in May. Here is the report, what caused it, and the step we changed. It has not happened since.\"",
+      "expert": {
+        "rule": "Yes",
+        "proof": "Yes",
+        "any": "Yes"
+      },
+      "rationale": "Auditors know that things go wrong. They want to see that you learn.",
+      "why": {
+        "rule": "The changed step is the new rule.",
+        "proof": "The report shows what happened.",
+        "any": "The fix is in the steps, so it helps everyone."
+      }
+    }
+  ],
+  "xp": 60,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional items",
+    "sources": [
+      {
+        "citation": "ISO 9000 family: ISO 9001 is the standard for certification, ISO 9000 is not. From public search summaries, not opened",
+        "quote": false
+      },
+      {
+        "citation": "The three questions are our own",
+        "quote": false
+      }
+    ]
+  }
+}

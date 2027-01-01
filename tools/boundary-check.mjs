@@ -7,10 +7,11 @@
 //  B2 no data/office/archive/binary files (pdf, docx, pptx, xlsx, zip, step, glb ...) unless listed in data-boundary-allow.json
 //  B3 every content document is classification "public" (overlay-only only under mock-data/)
 //  B4 verbatim government text (meta.sources[].quote) needs meta.reviewed by a person
-//  B5 no outside hosts in shipped files (app/, engine/): no http(s):// or protocol-relative URLs
+//  B5 no outside hosts in shipped files (app/, engine/, preview/): no http(s):// or protocol-relative URLs
 //  B6 app/index.html carries a Content-Security-Policy with no outside host and no unsafe-inline/eval for scripts
 //  B8 no program names in public content (weapon designations and the like)
 //  B7 public content must not contain {{pdkm:...}} tokens without a fallback
+//  B9 every preview/*.html page carries a Content-Security-Policy with no outside host and no unsafe-inline/eval for scripts
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, extname, relative } from "node:path";
 import { execFileSync } from "node:child_process";
@@ -65,7 +66,7 @@ for (const f of files.filter(f => /^(content|reference|mock-data)\/.*\.json$/.te
 }
 
 const URL_RE = /(?:https?:)?\/\/[A-Za-z0-9]/g;
-for (const f of files.filter(f => /^(app|engine)\/.*\.(js|html|css)$/.test(f))) {
+for (const f of files.filter(f => /^(app|engine|preview)\/.*\.(js|html|css)$/.test(f))) {
   const t = readFileSync(join(root, f), "utf8").replace(/\/\/ [^\n]*|\/\*[\s\S]*?\*\//g, ""); // ignore comments
   const hits = [...t.matchAll(URL_RE)].length;
   if (hits) fail("B5", f, `${hits} outside URL(s)`);
@@ -82,6 +83,15 @@ if (existsSync(html)) {
     if (/script-src[^;]*('unsafe-inline'|'unsafe-eval')/.test(csp)) fail("B6", "app/index.html", "CSP allows unsafe script");
     if (!/connect-src 'none'/.test(csp)) fail("B6", "app/index.html", "CSP must set connect-src 'none'");
   }
+}
+
+// The preview page fetches its own list and package files (connect-src 'self'), but like the app it loads nothing from another host.
+for (const f of files.filter(f => /^preview\/[^/]+\.html$/.test(f))) {
+  const m = /http-equiv="Content-Security-Policy"\s+content="([^"]*)"/.exec(readFileSync(join(root, f), "utf8"));
+  if (!m) { fail("B9", f, "no Content-Security-Policy"); continue; }
+  if (/https?:|\/\/|\*/.test(m[1].replace(/'self'/g, ""))) fail("B9", f, "CSP names an outside host or wildcard");
+  if (/script-src[^;]*('unsafe-inline'|'unsafe-eval')/.test(m[1])) fail("B9", f, "CSP allows unsafe script");
+  if (!/default-src 'none'/.test(m[1])) fail("B9", f, "CSP must start from default-src 'none'");
 }
 
 if (problems.length) { console.error(problems.join("\n")); console.error(`${problems.length} boundary problem(s)`); process.exit(1); }

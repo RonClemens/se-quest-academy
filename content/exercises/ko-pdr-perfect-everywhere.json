@@ -1,0 +1,30 @@
+{
+  "kind": "exercise",
+  "id": "ko-pdr-perfect-everywhere",
+  "title": "Boss: Perfect everywhere",
+  "mode": "knockout",
+  "setrEvent": "setr-pdr",
+  "scenario": "The frame drawing asks for \"give or take 0.01 mm\" on all 64 sizes. \"Better safe than sorry,\" says the designer. The shop says that one frame will take three weeks.",
+  "failureMode": {
+    "name": "More accuracy than the job needs",
+    "whyItFails": "The shop spends its time on sizes that do not matter, and scraps parts that would have worked.",
+    "fix": "Sit down with the shop. Keep the tight sizes only where parts must line up, and open up the rest."
+  },
+  "decoys": [
+    "ko-pdr-buried-filter",
+    "ko-pdr-heavy-surprise"
+  ],
+  "xp": 30,
+  "meta": {
+    "classification": "public",
+    "contentVersion": "0.1.0",
+    "pkmEntityModelVersion": "0.25.0",
+    "origin": "New, fictional scenario",
+    "sources": [
+      {
+        "citation": "DoD Producibility and Manufacturability Engineering Guide, May 2024, Table 3-1, page 9 (principles)",
+        "quote": false
+      }
+    ]
+  }
+}
