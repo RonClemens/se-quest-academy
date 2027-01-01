@@ -125,7 +125,7 @@ await page.locator("#uploads li", { hasText: "SCORM" }).locator("a").click();
 await until(async () => /Running/.test(await report()), "the visitor's SCORM package to run");
 await page.goto(base);
 await page.locator("#uploads li").first().locator("button").click();
-assert.equal(await page.locator("#uploads li").count(), 1);
+await until(async () => (await page.locator("#uploads li").count()) === 1, "Remove to take the file off the list");
 
 await browser.close(); server.close();
 assert.deepEqual(outside, [], "requests to other hosts");
