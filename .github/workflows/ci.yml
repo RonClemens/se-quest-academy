@@ -16,3 +16,5 @@ jobs:
       - run: node tools/build.mjs --review
       - run: node tools/package-scorm.mjs --version 1.2
       - run: node tools/package-scorm.mjs --version 2004
+      - run: node tools/package-h5p.mjs
+      - run: node tools/package-h5p.mjs --track big-jobs-small-jobs
