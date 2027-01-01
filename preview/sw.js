@@ -1,9 +1,11 @@
 // The preview's service worker. It serves the files inside a package straight from its ZIP, so a SCORM package or an .h5p runs
 // exactly as built, with nothing unpacked on the server: run/pkg/<file>/<path> is a package the site built (packages/<file>, with
 // "~" for "/"), run/up/<id>/<path> is a file the visitor opened from their own device (kept in this browser's Cache Storage only).
+// run/<key>/.seqa-preview-files.json lists the files in the package.
 import { readZipIndex, readEntry, cleanPath } from "./zipread.js";
 
 export const UPLOADS = "seqa-preview-uploads";
+const INDEX = ".seqa-preview-files.json";   // not a name a package would use
 const TYPES = { html: "text/html", htm: "text/html", js: "text/javascript", mjs: "text/javascript", css: "text/css", json: "application/json", xml: "application/xml",
   xsd: "application/xml", svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp", ico: "image/x-icon",
   woff: "font/woff", woff2: "font/woff2", ttf: "font/ttf", otf: "font/otf", eot: "application/vnd.ms-fontobject", mp3: "audio/mpeg", mp4: "video/mp4", webm: "video/webm",
@@ -39,6 +41,8 @@ async function serve(u) {
   if (!open.has(key)) { const p = load(m[1], m[2]); open.set(key, p); p.catch(() => open.delete(key)); }
   let pkg;
   try { pkg = await open.get(key); } catch { return notFound("This package is not here any more. Go back to the list and open it again."); }
+  // The list of files in the package, so a page can look without asking for files that may not be there.
+  if (m[3] === INDEX) return new Response(JSON.stringify([...pkg.index.keys()]), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
   let path;
   try { path = cleanPath(m[3].split("/").map(decodeURIComponent).join("/")); } catch { path = null; }
   if (path === null) return notFound("Not found.");

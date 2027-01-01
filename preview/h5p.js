@@ -38,7 +38,8 @@ async function main() {
   if (!title && meta.title) $("#title").textContent = meta.title;
   // A content-only file (as the packager writes) plays with the preview's libraries. A file that carries its own plays with those.
   const main = (meta.preloadedDependencies ?? []).find(d => d.machineName === meta.mainLibrary);
-  const own = main && (await fetch(runUrl(key, `${main.machineName}-${main.majorVersion}.${main.minorVersion}/library.json`), { cache: "no-store" })).ok;
+  const files = await (await fetch(runUrl(key, ".seqa-preview-files.json"), { cache: "no-store" })).json();
+  const own = !!main && files.includes(`${main.machineName}-${main.majorVersion}.${main.minorVersion}/library.json`);
   try {
     const content = await (await fetch(runUrl(key, "content/content.json"), { cache: "no-store" })).json();
     questions = JSON.stringify(content).split('"H5P.MultiChoice ').length - 1;
