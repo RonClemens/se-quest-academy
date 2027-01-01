@@ -98,7 +98,12 @@ await until(async () => /Questions answered\s*1 of \d+/.test(await report()), "t
 await shot("5-h5p-course-answered");
 await page.click("#reload");
 await page.waitForSelector("#h5p-box .h5p-multichoice");
-await until(async () => (await page.locator("#h5p-box .h5p-multichoice").first().locator(".h5p-answer[aria-checked='true']").count()) === 1, "the answer to come back after leaving");
+await until(async () => (await page.locator("#h5p-box .h5p-multichoice").first().locator(".h5p-answer[aria-checked='true']").count()) === 1,
+  "the answer to come back after leaving", 8000).catch(async e => {
+  console.error("saved state:", (await page.evaluate(() => Object.entries(localStorage).filter(([k]) => k.startsWith("seqa-preview:h5p")).map(([k, v]) => k + " = " + v.slice(0, 300)))));
+  console.error("first question:", (await page.locator("#h5p-box .h5p-multichoice").first().innerHTML()).slice(0, 1500));
+  throw e;
+});
 await shot("6-h5p-course-resumed");
 
 // 4. A lesson .h5p, and the visitor's own files

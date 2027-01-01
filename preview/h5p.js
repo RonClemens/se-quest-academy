@@ -53,7 +53,9 @@ async function main() {
       frameJs: "h5p/player/frame.bundle.js", frameCss: "h5p/player/styles/h5p.css",
       icon: false, frame: false, fullScreen: false,
       xAPIObjectIRI: location.origin + location.pathname + "?src=" + encodeURIComponent(key),
-      ...(prev ? { contentUserData: [{ dataType: "state", previousState: prev, subContentId: "*" }], saveFreq: false } : {})
+      // H5P core reads saved state as contentUserData[subContentId][dataType], and hands it to the content only when saveFreq is set.
+      // With no user and no ajax address, core never posts anything, so the page saves the state itself (saveState below).
+      ...(prev ? { contentUserData: [{ state: prev }], saveFreq: 3600 } : { saveFreq: false })
     });
   } catch (e) {
     $("#status").textContent = "The H5P player could not start this file: " + (e?.message ?? e);
