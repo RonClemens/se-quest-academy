@@ -1,5 +1,6 @@
 :root { --ink:#1d2433; --muted:#5b6475; --line:#d9dee7; --accent:#1f5fbf; --bad:#a3262b; --warn:#fff4d6; --bg:#f6f7fb; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }   /* buttons and rows set their own display, which would otherwise win over hidden */
 body { margin: 0; background: var(--bg); line-height: 1.45; }
 .bar { display: flex; gap: .75rem; align-items: center; justify-content: space-between; padding: .6rem 1rem; background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
 .bar h1 { font-size: 1.05rem; margin: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -27,3 +28,5 @@ details { margin: .6rem 0; } summary { cursor: pointer; color: var(--accent); }
 .calls { font-size: .8rem; padding-left: 1.6rem; } .calls li { margin: .15rem 0; word-break: break-word; } .calls .bad, .calls .bad span { color: var(--bad); }
 .warn { background: var(--warn); padding: .4rem .6rem; border-radius: .3rem; font-size: .9rem; }
 #status { padding-top: .6rem; }
+.summary { position: sticky; bottom: 0; z-index: 5; background: #fff; border-top: 1px solid var(--line); padding: .5rem 1rem; font-size: .9rem; text-align: center; }
+.summary a { color: var(--accent); }

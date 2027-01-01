@@ -60,6 +60,7 @@ async function playScorm(rowIndex, version, tag) {
   await until(async () => frame() && (await frame().locator("#chip").count()), "the app to start in the frame");
   await until(async () => /Running/.test(await report()) && new RegExp(`SCORM ${version}`).test(await report()), "the report to show a running session");
   assert.match(await report(), /entry ab-initio/);
+  assert.equal(await page.isVisible("#resume"), false, "Resume shows only after leaving");
   await frame().evaluate(() => { location.hash = "#/item/change-control"; });
   await frame().click("text=I've got it");
   await until(async () => /([\d,]+) characters/.test(await report()), "saved progress in the report");
@@ -95,6 +96,7 @@ const q = page.locator("#h5p-box .h5p-multichoice").first();
 await q.locator(".h5p-answer").first().click();
 await q.locator(".h5p-question-check-answer").click();
 await until(async () => /Questions answered\s*1 of \d+/.test(await report()), "the report to count the answer");
+assert.match(await page.textContent("#summary"), /Answered 1 of \d+, score/);
 await shot("5-h5p-course-answered");
 await page.click("#reload");
 await page.waitForSelector("#h5p-box .h5p-multichoice");
